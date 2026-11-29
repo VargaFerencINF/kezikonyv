@@ -72,6 +72,33 @@ scenario active
 scenario settings
 scenario kb_settings
 
+# --- data model (Phase 3) ---------------------------------------------------
+echo "== data model fixture"
+w eval-file "$HERE/smoke-assertions.php" dm_cleanup >/dev/null 2>&1
+w eval-file "$HERE/smoke-assertions.php" dm_seed 2>&1 | sed 's/^/  /'
+expected_tree="$(cat <<'TREE'
+## FXS Kézikönyv (`fxs-kezikonyv`)
+
+- fxs-panel - Panel általános működése (3)
+  - fxs-kod-definiciok-panel - Kód-definíciók (1) **[no KB]**
+  - fxs-oktato-videok-panel - Oktató videók (0)
+- fxs-beszamolok - Beszámolók (2)
+- fxs-penzugy - Pénzügy (0)
+  - fxs-bank - Bank (1) **[no KB]**
+    - fxs-kod-definiciok-bank - Kód-definíciók (2) **[no KB]**
+TREE
+)"
+actual_tree="$(w fx-docs tree --kb=fxs-kezikonyv --hide-ids --fresh 2>&1 | sed -n '/^## /,$p')"
+if [ "$actual_tree" = "$expected_tree" ]; then
+	record < <(echo "PASS wp fx-docs tree output (markdown, --hide-ids)")
+else
+	record < <(printf 'FAIL wp fx-docs tree output:\n%s\n' "$(diff <(echo "$expected_tree") <(echo "$actual_tree"))")
+fi
+record < <(assert "wp fx-docs tree --format=json is valid JSON" bash -c "$WP_BIN --path='$WP_PATH' --allow-root fx-docs tree --kb=fxs-kezikonyv --docs --format=json | php -r 'json_decode(stream_get_contents(STDIN), false, 512, JSON_THROW_ON_ERROR);'")
+record < <(assert "wp fx-docs tree rejects unknown KB" bash -c "! $WP_BIN --path='$WP_PATH' --allow-root fx-docs tree --kb=nope-xyz")
+scenario dm_verify
+scenario dm_cleanup
+
 # --- standby next to BetterDocs ---------------------------------------------
 if [ "$has_bd" = 1 ]; then
 	echo "== activate next to BetterDocs"

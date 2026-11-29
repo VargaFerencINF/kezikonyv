@@ -77,3 +77,115 @@ function fx_docs_is_docs_context(): bool {
 	 */
 	return (bool) apply_filters( 'fx_docs_is_docs_context', false );
 }
+
+/*
+ * ----------------------------------------------------------------------
+ * Data model (Phase 3). All return null / empty values in standby.
+ * ----------------------------------------------------------------------
+ */
+
+/**
+ * Knowledge bases, ordered (order meta, then name).
+ *
+ * @return WP_Term[]
+ */
+function fx_docs_get_knowledge_bases(): array {
+	$relations = fx_docs()->relations();
+
+	return null !== $relations ? $relations->knowledge_bases() : array();
+}
+
+/**
+ * Knowledge base of a category.
+ *
+ * @param int|WP_Term $category doc_category term or id.
+ * @param bool        $inherit  Use the parent's KB when the category has none.
+ *                              False matches the URL logic (no KB → non-knowledgebase).
+ */
+function fx_docs_get_kb_for_category( int|WP_Term $category, bool $inherit = false ): ?WP_Term {
+	$relations = fx_docs()->relations();
+
+	return null !== $relations ? $relations->category_kb( $category, $inherit ) : null;
+}
+
+/**
+ * Knowledge base of a doc: own KB term, else the KB of its URL category.
+ *
+ * @param int|WP_Post $doc Doc post or id.
+ */
+function fx_docs_get_doc_kb( int|WP_Post $doc ): ?WP_Term {
+	$relations = fx_docs()->relations();
+
+	return null !== $relations ? $relations->doc_kb( $doc ) : null;
+}
+
+/**
+ * Category whose chain builds the doc URL (frozen, else first by name).
+ *
+ * @param int|WP_Post $doc Doc post or id.
+ */
+function fx_docs_get_doc_url_category( int|WP_Post $doc ): ?WP_Term {
+	$relations = fx_docs()->relations();
+
+	return null !== $relations ? $relations->doc_url_category( $doc ) : null;
+}
+
+/**
+ * Attachment id of a category icon, 0 when none.
+ *
+ * @param int|WP_Term $category doc_category term or id.
+ */
+function fx_docs_get_category_icon_id( int|WP_Term $category ): int {
+	$meta = fx_docs()->meta();
+
+	return null !== $meta ? $meta->category_icon_id( $category instanceof WP_Term ? $category->term_id : $category ) : 0;
+}
+
+/**
+ * Category icon as an <img> tag ('' when the category has no icon).
+ *
+ * @param int|WP_Term          $category doc_category term or id.
+ * @param string|int[]         $size     Image size.
+ * @param array<string, mixed> $attr     Extra attributes (class, alt, …).
+ */
+function fx_docs_get_category_icon( int|WP_Term $category, string|array $size = 'thumbnail', array $attr = array() ): string {
+	$icon_id = fx_docs_get_category_icon_id( $category );
+	if ( 0 === $icon_id ) {
+		return '';
+	}
+
+	$attr = array_merge(
+		array(
+			'alt'     => '',
+			'loading' => 'lazy',
+		),
+		$attr
+	);
+
+	return (string) wp_get_attachment_image( $icon_id, $size, false, $attr );
+}
+
+/**
+ * Category tree of one knowledge base (cached). Node shape: see
+ * Flexium\Docs\Content\CategoryTree.
+ *
+ * @param int|string|WP_Term $kb KB term, id or slug.
+ * @return array<int, array<string, mixed>>
+ */
+function fx_docs_get_kb_tree( int|string|WP_Term $kb ): array {
+	$tree = fx_docs()->tree();
+
+	return null !== $tree ? $tree->kb_tree( $kb ) : array();
+}
+
+/**
+ * One category node (with children, docs and counts) from the cached tree.
+ *
+ * @param int $category_id doc_category term id.
+ * @return array<string, mixed>|null
+ */
+function fx_docs_get_category_node( int $category_id ): ?array {
+	$tree = fx_docs()->tree();
+
+	return null !== $tree ? $tree->node( $category_id ) : null;
+}

@@ -1,6 +1,6 @@
 # Architecture
 
-Status: **Phase 2** (scaffold + BetterDocs guard). Update this file whenever the structure changes.
+Status: **Phase 3** (data model). Update this file whenever the structure changes.
 
 ## Repository layout
 
@@ -18,8 +18,19 @@ src/                      PSR-4, namespace Flexium\Docs (own autoloader, Compose
   Settings/Settings.php   global option fx_docs_settings
   Settings/KbSettings.php per-KB term meta _fx_docs_kb_settings
   Settings/Sanitizer.php  type-based sanitizing
+  Content/PostTypes.php   docs post type (BetterDocs-identical name, REST base, caps, supports)
+  Content/Taxonomies.php  doc_category, doc_tag, knowledge_base (all hierarchical)
+  Content/Capabilities.php  doc/doc-term/KB-term caps + role defaults (as BetterDocs)
+  Content/Meta.php        our _fx_docs_* keys, BetterDocs keys as read fallback
+  Content/Relations.php   doc → KB, doc → URL category, category → KB, chains
+  Content/CategoryTree.php  cached forest, per-KB trees, invalidation
+  Admin/TermFields.php    category: KB select, order, icon (Media Library) + columns; KB: order
+  Admin/DocsList.php      KB / category filter dropdowns in the docs list
   Cli/StatusCommand.php   wp fx-docs status
+  Cli/TreeCommand.php     wp fx-docs tree
   Support/helpers.php     public fx_docs_* functions
+assets/js/admin-term-icon.js   icon picker (vanilla JS + wp.media)
+assets/css/admin.css
 languages/                flexium-docs.pot, hu_HU .po/.mo
 docs/                     ARCHITECTURE, HOOKS, CHANGELOG, CUTOVER (shipped); DISCOVERY + data (dev only)
 tests/                    smoke.sh + smoke-assertions.php (dev only)
@@ -27,7 +38,7 @@ tools/discovery/          Phase 1 scripts (dev only)
 composer.json, phpcs.xml.dist   dev tooling (PHPCS, WPCS, PHPCompatibility)
 ```
 
-Planned (later phases): `src/Content`, `src/Routing`, `src/Templates`, `src/Front`, `src/Search`, `src/Shortcodes`, `src/Seo`, `src/Admin`, `src/Demo` (Phase 3b seeder), `templates/`, `assets/`.
+Planned (later phases): `src/Routing`, `src/Templates`, `src/Front`, `src/Search`, `src/Shortcodes`, `src/Seo`, `src/Admin`, `src/Demo` (Phase 3b seeder), `templates/`, `assets/`.
 
 ## Boot sequence
 
@@ -45,7 +56,7 @@ Planned (later phases): `src/Content`, `src/Routing`, `src/Templates`, `src/Fron
 
 | Mode | When | Registers |
 |---|---|---|
-| active | default | all services (none yet in Phase 2) |
+| active | default | data model (taxonomies, post type, meta, category tree), admin screens in wp-admin, `wp fx-docs tree`, extra services |
 | standby `betterdocs` | BetterDocs free or Pro detected (constants `BETTERDOCS_PLUGIN_FILE` / `BETTERDOCS_VERSION` / `BETTERDOCS_PRO_*`, their main classes, or their basename in the active plugin lists) | notice + CLI status |
 | standby `forced` | `define( 'FX_DOCS_FORCE_STANDBY', true );` | notice + CLI status |
 
@@ -69,6 +80,16 @@ Both stores are **schema-driven**: `key => [type, default]`, filterable (`fx_doc
 Global keys (Phase 2): `docs_base` (`dokumentacio`), `non_kb_segment` (`non-knowledgebase`), `uncategorized_segment` (`uncategorized`), `tag_base` (`docs-tag`). Defaults reproduce the URLs in DISCOVERY.md §6.
 
 Per-KB keys: `landing_groups`, `docs_per_card` (0 = all), `card_title_tag` (`h2`), `toc_levels` (`[2,3,4]`), `toc_min_headings` (2), `reading_wpm` (200), `components` (search, breadcrumbs, sidebar, toc, reading_time, last_updated, prev_next, print, feedback, related; all on).
+
+## Data model (Phase 3)
+
+- **Objects:** `docs` (capability_type `doc`/`docs`, `map_meta_cap`), `doc_category`, `doc_tag`, `knowledge_base`, all with REST bases equal to their names. Rewrites are off until Phase 4 (query vars work: `?docs=slug`).
+- **Capabilities:** same names and role defaults as BetterDocs (`Content\Capabilities`), granted on activation and on every version change; never removed (shared names).
+- **Meta:** written to `_fx_docs_*` only; BetterDocs keys are read when ours do not exist (`metadata_exists`, so an explicit 0 = "none" wins). Table in HOOKS.md.
+- **One KB per category**, explicit. Sub-categories without KB keep `kb = 0` (old-site URLs use `non-knowledgebase`), but are shown inside their parent's KB tree; `inherit = true` resolves the parent's KB for display.
+- **Doc → KB:** own `knowledge_base` term (lowest KB order), else the URL category's inherited KB.
+- **Doc → URL category:** frozen `_fx_docs_url_category` when still assigned, else `wp_get_object_terms( orderby=name )` (DB collation, like BetterDocs), ties by term id. Filter `fx_docs_doc_url_category`.
+- **Tree:** one transient `fx_docs_category_forest` (object cache when present) with every category node; flushed on `save_post_docs`, `clean_post_cache` (docs), `set_object_terms`, `clean_term_cache`, `edited_term_taxonomy` (counts) and term meta changes of tree keys (ours and BetterDocs'). Sibling order: order, name, id. Doc order: saved order, unlisted docs first by id (BetterDocs behaviour). `total` = unique published docs in the subtree (matches all 27 old-site card counts).
 
 ## Data ownership
 

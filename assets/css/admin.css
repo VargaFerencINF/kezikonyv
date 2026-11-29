@@ -1,0 +1,45 @@
+/* Flexium Docs admin: category / knowledge base screens. */
+.fx-docs-icon-picker {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+}
+.fx-docs-icon-picker__preview:empty {
+	display: none;
+}
+.fx-docs-icon-picker__preview img,
+.fx-docs-term-icon {
+	display: block;
+	width: 48px;
+	height: 48px;
+	object-fit: contain;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	padding: 4px;
+	box-sizing: border-box;
+}
+.fx-docs-term-icon {
+	width: 32px;
+	height: 32px;
+	padding: 2px;
+}
+.fx-docs-icon-picker .description {
+	flex-basis: 100%;
+	margin: 0;
+}
+.fx-docs-term-field__label {
+	display: block;
+	margin-bottom: 4px;
+}
+.column-fx_docs_icon {
+	width: 40px;
+}
+.column-fx_docs_order {
+	width: 70px;
+}
+.fx-docs-muted {
+	color: #646970;
+	font-style: italic;
+}

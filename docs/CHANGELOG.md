@@ -25,3 +25,18 @@ All notable changes to Flexium Docs. Phases refer to `docs/PROJECT-BRIEF.md`.
 - Hungarian translation (`languages/flexium-docs-hu_HU.po/.mo`) + `.pot`.
 - Dev tooling: `composer.json` (PHPCS, WPCS 3, PHPCompatibilityWP), `phpcs.xml.dist`, `tests/smoke.sh` (53 checks), `.gitattributes` release zip rules.
 - Docs: `ARCHITECTURE.md`, `HOOKS.md`, `CUTOVER.md` (draft), `CLAUDE.md`.
+
+### Phase 3: Data model (2026-11-29)
+
+- Version 0.2.0.
+- `docs` post type and `doc_category` / `doc_tag` / `knowledge_base` taxonomies with the BetterDocs names, REST bases, hierarchy, capabilities and supports; block editor works for docs.
+- Capabilities and role defaults copied from BetterDocs 4.9.7, granted on activation / upgrade.
+- `Content\Meta`: own keys `_fx_docs_kb`, `_fx_docs_order`, `_fx_docs_icon_id`, `_fx_docs_docs_order`, `_fx_docs_url_category`; BetterDocs keys read as fallback, never written. Registered with types, sanitizing and REST visibility for editors.
+- `Content\Relations`: doc → KB, doc → URL category (name ASC, ties by term id, frozen meta wins), category → KB (explicit or inherited).
+- `Content\CategoryTree`: cached forest, per-KB trees, unique subtree counts, doc order, invalidation hooks.
+- Admin: KB selector, order and Media Library icon picker on category screens, KB/icon/order columns; KB order field/column; KB and category filters in the docs list.
+- `wp fx-docs tree` (markdown matching the discovery snapshot, or JSON).
+- Helpers: `fx_docs_get_knowledge_bases()`, `fx_docs_get_kb_for_category()`, `fx_docs_get_doc_kb()`, `fx_docs_get_doc_url_category()`, `fx_docs_get_category_icon_id()`, `fx_docs_get_category_icon()`, `fx_docs_get_kb_tree()`, `fx_docs_get_category_node()`.
+- Hooks: `fx_docs_post_type_args`, `fx_docs_taxonomy_args`, `fx_docs_default_capabilities`, `fx_docs_doc_url_category`, `fx_docs_category_forest`, `fx_docs_tree_flushed`.
+- Smoke test: 98 checks (data model fixture with the old site's edge cases); browser check of the admin screens.
+- Fixed during testing: a native `intval` sanitize callback fataled under PHP 8 (sanitize_meta passes 4 arguments).

@@ -40,6 +40,14 @@
 		</properties>
 	</rule>
 
+	<!-- Test scripts run inside WP-CLI eval-file (function scope) and assert with readable comparisons. -->
+	<rule ref="WordPress.WP.GlobalVariablesOverride">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.PHP.YodaConditions">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+
 	<!-- PSR-4 class files (src/Foo/Bar.php) instead of class-bar.php. -->
 	<rule ref="WordPress.Files.FileName">
 		<exclude-pattern>/src/*</exclude-pattern>

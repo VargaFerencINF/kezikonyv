@@ -9,6 +9,7 @@ declare( strict_types = 1 );
 
 namespace Flexium\Docs;
 
+use Flexium\Docs\Content\Capabilities;
 use Flexium\Docs\Settings\Settings;
 
 defined( 'ABSPATH' ) || exit;
@@ -58,6 +59,10 @@ final class Lifecycle {
 		}
 
 		// Migrations go here, guarded by version_compare( $from, 'x.y.z', '<' ).
+
+		// Roles may have been reset or added since the last version: top up the
+		// doc capabilities (adds only, never removes).
+		Capabilities::grant();
 
 		update_option( self::VERSION_OPTION, FX_DOCS_VERSION, true );
 

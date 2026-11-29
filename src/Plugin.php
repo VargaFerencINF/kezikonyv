@@ -9,7 +9,14 @@ declare( strict_types = 1 );
 
 namespace Flexium\Docs;
 
+use Flexium\Docs\Admin\DocsList;
+use Flexium\Docs\Admin\TermFields;
 use Flexium\Docs\Compat\BetterDocsGuard;
+use Flexium\Docs\Content\CategoryTree;
+use Flexium\Docs\Content\Meta;
+use Flexium\Docs\Content\PostTypes;
+use Flexium\Docs\Content\Relations;
+use Flexium\Docs\Content\Taxonomies;
 use Flexium\Docs\Contracts\Service;
 use Flexium\Docs\Settings\KbSettings;
 use Flexium\Docs\Settings\Settings;
@@ -26,7 +33,9 @@ defined( 'ABSPATH' ) || exit;
  * 2. pending upgrades run;
  * 3. the BetterDocs guard decides the mode;
  * 4. standby: only the guard's notice and the CLI status command are registered;
- *    active: every service from `fx_docs_services` is registered.
+ *    active: the data model services (taxonomies, post type, meta, category
+ *    tree; admin screens in wp-admin) and every service added through
+ *    `fx_docs_services` are registered, plus `wp fx-docs tree`.
  */
 final class Plugin {
 
@@ -71,6 +80,27 @@ final class Plugin {
 	 * @var BetterDocsGuard
 	 */
 	private BetterDocsGuard $guard;
+
+	/**
+	 * Data model objects; null in standby.
+	 *
+	 * @var Meta|null
+	 */
+	private ?Meta $meta = null;
+
+	/**
+	 * Relations resolver; null in standby.
+	 *
+	 * @var Relations|null
+	 */
+	private ?Relations $relations = null;
+
+	/**
+	 * Category tree; null in standby.
+	 *
+	 * @var CategoryTree|null
+	 */
+	private ?CategoryTree $tree = null;
 
 	/**
 	 * Builds the always-available stores. No hooks are added here.
@@ -142,6 +172,10 @@ final class Plugin {
 			$this->services[ $id ] = $service;
 		}
 
+		if ( defined( 'WP_CLI' ) && WP_CLI ) {
+			\WP_CLI::add_command( 'fx-docs tree', new Cli\TreeCommand( $this ) );
+		}
+
 		/**
 		 * Fires after all services are registered in active mode.
 		 *
@@ -156,7 +190,21 @@ final class Plugin {
 	 * @return array<string, Service>
 	 */
 	private function service_definitions(): array {
-		$services = array();
+		$this->meta      = new Meta();
+		$this->relations = new Relations( $this->meta );
+		$this->tree      = new CategoryTree( $this->meta );
+
+		$services = array(
+			'taxonomies'    => new Taxonomies(),
+			'post_types'    => new PostTypes(),
+			'meta'          => $this->meta,
+			'category_tree' => $this->tree,
+		);
+
+		if ( is_admin() ) {
+			$services['admin_term_fields'] = new TermFields( $this->meta, $this->relations );
+			$services['admin_docs_list']   = new DocsList();
+		}
 
 		/**
 		 * Filters the services registered in active mode.
@@ -226,5 +274,26 @@ final class Plugin {
 	 */
 	public function guard(): BetterDocsGuard {
 		return $this->guard;
+	}
+
+	/**
+	 * Meta accessor (null in standby).
+	 */
+	public function meta(): ?Meta {
+		return $this->meta;
+	}
+
+	/**
+	 * Relations resolver (null in standby).
+	 */
+	public function relations(): ?Relations {
+		return $this->relations;
+	}
+
+	/**
+	 * Category tree (null in standby).
+	 */
+	public function tree(): ?CategoryTree {
+		return $this->tree;
 	}
 }

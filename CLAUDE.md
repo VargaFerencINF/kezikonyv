@@ -18,6 +18,7 @@ WordPress plugin replacing BetterDocs on flexium.hu: multiple independent knowle
 - Category archive URLs are **flat**: `/dokumentacio/{kb}/{category-slug}/` at any depth. Doc URLs carry the **full category chain**: `/dokumentacio/{kb}/{parent}/{child}/{doc}/`.
 - URL category of a doc = first of its categories **by name ASC, then term_id** (no primary category). Freeze it per doc (`_fx_docs_url_category`).
 - KB segment of a doc comes from the doc's own `knowledge_base` term. Categories without KB live under `/dokumentacio/non-knowledgebase/`.
+- Data model (Phase 3): `src/Content/Meta.php` writes only `_fx_docs_*` keys and reads BetterDocs keys as fallback; tree/relations in `Content\CategoryTree` / `Content\Relations`.
 - BetterDocs meta: `doc_category_knowledge_base` (array of KB slugs, may contain `''`), `doc_category_order`, `doc_category_image-id`, `_docs_order` (comma-separated post ids), `kb_order`.
 
 ## Conventions (brief §4)

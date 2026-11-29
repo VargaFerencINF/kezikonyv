@@ -159,10 +159,298 @@ switch ( $scenario ) {
 		}
 		break;
 
+	/*
+	 * Phase 3: data model. dm_seed builds a small fixture that mirrors the
+	 * tricky cases of the old site; dm_verify checks it; dm_cleanup removes it.
+	 * Slugs are prefixed fxs- so they never collide with demo or real data.
+	 */
+	case 'dm_seed':
+		$ids  = array();
+		$term = static function ( string $name, string $slug, string $taxonomy, int $parent_id = 0 ) use ( &$ids ): int {
+			$result = wp_insert_term(
+				$name,
+				$taxonomy,
+				array(
+					'slug'   => $slug,
+					'parent' => $parent_id,
+				)
+			);
+			if ( is_wp_error( $result ) ) {
+				WP_CLI::error( $result->get_error_message() );
+			}
+			$ids['terms'][ $slug ] = (int) $result['term_id'];
+			return (int) $result['term_id'];
+		};
+
+		$kb1 = $term( 'FXS Kézikönyv', 'fxs-kezikonyv', 'knowledge_base' );
+		$kb2 = $term( 'FXS Tudásbázis', 'fxs-tudasbazis', 'knowledge_base' );
+		update_term_meta( $kb1, 'kb_order', 1 );       // BetterDocs key.
+		update_term_meta( $kb2, '_fx_docs_order', 2 ); // Our key.
+
+		$panel = $term( 'Panel általános működése', 'fxs-panel', 'doc_category' );
+		$video = $term( 'Oktató videók', 'fxs-oktato-videok-panel', 'doc_category', $panel );
+		$besz  = $term( 'Beszámolók', 'fxs-beszamolok', 'doc_category' );
+		$penz  = $term( 'Pénzügy', 'fxs-penzugy', 'doc_category' );
+		$bank  = $term( 'Bank', 'fxs-bank', 'doc_category', $penz );
+		$kod_a = $term( 'Kód-definíciók', 'fxs-kod-definiciok-bank', 'doc_category', $bank );
+		$kod_b = $term( 'Kód-definíciók', 'fxs-kod-definiciok-panel', 'doc_category', $panel );
+		$lic   = $term( 'Licenc', 'fxs-licenc', 'doc_category' );
+		$over  = $term( 'Felülírt', 'fxs-felulirt', 'doc_category' );
+		$altal = $term( 'Általános modulok', 'fxs-altalanos-modulok', 'doc_category' );
+
+		// BetterDocs-style meta (note the leading empty string, as on the old site).
+		foreach ( array( $panel, $video, $penz ) as $cat_id ) {
+			update_term_meta( $cat_id, 'doc_category_knowledge_base', array( '', 'fxs-kezikonyv' ) );
+		}
+		update_term_meta( $altal, 'doc_category_knowledge_base', array( 'fxs-tudasbazis' ) );
+		update_term_meta( $panel, 'doc_category_order', 30 );
+		update_term_meta( $penz, 'doc_category_order', 120 );
+		// Our meta.
+		update_term_meta( $besz, '_fx_docs_kb', $kb1 );
+		update_term_meta( $besz, '_fx_docs_order', 50 );
+		// Explicit "no KB" must win over the BetterDocs value.
+		update_term_meta( $over, 'doc_category_knowledge_base', array( 'fxs-kezikonyv' ) );
+		update_term_meta( $over, '_fx_docs_kb', 0 );
+
+		$att               = wp_insert_attachment(
+			array(
+				'post_title'     => 'fxs icon',
+				'post_mime_type' => 'image/svg+xml',
+				'post_status'    => 'inherit',
+			)
+		);
+		$ids['attachment'] = $att;
+		update_term_meta( $panel, 'doc_category_image-id', (string) $att ); // BetterDocs key.
+		update_term_meta( $besz, '_fx_docs_icon_id', $att );                 // Our key.
+
+		$doc = static function ( string $title, array $cats, array $kbs, string $status = 'publish' ) use ( &$ids ): int {
+			$id = wp_insert_post(
+				array(
+					'post_type'    => 'docs',
+					'post_title'   => $title,
+					'post_name'    => 'fxs-' . sanitize_title( $title ),
+					'post_status'  => $status,
+					'post_content' => '<p>Smoke fixture.</p>',
+				)
+			);
+			wp_set_object_terms( $id, $cats, 'doc_category' );
+			wp_set_object_terms( $id, $kbs, 'knowledge_base' );
+			$ids['docs'][ $title ] = $id;
+			return $id;
+		};
+
+		$d_besz   = $doc( 'Beszámolók nyomtatása', array( $panel, $besz ), array( $kb1 ) );
+		$d_nyomt  = $doc( 'Nyomtatás', array( $panel ), array( $kb1 ) );
+		$d_deep   = $doc( 'Banki kódok', array( $kod_a ), array( $kb1 ) );
+		$d_tud    = $doc( 'CRM', array( $altal ), array() );
+		$d_bank   = $doc( 'Bankszámlák', array( $bank ), array() );
+		$d_tie    = $doc( 'Visszáru okok', array( $kod_b, $kod_a ), array( $kb1 ) );
+		$d_draft  = $doc( 'Vázlat', array( $panel ), array( $kb1 ), 'draft' );
+		$d_frozen = $doc( 'Fagyasztott', array( $panel, $besz ), array( $kb1 ) );
+		update_post_meta( $d_frozen, '_fx_docs_url_category', $panel );
+		// BetterDocs doc order in Panel: Nyomtatás, then Beszámolók nyomtatása.
+		update_term_meta( $panel, '_docs_order', $d_nyomt . ',' . $d_besz );
+
+		update_option( 'fx_smoke_dm', $ids, false );
+		WP_CLI::line( 'SEEDED ' . count( $ids['terms'] ) . ' terms, ' . count( $ids['docs'] ) . ' docs' );
+		break;
+
+	case 'dm_verify':
+		$ids   = get_option( 'fx_smoke_dm' );
+		$t     = $ids['terms'];
+		$d     = $ids['docs'];
+		$att   = (int) $ids['attachment'];
+		$kb1   = $t['fxs-kezikonyv'];
+		$kb2   = $t['fxs-tudasbazis'];
+		$names = static fn( array $nodes ): array => array_map( static fn( $n ) => $n['slug'], $nodes );
+
+		// Registration (same as BetterDocs).
+		$pt = get_post_type_object( 'docs' );
+		$check( 'docs post type: rest base, custom caps, block editor', 'docs' === $pt->rest_base && 'edit_docs' === $pt->cap->edit_posts && 'publish_docs' === $pt->cap->publish_posts && use_block_editor_for_post_type( 'docs' ) );
+		$taxes_ok = true;
+		foreach ( array( 'doc_category', 'doc_tag', 'knowledge_base' ) as $tax ) {
+			$o        = get_taxonomy( $tax );
+			$taxes_ok = $taxes_ok && $o && $o->hierarchical && $tax === $o->rest_base && $o->show_admin_column && 'edit_docs' === $o->cap->assign_terms;
+		}
+		$check( 'taxonomies: hierarchical, rest base, admin column, assign cap', $taxes_ok );
+		$check( 'term caps match BetterDocs', 'manage_doc_terms' === get_taxonomy( 'doc_category' )->cap->manage_terms && 'manage_knowledge_base_terms' === get_taxonomy( 'knowledge_base' )->cap->manage_terms );
+		$check( 'roles have doc caps (editor full, author publish, contributor edit)', get_role( 'editor' )->has_cap( 'manage_knowledge_base_terms' ) && get_role( 'author' )->has_cap( 'publish_docs' ) && ! get_role( 'author' )->has_cap( 'manage_doc_terms' ) && get_role( 'contributor' )->has_cap( 'edit_docs' ) && ! get_role( 'contributor' )->has_cap( 'publish_docs' ) );
+
+		// Meta with BetterDocs fallback.
+		$check( 'category KB from BetterDocs meta (leading empty slug ignored)', $kb1 === fx_docs_get_kb_for_category( $t['fxs-panel'] )?->term_id );
+		$check( 'category KB from our meta', $kb1 === fx_docs_get_kb_for_category( $t['fxs-beszamolok'] )?->term_id );
+		$check( 'explicit "no KB" (our meta 0) wins over BetterDocs meta', null === fx_docs_get_kb_for_category( $t['fxs-felulirt'] ) );
+		$check( 'sub-category without KB: none explicit, inherited for display', null === fx_docs_get_kb_for_category( $t['fxs-bank'] ) && $kb1 === fx_docs_get_kb_for_category( $t['fxs-kod-definiciok-bank'], true )?->term_id );
+		$check( 'icon from BetterDocs key and from our key', $att === fx_docs_get_category_icon_id( $t['fxs-panel'] ) && $att === fx_docs_get_category_icon_id( $t['fxs-beszamolok'] ) && 0 === fx_docs_get_category_icon_id( $t['fxs-licenc'] ) );
+		$check( 'KB order: BetterDocs kb_order and our key', array( 'fxs-kezikonyv', 'fxs-tudasbazis' ) === array_values( array_filter( wp_list_pluck( fx_docs_get_knowledge_bases(), 'slug' ), static fn( $s ) => str_starts_with( $s, 'fxs-' ) ) ) );
+
+		// Doc relations.
+		$check( 'URL category = first by name (Beszámolók before Panel)', $t['fxs-beszamolok'] === fx_docs_get_doc_url_category( $d['Beszámolók nyomtatása'] )?->term_id );
+		$check( 'URL category: same names → lowest term id', min( $t['fxs-kod-definiciok-bank'], $t['fxs-kod-definiciok-panel'] ) === fx_docs_get_doc_url_category( $d['Visszáru okok'] )?->term_id );
+		$check( 'URL category: frozen meta wins when still assigned', $t['fxs-panel'] === fx_docs_get_doc_url_category( $d['Fagyasztott'] )?->term_id );
+		$check( 'doc KB from own KB term', $kb1 === fx_docs_get_doc_kb( $d['Banki kódok'] )?->term_id );
+		$check( 'doc KB via URL category when doc has no KB term', $kb2 === fx_docs_get_doc_kb( $d['CRM'] )?->term_id );
+		$check( 'doc KB via inherited category KB', $kb1 === fx_docs_get_doc_kb( $d['Bankszámlák'] )?->term_id );
+
+		// Tree.
+		fx_docs()->tree()->flush();
+		$tree1 = fx_docs_get_kb_tree( 'fxs-kezikonyv' );
+		$check( 'KB tree roots ordered (30, 50, 120)', array( 'fxs-panel', 'fxs-beszamolok', 'fxs-penzugy' ) === $names( $tree1 ), $json( $names( $tree1 ) ) );
+		$check( 'other KB tree is separate', array( 'fxs-altalanos-modulok' ) === $names( fx_docs_get_kb_tree( $kb2 ) ) );
+		$unassigned = array_values( array_filter( $names( fx_docs()->tree()->unassigned() ), static fn( $s ) => str_starts_with( $s, 'fxs-' ) ) );
+		$check( 'unassigned roots (no KB, explicit none)', array( 'fxs-felulirt', 'fxs-licenc' ) === $unassigned, $json( $unassigned ) );
+		$penz = fx_docs_get_category_node( $t['fxs-penzugy'] );
+		$check( 'sub-category without KB stays inside its parent', 'fxs-bank' === $penz['children'][0]['slug'] && 0 === $penz['children'][0]['kb'] && 2 === $penz['children'][0]['children'][0]['depth'] );
+		// Pénzügy subtree: Bankszámlák (Bank), Banki kódok + Visszáru okok (Bank › Kód-definíciók).
+		$check( 'counts: direct and unique subtree total', 0 === $penz['count'] && 3 === $penz['total'], $penz['count'] . '/' . $penz['total'] );
+		$check( 'multi-category doc counted once per subtree', 4 === fx_docs_get_category_node( $ids['terms']['fxs-panel'] )['total'], (string) fx_docs_get_category_node( $ids['terms']['fxs-panel'] )['total'] );
+		$panel = fx_docs_get_category_node( $t['fxs-panel'] );
+		$check( 'doc order: unlisted first, then saved BetterDocs order; drafts excluded', array( $d['Fagyasztott'], $d['Nyomtatás'], $d['Beszámolók nyomtatása'] ) === $panel['docs'], $json( $panel['docs'] ) );
+		$check( 'children sorted (same order → name)', array( 'fxs-kod-definiciok-panel', 'fxs-oktato-videok-panel' ) === $names( $panel['children'] ), $json( $names( $panel['children'] ) ) );
+		$check( 'tree is cached in a transient', is_array( get_transient( 'fx_docs_category_forest' ) ) );
+
+		// Invalidation.
+		update_term_meta( $t['fxs-penzugy'], '_fx_docs_order', 10 );
+		$check( 'order change invalidates the cache', 'fxs-penzugy' === fx_docs_get_kb_tree( 'fxs-kezikonyv' )[0]['slug'] );
+		delete_term_meta( $t['fxs-penzugy'], '_fx_docs_order' );
+		wp_update_post(
+			array(
+				'ID'          => $d['Vázlat'],
+				'post_status' => 'publish',
+			)
+		);
+		$check( 'publishing a doc invalidates the cache', in_array( $d['Vázlat'], fx_docs_get_category_node( $t['fxs-panel'] )['docs'], true ) );
+		wp_update_post(
+			array(
+				'ID'          => $d['Vázlat'],
+				'post_status' => 'draft',
+			)
+		);
+		wp_set_object_terms( $d['CRM'], array( $t['fxs-altalanos-modulok'], $t['fxs-licenc'] ), 'doc_category' );
+		$check( 'term assignment invalidates the cache', 1 === fx_docs_get_category_node( $t['fxs-licenc'] )['count'] );
+		wp_set_object_terms( $d['CRM'], array( $t['fxs-altalanos-modulok'] ), 'doc_category' );
+		wp_update_term( $t['fxs-licenc'], 'doc_category', array( 'name' => 'Licenc (átnevezve)' ) );
+		$check( 'term edit invalidates the cache', 'Licenc (átnevezve)' === fx_docs_get_category_node( $t['fxs-licenc'] )['name'] );
+
+		// Admin save handler: writes our keys only, needs nonce + capability.
+		$admin_id = (int) get_users(
+			array(
+				'role'   => 'administrator',
+				'number' => 1,
+				'fields' => 'ID',
+			)
+		)[0];
+		wp_set_current_user( $admin_id );
+		$fields = new Flexium\Docs\Admin\TermFields( fx_docs()->meta(), fx_docs()->relations() );
+		$_POST  = array(
+			'fx_docs_term_nonce' => wp_create_nonce( 'fx_docs_term_fields' ),
+			'fx_docs_kb'         => (string) $kb2,
+			'fx_docs_order'      => '7',
+			'fx_docs_icon_id'    => (string) $att,
+		);
+		$fields->save_category( $t['fxs-panel'] );
+		$check( 'admin save writes our keys', $kb2 === (int) get_term_meta( $t['fxs-panel'], '_fx_docs_kb', true ) && 7 === (int) get_term_meta( $t['fxs-panel'], '_fx_docs_order', true ) && $att === (int) get_term_meta( $t['fxs-panel'], '_fx_docs_icon_id', true ) );
+		$check( 'admin save leaves BetterDocs keys untouched', array( '', 'fxs-kezikonyv' ) === get_term_meta( $t['fxs-panel'], 'doc_category_knowledge_base', true ) && '30' === get_term_meta( $t['fxs-panel'], 'doc_category_order', true ) );
+		$_POST['fx_docs_term_nonce'] = 'bad';
+		$_POST['fx_docs_order']      = '99';
+		$fields->save_category( $t['fxs-panel'] );
+		$check( 'bad nonce: nothing saved', 7 === (int) get_term_meta( $t['fxs-panel'], '_fx_docs_order', true ) );
+		$sub                         = $notices_for( 'dashboard', 'subscriber' ); // Creates and switches to the smoke subscriber.
+		$_POST['fx_docs_term_nonce'] = wp_create_nonce( 'fx_docs_term_fields' );
+		$fields->save_category( $t['fxs-panel'] );
+		$check( 'no capability: nothing saved', 7 === (int) get_term_meta( $t['fxs-panel'], '_fx_docs_order', true ) );
+		$_POST = array();
+		wp_set_current_user( $admin_id );
+		$check( 'list column shows inherited KB', str_contains( $fields->category_column_content( '', 'fx_docs_kb', $t['fxs-bank'] ), 'FXS Kézikönyv' ) );
+
+		// Docs list filters.
+		set_current_screen( 'edit-docs' );
+		$list = new Flexium\Docs\Admin\DocsList();
+		ob_start();
+		$list->filters( 'docs', 'top' );
+		$html = (string) ob_get_clean();
+		$check( 'docs list: KB and category dropdowns', 1 === preg_match( '/name=[\'"]knowledge_base[\'"]/', $html ) && str_contains( $html, 'value="fxs-tudasbazis"' ) && 1 === preg_match( '/name=[\'"]doc_category[\'"]/', $html ) );
+		$check( 'docs list: "all" value is dropped from the query', array( 'post_type' => 'docs' ) === $list->drop_empty_filters( array( 'post_type' => 'docs', 'knowledge_base' => '0', 'doc_category' => '0' ) ) ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
+		$filtered = get_posts(
+			array(
+				'post_type'      => 'docs',
+				'knowledge_base' => 'fxs-kezikonyv',
+				'fields'         => 'ids',
+				'orderby'        => 'ID',
+				'order'          => 'ASC',
+			)
+		);
+		$expected = array( $d['Beszámolók nyomtatása'], $d['Nyomtatás'], $d['Banki kódok'], $d['Visszáru okok'], $d['Fagyasztott'] );
+		sort( $expected );
+		$check( 'filtering by KB query var works', $expected === $filtered, $json( $filtered ) );
+
+		// REST exposes our meta to editors.
+		$request = new WP_REST_Request( 'GET', '/wp/v2/docs/' . $d['Fagyasztott'] );
+		$request->set_param( 'context', 'edit' );
+		$response = rest_get_server()->dispatch( $request );
+		$check( 'REST: docs endpoint with _fx_docs_url_category meta', 200 === $response->get_status() && $t['fxs-panel'] === ( $response->get_data()['meta']['_fx_docs_url_category'] ?? null ) );
+		$request = new WP_REST_Request( 'GET', '/wp/v2/doc_category/' . $t['fxs-beszamolok'] );
+		$request->set_param( 'context', 'edit' );
+		$response = rest_get_server()->dispatch( $request );
+		$check( 'REST: doc_category endpoint with our meta', 200 === $response->get_status() && $kb1 === ( $response->get_data()['meta']['_fx_docs_kb'] ?? null ) );
+		$cleanup_users();
+		break;
+
+	case 'dm_cleanup':
+		// Works without the stored ids too (e.g. after a crashed seed): every
+		// fixture object has the fxs- prefix.
+		$ids     = get_option( 'fx_smoke_dm', array() );
+		$doc_ids = array_merge(
+			array_map( 'intval', (array) ( $ids['docs'] ?? array() ) ),
+			get_posts(
+				array(
+					'post_type'   => 'docs',
+					'post_status' => 'any',
+					'numberposts' => -1,
+					'fields'      => 'ids',
+				)
+			)
+		);
+		foreach ( array_unique( $doc_ids ) as $doc_id ) {
+			if ( str_starts_with( (string) get_post_field( 'post_name', $doc_id ), 'fxs-' ) ) {
+				wp_delete_post( $doc_id, true );
+			}
+		}
+		foreach ( array( 'doc_category', 'knowledge_base' ) as $taxonomy ) {
+			$terms = get_terms(
+				array(
+					'taxonomy'   => $taxonomy,
+					'hide_empty' => false,
+					'orderby'    => 'term_id',
+					'order'      => 'DESC',
+				)
+			);
+			foreach ( is_array( $terms ) ? $terms : array() as $fixture_term ) {
+				if ( str_starts_with( $fixture_term->slug, 'fxs-' ) ) {
+					wp_delete_term( $fixture_term->term_id, $taxonomy );
+				}
+			}
+		}
+		foreach ( get_posts(
+			array(
+				'post_type'   => 'attachment',
+				'post_status' => 'any',
+				'numberposts' => -1,
+				'title'       => 'fxs icon',
+				'fields'      => 'ids',
+			)
+		) as $attachment_id ) {
+			wp_delete_attachment( $attachment_id, true );
+		}
+		delete_option( 'fx_smoke_dm' );
+		$check( 'fixture removed', ! get_term_by( 'slug', 'fxs-panel', 'doc_category' ) && ! get_term_by( 'slug', 'fxs-kezikonyv', 'knowledge_base' ) );
+		break;
+
 	case 'standby_betterdocs':
 		$check( 'standby because of BetterDocs', fx_docs_is_standby() && 'betterdocs' === fx_docs()->guard()->reason(), fx_docs()->guard()->reason() );
 		$check( 'no services booted', array() === fx_docs()->service_ids(), $json( fx_docs()->service_ids() ) );
 		$check( 'docs context false in standby', false === fx_docs_is_docs_context() );
+		$check( 'data model not registered in standby', null === fx_docs()->tree() && null === fx_docs()->service( 'post_types' ) && array() === fx_docs_get_kb_tree( 'kezikonyv' ) && null === fx_docs_get_doc_kb( 1 ) );
 		$admin = $notices_for( 'plugins', 'administrator' );
 		$check( 'admin sees standby notice on plugins screen', str_contains( $admin, 'fx-docs-standby-notice' ) && str_contains( $admin, 'docs/CUTOVER.md' ), $admin );
 		$check( 'notice not shown on unrelated screens', '' === $notices_for( 'edit-post', 'administrator' ) );
