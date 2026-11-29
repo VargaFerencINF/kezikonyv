@@ -9,7 +9,9 @@ WordPress plugin replacing BetterDocs on flexium.hu: multiple independent knowle
 
 ## Decisions so far
 
-- Development runs on a **demo database** seeded from the discovery snapshot (Phase 3b); the real importer comes before cutover (Phase 12).
+- Phase order and status: `docs/ROADMAP.md`.
+- Development runs on a **small demo database** (Phase 3b: 2 KBs, a few categories, ~10 doc templates covering edge cases), **not** a copy of the live site.
+- Real content comes in through a **BetterDocs export import** (Phase 11b: `.zip` or plain export files, admin screen + WP-CLI, dry-run, idempotent). Keep the data model compatible with BetterDocs exports.
 - The design file (Claude Design mockups) arrives at the **start of Phase 5**.
 - Live site flexium.hu is read-only and fragile (503 at ~1 req/s): no crawling it; use the beta/test site.
 

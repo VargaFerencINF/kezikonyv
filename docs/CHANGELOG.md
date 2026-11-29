@@ -40,3 +40,9 @@ All notable changes to Flexium Docs. Phases refer to `docs/PROJECT-BRIEF.md`.
 - Hooks: `fx_docs_post_type_args`, `fx_docs_taxonomy_args`, `fx_docs_default_capabilities`, `fx_docs_doc_url_category`, `fx_docs_category_forest`, `fx_docs_tree_flushed`.
 - Smoke test: 98 checks (data model fixture with the old site's edge cases); browser check of the admin screens.
 - Fixed during testing: a native `intval` sanitize callback fataled under PHP 8 (sanitize_meta passes 4 arguments).
+
+### Plan update (2026-11-29)
+
+- Phase 3b changed: a small demo database (2 KBs, a few categories, ~10 doc templates), not a copy of the live site.
+- New phase 11b: import of a BetterDocs export (`.zip` or plain export files) via admin screen and WP-CLI; the full URL parity run moves after it.
+- Added `docs/ROADMAP.md` (phase order, status, open decisions). Details in `docs/DISCOVERY.md` §14.
