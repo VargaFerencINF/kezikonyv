@@ -12,3 +12,4 @@ All notable changes to Flexium Docs. Phases refer to `docs/PROJECT-BRIEF.md`.
 - Added `tools/discovery/`: read-only scripts (public REST snapshot, inventory builder, polite URL prober, server-side WP-CLI/SQL discovery pack).
 - Added `docs/PROJECT-BRIEF.md`: the phased project brief.
 - Open: server-side discovery (`tools/discovery/server-discovery.sh`) not run yet; see DISCOVERY.md §12.
+- Decision: development uses a demo database seeded from the discovery snapshot (new Phase 3b); the real importer moves before Phase 12; design file to be delivered at the start of Phase 5 (DISCOVERY.md §14).
