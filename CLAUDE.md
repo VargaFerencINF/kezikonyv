@@ -1,0 +1,42 @@
+# Flexium Docs: working notes for Claude
+
+WordPress plugin replacing BetterDocs on flexium.hu: multiple independent knowledge bases (Kézikönyv, Tudásbázis), BetterDocs-identical URLs (**URL parity overrides everything else**), own templates, search and admin.
+
+- Brief and phases: `docs/PROJECT-BRIEF.md`. Work **one phase at a time**, then stop and report (built, files, verification, open questions) and wait for "OK, next phase". If a phase shows a later plan is wrong, say so in the report instead of silently changing it.
+- Source of truth for the old site: `docs/DISCOVERY.md` (+ `docs/discovery-data/`, `docs/url-inventory.csv`). Never guess old behaviour; if it is not there, ask.
+- Structure, boot sequence, settings: `docs/ARCHITECTURE.md`. Every hook/helper: `docs/HOOKS.md` (keep complete, with an example per hook). Log every phase in `docs/CHANGELOG.md`.
+- The user writes Hungarian: answer in Hungarian. Code, comments and docs in English.
+
+## Decisions so far
+
+- Development runs on a **demo database** seeded from the discovery snapshot (Phase 3b); the real importer comes before cutover (Phase 12).
+- The design file (Claude Design mockups) arrives at the **start of Phase 5**.
+- Live site flexium.hu is read-only and fragile (503 at ~1 req/s): no crawling it; use the beta/test site.
+
+## Key facts from discovery (details in DISCOVERY.md)
+
+- Category archive URLs are **flat**: `/dokumentacio/{kb}/{category-slug}/` at any depth. Doc URLs carry the **full category chain**: `/dokumentacio/{kb}/{parent}/{child}/{doc}/`.
+- URL category of a doc = first of its categories **by name ASC, then term_id** (no primary category). Freeze it per doc (`_fx_docs_url_category`).
+- KB segment of a doc comes from the doc's own `knowledge_base` term. Categories without KB live under `/dokumentacio/non-knowledgebase/`.
+- BetterDocs meta: `doc_category_knowledge_base` (array of KB slugs, may contain `''`), `doc_category_order`, `doc_category_image-id`, `_docs_order` (comma-separated post ids), `kb_order`.
+
+## Conventions (brief §4)
+
+- Slug `flexium-docs`, namespace `Flexium\Docs` (PSR-4 in `src/`, own autoloader, Composer only for dev tools), function/option/hook prefix `fx_docs_`, meta keys `_fx_docs_*`, constants `FX_DOCS_*`, text domain `flexium-docs`, REST namespace `flexium-docs/v1`.
+- PHP **8.1+** (no 8.2+ features), WordPress 6.4+. `flexium-docs.php` and `uninstall.php` must stay parseable on old PHP.
+- WordPress Coding Standards (long array syntax, tabs, Yoda conditions). Sanitize input, escape output, nonces on state changes, capability checks, `permission_callback` on every REST route.
+- Never modify or delete BetterDocs data or shared objects (`docs` posts, doc terms). Write only `fx_docs_*` / `_fx_docs_*` / `{prefix}fx_docs_*`.
+- Services implement `Contracts\Service`; constructors add no hooks and run no queries.
+- Vanilla JS (ES2019+), no jQuery, no build step, `defer`, respect `prefers-reduced-motion`; assets only when `fx_docs_is_docs_context()`.
+- Markup: BEM classes `fx-docs__*` for styling, `data-fx-docs-*` attributes for JS. Never style JS hooks.
+- English UI source strings, shipped `hu_HU` translation; front-end defaults must read like the current Hungarian site.
+- Cache trees in transients/object cache; invalidate on `save_post_docs`, term edits and reordering.
+
+## Commands
+
+```bash
+composer install                       # dev tools only
+vendor/bin/phpcs                       # must be clean
+WP_PATH=/path/to/test-wp tests/smoke.sh   # WP-CLI smoke test (local test sites only)
+git archive --format=zip --prefix=flexium-docs/ -o flexium-docs.zip HEAD   # release zip
+```

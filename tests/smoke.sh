@@ -1,0 +1,115 @@
+#!/usr/bin/env bash
+# Flexium Docs smoke test (WP-CLI). Phase 2 scope: bootstrap, BetterDocs guard,
+# settings stores, uninstall, PHP notices.
+#
+# Usage:
+#   WP_PATH=/path/to/test/wordpress tests/smoke.sh [--force]
+#
+# Requirements on the test site:
+#   - the plugin installed as wp-content/plugins/flexium-docs (copy or symlink)
+#   - WP_DEBUG and WP_DEBUG_LOG on (default log: wp-content/debug.log)
+#   - optional: BetterDocs installed (not active) for the standby checks
+#
+# The test WRITES to the site (activates/deactivates plugins, settings, a temp
+# term, uninstall). It refuses to run unless the site URL is localhost, *.test,
+# *.local or *.localhost, or --force is given.
+set -uo pipefail
+
+WP_PATH="${WP_PATH:?set WP_PATH to the test WordPress path}"
+WP_BIN="${WP_BIN:-wp}"
+FORCE="${1:-}"
+HERE="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(dirname "$HERE")"
+
+w() { $WP_BIN --path="$WP_PATH" --allow-root "$@"; }
+
+pass=0; fail=0
+record() { # reads PASS/FAIL lines from stdin
+	while IFS= read -r line; do
+		echo "  $line"
+		case "$line" in PASS*) pass=$((pass + 1)) ;; FAIL*) fail=$((fail + 1)) ;; esac
+	done
+}
+assert() { # assert <name> <command...>
+	local name="$1"; shift
+	if "$@" > /dev/null 2>&1; then echo "PASS $name"; else echo "FAIL $name"; fi
+}
+scenario() { echo "== $1"; record < <(w eval-file "$HERE/smoke-assertions.php" "$1" 2>&1); }
+
+# --- safety ---------------------------------------------------------------
+url="$(w option get siteurl 2>/dev/null)"
+host="$(printf '%s' "$url" | sed -E 's#^[a-z]+://([^/:]+).*#\1#')"
+case "$host" in
+	localhost | 127.0.0.1 | *.test | *.local | *.localhost) ;;
+	*) [ "$FORCE" = "--force" ] || { echo "Refusing to run on $url (not a local test site). Use --force to override."; exit 2; } ;;
+esac
+
+content_dir="$(w eval 'echo WP_CONTENT_DIR;')"
+log="$content_dir/debug.log"
+has_bd=0; w plugin is-installed betterdocs 2>/dev/null && has_bd=1
+
+echo "Site: $url | BetterDocs installed: $has_bd"
+
+# --- lint -----------------------------------------------------------------
+echo "== php -l"
+lint_errors="$(find "$ROOT" -name '*.php' -not -path "$ROOT/vendor/*" -not -path "$ROOT/tools/*" -print0 \
+	| xargs -0 -n1 php -l 2>&1 | grep -v '^No syntax errors')"
+if [ -n "$lint_errors" ]; then
+	record < <(printf '%s\n' "$lint_errors" | sed 's/^/FAIL lint: /')
+else
+	record < <(echo "PASS php -l")
+fi
+
+# --- clean start ----------------------------------------------------------
+w plugin deactivate flexium-docs betterdocs betterdocs-pro >/dev/null 2>&1
+w option delete fx_docs_settings fx_docs_version fx_docs_flush_rewrite_rules >/dev/null 2>&1
+: > "$log" 2>/dev/null
+
+# --- active mode ----------------------------------------------------------
+echo "== activate alone"
+record < <(assert "activates without BetterDocs" w plugin activate flexium-docs)
+scenario active
+scenario settings
+scenario kb_settings
+
+# --- standby next to BetterDocs ---------------------------------------------
+if [ "$has_bd" = 1 ]; then
+	echo "== activate next to BetterDocs"
+	record < <(assert "BetterDocs activates next to Flexium Docs" w plugin activate betterdocs)
+	scenario standby_betterdocs
+	record < <(assert "status command reports standby" bash -c "$WP_BIN --path='$WP_PATH' --allow-root fx-docs status --format=json | grep -q '\"mode\":\"standby\"'")
+	w plugin deactivate betterdocs >/dev/null 2>&1
+	echo "== activate Flexium Docs while BetterDocs is already active"
+	w plugin deactivate flexium-docs >/dev/null 2>&1
+	w plugin activate betterdocs >/dev/null 2>&1
+	record < <(assert "activates cleanly when BetterDocs is active" w plugin activate flexium-docs)
+	scenario standby_betterdocs
+	w plugin deactivate betterdocs >/dev/null 2>&1
+else
+	echo "  SKIP BetterDocs checks (betterdocs not installed)"
+fi
+
+# --- forced standby ---------------------------------------------------------
+echo "== FX_DOCS_FORCE_STANDBY"
+record < <(w --exec="define('FX_DOCS_FORCE_STANDBY', true);" eval-file "$HERE/smoke-assertions.php" standby_forced 2>&1)
+
+# --- uninstall ------------------------------------------------------------
+echo "== uninstall (files are kept: --skip-delete)"
+w eval-file "$HERE/smoke-assertions.php" uninstall_seed >/dev/null 2>&1
+w plugin deactivate flexium-docs >/dev/null 2>&1
+record < <(assert "uninstall runs" w plugin uninstall flexium-docs --skip-delete)
+record < <(assert "plugin files still present" test -f "$content_dir/plugins/flexium-docs/flexium-docs.php")
+scenario uninstall_verify
+w plugin activate flexium-docs >/dev/null 2>&1
+
+# --- PHP notices ------------------------------------------------------------
+echo "== debug.log"
+if [ -f "$log" ] && grep -Eqi 'flexium-docs|fx_docs|Flexium\\\\Docs' "$log"; then
+	record < <(grep -Ei 'flexium-docs|fx_docs|Flexium\\\\Docs' "$log" | head -20 | sed 's/^/FAIL notice: /')
+else
+	record < <(echo "PASS no PHP notices/warnings from Flexium Docs")
+fi
+
+echo
+echo "Result: $pass passed, $fail failed"
+[ "$fail" -eq 0 ]

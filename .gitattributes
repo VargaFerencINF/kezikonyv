@@ -1,0 +1,13 @@
+# Development files are left out of `git archive` (release zip).
+/.gitattributes      export-ignore
+/.gitignore          export-ignore
+/CLAUDE.md           export-ignore
+/composer.json       export-ignore
+/composer.lock       export-ignore
+/phpcs.xml.dist      export-ignore
+/tests               export-ignore
+/tools               export-ignore
+/docs/DISCOVERY.md   export-ignore
+/docs/PROJECT-BRIEF.md export-ignore
+/docs/discovery-data export-ignore
+/docs/url-inventory.csv export-ignore

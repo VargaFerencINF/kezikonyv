@@ -1,0 +1,24 @@
+# Cutover guide (draft)
+
+> Draft from Phase 2. The full runbook is written and dry-run in **Phase 12**.
+
+Flexium Docs replaces BetterDocs. The two must never be active at the same time: they register the same post type (`docs`), taxonomies (`doc_category`, `doc_tag`, `knowledge_base`) and URLs. While BetterDocs (free or Pro) is active, Flexium Docs stays in **standby** and registers nothing.
+
+## Plan
+
+The new flexium.hu is built as a separate (beta) site that never runs BetterDocs. During development it uses a demo database with the same structure and URLs as the live site (see `docs/DISCOVERY.md` §14). Cutover = launching the new site on the flexium.hu domain.
+
+## Outline (to be completed in Phase 12)
+
+1. Full backup of the live site (files + DB).
+2. Import the real docs content into the new site (importer, before Phase 12), including the redirect list (old slugs, Redirection rules).
+3. On the new site: Flexium Docs active, permalinks flushed, `wp fx-docs reindex`, `wp fx-docs parity` against `docs/url-inventory.csv` = 100%.
+4. Switch the domain to the new site.
+5. Post-launch checks: sitemaps, Search Console, 404 log.
+6. Rollback: point the domain back to the old site (it is never modified).
+
+## If you see the standby notice
+
+- **"BetterDocs is active"**: deactivate BetterDocs Pro, then BetterDocs. Flexium Docs switches on by itself on the next page load.
+- **"FX_DOCS_FORCE_STANDBY is set"**: remove `define( 'FX_DOCS_FORCE_STANDBY', true );` from `wp-config.php`.
+- Check the mode with `wp fx-docs status`.

@@ -1,0 +1,5 @@
+/vendor/
+/node_modules/
+/flexium-docs.zip
+.phpcs-cache
+.DS_Store

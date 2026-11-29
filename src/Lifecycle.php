@@ -1,0 +1,72 @@
+<?php
+/**
+ * Activation, deactivation and upgrade routines.
+ *
+ * @package Flexium\Docs
+ */
+
+declare( strict_types = 1 );
+
+namespace Flexium\Docs;
+
+use Flexium\Docs\Settings\Settings;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Lifecycle hooks. None of them touches BetterDocs data.
+ */
+final class Lifecycle {
+
+	public const VERSION_OPTION = 'fx_docs_version';
+
+	/**
+	 * Set on activation; the routing layer (Phase 4) flushes rewrite rules on
+	 * the next active-mode request and deletes it. Never flushed in standby.
+	 */
+	public const FLUSH_FLAG = 'fx_docs_flush_rewrite_rules';
+
+	/**
+	 * Activation: store the settings option (autoloaded) and request a flush.
+	 */
+	public static function activate(): void {
+		add_option( Settings::OPTION, array(), '', true );
+		update_option( self::FLUSH_FLAG, 1, false );
+		self::maybe_upgrade();
+	}
+
+	/**
+	 * Deactivation: nothing to clean up yet. Data stays until uninstall.
+	 */
+	public static function deactivate(): void {
+		delete_option( self::FLUSH_FLAG );
+
+		/**
+		 * Fires when Flexium Docs is deactivated.
+		 */
+		do_action( 'fx_docs_deactivated' );
+	}
+
+	/**
+	 * Runs version migrations once per version change.
+	 */
+	public static function maybe_upgrade(): void {
+		$from = (string) get_option( self::VERSION_OPTION, '' );
+
+		if ( FX_DOCS_VERSION === $from ) {
+			return;
+		}
+
+		// Migrations go here, guarded by version_compare( $from, 'x.y.z', '<' ).
+
+		update_option( self::VERSION_OPTION, FX_DOCS_VERSION, true );
+
+		/**
+		 * Fires after the stored plugin version changed.
+		 *
+		 * @param string $from Previous version ('' on first install).
+		 * @param string $to   Current version.
+		 */
+		do_action( 'fx_docs_upgraded', $from, FX_DOCS_VERSION );
+	}
+}

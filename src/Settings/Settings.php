@@ -1,0 +1,179 @@
+<?php
+/**
+ * Global settings stored in the `fx_docs_settings` option.
+ *
+ * @package Flexium\Docs
+ */
+
+declare( strict_types = 1 );
+
+namespace Flexium\Docs\Settings;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Site-wide settings. Per knowledge base settings live in KbSettings.
+ *
+ * Reading never writes. Unknown keys are dropped on save, known keys are
+ * sanitized by the type declared in the schema.
+ */
+final class Settings {
+
+	public const OPTION = 'fx_docs_settings';
+
+	/**
+	 * Request cache of the merged settings.
+	 *
+	 * @var array<string, mixed>|null
+	 */
+	private ?array $cache = null;
+
+	/**
+	 * Clears the request cache whenever the option changes (any code path).
+	 */
+	public function __construct() {
+		$flush = function (): void {
+			$this->cache = null;
+		};
+		add_action( 'add_option_' . self::OPTION, $flush );
+		add_action( 'update_option_' . self::OPTION, $flush );
+		add_action( 'delete_option_' . self::OPTION, $flush );
+	}
+
+	/**
+	 * Setting definitions: key => [type, default].
+	 *
+	 * The URL keys reproduce the BetterDocs URLs found in docs/DISCOVERY.md §6
+	 * and are consumed by the routing layer (Phase 4).
+	 *
+	 * Types: slug, bool, int, string, array.
+	 *
+	 * @return array<string, array{type: string, default: mixed}>
+	 */
+	public function schema(): array {
+		$schema = array(
+			// URL base of the docs root: /dokumentacio/.
+			'docs_base'             => array(
+				'type'    => 'slug',
+				'default' => 'dokumentacio',
+			),
+			// KB segment for categories without a knowledge base: /dokumentacio/non-knowledgebase/{cat}/.
+			'non_kb_segment'        => array(
+				'type'    => 'slug',
+				'default' => 'non-knowledgebase',
+			),
+			// Category segment for docs without a category: /dokumentacio/{kb}/uncategorized/{doc}/.
+			'uncategorized_segment' => array(
+				'type'    => 'slug',
+				'default' => 'uncategorized',
+			),
+			// Base of tag archives: /docs-tag/{tag}/.
+			'tag_base'              => array(
+				'type'    => 'slug',
+				'default' => 'docs-tag',
+			),
+		);
+
+		/**
+		 * Filters the global settings schema. Add keys as
+		 * `$schema['my_key'] = [ 'type' => 'bool', 'default' => false ]`.
+		 *
+		 * @param array<string, array{type: string, default: mixed}> $schema Settings schema.
+		 */
+		return (array) apply_filters( 'fx_docs_settings_schema', $schema );
+	}
+
+	/**
+	 * Default values derived from the schema.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public function defaults(): array {
+		return array_map(
+			static fn( array $field ) => $field['default'] ?? null,
+			$this->schema()
+		);
+	}
+
+	/**
+	 * Stored values merged over the defaults.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public function all(): array {
+		if ( null === $this->cache ) {
+			$stored = get_option( self::OPTION, array() );
+			$merged = array_merge( $this->defaults(), is_array( $stored ) ? array_intersect_key( $stored, $this->schema() ) : array() );
+
+			/**
+			 * Filters the effective global settings (read side only).
+			 *
+			 * @param array<string, mixed> $settings Settings merged over defaults.
+			 */
+			$this->cache = (array) apply_filters( 'fx_docs_settings', $merged );
+		}
+
+		return $this->cache;
+	}
+
+	/**
+	 * One setting.
+	 *
+	 * @param string $key      Setting key.
+	 * @param mixed  $fallback Returned when the key is unknown.
+	 * @return mixed
+	 */
+	public function get( string $key, mixed $fallback = null ): mixed {
+		return $this->all()[ $key ] ?? $fallback;
+	}
+
+	/**
+	 * Sanitizes and stores values. Keys not passed keep their stored value.
+	 *
+	 * Capability checks and nonces are the caller's job (settings page, REST).
+	 *
+	 * @param array<string, mixed> $values New values.
+	 * @return bool Whether the option changed.
+	 */
+	public function update( array $values ): bool {
+		$stored = get_option( self::OPTION, array() );
+		$stored = is_array( $stored ) ? array_intersect_key( $stored, $this->schema() ) : array();
+
+		$new = array_merge( $stored, $this->sanitize( $values ) );
+
+		$this->cache = null;
+
+		if ( false === get_option( self::OPTION, false ) ) {
+			return add_option( self::OPTION, $new, '', true );
+		}
+
+		return update_option( self::OPTION, $new, true );
+	}
+
+	/**
+	 * Keeps known keys only and coerces each value to its schema type.
+	 *
+	 * @param array<string, mixed> $values Raw values.
+	 * @return array<string, mixed>
+	 */
+	public function sanitize( array $values ): array {
+		$clean = array();
+
+		foreach ( $this->schema() as $key => $field ) {
+			if ( ! array_key_exists( $key, $values ) ) {
+				continue;
+			}
+
+			$value = Sanitizer::by_type( (string) ( $field['type'] ?? 'string' ), $values[ $key ] );
+
+			// An empty URL segment would break routing: keep the default.
+			if ( 'slug' === ( $field['type'] ?? '' ) && '' === $value ) {
+				$value = $field['default'];
+			}
+
+			$clean[ $key ] = $value;
+		}
+
+		return $clean;
+	}
+}

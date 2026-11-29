@@ -1,0 +1,230 @@
+<?php
+/**
+ * Plugin bootstrap and service container.
+ *
+ * @package Flexium\Docs
+ */
+
+declare( strict_types = 1 );
+
+namespace Flexium\Docs;
+
+use Flexium\Docs\Compat\BetterDocsGuard;
+use Flexium\Docs\Contracts\Service;
+use Flexium\Docs\Settings\KbSettings;
+use Flexium\Docs\Settings\Settings;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Owns the services and decides between standby and active mode.
+ *
+ * Boot order (on `plugins_loaded`, priority 1, so every other plugin file is
+ * already loaded and BetterDocs can be detected reliably):
+ *
+ * 1. settings stores are created (always available, also in standby);
+ * 2. pending upgrades run;
+ * 3. the BetterDocs guard decides the mode;
+ * 4. standby: only the guard's notice and the CLI status command are registered;
+ *    active: every service from `fx_docs_services` is registered.
+ */
+final class Plugin {
+
+	/**
+	 * Singleton instance.
+	 *
+	 * @var Plugin|null
+	 */
+	private static ?Plugin $instance = null;
+
+	/**
+	 * Booted services, keyed by id.
+	 *
+	 * @var array<string, Service>
+	 */
+	private array $services = array();
+
+	/**
+	 * Whether boot() already ran.
+	 *
+	 * @var bool
+	 */
+	private bool $booted = false;
+
+	/**
+	 * Global settings store.
+	 *
+	 * @var Settings
+	 */
+	private Settings $settings;
+
+	/**
+	 * Per-KB settings store.
+	 *
+	 * @var KbSettings
+	 */
+	private KbSettings $kb_settings;
+
+	/**
+	 * Standby guard.
+	 *
+	 * @var BetterDocsGuard
+	 */
+	private BetterDocsGuard $guard;
+
+	/**
+	 * Builds the always-available stores. No hooks are added here.
+	 */
+	private function __construct() {
+		$this->settings    = new Settings();
+		$this->kb_settings = new KbSettings();
+		$this->guard       = new BetterDocsGuard();
+	}
+
+	/**
+	 * Returns the plugin instance.
+	 */
+	public static function instance(): self {
+		if ( null === self::$instance ) {
+			self::$instance = new self();
+		}
+
+		return self::$instance;
+	}
+
+	/**
+	 * Hooks the boot sequence. Called once from flexium-docs.php.
+	 */
+	public function init(): void {
+		add_action( 'init', array( $this, 'load_textdomain' ), 0 );
+
+		// During plugin activation and in some CLI flows the plugin file is
+		// included after `plugins_loaded`; boot right away in that case.
+		if ( did_action( 'plugins_loaded' ) ) {
+			$this->boot();
+			return;
+		}
+
+		add_action( 'plugins_loaded', array( $this, 'boot' ), 1 );
+	}
+
+	/**
+	 * Runs the boot sequence once.
+	 */
+	public function boot(): void {
+		if ( $this->booted ) {
+			return;
+		}
+		$this->booted = true;
+
+		Lifecycle::maybe_upgrade();
+
+		$this->guard->evaluate();
+
+		if ( defined( 'WP_CLI' ) && WP_CLI ) {
+			\WP_CLI::add_command( 'fx-docs status', new Cli\StatusCommand( $this ) );
+		}
+
+		if ( $this->is_standby() ) {
+			$this->guard->register();
+
+			/**
+			 * Fires when Flexium Docs boots in standby mode.
+			 *
+			 * @param string $reason Standby reason: 'betterdocs', 'forced' or a custom value.
+			 */
+			do_action( 'fx_docs_standby', $this->guard->reason() );
+			return;
+		}
+
+		foreach ( $this->service_definitions() as $id => $service ) {
+			$service->register();
+			$this->services[ $id ] = $service;
+		}
+
+		/**
+		 * Fires after all services are registered in active mode.
+		 *
+		 * @param Plugin $plugin The plugin instance.
+		 */
+		do_action( 'fx_docs_loaded', $this );
+	}
+
+	/**
+	 * Services booted in active mode. Later phases add their services here.
+	 *
+	 * @return array<string, Service>
+	 */
+	private function service_definitions(): array {
+		$services = array();
+
+		/**
+		 * Filters the services registered in active mode.
+		 *
+		 * Add a service: `$services['my_id'] = new My_Service();` (must implement
+		 * Flexium\Docs\Contracts\Service). Remove one by unsetting its id.
+		 *
+		 * @param array<string, Service> $services Services keyed by id.
+		 * @param Plugin                 $plugin   The plugin instance.
+		 */
+		$services = apply_filters( 'fx_docs_services', $services, $this );
+
+		return array_filter(
+			(array) $services,
+			static fn( $service ): bool => $service instanceof Service
+		);
+	}
+
+	/**
+	 * Loads bundled translations (languages/flexium-docs-{locale}.mo).
+	 */
+	public function load_textdomain(): void {
+		load_plugin_textdomain( 'flexium-docs', false, dirname( plugin_basename( FX_DOCS_FILE ) ) . '/languages' );
+	}
+
+	/**
+	 * Whether the plugin runs in standby mode (nothing registered).
+	 */
+	public function is_standby(): bool {
+		return $this->guard->is_standby();
+	}
+
+	/**
+	 * Returns a booted service by id, or null.
+	 *
+	 * @param string $id Service id.
+	 */
+	public function service( string $id ): ?Service {
+		return $this->services[ $id ] ?? null;
+	}
+
+	/**
+	 * Ids of the booted services.
+	 *
+	 * @return string[]
+	 */
+	public function service_ids(): array {
+		return array_keys( $this->services );
+	}
+
+	/**
+	 * Global settings store.
+	 */
+	public function settings(): Settings {
+		return $this->settings;
+	}
+
+	/**
+	 * Per-KB settings store.
+	 */
+	public function kb_settings(): KbSettings {
+		return $this->kb_settings;
+	}
+
+	/**
+	 * Standby guard.
+	 */
+	public function guard(): BetterDocsGuard {
+		return $this->guard;
+	}
+}
