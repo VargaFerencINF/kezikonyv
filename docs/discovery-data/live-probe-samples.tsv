@@ -1,0 +1,49 @@
+# Live probe of URL variants on flexium.hu, 2026-11-29, GET without following redirects.
+# status	redirect_to	path	what it is / what it shows
+200		/dokumentacio/	docs root (post type archive, BetterDocs built-in MKB layout, not Elementor)
+301	/dokumentacio/	/dokumentacio	missing trailing slash -> WP canonical redirect
+200		/dokumentacio/kezikonyv/	KB home (Elementor doc-archive 29671)
+200		/dokumentacio/tudasbazis/	KB home (Elementor doc-archive 24109)
+200		/dokumentacio/kezikonyv/page/2/	KB archive pagination, self-canonical, index (duplicate of KB home); exists up to /page/26/
+404		/dokumentacio/kezikonyv/page/27/	beyond last page
+200		/dokumentacio/tudasbazis/page/5/	KB archive pagination; /page/6/ is 404
+404		/dokumentacio/page/2/	docs root pagination is forced 404 by BetterDocs (Rewrite::handle_pagination_redirect)
+200		/dokumentacio/kezikonyv/panel/	category archive, flat path (Elementor doc-archive 24343), noindex
+200		/dokumentacio/kezikonyv/oktato-videok-panel/	sub-category archive, still flat (no parent segment)
+404		/dokumentacio/kezikonyv/panel/oktato-videok-panel/	nested category path does NOT resolve
+200		/dokumentacio/tudasbazis/panel/	Kézikönyv category under the wrong KB segment -> 200, same content, noindex, no canonical
+200		/dokumentacio/kezikonyv/panel/page/2/	category pagination -> 200, noindex (categories show all docs, posts_per_archive_page=-1)
+200		/dokumentacio/non-knowledgebase/bank/	category without KB meta
+200		/dokumentacio/kezikonyv/panel/nyomtatas/	doc, canonical
+200		/dokumentacio/kezikonyv/panel/oktato-videok-panel/panelek-szerkezete/	doc in sub-category, full category chain in path
+301	/dokumentacio/kezikonyv/panel/oktato-videok-panel/panelek-szerkezete/	/dokumentacio/kezikonyv/oktato-videok-panel/panelek-szerkezete/	partial chain -> 301 to canonical
+301	/dokumentacio/kezikonyv/panel/oktato-videok-panel/panelek-szerkezete/	/dokumentacio/kezikonyv/panelek-szerkezete/	doc without category -> 301 to canonical
+301	/dokumentacio/kezikonyv/panel/nyomtatas/	/dokumentacio/kezikonyv/nyomtatas/	doc without category -> 301
+301	/dokumentacio/kezikonyv/panel/nyomtatas/	/dokumentacio/tudasbazis/panel/nyomtatas/	doc under wrong KB -> 301
+301	/dokumentacio/kezikonyv/panel/nyomtatas/	/dokumentacio/kezikonyv/panel/nyomtatas	missing trailing slash -> 301
+301	/dokumentacio/kezikonyv/panel/nyomtatas/	/docs/nyomtatas/	old docs base -> 301 (redirect_guess_404_permalink or Redirection rule; confirm server-side)
+301	/dokumentacio/kezikonyv/panel/nyomtatas/	/dokumentacio/kezikonyv/panel/nyomtatas/2/	numeric page suffix -> 301 (WP redirect_canonical)
+404		/dokumentacio/nyomtatas/	doc directly under base -> 404
+200		/dokumentacio/kezikonyv/beszamolok/beszamolok-nyomtatasa/	multi-category doc, canonical (category "Beszámolók" sorts first by name)
+200		/dokumentacio/kezikonyv/panel/beszamolok-nyomtatasa/	same doc via its other category -> 200, canonical points to /beszamolok/ path
+301	/dokumentacio/kezikonyv/beszamolok/beszamolok-nyomtatasa/	/?p=22339	-> 301
+301	/dokumentacio/kezikonyv/beszamolok/beszamolok-nyomtatasa/	/?post_type=docs&p=22339	-> 301
+200		/?docs=beszamolok-nyomtatasa	query-var form renders 200 with canonical to pretty URL (no redirect)
+200		/dokumentacio/non-knowledgebase/uncategorized/tetelsorok/	doc without any category and without KB (id 26363)
+301	/dokumentacio/non-knowledgebase/uncategorized/tetelsorok/	/dokumentacio/kezikonyv/uncategorized/tetelsorok/	-> 301
+301	/dokumentacio/	/dokumentacio/feed/	docs feed -> 301 to root (no docs RSS in practice)
+404		/dokumentacio/kezikonyv/feed/	no KB feed
+404		/dokumentacio/kezikonyv/panel/feed/	no category feed
+404		/dokumentacio/kezikonyv/panel/nyomtatas/feed/	no doc feed
+301	/	/dokumentacio/authors/6/	BetterDocs author rule -> 301 home
+404		/docs-tag/foo/	doc_tag base (no tags exist)
+301	/dokumentacio/kezikonyv/menu-struktura/panel-menuk/	/docs-category/panel/	old category base -> WP 404-guess redirect to an unrelated doc (bad redirect)
+200		/dokumentacio/kezikonyv/penztar/	slug shared by a category (484, no KB) and a doc; here it renders the category
+404		/dokumentacio/kezikonyv/nem-letezik-xyz/	unknown -> 404
+200		/?s=zarolas&post_type=docs	WP search scoped to docs (theme search template, noindex); BetterDocs live search uses /wp-json/betterdocs/v1/search
+301	/dokumentacio/tudasbazis/altalanos-modulok/crm-altalanosan/	/dokumentacio/tudasbazis/altalanos-modulok/crm/	renamed doc slug (_wp_old_slug); still linked from home page and module pages
+301	/dokumentacio/kezikonyv/konyveles/beszamolok-hu-konyveles/fokonyvi-karton/	/docs/kezikonyv/beszamolok-hu-konyveles/fokonyvi-karton/	legacy /docs/ link inside doc content
+301	/dokumentacio/kezikonyv/kontrolling/bizonylatok-elemzese/	/docs/kezikonyv/kontrolling/bizonylatok-elemzese/	legacy /docs/ link inside doc content
+301	/dokumentacio/kezikonyv/kereses/keresesi-sablonok/	/docs/kezikonyv/kereses/keresesi-sablonok/	legacy /docs/ link inside doc content
+301	/dokumentacio/kezikonyv/projekt/beszamolok-hu-projektek/projekt-alapu-keszletbeszamolo/	/docs/kezikonyv/beszamolok-hu-projektek/projekt-alapu-keszletbeszamolo/	legacy /docs/ link inside doc content
+404		/en/dokumentacio/kezikonyv/	target of the hreflang="en-GB" alternate emitted on the KB home (broken hreflang)

@@ -1,0 +1,2103 @@
+[
+ {
+  "id": 310,
+  "slug": "adat-tarolas-strukturaja",
+  "name": "Adat-tárolás struktúrája",
+  "parent": 0,
+  "count_direct": 6,
+  "description": "",
+  "doc_category_order": 50,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "",
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "adat-tarolas-strukturaja",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/adat-tarolas-strukturaja/"
+ },
+ {
+  "id": 311,
+  "slug": "ar-kezeles",
+  "name": "Ár-kezelés",
+  "parent": 0,
+  "count_direct": 5,
+  "description": "",
+  "doc_category_order": 150,
+  "term_meta": {
+   "doc_category_image-id": "36135",
+   "doc_category_knowledge_base": [
+    "",
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": "https://flexium.hu/wp-content/uploads/2025/12/pricing.svg",
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "ar-kezeles",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/ar-kezeles/"
+ },
+ {
+  "id": 312,
+  "slug": "ar-kezeles-peldak",
+  "name": "Ár-kezelés példák",
+  "parent": 311,
+  "count_direct": 4,
+  "description": "",
+  "doc_category_order": 1,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "ar-kezeles/ar-kezeles-peldak",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/ar-kezeles-peldak/"
+ },
+ {
+  "id": 313,
+  "slug": "beszamolok-hu-projektek",
+  "name": "Beszámolók",
+  "parent": 349,
+  "count_direct": 3,
+  "description": "",
+  "doc_category_order": 5,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "projekt/beszamolok-hu-projektek",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/beszamolok-hu-projektek/"
+ },
+ {
+  "id": 314,
+  "slug": "beszamolok-hu-konyveles",
+  "name": "Beszámolók",
+  "parent": 340,
+  "count_direct": 2,
+  "description": "",
+  "doc_category_order": 6,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "konyveles/beszamolok-hu-konyveles",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/beszamolok-hu-konyveles/"
+ },
+ {
+  "id": 315,
+  "slug": "beszamolok-logisztika-modulok",
+  "name": "Beszámolók",
+  "parent": 362,
+  "count_direct": 7,
+  "description": "",
+  "doc_category_order": 4,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "logisztika/beszamolok-logisztika-modulok",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/beszamolok-logisztika-modulok/"
+ },
+ {
+  "id": 316,
+  "slug": "bizonylatok-ertekesites",
+  "name": "Bizonylatok",
+  "parent": 359,
+  "count_direct": 11,
+  "description": "",
+  "doc_category_order": 7,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "ertekesites/bizonylatok-ertekesites",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/bizonylatok-ertekesites/"
+ },
+ {
+  "id": 317,
+  "slug": "bizonylatok-hu-altalanos",
+  "name": "Bizonylatok",
+  "parent": 0,
+  "count_direct": 3,
+  "description": "",
+  "doc_category_order": 110,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "",
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "bizonylatok-hu-altalanos",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/bizonylatok-hu-altalanos/"
+ },
+ {
+  "id": 318,
+  "slug": "bizonylatok-hu",
+  "name": "Bizonylatok",
+  "parent": 0,
+  "count_direct": 0,
+  "description": "",
+  "doc_category_order": 9,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "bizonylatok-hu",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/bizonylatok-hu/"
+ },
+ {
+  "id": 319,
+  "slug": "cikk-torzs",
+  "name": "Cikk törzs",
+  "parent": 0,
+  "count_direct": 6,
+  "description": "",
+  "doc_category_order": 130,
+  "term_meta": {
+   "doc_category_image-id": "36132",
+   "doc_category_knowledge_base": [
+    "",
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": "https://flexium.hu/wp-content/uploads/2025/12/product.svg",
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "cikk-torzs",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/cikk-torzs/"
+ },
+ {
+  "id": 320,
+  "slug": "egyeb",
+  "name": "Egyéb",
+  "parent": 0,
+  "count_direct": 7,
+  "description": "",
+  "doc_category_order": 45,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "",
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "egyeb",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/egyeb/"
+ },
+ {
+  "id": 321,
+  "slug": "eszkozok",
+  "name": "Eszközök",
+  "parent": 350,
+  "count_direct": 1,
+  "description": "",
+  "doc_category_order": 12,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "rendszer-beallitasok/eszkozok",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/eszkozok/"
+ },
+ {
+  "id": 322,
+  "slug": "gyartas",
+  "name": "Gyártás",
+  "parent": 0,
+  "count_direct": 4,
+  "description": "",
+  "doc_category_order": 200,
+  "term_meta": {
+   "doc_category_image-id": "36136",
+   "doc_category_knowledge_base": [
+    "",
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": "https://flexium.hu/wp-content/uploads/2025/12/manufacturing.svg",
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "gyartas",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/gyartas/"
+ },
+ {
+  "id": 323,
+  "slug": "intrastat-kodok-hu",
+  "name": "IntraStat kódok",
+  "parent": 329,
+  "count_direct": 0,
+  "description": "",
+  "doc_category_order": 14,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "",
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "logisztika/kod-definiciok-logisztika/intrastat-kodok-hu",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/intrastat-kodok-hu/"
+ },
+ {
+  "id": 324,
+  "slug": "intrastat-kodok",
+  "name": "IntraStat kódok",
+  "parent": 331,
+  "count_direct": 3,
+  "description": "",
+  "doc_category_order": 15,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "",
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "ertekesites/kod-definiciok-ertekesites/intrastat-kodok",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/intrastat-kodok/"
+ },
+ {
+  "id": 325,
+  "slug": "jogosultsagok-biztonsag",
+  "name": "Jogosultságok/Biztonság",
+  "parent": 0,
+  "count_direct": 4,
+  "description": "",
+  "doc_category_order": 70,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "",
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "jogosultsagok-biztonsag",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/jogosultsagok-biztonsag/"
+ },
+ {
+  "id": 326,
+  "slug": "karbantartas",
+  "name": "Karbantartás",
+  "parent": 311,
+  "count_direct": 2,
+  "description": "",
+  "doc_category_order": 4,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "ar-kezeles/karbantartas",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/karbantartas/"
+ },
+ {
+  "id": 327,
+  "slug": "kerekites",
+  "name": "Kerekítés",
+  "parent": 0,
+  "count_direct": 2,
+  "description": "",
+  "doc_category_order": 80,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "",
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "kerekites",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/kerekites/"
+ },
+ {
+  "id": 328,
+  "slug": "kereses",
+  "name": "Keresés",
+  "parent": 0,
+  "count_direct": 3,
+  "description": "",
+  "doc_category_order": 60,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "",
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "kereses",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/kereses/"
+ },
+ {
+  "id": 329,
+  "slug": "kod-definiciok-logisztika",
+  "name": "Kód-definíciók",
+  "parent": 362,
+  "count_direct": 9,
+  "description": "",
+  "doc_category_order": 28,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "logisztika/kod-definiciok-logisztika",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/kod-definiciok-logisztika/"
+ },
+ {
+  "id": 330,
+  "slug": "kod-definiciok-altalanos",
+  "name": "Kód-definíciók",
+  "parent": 0,
+  "count_direct": 2,
+  "description": "",
+  "doc_category_order": 90,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "",
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "kod-definiciok-altalanos",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/kod-definiciok-altalanos/"
+ },
+ {
+  "id": 331,
+  "slug": "kod-definiciok-ertekesites",
+  "name": "Kód-definíciók",
+  "parent": 359,
+  "count_direct": 12,
+  "description": "",
+  "doc_category_order": 21,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "ertekesites/kod-definiciok-ertekesites",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/kod-definiciok-ertekesites/"
+ },
+ {
+  "id": 333,
+  "slug": "kod-definiciok-ar-kezeles",
+  "name": "Kód-definíciók",
+  "parent": 311,
+  "count_direct": 3,
+  "description": "",
+  "doc_category_order": 2,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "ar-kezeles/kod-definiciok-ar-kezeles",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/kod-definiciok-ar-kezeles/"
+ },
+ {
+  "id": 334,
+  "slug": "kod-definiciok-hu-gyartas",
+  "name": "Kód-definíciók",
+  "parent": 322,
+  "count_direct": 7,
+  "description": "",
+  "doc_category_order": 27,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "gyartas/kod-definiciok-hu-gyartas",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/kod-definiciok-hu-gyartas/"
+ },
+ {
+  "id": 335,
+  "slug": "kod-definiciok-hu-penzugy",
+  "name": "Kód-definíciók",
+  "parent": 348,
+  "count_direct": 0,
+  "description": "",
+  "doc_category_order": 29,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "penzugy/kod-definiciok-hu-penzugy",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/kod-definiciok-hu-penzugy/"
+ },
+ {
+  "id": 336,
+  "slug": "kod-definiciok-cikk-torzs",
+  "name": "Kód-definíciók",
+  "parent": 319,
+  "count_direct": 10,
+  "description": "",
+  "doc_category_order": 20,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "cikk-torzs/kod-definiciok-cikk-torzs",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/kod-definiciok-cikk-torzs/"
+ },
+ {
+  "id": 337,
+  "slug": "kod-definiciok-hu-konyveles",
+  "name": "Kód-definíciók",
+  "parent": 340,
+  "count_direct": 4,
+  "description": "",
+  "doc_category_order": 22,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "konyveles/kod-definiciok-hu-konyveles",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/kod-definiciok-hu-konyveles/"
+ },
+ {
+  "id": 338,
+  "slug": "kod-definiciok-termek",
+  "name": "Kód-definíciók",
+  "parent": 353,
+  "count_direct": 7,
+  "description": "",
+  "doc_category_order": 24,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "termek/kod-definiciok-termek",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/kod-definiciok-termek/"
+ },
+ {
+  "id": 339,
+  "slug": "kod-definiciok-hu-projektek",
+  "name": "Kód-definíciók",
+  "parent": 349,
+  "count_direct": 7,
+  "description": "",
+  "doc_category_order": 26,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "projekt/kod-definiciok-hu-projektek",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/kod-definiciok-hu-projektek/"
+ },
+ {
+  "id": 340,
+  "slug": "konyveles",
+  "name": "Könyvelés",
+  "parent": 0,
+  "count_direct": 4,
+  "description": "",
+  "doc_category_order": 210,
+  "term_meta": {
+   "doc_category_image-id": "36139",
+   "doc_category_knowledge_base": [
+    "",
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": "https://flexium.hu/wp-content/uploads/2025/12/bookkeeping.svg",
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "konyveles",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/konyveles/"
+ },
+ {
+  "id": 341,
+  "slug": "licenc",
+  "name": "Licenc",
+  "parent": 0,
+  "count_direct": 0,
+  "description": "",
+  "doc_category_order": 10,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "",
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "licenc",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/licenc/"
+ },
+ {
+  "id": 342,
+  "slug": "menu-struktura",
+  "name": "Menü struktúra",
+  "parent": 0,
+  "count_direct": 4,
+  "description": "",
+  "doc_category_order": 40,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "",
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "menu-struktura",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/menu-struktura/"
+ },
+ {
+  "id": 343,
+  "slug": "naplo-kezeles",
+  "name": "Napló kezelés",
+  "parent": 362,
+  "count_direct": 7,
+  "description": "",
+  "doc_category_order": 34,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "logisztika/naplo-kezeles",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/naplo-kezeles/"
+ },
+ {
+  "id": 344,
+  "slug": "naplo-kezeles-ertekesites",
+  "name": "Napló kezelés",
+  "parent": 359,
+  "count_direct": 4,
+  "description": "",
+  "doc_category_order": 35,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "ertekesites/naplo-kezeles-ertekesites",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/naplo-kezeles-ertekesites/"
+ },
+ {
+  "id": 346,
+  "slug": "panel",
+  "name": "Panel általános működése",
+  "parent": 0,
+  "count_direct": 6,
+  "description": "",
+  "doc_category_order": 30,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "",
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "panel",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/panel/"
+ },
+ {
+  "id": 347,
+  "slug": "partner-torzs",
+  "name": "Partner törzs",
+  "parent": 0,
+  "count_direct": 1,
+  "description": "",
+  "doc_category_order": 120,
+  "term_meta": {
+   "doc_category_image-id": "36131",
+   "doc_category_knowledge_base": [
+    "",
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": "https://flexium.hu/wp-content/uploads/2025/12/customers.svg",
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "partner-torzs",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/partner-torzs/"
+ },
+ {
+  "id": 348,
+  "slug": "penzugy",
+  "name": "Pénzügy",
+  "parent": 0,
+  "count_direct": 0,
+  "description": "",
+  "doc_category_order": 220,
+  "term_meta": {
+   "doc_category_image-id": "36133",
+   "doc_category_knowledge_base": [
+    "",
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": "https://flexium.hu/wp-content/uploads/2025/12/profit.svg",
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "penzugy",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/penzugy/"
+ },
+ {
+  "id": 349,
+  "slug": "projekt",
+  "name": "Projekt",
+  "parent": 0,
+  "count_direct": 2,
+  "description": "",
+  "doc_category_order": 190,
+  "term_meta": {
+   "doc_category_image-id": "36137",
+   "doc_category_knowledge_base": [
+    "",
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": "https://flexium.hu/wp-content/uploads/2025/12/project-management.svg",
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "projekt",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/projekt/"
+ },
+ {
+  "id": 350,
+  "slug": "rendszer-beallitasok",
+  "name": "Rendszer beállítások",
+  "parent": 0,
+  "count_direct": 4,
+  "description": "",
+  "doc_category_order": 100,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "",
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "rendszer-beallitasok",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/rendszer-beallitasok/"
+ },
+ {
+  "id": 351,
+  "slug": "sarzsszamok",
+  "name": "Sarzsszámok",
+  "parent": 336,
+  "count_direct": 3,
+  "description": "",
+  "doc_category_order": 42,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "cikk-torzs/kod-definiciok-cikk-torzs/sarzsszamok",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/sarzsszamok/"
+ },
+ {
+  "id": 352,
+  "slug": "sorozatszamok",
+  "name": "Sorozatszámok",
+  "parent": 336,
+  "count_direct": 3,
+  "description": "",
+  "doc_category_order": 43,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "cikk-torzs/kod-definiciok-cikk-torzs/sorozatszamok",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/sorozatszamok/"
+ },
+ {
+  "id": 353,
+  "slug": "termek",
+  "name": "Termék",
+  "parent": 0,
+  "count_direct": 3,
+  "description": "",
+  "doc_category_order": 140,
+  "term_meta": {
+   "doc_category_image-id": "36134",
+   "doc_category_knowledge_base": [
+    "",
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": "https://flexium.hu/wp-content/uploads/2025/12/inflation.svg",
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "termek",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/termek/"
+ },
+ {
+  "id": 358,
+  "slug": "kod-definiciok",
+  "name": "Kód-definíciók",
+  "parent": 347,
+  "count_direct": 7,
+  "description": "",
+  "doc_category_order": 45,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "partner-torzs/kod-definiciok",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/kod-definiciok/"
+ },
+ {
+  "id": 359,
+  "slug": "ertekesites",
+  "name": "Értékesítés",
+  "parent": 0,
+  "count_direct": 0,
+  "description": "",
+  "doc_category_order": 170,
+  "term_meta": {
+   "doc_category_image-id": "22626",
+   "doc_category_knowledge_base": [
+    "",
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": "https://flexium.hu/wp-content/uploads/2024/02/sales.svg",
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "ertekesites",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/ertekesites/"
+ },
+ {
+  "id": 360,
+  "slug": "beszerzes",
+  "name": "Beszerzés",
+  "parent": 0,
+  "count_direct": 0,
+  "description": "",
+  "doc_category_order": 180,
+  "term_meta": {
+   "doc_category_image-id": "22636",
+   "doc_category_knowledge_base": [
+    "",
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": "https://flexium.hu/wp-content/uploads/2024/02/supply.svg",
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "beszerzes",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/beszerzes/"
+ },
+ {
+  "id": 361,
+  "slug": "kod-definiciok-beszerzes",
+  "name": "Kód-definíciók",
+  "parent": 360,
+  "count_direct": 9,
+  "description": "",
+  "doc_category_order": 48,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "beszerzes/kod-definiciok-beszerzes",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/kod-definiciok-beszerzes/"
+ },
+ {
+  "id": 362,
+  "slug": "logisztika",
+  "name": "Logisztika",
+  "parent": 0,
+  "count_direct": 0,
+  "description": "",
+  "doc_category_order": 160,
+  "term_meta": {
+   "doc_category_image-id": "22637",
+   "doc_category_knowledge_base": [
+    "",
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": "https://flexium.hu/wp-content/uploads/2024/02/logistics.svg",
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "logisztika",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/logisztika/"
+ },
+ {
+  "id": 363,
+  "slug": "beszamolok-ar-kezeles",
+  "name": "Beszámolók",
+  "parent": 311,
+  "count_direct": 7,
+  "description": "",
+  "doc_category_order": 3,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "",
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "ar-kezeles/beszamolok-ar-kezeles",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/beszamolok-ar-kezeles/"
+ },
+ {
+  "id": 364,
+  "slug": "beszamolok-ertekesites",
+  "name": "Beszámolók",
+  "parent": 359,
+  "count_direct": 0,
+  "description": "",
+  "doc_category_order": 51,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "ertekesites/beszamolok-ertekesites",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/beszamolok-ertekesites/"
+ },
+ {
+  "id": 365,
+  "slug": "beszamolok-beszerzes",
+  "name": "Beszámolók",
+  "parent": 360,
+  "count_direct": 0,
+  "description": "",
+  "doc_category_order": 52,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "beszerzes/beszamolok-beszerzes",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/beszamolok-beszerzes/"
+ },
+ {
+  "id": 366,
+  "slug": "bizonylatok",
+  "name": "Bizonylatok",
+  "parent": 362,
+  "count_direct": 4,
+  "description": "",
+  "doc_category_order": 53,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "logisztika/bizonylatok",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/bizonylatok/"
+ },
+ {
+  "id": 367,
+  "slug": "bizonylatok-beszerzes",
+  "name": "Bizonylatok",
+  "parent": 360,
+  "count_direct": 6,
+  "description": "",
+  "doc_category_order": 54,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "beszerzes/bizonylatok-beszerzes",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/bizonylatok-beszerzes/"
+ },
+ {
+  "id": 368,
+  "slug": "naplo-kezeles-beszerzes",
+  "name": "Napló kezelés",
+  "parent": 360,
+  "count_direct": 4,
+  "description": "",
+  "doc_category_order": 55,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "beszerzes/naplo-kezeles-beszerzes",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/naplo-kezeles-beszerzes/"
+ },
+ {
+  "id": 369,
+  "slug": "keszlet-ertekeles",
+  "name": "Készlet-értékelés",
+  "parent": 362,
+  "count_direct": 0,
+  "description": "",
+  "doc_category_order": 56,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "logisztika/keszlet-ertekeles",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/keszlet-ertekeles/"
+ },
+ {
+  "id": 370,
+  "slug": "leltar",
+  "name": "Leltár",
+  "parent": 362,
+  "count_direct": 0,
+  "description": "",
+  "doc_category_order": 57,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "logisztika/leltar",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/leltar/"
+ },
+ {
+  "id": 373,
+  "slug": "szolgaltatasok",
+  "name": "Szolgáltatások",
+  "parent": 0,
+  "count_direct": 4,
+  "description": "",
+  "doc_category_order": 250,
+  "term_meta": {
+   "doc_category_image-id": "24308",
+   "doc_category_knowledge_base": [
+    "",
+    "tudasbazis"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": "https://flexium.hu/wp-content/uploads/2024/03/003-customer-service.svg",
+  "kb": [
+   "tudasbazis"
+  ],
+  "path": "szolgaltatasok",
+  "link": "https://flexium.hu/dokumentacio/tudasbazis/szolgaltatasok/"
+ },
+ {
+  "id": 380,
+  "slug": "erp-elonyok",
+  "name": "ERP előnyök",
+  "parent": 0,
+  "count_direct": 8,
+  "description": "",
+  "doc_category_order": 230,
+  "term_meta": {
+   "doc_category_image-id": "24306",
+   "doc_category_knowledge_base": [
+    "",
+    "tudasbazis"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": "https://flexium.hu/wp-content/uploads/2024/03/001-competitive.svg",
+  "kb": [
+   "tudasbazis"
+  ],
+  "path": "erp-elonyok",
+  "link": "https://flexium.hu/dokumentacio/tudasbazis/erp-elonyok/"
+ },
+ {
+  "id": 381,
+  "slug": "vallalatiranyitasi-rendszer",
+  "name": "Vállalatirányítási rendszer",
+  "parent": 0,
+  "count_direct": 3,
+  "description": "",
+  "doc_category_order": 260,
+  "term_meta": {
+   "doc_category_image-id": "24309",
+   "doc_category_knowledge_base": [
+    "",
+    "tudasbazis"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": "https://flexium.hu/wp-content/uploads/2024/03/004-erp.svg",
+  "kb": [
+   "tudasbazis"
+  ],
+  "path": "vallalatiranyitasi-rendszer",
+  "link": "https://flexium.hu/dokumentacio/tudasbazis/vallalatiranyitasi-rendszer/"
+ },
+ {
+  "id": 383,
+  "slug": "altalanos-modulok",
+  "name": "Általános modulok",
+  "parent": 0,
+  "count_direct": 14,
+  "description": "",
+  "doc_category_order": 81,
+  "term_meta": {
+   "doc_category_image-id": "24307",
+   "doc_category_knowledge_base": [
+    "tudasbazis"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": "https://flexium.hu/wp-content/uploads/2024/03/002-module.svg",
+  "kb": [
+   "tudasbazis"
+  ],
+  "path": "altalanos-modulok",
+  "link": "https://flexium.hu/dokumentacio/tudasbazis/altalanos-modulok/"
+ },
+ {
+  "id": 384,
+  "slug": "iparagi-modulok",
+  "name": "Iparági modulok",
+  "parent": 0,
+  "count_direct": 11,
+  "description": "",
+  "doc_category_order": 82,
+  "term_meta": {
+   "doc_category_image-id": "24307",
+   "doc_category_knowledge_base": [
+    "",
+    "tudasbazis"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": "https://flexium.hu/wp-content/uploads/2024/03/002-module.svg",
+  "kb": [
+   "tudasbazis"
+  ],
+  "path": "iparagi-modulok",
+  "link": "https://flexium.hu/dokumentacio/tudasbazis/iparagi-modulok/"
+ },
+ {
+  "id": 429,
+  "slug": "gyakorlati-peldak",
+  "name": "Gyakorlati példák",
+  "parent": 349,
+  "count_direct": 1,
+  "description": "",
+  "doc_category_order": 191,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "projekt/gyakorlati-peldak",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/gyakorlati-peldak/"
+ },
+ {
+  "id": 433,
+  "slug": "oktato-videok",
+  "name": "Oktató videók",
+  "parent": 349,
+  "count_direct": 3,
+  "description": "",
+  "doc_category_order": 191,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "projekt/oktato-videok",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/oktato-videok/"
+ },
+ {
+  "id": 434,
+  "slug": "oktato-videok-cikk-torzs",
+  "name": "Oktató videók",
+  "parent": 319,
+  "count_direct": 2,
+  "description": "",
+  "doc_category_order": 131,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "cikk-torzs/oktato-videok-cikk-torzs",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/oktato-videok-cikk-torzs/"
+ },
+ {
+  "id": 435,
+  "slug": "oktato-videok-partner-torzs",
+  "name": "Oktató videók",
+  "parent": 347,
+  "count_direct": 1,
+  "description": "",
+  "doc_category_order": 121,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "partner-torzs/oktato-videok-partner-torzs",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/oktato-videok-partner-torzs/"
+ },
+ {
+  "id": 436,
+  "slug": "oktato-videok-logisztika",
+  "name": "Oktató videók",
+  "parent": 362,
+  "count_direct": 2,
+  "description": "",
+  "doc_category_order": 161,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "logisztika/oktato-videok-logisztika",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/oktato-videok-logisztika/"
+ },
+ {
+  "id": 437,
+  "slug": "adatkezeles",
+  "name": "Adatkezelés",
+  "parent": 0,
+  "count_direct": 5,
+  "description": "",
+  "doc_category_order": 264,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "",
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "adatkezeles",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/adatkezeles/"
+ },
+ {
+  "id": 438,
+  "slug": "rendszerhasznalat-parameterezes",
+  "name": "Rendszerhasználat és paraméterezés",
+  "parent": 0,
+  "count_direct": 7,
+  "description": "",
+  "doc_category_order": 263,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "",
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "rendszerhasznalat-parameterezes",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/rendszerhasznalat-parameterezes/"
+ },
+ {
+  "id": 439,
+  "slug": "modulokkal-kapcsolatos",
+  "name": "Modulokkal kapcsolatos",
+  "parent": 0,
+  "count_direct": 13,
+  "description": "",
+  "doc_category_order": 265,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "",
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "modulokkal-kapcsolatos",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/modulokkal-kapcsolatos/"
+ },
+ {
+  "id": 441,
+  "slug": "oktato-videok-ertekesites",
+  "name": "Oktató videók",
+  "parent": 359,
+  "count_direct": 2,
+  "description": "",
+  "doc_category_order": 171,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "ertekesites/oktato-videok-ertekesites",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/oktato-videok-ertekesites/"
+ },
+ {
+  "id": 442,
+  "slug": "oktato-videok-rendszer-beallitasok",
+  "name": "Oktató videók",
+  "parent": 350,
+  "count_direct": 2,
+  "description": "",
+  "doc_category_order": 101,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "rendszer-beallitasok/oktato-videok-rendszer-beallitasok",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/oktato-videok-rendszer-beallitasok/"
+ },
+ {
+  "id": 443,
+  "slug": "oktato-videok-jogosultsagok-biztonsag",
+  "name": "Oktató videók",
+  "parent": 325,
+  "count_direct": 3,
+  "description": "",
+  "doc_category_order": 71,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "jogosultsagok-biztonsag/oktato-videok-jogosultsagok-biztonsag",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/oktato-videok-jogosultsagok-biztonsag/"
+ },
+ {
+  "id": 444,
+  "slug": "oktato-videok-kereses",
+  "name": "Oktató videók",
+  "parent": 328,
+  "count_direct": 1,
+  "description": "",
+  "doc_category_order": 61,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "kereses/oktato-videok-kereses",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/oktato-videok-kereses/"
+ },
+ {
+  "id": 445,
+  "slug": "oktato-videok-menu-struktura",
+  "name": "Oktató videók",
+  "parent": 342,
+  "count_direct": 0,
+  "description": "",
+  "doc_category_order": 41,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "menu-struktura/oktato-videok-menu-struktura",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/oktato-videok-menu-struktura/"
+ },
+ {
+  "id": 446,
+  "slug": "oktato-videok-panel",
+  "name": "Oktató videók",
+  "parent": 346,
+  "count_direct": 1,
+  "description": "",
+  "doc_category_order": 31,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "panel/oktato-videok-panel",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/oktato-videok-panel/"
+ },
+ {
+  "id": 447,
+  "slug": "oktato-videok-egyeb",
+  "name": "Oktató videók",
+  "parent": 320,
+  "count_direct": 1,
+  "description": "",
+  "doc_category_order": 21,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "egyeb/oktato-videok-egyeb",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/oktato-videok-egyeb/"
+ },
+ {
+  "id": 448,
+  "slug": "beszamolok",
+  "name": "Beszámolók",
+  "parent": 0,
+  "count_direct": 3,
+  "description": "",
+  "doc_category_order": 65,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [
+    "",
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "beszamolok",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/beszamolok/"
+ },
+ {
+  "id": 451,
+  "slug": "kontrolling",
+  "name": "Kontrolling",
+  "parent": 0,
+  "count_direct": 1,
+  "description": "",
+  "doc_category_order": 266,
+  "term_meta": {
+   "doc_category_image-id": "36138",
+   "doc_category_knowledge_base": [
+    "",
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": "https://flexium.hu/wp-content/uploads/2025/12/data-management.svg",
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "kontrolling",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/kontrolling/"
+ },
+ {
+  "id": 452,
+  "slug": "eredmenykimutatas",
+  "name": "Eredménykimutatás",
+  "parent": 340,
+  "count_direct": 0,
+  "description": "",
+  "doc_category_order": 267,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [],
+  "path": "konyveles/eredmenykimutatas",
+  "link": "https://flexium.hu/dokumentacio/non-knowledgebase/eredmenykimutatas/"
+ },
+ {
+  "id": 453,
+  "slug": "merleg",
+  "name": "Mérleg",
+  "parent": 340,
+  "count_direct": 0,
+  "description": "",
+  "doc_category_order": 268,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [],
+  "path": "konyveles/merleg",
+  "link": "https://flexium.hu/dokumentacio/non-knowledgebase/merleg/"
+ },
+ {
+  "id": 454,
+  "slug": "aktualis-palyazatok",
+  "name": "Aktuális pályázatok",
+  "parent": 0,
+  "count_direct": 2,
+  "description": "",
+  "doc_category_order": 269,
+  "term_meta": {
+   "doc_category_image-id": "36672",
+   "doc_category_knowledge_base": [
+    "",
+    "tudasbazis"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": "https://flexium.hu/wp-content/uploads/2026/02/grant.svg",
+  "kb": [
+   "tudasbazis"
+  ],
+  "path": "aktualis-palyazatok",
+  "link": "https://flexium.hu/dokumentacio/tudasbazis/aktualis-palyazatok/"
+ },
+ {
+  "id": 455,
+  "slug": "eloleg-kezelese",
+  "name": "Előleg kezelése",
+  "parent": 359,
+  "count_direct": 1,
+  "description": "",
+  "doc_category_order": 270,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [],
+  "path": "ertekesites/eloleg-kezelese",
+  "link": "https://flexium.hu/dokumentacio/non-knowledgebase/eloleg-kezelese/"
+ },
+ {
+  "id": 456,
+  "slug": "karbantartas-konyveles",
+  "name": "Karbantartás",
+  "parent": 340,
+  "count_direct": 2,
+  "description": "",
+  "doc_category_order": 271,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [],
+  "path": "konyveles/karbantartas-konyveles",
+  "link": "https://flexium.hu/dokumentacio/non-knowledgebase/karbantartas-konyveles/"
+ },
+ {
+  "id": 457,
+  "slug": "eredmenykimutatas-beszamolok-hu-konyveles",
+  "name": "Eredménykimutatás",
+  "parent": 314,
+  "count_direct": 5,
+  "description": "",
+  "doc_category_order": 272,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [],
+  "path": "konyveles/beszamolok-hu-konyveles/eredmenykimutatas-beszamolok-hu-konyveles",
+  "link": "https://flexium.hu/dokumentacio/non-knowledgebase/eredmenykimutatas-beszamolok-hu-konyveles/"
+ },
+ {
+  "id": 458,
+  "slug": "merleg-beszamolok-hu-konyveles",
+  "name": "Mérleg",
+  "parent": 314,
+  "count_direct": 3,
+  "description": "",
+  "doc_category_order": 273,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [],
+  "path": "konyveles/beszamolok-hu-konyveles/merleg-beszamolok-hu-konyveles",
+  "link": "https://flexium.hu/dokumentacio/non-knowledgebase/merleg-beszamolok-hu-konyveles/"
+ },
+ {
+  "id": 459,
+  "slug": "bank",
+  "name": "Bank",
+  "parent": 348,
+  "count_direct": 6,
+  "description": "",
+  "doc_category_order": 274,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [],
+  "path": "penzugy/bank",
+  "link": "https://flexium.hu/dokumentacio/non-knowledgebase/bank/"
+ },
+ {
+  "id": 460,
+  "slug": "osszepontozas",
+  "name": "Összepontozás",
+  "parent": 348,
+  "count_direct": 3,
+  "description": "",
+  "doc_category_order": 275,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [],
+  "path": "penzugy/osszepontozas",
+  "link": "https://flexium.hu/dokumentacio/non-knowledgebase/osszepontozas/"
+ },
+ {
+  "id": 461,
+  "slug": "evzaras",
+  "name": "Évzárás",
+  "parent": 340,
+  "count_direct": 6,
+  "description": "",
+  "doc_category_order": 276,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [],
+  "path": "konyveles/evzaras",
+  "link": "https://flexium.hu/dokumentacio/non-knowledgebase/evzaras/"
+ },
+ {
+  "id": 462,
+  "slug": "eloleg-kezeles",
+  "name": "Előleg kezelés",
+  "parent": 359,
+  "count_direct": 0,
+  "description": "",
+  "doc_category_order": 277,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [],
+  "path": "ertekesites/eloleg-kezeles",
+  "link": "https://flexium.hu/dokumentacio/non-knowledgebase/eloleg-kezeles/"
+ },
+ {
+  "id": 484,
+  "slug": "penztar",
+  "name": "Pénztár",
+  "parent": 348,
+  "count_direct": 6,
+  "description": "",
+  "doc_category_order": 278,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [],
+  "path": "penzugy/penztar",
+  "link": "https://flexium.hu/dokumentacio/non-knowledgebase/penztar/"
+ },
+ {
+  "id": 489,
+  "slug": "penztar-kodok",
+  "name": "Pénztár kódok",
+  "parent": 484,
+  "count_direct": 5,
+  "description": "",
+  "doc_category_order": 279,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [],
+  "path": "penzugy/penztar/penztar-kodok",
+  "link": "https://flexium.hu/dokumentacio/non-knowledgebase/penztar-kodok/"
+ },
+ {
+  "id": 490,
+  "slug": "penztar-beszamolo",
+  "name": "Pénztár beszámoló",
+  "parent": 484,
+  "count_direct": 2,
+  "description": "",
+  "doc_category_order": 280,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [],
+  "path": "penzugy/penztar/penztar-beszamolo",
+  "link": "https://flexium.hu/dokumentacio/non-knowledgebase/penztar-beszamolo/"
+ },
+ {
+  "id": 491,
+  "slug": "kod-definiciok-bank",
+  "name": "kód-definíciók",
+  "parent": 459,
+  "count_direct": 3,
+  "description": "",
+  "doc_category_order": 281,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [],
+  "path": "penzugy/bank/kod-definiciok-bank",
+  "link": "https://flexium.hu/dokumentacio/non-knowledgebase/kod-definiciok-bank/"
+ },
+ {
+  "id": 493,
+  "slug": "beszamolok-penzugy",
+  "name": "Beszámolók",
+  "parent": 348,
+  "count_direct": 2,
+  "description": "",
+  "doc_category_order": 282,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [],
+  "path": "penzugy/beszamolok-penzugy",
+  "link": "https://flexium.hu/dokumentacio/non-knowledgebase/beszamolok-penzugy/"
+ },
+ {
+  "id": 494,
+  "slug": "projekt-ajanlott-felhasznalasa",
+  "name": "Projekt ajánlott felhasználása",
+  "parent": 349,
+  "count_direct": 0,
+  "description": "",
+  "doc_category_order": 283,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [],
+  "path": "projekt/projekt-ajanlott-felhasznalasa",
+  "link": "https://flexium.hu/dokumentacio/non-knowledgebase/projekt-ajanlott-felhasznalasa/"
+ },
+ {
+  "id": 495,
+  "slug": "esettanulmanyok",
+  "name": "Esettanulmányok",
+  "parent": 0,
+  "count_direct": 7,
+  "description": "",
+  "doc_category_order": 284,
+  "term_meta": {
+   "doc_category_image-id": "40259",
+   "doc_category_knowledge_base": [
+    "tudasbazis"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": "https://flexium.hu/wp-content/uploads/2026/09/story.svg",
+  "kb": [
+   "tudasbazis"
+  ],
+  "path": "esettanulmanyok",
+  "link": "https://flexium.hu/dokumentacio/tudasbazis/esettanulmanyok/"
+ },
+ {
+  "id": 497,
+  "slug": "crm",
+  "name": "CRM",
+  "parent": 0,
+  "count_direct": 1,
+  "description": "",
+  "doc_category_order": 285,
+  "term_meta": {
+   "doc_category_image-id": "39510",
+   "doc_category_knowledge_base": [
+    "kezikonyv"
+   ],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": "https://flexium.hu/wp-content/uploads/2026/07/crm.svg",
+  "kb": [
+   "kezikonyv"
+  ],
+  "path": "crm",
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/crm/"
+ },
+ {
+  "id": 498,
+  "slug": "keszletertek-kezelese",
+  "name": "Készletérték kezelése",
+  "parent": 362,
+  "count_direct": 1,
+  "description": "",
+  "doc_category_order": 286,
+  "term_meta": {
+   "doc_category_image-id": "",
+   "doc_category_knowledge_base": [],
+   "doc_category_thumb-id": ""
+  },
+  "icon_url": null,
+  "kb": [],
+  "path": "logisztika/keszletertek-kezelese",
+  "link": "https://flexium.hu/dokumentacio/non-knowledgebase/keszletertek-kezelese/"
+ }
+]

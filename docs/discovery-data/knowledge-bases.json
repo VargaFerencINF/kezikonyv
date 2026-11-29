@@ -1,0 +1,26 @@
+[
+ {
+  "id": 375,
+  "slug": "kezikonyv",
+  "name": "Kézikönyv",
+  "description": "Ismerd meg a Flexium ERP kézikönyv tartalmát, és használj ki minden funkciót a rendszer hatékony kezeléséhez.",
+  "count": 260,
+  "link": "https://flexium.hu/dokumentacio/kezikonyv/",
+  "meta": {
+   "kb_order": 1,
+   "knowledge_base_image-id": ""
+  }
+ },
+ {
+  "id": 376,
+  "slug": "tudasbazis",
+  "name": "Tudásbázis",
+  "description": "Fedezd fel a Flexium ERP tudásbázis oldalát, ahol hasznos információkat találhatsz a rendszer jellemzőiről.",
+  "count": 49,
+  "link": "https://flexium.hu/dokumentacio/tudasbazis/",
+  "meta": {
+   "kb_order": 2,
+   "knowledge_base_image-id": ""
+  }
+ }
+]
