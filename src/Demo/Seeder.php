@@ -86,6 +86,12 @@ final class Seeder {
 				$conflicts[] = "doc_category: $slug";
 			}
 		}
+		foreach ( array_keys( DemoData::tags() ) as $slug ) {
+			$term = get_term_by( 'slug', $slug, Taxonomies::TAG );
+			if ( $term instanceof WP_Term && ! $this->is_demo_term( $term->term_id ) ) {
+				$conflicts[] = "doc_tag: $slug";
+			}
+		}
 		foreach ( array_keys( DemoData::docs() ) as $slug ) {
 			$post = $this->find_doc( $slug );
 			if ( null !== $post && ! $this->is_demo_post( $post->ID ) ) {
@@ -99,7 +105,7 @@ final class Seeder {
 	/**
 	 * Creates or updates the demo data. Idempotent.
 	 *
-	 * @return array{attachments: int, knowledge_bases: int, categories: int, docs: int}
+	 * @return array{attachments: int, knowledge_bases: int, categories: int, docs: int, tags: int}
 	 * @throws RuntimeException When a demo slug is used by a non-demo object.
 	 */
 	public function seed(): array {
@@ -112,6 +118,14 @@ final class Seeder {
 		$kbs         = $this->seed_knowledge_bases();
 		$categories  = $this->seed_categories( $kbs, $attachments );
 		$docs        = $this->seed_docs( $kbs, $categories, $attachments );
+
+		$tags = array();
+		foreach ( DemoData::tags() as $tag_slug => $tag ) {
+			$tags[ $tag_slug ] = $this->upsert_term( Taxonomies::TAG, $tag_slug, $tag['name'], '', 0 );
+			foreach ( $tag['docs'] as $doc_slug ) {
+				wp_set_object_terms( $docs[ $doc_slug ], array( $tags[ $tag_slug ] ), Taxonomies::TAG, true );
+			}
+		}
 
 		foreach ( DemoData::doc_orders() as $cat_slug => $doc_slugs ) {
 			$ids = array_map( static fn( string $slug ): int => $docs[ $slug ], $doc_slugs );
@@ -143,6 +157,7 @@ final class Seeder {
 				'knowledge_bases' => $kbs,
 				'categories'      => $categories,
 				'docs'            => $docs,
+				'tags'            => $tags,
 			)
 		);
 
@@ -151,19 +166,21 @@ final class Seeder {
 			'knowledge_bases' => count( $kbs ),
 			'categories'      => count( $categories ),
 			'docs'            => count( $docs ),
+			'tags'            => count( $tags ),
 		);
 	}
 
 	/**
 	 * Deletes every object with the demo marker (and nothing else).
 	 *
-	 * @return array{docs: int, categories: int, knowledge_bases: int, attachments: int}
+	 * @return array{docs: int, categories: int, knowledge_bases: int, tags: int, attachments: int}
 	 */
 	public function reset(): array {
 		$counts = array(
 			'docs'            => 0,
 			'categories'      => 0,
 			'knowledge_bases' => 0,
+			'tags'            => 0,
 			'attachments'     => 0,
 		);
 
@@ -180,6 +197,7 @@ final class Seeder {
 		foreach ( array(
 			Taxonomies::CATEGORY => 'categories',
 			Taxonomies::KB       => 'knowledge_bases',
+			Taxonomies::TAG      => 'tags',
 		) as $taxonomy => $key ) {
 			// Children first, so no orphan is re-parented on the way.
 			$terms = get_terms(
@@ -211,50 +229,12 @@ final class Seeder {
 	}
 
 	/**
-	 * Expected URL paths of the demo objects (old-site rules), for the Phase 4
-	 * routing checks.
+	 * URL checks of the demo (canonical 200s, redirects, 404s).
 	 *
-	 * @return array<int, array{type: string, slug: string, path: string, case: string}>
+	 * @return array<int, array{type: string, slug: string, path: string, status: int, target: string, case: string}>
 	 */
 	public static function expected_urls(): array {
-		$rows = array();
-		foreach ( DemoData::other_urls() as $row ) {
-			$rows[] = array(
-				'type' => $row['type'],
-				'slug' => '',
-				'path' => $row['path'],
-				'case' => $row['case'],
-			);
-		}
-		foreach ( DemoData::categories() as $slug => $category ) {
-			$rows[] = array(
-				'type' => 'category',
-				'slug' => $slug,
-				'path' => $category['expected_path'],
-				'case' => $category['case'],
-			);
-		}
-		foreach ( DemoData::docs() as $slug => $doc ) {
-			if ( '' === $doc['expected_path'] ) {
-				continue;
-			}
-			$rows[] = array(
-				'type' => 'doc',
-				'slug' => $slug,
-				'path' => $doc['expected_path'],
-				'case' => $doc['case'],
-			);
-			foreach ( $doc['old_slugs'] as $old ) {
-				$rows[] = array(
-					'type' => 'redirect',
-					'slug' => $slug,
-					'path' => substr( $doc['expected_path'], 0, -strlen( $slug . '/' ) ) . $old . '/',
-					'case' => '301 to ' . $doc['expected_path'] . ' (old slug)',
-				);
-			}
-		}
-
-		return $rows;
+		return DemoData::url_checks();
 	}
 
 	/*

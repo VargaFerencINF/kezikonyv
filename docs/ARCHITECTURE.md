@@ -1,6 +1,6 @@
 # Architecture
 
-Status: **Phase 3b** (demo database). Update this file whenever the structure changes.
+Status: **Phase 4** (routing). Update this file whenever the structure changes.
 
 ## Repository layout
 
@@ -31,6 +31,11 @@ src/                      PSR-4, namespace Flexium\Docs (own autoloader, Compose
   Cli/DemoCommand.php     wp fx-docs demo seed|reset|urls
   Demo/DemoData.php       demo definition: KBs, categories, docs, expected URLs, block content
   Demo/Seeder.php         idempotent seed / reset (objects marked _fx_docs_demo)
+  Routing/Urls.php        canonical URLs + post_type_link / term_link / archive link filters
+  Routing/Router.php      catch-all rewrite rule, path resolution, canonical 301s, flush handling
+  Routing/Resolution.php  value object: what a path points to
+  Cli/ResolveCommand.php  wp fx-docs resolve
+  Cli/ParityCommand.php   wp fx-docs parity
   Support/helpers.php     public fx_docs_* functions
 assets/js/admin-term-icon.js   icon picker (vanilla JS + wp.media)
 assets/css/admin.css
@@ -42,7 +47,7 @@ tools/discovery/          Phase 1 scripts (dev only)
 composer.json, phpcs.xml.dist   dev tooling (PHPCS, WPCS, PHPCompatibility)
 ```
 
-Planned (later phases): `src/Routing`, `src/Templates`, `src/Front`, `src/Search`, `src/Shortcodes`, `src/Seo`, `src/Admin` (settings, ordering, analytics), `src/Import` (BetterDocs import, phase 11b), `templates/`, `assets/`.
+Planned (later phases): `src/Templates`, `src/Front`, `src/Search`, `src/Shortcodes`, `src/Seo`, `src/Admin` (settings, ordering, analytics), `src/Import` (BetterDocs import, phase 11b), `templates/`, `assets/`.
 
 ## Boot sequence
 
@@ -81,7 +86,7 @@ A service implements `Flexium\Docs\Contracts\Service` (`register(): void`). Its 
 
 Both stores are **schema-driven**: `key => [type, default]`, filterable (`fx_docs_settings_schema`, `fx_docs_kb_settings_schema`). Reads merge stored values over defaults and never write. Writes keep unknown keys out and coerce types. Capability checks and nonces belong to the caller (settings page, REST).
 
-Global keys (Phase 2): `docs_base` (`dokumentacio`), `non_kb_segment` (`non-knowledgebase`), `uncategorized_segment` (`uncategorized`), `tag_base` (`docs-tag`). Defaults reproduce the URLs in DISCOVERY.md §6.
+Global keys: `docs_base` (`dokumentacio`), `uncategorized_segment` (`egyeb`, category segment of docs without a category), `tag_base` (`cimke`). Changing `docs_base` or `tag_base` flushes the rewrite rules on the next request.
 
 Per-KB keys: `landing_groups`, `docs_per_card` (0 = all), `card_title_tag` (`h2`), `toc_levels` (`[2,3,4]`), `toc_min_headings` (2), `reading_wpm` (200), `components` (search, breadcrumbs, sidebar, toc, reading_time, last_updated, prev_next, print, feedback, related; all on).
 
@@ -100,6 +105,25 @@ Per-KB keys: `landing_groups`, `docs_per_card` (0 = all), `card_title_tag` (`h2`
 `wp fx-docs demo seed` builds a small, fixed data set (`Demo\DemoData`): KBs `kezikonyv` and `tudasbazis`, 10 categories over 3 levels (two without KB → `non-knowledgebase`), 10 published docs + 1 draft. Each doc is a test case (short, long with 12 h2-h4 headings incl. duplicate and accented ones, video embed, table, image, two categories, category without KB, deepest category, slug equal to a category slug, no category/KB, renamed slug). Each object stores its `expected_path` (old-site rules); `wp fx-docs demo urls` prints them for the routing checks.
 
 Safety: every demo object carries `_fx_docs_demo`; seeding stops before writing if a demo slug belongs to unmarked content; reset and uninstall delete only marked objects. Demo data uses our `_fx_docs_*` keys (the BetterDocs fallback is covered by the smoke fixture).
+
+## Routing (Phase 4)
+
+URL structure (decided 2026-11-30): **knowledge base → category → doc**.
+
+| Page | URL | Main query |
+|---|---|---|
+| Docs root | `/dokumentacio/` | post type archive `docs` (`has_archive` = base) |
+| KB home | `/dokumentacio/{kb}/` | `knowledge_base` archive |
+| Category | `/dokumentacio/{kb}/{category}/` | `doc_category` archive, all docs (no pagination) |
+| Doc | `/dokumentacio/{kb}/{category}/{doc}/` | singular `docs` |
+| Tag | `/dokumentacio/cimke/{tag}/` | `doc_tag` archive, all docs |
+
+- **URL building** (`Routing\Urls`): category KB = own → inherited → default (first) KB; doc KB = own KB term → URL category's → default; doc category = frozen `_fx_docs_url_category` → first by name → `egyeb`; sub-categories use their own slug only. Drafts keep core's `?post_type=docs&p=ID` link; the editor sample permalink uses `%postname%`.
+- **Resolution** (`Routing\Router`): one rule `^{base}(?:/(.*?))?/?$ → fx_docs_path`; the `request` filter replaces it with the resolved query vars. Wrong KB/category, missing segments and old BetterDocs-style paths → 301 to the canonical URL (the last segment is looked up as doc, then category, then old doc slug); otherwise 404. The trailing-slash redirect is WordPress' `redirect_canonical`.
+- **Reserved slugs:** no KB may use the tag base (`cimke`); a category may use `egyeb` (the doc URL then still resolves, the `egyeb` archive becomes that category).
+- No feeds and no archive pagination; feed links are hidden on docs pages.
+- Debug: with `WP_DEBUG`, responses carry `X-FX-Docs-Route: <type>`; `wp fx-docs resolve <path>`; `wp fx-docs parity --demo` checks all demo URLs over HTTP.
+- Rewrite rules are flushed once after activation and after a base/tag-base change (`fx_docs_flush_rewrite_rules` flag); deactivation deletes the stored rules.
 
 ## Data ownership
 

@@ -26,7 +26,7 @@ define( 'FX_DOCS_FORCE_STANDBY', true );
 | `fx_docs_get_settings()` | `array`: global settings merged over defaults |
 | `fx_docs_get_setting( $key, $fallback = null )` | one global setting |
 | `fx_docs_get_kb_settings( $kb )` | `array`: settings of one KB (term id, slug or `WP_Term`) |
-| `fx_docs_is_docs_context()` | `bool`: current request is a docs page (false in standby; real detection from Phase 4/5) |
+| `fx_docs_is_docs_context()` | `bool`: current request is a docs page: root, KB home, category, tag or doc (false in standby and on 404s; use from `template_redirect` on) |
 | `fx_docs_get_knowledge_bases()` | `WP_Term[]`: KBs ordered by order meta, then name |
 | `fx_docs_get_kb_for_category( $category, $inherit = false )` | `?WP_Term`: KB of a category. `false` = explicit only (URL logic); `true` = walk up the parents (display) |
 | `fx_docs_get_doc_kb( $doc )` | `?WP_Term`: the doc's own KB term, else the KB of its URL category |
@@ -228,6 +228,54 @@ add_filter( 'fx_docs_category_forest', function ( $forest ) {
 } );
 ```
 
+### `fx_docs_doc_url`
+A doc's permalink (KB / category / doc structure).
+- `string $url` absolute URL (`''` keeps core's link)
+- `WP_Post $post`
+
+```php
+add_filter( 'fx_docs_doc_url', function ( $url, $post ) {
+	return $url; // e.g. add a tracking parameter
+}, 10, 2 );
+```
+
+### `fx_docs_term_url`
+Link of a knowledge base, category or tag.
+- `string $url` absolute URL (`''` keeps core's link)
+- `WP_Term $term`
+- `string $taxonomy` `knowledge_base`, `doc_category` or `doc_tag`
+
+```php
+add_filter( 'fx_docs_term_url', function ( $url, $term, $taxonomy ) {
+	return $url;
+}, 10, 3 );
+```
+
+### `fx_docs_resolve`
+How a path under the docs base is resolved (router). Return a `Flexium\Docs\Routing\Resolution`.
+- `Resolution $resolution` type: root, kb, category, doc, tag, redirect or not_found
+- `string[] $segments` path segments after the base
+
+```php
+use Flexium\Docs\Routing\Resolution;
+
+add_filter( 'fx_docs_resolve', function ( $resolution, $segments ) {
+	if ( array( 'regi-utmutato' ) === $segments ) {
+		return new Resolution( Resolution::REDIRECT, array( 'error' => '404' ), home_url( '/dokumentacio/kezikonyv/' ) );
+	}
+	return $resolution;
+}, 10, 2 );
+```
+
+### `fx_docs_redirect_status`
+Status code of the router's canonical redirects.
+- `int $status` default 301
+- `Resolution $resolution`
+
+```php
+add_filter( 'fx_docs_redirect_status', fn() => 302 ); // while testing
+```
+
 ### `fx_docs_settings_schema`
 Global settings definitions: `key => [ 'type' => …, 'default' => … ]`. Types: `slug`, `bool`, `int`, `string`, `array`, `heading_tag`, `int_list`.
 
@@ -288,7 +336,9 @@ add_filter( 'fx_docs_is_docs_context', fn( $is ) => $is || is_page( 'tamogatas' 
 | `wp fx-docs status [--format=json]` | Phase 2 | version, mode, standby reason, detected BetterDocs, booted services |
 | `wp fx-docs demo seed [--reset]` | Phase 3b | create / update the demo database (2 KBs, 10 categories, 11 docs); refuses when a demo slug is used by real content |
 | `wp fx-docs demo reset [--yes]` | Phase 3b | delete every object marked `_fx_docs_demo` (nothing else) |
-| `wp fx-docs demo urls [--format=table\|csv\|json]` | Phase 3b | expected old-site URL of every demo object + redirects (input of the Phase 4 checks) |
+| `wp fx-docs demo urls [--format=table\|csv\|json]` | Phase 3b | the demo's URL checks: canonical 200s, 301s (with target), 404s |
+| `wp fx-docs resolve <path>` | Phase 4 | how the router resolves a path (type, target, redirect, query vars) |
+| `wp fx-docs parity [--demo\|--csv=<file>] [--base-url=<url>] [--failures-only]` | Phase 4 | HTTP check of status codes and redirect targets; CSV columns `path[,status,target]` |
 | `wp fx-docs tree [--kb=<slug>] [--docs] [--hide-ids] [--format=md\|json] [--fresh]` | Phase 3 | cached category tree; markdown matches `docs/discovery-data/category-tree.md` for diffing |
 
 ## Meta keys

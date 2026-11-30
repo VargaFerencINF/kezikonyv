@@ -95,7 +95,7 @@ function fx_docs_uninstall_demo() {
 
 	// The plugin is not loaded during uninstall: register the taxonomies
 	// minimally so the term API accepts them.
-	foreach ( array( 'doc_category', 'knowledge_base' ) as $fx_docs_taxonomy ) {
+	foreach ( array( 'doc_category', 'knowledge_base', 'doc_tag' ) as $fx_docs_taxonomy ) {
 		if ( ! taxonomy_exists( $fx_docs_taxonomy ) ) {
 			register_taxonomy(
 				$fx_docs_taxonomy,

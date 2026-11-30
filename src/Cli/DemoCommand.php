@@ -16,8 +16,8 @@ use WP_CLI;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Manages the demo database: 2 knowledge bases, 10 categories, 11 docs that
- * cover the old site's edge cases. Objects are marked with `_fx_docs_demo`;
+ * Manages the demo database: 2 knowledge bases, 10 categories, 11 docs and
+ * 1 tag that cover the routing and template edge cases. Objects are marked with `_fx_docs_demo`;
  * nothing else is ever touched.
  */
 final class DemoCommand {
@@ -94,8 +94,8 @@ final class DemoCommand {
 	}
 
 	/**
-	 * Lists the URL every demo object must have (old-site rules), plus the
-	 * redirects that must exist. Used by the routing checks (Phase 4).
+	 * Lists the demo URL checks: canonical URLs (200), redirects (301) and
+	 * missing pages (404). `wp fx-docs parity --demo` requests them.
 	 *
 	 * ## OPTIONS
 	 *
@@ -118,7 +118,7 @@ final class DemoCommand {
 	 * @param array<string, string> $assoc_args Associative arguments.
 	 */
 	public function urls( array $args, array $assoc_args ): void {
-		WP_CLI\Utils\format_items( $assoc_args['format'] ?? 'table', Seeder::expected_urls(), array( 'type', 'slug', 'path', 'case' ) );
+		WP_CLI\Utils\format_items( $assoc_args['format'] ?? 'table', Seeder::expected_urls(), array( 'type', 'slug', 'path', 'status', 'target', 'case' ) );
 	}
 
 	/**

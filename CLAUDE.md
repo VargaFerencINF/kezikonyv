@@ -12,7 +12,8 @@ WordPress plugin replacing BetterDocs on flexium.hu: multiple independent knowle
 ## Decisions so far
 
 - Phase order and status: `docs/ROADMAP.md`.
-- Development runs on a **small demo database** (Phase 3b: 2 KBs, a few categories, ~10 doc templates covering edge cases), **not** a copy of the live site.
+- Development runs on a **small demo database** (`wp fx-docs demo seed`: 2 KBs, 10 categories, 11 docs, 1 tag covering edge cases), **not** a copy of the live site. `wp fx-docs parity --demo` checks every demo URL over HTTP.
+- Routing (Phase 4): sub-categories use their own slug; docs without category use `egyeb`; categories without KB inherit the parent's KB (default KB last). Details: `docs/ARCHITECTURE.md` › Routing.
 - Real content comes in through a **BetterDocs export import** (Phase 11b: `.zip` or plain export files, admin screen + WP-CLI, dry-run, idempotent). Keep the data model compatible with BetterDocs exports.
 - The design file (Claude Design mockups) arrives at the **start of Phase 5**.
 - Live site flexium.hu is read-only and fragile (503 at ~1 req/s): no crawling it; use the beta/test site.
@@ -43,5 +44,6 @@ WordPress plugin replacing BetterDocs on flexium.hu: multiple independent knowle
 composer install                       # dev tools only
 vendor/bin/phpcs                       # must be clean
 WP_PATH=/path/to/test-wp tests/smoke.sh   # WP-CLI smoke test (local test sites only)
+wp fx-docs demo seed && wp fx-docs parity --demo   # demo data + HTTP URL checks
 git archive --format=zip --prefix=flexium-docs/ -o flexium-docs.zip HEAD   # release zip
 ```

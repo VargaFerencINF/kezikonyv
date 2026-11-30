@@ -40,6 +40,30 @@
 		</properties>
 	</rule>
 
+	<!-- Capabilities registered by Content\Capabilities (same names as BetterDocs). -->
+	<rule ref="WordPress.WP.Capabilities">
+		<properties>
+			<property name="custom_capabilities" type="array">
+				<element value="edit_docs"/>
+				<element value="edit_others_docs"/>
+				<element value="edit_private_docs"/>
+				<element value="edit_published_docs"/>
+				<element value="read_private_docs"/>
+				<element value="publish_docs"/>
+				<element value="delete_docs"/>
+				<element value="delete_private_docs"/>
+				<element value="delete_published_docs"/>
+				<element value="delete_others_docs"/>
+				<element value="manage_doc_terms"/>
+				<element value="edit_doc_terms"/>
+				<element value="delete_doc_terms"/>
+				<element value="manage_knowledge_base_terms"/>
+				<element value="edit_knowledge_base_terms"/>
+				<element value="delete_knowledge_base_terms"/>
+			</property>
+		</properties>
+	</rule>
+
 	<!-- Test scripts run inside WP-CLI eval-file (function scope) and assert with readable comparisons. -->
 	<rule ref="WordPress.WP.GlobalVariablesOverride">
 		<exclude-pattern>/tests/*</exclude-pattern>

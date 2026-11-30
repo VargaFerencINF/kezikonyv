@@ -22,8 +22,9 @@ final class Lifecycle {
 	public const VERSION_OPTION = 'fx_docs_version';
 
 	/**
-	 * Set on activation; the routing layer (Phase 4) flushes rewrite rules on
-	 * the next active-mode request and deletes it. Never flushed in standby.
+	 * Set on activation and URL setting changes; Routing\Router flushes the
+	 * rewrite rules on the next active-mode request and deletes it. Never
+	 * flushed in standby.
 	 */
 	public const FLUSH_FLAG = 'fx_docs_flush_rewrite_rules';
 
@@ -41,6 +42,9 @@ final class Lifecycle {
 	 */
 	public static function deactivate(): void {
 		delete_option( self::FLUSH_FLAG );
+		// Our catch-all rule is still registered in this request: drop the
+		// stored rules so WordPress rebuilds them without it on the next load.
+		delete_option( 'rewrite_rules' );
 
 		/**
 		 * Fires when Flexium Docs is deactivated.

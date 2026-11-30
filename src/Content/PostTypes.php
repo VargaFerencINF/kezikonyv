@@ -10,17 +10,34 @@ declare( strict_types = 1 );
 namespace Flexium\Docs\Content;
 
 use Flexium\Docs\Contracts\Service;
+use Flexium\Docs\Settings\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
  * `docs` with the same name, REST base, capabilities and supports as
- * BetterDocs (DISCOVERY.md §2). Permalinks are added by the routing layer
- * (Phase 4); until then docs resolve through the `docs` query var.
+ * BetterDocs (DISCOVERY.md §2). Permalinks come from the routing layer
+ * (Routing\Urls, Routing\Router).
  */
 final class PostTypes implements Service {
 
 	public const POST_TYPE = 'docs';
+
+	/**
+	 * Settings (docs base for has_archive).
+	 *
+	 * @var Settings
+	 */
+	private Settings $settings;
+
+	/**
+	 * Constructor.
+	 *
+	 * @param Settings $settings Settings.
+	 */
+	public function __construct( Settings $settings ) {
+		$this->settings = $settings;
+	}
 
 	/**
 	 * {@inheritDoc}
@@ -79,8 +96,9 @@ final class PostTypes implements Service {
 			'rest_base'           => self::POST_TYPE,
 			'supports'            => array( 'title', 'editor', 'thumbnail', 'excerpt', 'author', 'revisions', 'custom-fields', 'comments' ),
 			'taxonomies'          => array( Taxonomies::CATEGORY, Taxonomies::TAG, Taxonomies::KB ),
-			// Set by the routing layer (Phase 4).
-			'has_archive'         => false,
+			// URLs come from Routing\Router (one catch-all rule) and Routing\Urls.
+			// has_archive only marks the docs root as the post type archive.
+			'has_archive'         => (string) $this->settings->get( 'docs_base', 'dokumentacio' ),
 			'rewrite'             => false,
 		);
 

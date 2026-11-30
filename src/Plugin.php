@@ -18,6 +18,8 @@ use Flexium\Docs\Content\PostTypes;
 use Flexium\Docs\Content\Relations;
 use Flexium\Docs\Content\Taxonomies;
 use Flexium\Docs\Contracts\Service;
+use Flexium\Docs\Routing\Router;
+use Flexium\Docs\Routing\Urls;
 use Flexium\Docs\Settings\KbSettings;
 use Flexium\Docs\Settings\Settings;
 
@@ -103,6 +105,20 @@ final class Plugin {
 	private ?CategoryTree $tree = null;
 
 	/**
+	 * URL builder; null in standby.
+	 *
+	 * @var Urls|null
+	 */
+	private ?Urls $urls = null;
+
+	/**
+	 * Router; null in standby.
+	 *
+	 * @var Router|null
+	 */
+	private ?Router $router = null;
+
+	/**
 	 * Builds the always-available stores. No hooks are added here.
 	 */
 	private function __construct() {
@@ -175,6 +191,8 @@ final class Plugin {
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			\WP_CLI::add_command( 'fx-docs tree', new Cli\TreeCommand( $this ) );
 			\WP_CLI::add_command( 'fx-docs demo', new Cli\DemoCommand( new Demo\Seeder( $this->meta, $this->kb_settings, $this->tree ) ) );
+			\WP_CLI::add_command( 'fx-docs resolve', new Cli\ResolveCommand( $this->router ) );
+			\WP_CLI::add_command( 'fx-docs parity', new Cli\ParityCommand() );
 		}
 
 		/**
@@ -194,12 +212,16 @@ final class Plugin {
 		$this->meta      = new Meta();
 		$this->relations = new Relations( $this->meta );
 		$this->tree      = new CategoryTree( $this->meta );
+		$this->urls      = new Urls( $this->relations, $this->settings );
+		$this->router    = new Router( $this->urls, $this->relations, $this->settings );
 
 		$services = array(
 			'taxonomies'    => new Taxonomies(),
-			'post_types'    => new PostTypes(),
+			'post_types'    => new PostTypes( $this->settings ),
 			'meta'          => $this->meta,
 			'category_tree' => $this->tree,
+			'urls'          => $this->urls,
+			'router'        => $this->router,
 		);
 
 		if ( is_admin() ) {
@@ -296,5 +318,19 @@ final class Plugin {
 	 */
 	public function tree(): ?CategoryTree {
 		return $this->tree;
+	}
+
+	/**
+	 * URL builder (null in standby).
+	 */
+	public function urls(): ?Urls {
+		return $this->urls;
+	}
+
+	/**
+	 * Router (null in standby).
+	 */
+	public function router(): ?Router {
+		return $this->router;
 	}
 }

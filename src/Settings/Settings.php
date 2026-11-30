@@ -43,8 +43,8 @@ final class Settings {
 	/**
 	 * Setting definitions: key => [type, default].
 	 *
-	 * The URL keys reproduce the BetterDocs URLs found in docs/DISCOVERY.md §6
-	 * and are consumed by the routing layer (Phase 4).
+	 * The URL keys are consumed by the routing layer (Phase 4). Changing one
+	 * flushes the rewrite rules on the next request.
 	 *
 	 * Types: slug, bool, int, string, array.
 	 *
@@ -52,25 +52,20 @@ final class Settings {
 	 */
 	public function schema(): array {
 		$schema = array(
-			// URL base of the docs root: /dokumentacio/.
+			// URL base: /dokumentacio/{kb}/{category}/{doc}/ (docs/ARCHITECTURE.md, Routing).
 			'docs_base'             => array(
 				'type'    => 'slug',
 				'default' => 'dokumentacio',
 			),
-			// KB segment for categories without a knowledge base: /dokumentacio/non-knowledgebase/{cat}/.
-			'non_kb_segment'        => array(
-				'type'    => 'slug',
-				'default' => 'non-knowledgebase',
-			),
-			// Category segment for docs without a category: /dokumentacio/{kb}/uncategorized/{doc}/.
+			// Category segment of docs without a category: /dokumentacio/{kb}/egyeb/{doc}/.
 			'uncategorized_segment' => array(
 				'type'    => 'slug',
-				'default' => 'uncategorized',
+				'default' => 'egyeb',
 			),
-			// Base of tag archives: /docs-tag/{tag}/.
+			// Tag archives: /dokumentacio/cimke/{tag}/. Reserved: no KB may use this slug.
 			'tag_base'              => array(
 				'type'    => 'slug',
-				'default' => 'docs-tag',
+				'default' => 'cimke',
 			),
 		);
 

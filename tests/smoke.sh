@@ -102,7 +102,7 @@ scenario dm_cleanup
 # --- demo database (Phase 3b) ------------------------------------------------
 had_demo="$(w post list --post_type=docs --post_status=any --meta_key=_fx_docs_demo --format=count 2>/dev/null)"
 scenario demo
-record < <(assert "wp fx-docs demo seed / urls / reset --yes" bash -c "$WP_BIN --path='$WP_PATH' --allow-root fx-docs demo seed >/dev/null && [ \"\$($WP_BIN --path='$WP_PATH' --allow-root fx-docs demo urls --format=csv | wc -l)\" = 25 ] && $WP_BIN --path='$WP_PATH' --allow-root fx-docs demo reset --yes >/dev/null")
+record < <(assert "wp fx-docs demo seed / urls / reset --yes" bash -c "$WP_BIN --path='$WP_PATH' --allow-root fx-docs demo seed >/dev/null && [ \"\$($WP_BIN --path='$WP_PATH' --allow-root fx-docs demo urls --format=csv | wc -l)\" = 41 ] && $WP_BIN --path='$WP_PATH' --allow-root fx-docs demo reset --yes >/dev/null")
 
 # --- standby next to BetterDocs ---------------------------------------------
 if [ "$has_bd" = 1 ]; then

@@ -8,8 +8,8 @@ Phase plan from `docs/PROJECT-BRIEF.md`, with the changes decided since (reasons
 | 2 | Scaffold + BetterDocs guard | done | Guard kept as a safety net; the new site never runs BetterDocs. |
 | 3 | Data model | done | Writes only `_fx_docs_*`, reads BetterDocs keys as fallback (import-ready). |
 | 3b | Demo seed | done | New. Small demo: 2 KBs, a few categories (3 levels), ~10 doc templates covering the edge cases. Not a copy of the live site. |
-| **4** | **Routing** | **next** | Own structure: `/dokumentacio/{kb}/{category}/{doc}/` (decided 2026-11-30). No old-site parity here; the demo's expected URLs are rewritten to the new structure. |
-| 5 | Template system and page structure | planned | **Design file (Claude Design mockups) arrives at the start of this phase.** |
+| 4 | Routing | done | Own structure: `/dokumentacio/{kb}/{category}/{doc}/` (decided 2026-11-30). No old-site parity here; the demo's expected URLs are rewritten to the new structure. |
+| **5** | **Template system and page structure** | **next** | **Design file (Claude Design mockups) arrives at the start of this phase.** |
 | 6 | Single doc components | planned | |
 | 7 | Search | planned | |
 | 8 | Shortcodes, blocks, BetterDocs compatibility | planned | Compat layer probably unnecessary (0 BetterDocs shortcodes in content). |
@@ -21,13 +21,10 @@ Phase plan from `docs/PROJECT-BRIEF.md`, with the changes decided since (reasons
 
 ## Open decisions
 
-Phase 4 (proposals, to confirm):
-1. Sub-categories in the URL: own slug only, `/dokumentacio/{kb}/{sub-category}/{doc}/` (proposed) or the full chain.
-2. Doc without category: fallback segment (configurable) or category required.
-3. Category without KB: inherits the parent's KB (proposed); top-level categories must have a KB.
+Decided for Phase 4 (2026-11-30): sub-categories use their own slug only; docs without category use the `egyeb` segment; categories without KB inherit the parent's KB (default KB as last resort).
 
 Later:
-4. Category archives indexable (recommended) or `noindex`.
-5. Front-end strings in Hungarian (recommended; the old site showed some in English).
+1. Category archives indexable (recommended) or `noindex` (phase 10).
+2. Front-end strings in Hungarian (recommended; the old site showed some in English) (phase 5/6).
 
 No longer relevant with the own URL structure (import module decides): `non-knowledgebase` URLs, the old KB pagination pages.

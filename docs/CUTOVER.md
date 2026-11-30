@@ -6,13 +6,13 @@ Flexium Docs replaces BetterDocs. The two must never be active at the same time:
 
 ## Plan
 
-The new flexium.hu is built as a separate (beta) site that never runs BetterDocs. During development it uses a demo database with the same structure and URLs as the live site (see `docs/DISCOVERY.md` §14). Cutover = launching the new site on the flexium.hu domain.
+The new flexium.hu is built as a separate (beta) site that never runs BetterDocs. During development it uses a small demo database (`wp fx-docs demo seed`) and its own URL structure (`/dokumentacio/{kb}/{category}/{doc}/`). Real content arrives through the BetterDocs import module (phase 11b), which also redirects every old URL (301) to its new URL. Cutover = launching the new site on the flexium.hu domain.
 
 ## Outline (to be completed in Phase 12)
 
 1. Full backup of the live site (files + DB).
 2. Import the real docs content into the new site (importer, before Phase 12), including the redirect list (old slugs, Redirection rules).
-3. On the new site: Flexium Docs active, permalinks flushed, `wp fx-docs reindex`, `wp fx-docs parity` against `docs/url-inventory.csv` = 100%.
+3. On the new site: Flexium Docs active, demo removed (`wp fx-docs demo reset --yes`), permalinks flushed, `wp fx-docs reindex`, `wp fx-docs parity --csv=<old URLs with expected targets>`: every old URL 301 → new URL, every new URL 200.
 4. Switch the domain to the new site.
 5. Post-launch checks: sitemaps, Search Console, 404 log.
 6. Rollback: point the domain back to the old site (it is never modified).

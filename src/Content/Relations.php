@@ -15,7 +15,7 @@ use WP_Term;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Rules from DISCOVERY.md §5.3-5.4:
+ * Rules (the doc/URL-category part follows the old site, DISCOVERY.md §5.3-5.4):
  *
  * - A doc's KB is its own `knowledge_base` term. Only when it has none, the KB
  *   of its URL category (walking up the parents) is used.
@@ -23,8 +23,8 @@ defined( 'ABSPATH' ) || exit;
  *   still one of the doc's categories; otherwise the first category by name
  *   (database collation, like BetterDocs' wp_get_object_terms default), ties
  *   broken by the lowest term id.
- * - A category's KB is explicit (no inheritance) for URLs; display code may
- *   ask for the inherited KB.
+ * - A category's KB: explicit, or inherited from its parents (`$inherit`);
+ *   URLs use the inherited KB, falling back to the default (first) KB.
  */
 final class Relations {
 
@@ -203,6 +203,33 @@ final class Relations {
 		);
 
 		return $kbs;
+	}
+
+	/**
+	 * The first knowledge base (lowest order). URL fallback for objects that
+	 * have no KB of their own, so every URL keeps the KB / category / doc shape.
+	 */
+	public function default_kb(): ?WP_Term {
+		return $this->knowledge_bases()[0] ?? null;
+	}
+
+	/**
+	 * KB used in a category's URL: own, else inherited from the parents, else
+	 * the default KB.
+	 *
+	 * @param int|WP_Term $category doc_category term or id.
+	 */
+	public function category_url_kb( int|WP_Term $category ): ?WP_Term {
+		return $this->category_kb( $category, true ) ?? $this->default_kb();
+	}
+
+	/**
+	 * KB used in a doc's URL: doc_kb(), else the default KB.
+	 *
+	 * @param int|WP_Post $doc Doc post or id.
+	 */
+	public function doc_url_kb( int|WP_Post $doc ): ?WP_Term {
+		return $this->doc_kb( $doc ) ?? $this->default_kb();
 	}
 
 	/**

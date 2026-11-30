@@ -59,3 +59,16 @@ All notable changes to Flexium Docs. Phases refer to `docs/PROJECT-BRIEF.md`.
 ### Plan update (2026-11-30)
 
 - URL structure decided: knowledge base → category → doc, `/dokumentacio/{kb}/{category}/{doc}/`. No 1:1 old-site parity in the routing layer; old URLs move to the BetterDocs import module (phase 11b). Open Phase 4 details in `docs/ROADMAP.md`.
+
+### Phase 4: Routing (2026-11-30)
+
+- Own URL structure: `/dokumentacio/{kb}/{category}/{doc}/` (+ root, KB home, category, `/dokumentacio/cimke/{tag}/`). Sub-categories use their own slug; categories without KB inherit the parent's KB; docs without category use `egyeb`; default (first) KB as last resort.
+- `Routing\Urls`: permalink filters for docs, KBs, categories, tags and the docs root; drafts keep core's preview link; editor sample permalink keeps the slug editable.
+- `Routing\Router`: one catch-all rewrite rule, PHP resolution, canonical 301s (wrong KB/category, missing segments, old BetterDocs-style paths, old slugs), 404 otherwise; no feeds/pagination, feed links hidden; `X-FX-Docs-Route` debug header; rules flushed after activation and base changes, deleted on deactivation.
+- Settings: `uncategorized_segment` default `egyeb`, `tag_base` default `cimke`, `non_kb_segment` removed.
+- `fx_docs_is_docs_context()` now detects docs pages.
+- WP-CLI: `wp fx-docs resolve <path>`, `wp fx-docs parity [--demo|--csv] [--base-url]`.
+- Hooks: `fx_docs_doc_url`, `fx_docs_term_url`, `fx_docs_resolve`, `fx_docs_redirect_status`.
+- Demo: new expected URLs, 1 tag, 40 URL checks (24 × 200, 9 × 301, 7 × 404).
+- `docs/PROJECT-BRIEF.md` rewritten to the decisions so far (demo database, own URLs, BetterDocs import module 11b, cutover).
+- Verified: smoke test 118 checks; `wp fx-docs parity --demo` 40/40 over HTTP; base change flushes rules.

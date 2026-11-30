@@ -66,7 +66,7 @@ switch ( $scenario ) {
 	case 'settings':
 		$store    = fx_docs()->settings();
 		$defaults = $store->defaults();
-		$check( 'defaults match discovery', 'dokumentacio' === $defaults['docs_base'] && 'non-knowledgebase' === $defaults['non_kb_segment'] && 'uncategorized' === $defaults['uncategorized_segment'] && 'docs-tag' === $defaults['tag_base'], $json( $defaults ) );
+		$check( 'URL defaults (base, fallback category segment, tag base)', 'dokumentacio' === $defaults['docs_base'] && 'egyeb' === $defaults['uncategorized_segment'] && 'cimke' === $defaults['tag_base'] && ! isset( $defaults['non_kb_segment'] ), $json( $defaults ) );
 
 		$store->update(
 			array(
@@ -77,9 +77,9 @@ switch ( $scenario ) {
 		);
 		$stored = get_option( 'fx_docs_settings' );
 		$check( 'slug sanitized (accents folded)', 'dokumentacio-arvizturo' === fx_docs_get_setting( 'docs_base' ), (string) fx_docs_get_setting( 'docs_base' ) );
-		$check( 'empty slug falls back to default', 'docs-tag' === fx_docs_get_setting( 'tag_base' ), (string) fx_docs_get_setting( 'tag_base' ) );
+		$check( 'empty slug falls back to default', 'cimke' === fx_docs_get_setting( 'tag_base' ), (string) fx_docs_get_setting( 'tag_base' ) );
 		$check( 'unknown keys are not stored', is_array( $stored ) && ! array_key_exists( 'unknown', $stored ), $json( $stored ) );
-		$check( 'untouched keys keep defaults', 'non-knowledgebase' === fx_docs_get_setting( 'non_kb_segment' ) );
+		$check( 'untouched keys keep defaults', 'egyeb' === fx_docs_get_setting( 'uncategorized_segment' ) );
 
 		update_option( 'fx_docs_settings', array() );
 		$check( 'reset restores defaults', 'dokumentacio' === fx_docs_get_setting( 'docs_base' ) );
@@ -467,12 +467,13 @@ switch ( $scenario ) {
 
 		$counts = $seeder->seed();
 		$check(
-			'seed counts (6 files, 2 KBs, 10 categories, 11 docs)',
+			'seed counts (6 files, 2 KBs, 10 categories, 11 docs, 1 tag)',
 			array(
 				'attachments'     => 6,
 				'knowledge_bases' => 2,
 				'categories'      => 10,
 				'docs'            => 11,
+				'tags'            => 1,
 			) === $counts,
 			$json( $counts )
 		);
@@ -490,17 +491,13 @@ switch ( $scenario ) {
 		);
 		$check( 'second seed is idempotent (no duplicates)', 11 === $marked( 'docs' ) && 6 === $marked( 'attachment' ) && 10 === count( get_terms( array( 'taxonomy' => 'doc_category', 'hide_empty' => false, 'meta_key' => '_fx_docs_demo' ) ) ) ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound, WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 
-		// Expected URL of every object = what the data model implies (old-site rules).
-		$base     = fx_docs_get_setting( 'docs_base' );
-		$non_kb   = fx_docs_get_setting( 'non_kb_segment' );
-		$uncat    = fx_docs_get_setting( 'uncategorized_segment' );
+		// Canonical URLs: get_permalink() / get_term_link() return the expected paths.
+		$path_of  = static fn( string $url ): string => (string) wp_parse_url( $url, PHP_URL_PATH );
 		$mismatch = array();
 		foreach ( Flexium\Docs\Demo\DemoData::categories() as $slug => $def ) {
-			$cat  = get_term_by( 'slug', $slug, 'doc_category' );
-			$kb   = fx_docs_get_kb_for_category( $cat );
-			$path = '/' . $base . '/' . ( $kb ? $kb->slug : $non_kb ) . '/' . $slug . '/';
-			if ( $path !== $def['expected_path'] ) {
-				$mismatch[] = "$slug: $path";
+			$got = $path_of( (string) get_term_link( get_term_by( 'slug', $slug, 'doc_category' ) ) );
+			if ( $got !== $def['expected_path'] ) {
+				$mismatch[] = "$slug: $got";
 			}
 		}
 		$published = 0;
@@ -509,17 +506,38 @@ switch ( $scenario ) {
 				continue;
 			}
 			++$published;
-			$doc   = get_page_by_path( $slug, OBJECT, 'docs' );
-			$kb    = fx_docs_get_doc_kb( $doc );
-			$cat   = fx_docs_get_doc_url_category( $doc );
-			$chain = $cat ? implode( '/', wp_list_pluck( fx_docs()->relations()->category_chain( $cat ), 'slug' ) ) : $uncat;
-			$path  = '/' . $base . '/' . ( $kb ? $kb->slug : $non_kb ) . '/' . $chain . '/' . $slug . '/';
-			if ( $path !== $def['expected_path'] ) {
-				$mismatch[] = "$slug: $path";
+			$got = $path_of( (string) get_permalink( get_page_by_path( $slug, OBJECT, 'docs' ) ) );
+			if ( $got !== $def['expected_path'] ) {
+				$mismatch[] = "$slug: $got";
 			}
 		}
-		$check( 'every category and doc maps to its expected old-site URL (20 objects)', array() === $mismatch && 10 === $published, $json( $mismatch ) );
-		$check( 'expected URL list: 3 pages + 10 categories + 10 docs + 1 redirect', 24 === count( Flexium\Docs\Demo\Seeder::expected_urls() ) );
+		$check( 'get_permalink / get_term_link give the expected KB / category / doc URLs (20 objects)', array() === $mismatch && 10 === $published, $json( $mismatch ) );
+		$check( 'KB, root and tag links', '/dokumentacio/kezikonyv/' === $path_of( (string) get_term_link( get_term_by( 'slug', 'kezikonyv', 'knowledge_base' ) ) ) && '/dokumentacio/' === $path_of( (string) get_post_type_archive_link( 'docs' ) ) && '/dokumentacio/cimke/nyomtatas/' === $path_of( (string) get_term_link( get_term_by( 'slug', 'nyomtatas', 'doc_tag' ) ) ) );
+		$draft = get_page_by_path( 'keszletkezeles-vazlat', OBJECT, 'docs' );
+		require_once ABSPATH . 'wp-admin/includes/post.php';
+		$sample = get_sample_permalink( $draft->ID );
+		$check( 'draft keeps the core preview link; editor sample permalink has %postname%', str_contains( (string) get_permalink( $draft ), 'p=' . $draft->ID ) && str_ends_with( (string) $sample[0], '/dokumentacio/kezikonyv/panel/%postname%/' ) && 'keszletkezeles-vazlat' === $sample[1], $json( $sample ) );
+		$check( 'URL check list: 3 pages + 10 categories + 10 docs + 1 tag + 9 redirects + 7 not found', 40 === count( Flexium\Docs\Demo\Seeder::expected_urls() ) );
+
+		// Router: every check resolves as expected (HTTP-only checks excluded).
+		$router = fx_docs()->router();
+		$wrong  = array();
+		foreach ( Flexium\Docs\Demo\DemoData::url_checks() as $row ) {
+			if ( ! str_ends_with( $row['path'], '/' ) ) {
+				continue; // Trailing slash redirect is WordPress' job (HTTP check).
+			}
+			$r  = $router->resolve( (string) substr( $row['path'], strlen( '/dokumentacio/' ) ) );
+			$ok = match ( $row['status'] ) {
+				200     => $r->is_page() && ( '' === $row['slug'] || ( $r->target instanceof WP_Post ? $r->target->post_name : $r->target->slug ) === $row['slug'] ),
+				301     => Flexium\Docs\Routing\Resolution::REDIRECT === $r->type && $path_of( $r->redirect ) === $row['target'],
+				default => Flexium\Docs\Routing\Resolution::NOT_FOUND === $r->type,
+			};
+			if ( ! $ok ) {
+				$wrong[] = $row['path'] . ' → ' . $r->type . ' ' . $r->redirect . ' (' . $r->reason . ')';
+			}
+		}
+		$check( 'router resolves all 39 path checks (200 / 301 / 404)', array() === $wrong, $json( $wrong ) );
+		$check( 'router query vars: doc → singular docs, category → doc_category', array( 'post_type' => 'docs', 'docs' => 'nyomtatas', 'name' => 'nyomtatas' ) === $router->resolve( 'kezikonyv/panel/nyomtatas' )->query_vars && array( 'doc_category' => 'panel' ) === $router->resolve( 'kezikonyv/panel' )->query_vars ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
 
 		$kb_ids  = wp_list_pluck( fx_docs_get_knowledge_bases(), 'slug' );
 		$groups  = fx_docs_get_kb_settings( 'kezikonyv' )['landing_groups'];
@@ -547,6 +565,7 @@ switch ( $scenario ) {
 				'docs'            => 11,
 				'categories'      => 10,
 				'knowledge_bases' => 2,
+				'tags'            => 1,
 				'attachments'     => 6,
 			) === $removed && ! get_term_by( 'slug', 'kezikonyv', 'knowledge_base' ),
 			$json( $removed )

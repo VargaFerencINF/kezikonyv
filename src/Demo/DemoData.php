@@ -12,13 +12,12 @@ namespace Flexium\Docs\Demo;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * A small, fixed data set: 2 knowledge bases, 10 categories (3 levels) and
- * 11 docs (10 published + 1 draft). Every doc is a test case for a later
- * phase; `expected_path` is the URL the old site's rules give it
- * (docs/DISCOVERY.md §6), used by the Phase 4 routing checks.
- *
- * Slugs follow the old site (kezikonyv, tudasbazis, panel, ...) so the URL
- * shapes are realistic; the content is placeholder text.
+ * A small, fixed data set: 2 knowledge bases, 10 categories (3 levels),
+ * 11 docs (10 published + 1 draft) and 1 tag. Every doc is a test case for a
+ * later phase; `expected_path` is its canonical URL in the KB / category /
+ * doc structure (Routing\Urls). url_checks() adds the redirect and 404
+ * cases; `wp fx-docs parity --demo` requests them over HTTP. The content is
+ * placeholder text.
  */
 final class DemoData {
 
@@ -85,7 +84,7 @@ final class DemoData {
 	/**
 	 * Categories, parents before children.
 	 *
-	 * `kb` null = no knowledge base (old site: /non-knowledgebase/ URL).
+	 * `kb` null = no own knowledge base: inherited from the parent category.
 	 *
 	 * @return array<string, array{name: string, parent: string, kb: ?string, order: int, icon: ?string, description: string, expected_path: string, case: string}>
 	 */
@@ -109,7 +108,7 @@ final class DemoData {
 				'icon'          => null,
 				'description'   => '',
 				'expected_path' => '/dokumentacio/kezikonyv/oktato-videok-panel/',
-				'case'          => 'sub-category: archive URL stays flat',
+				'case'          => 'sub-category: own slug only',
 			),
 			'beszamolok'          => array(
 				'name'          => 'Beszámolók',
@@ -138,8 +137,8 @@ final class DemoData {
 				'order'         => 1,
 				'icon'          => null,
 				'description'   => '',
-				'expected_path' => '/dokumentacio/non-knowledgebase/bank/',
-				'case'          => 'sub-category without KB (old site: non-knowledgebase URL)',
+				'expected_path' => '/dokumentacio/kezikonyv/bank/',
+				'case'          => 'sub-category without own KB: inherits the KB of its parent',
 			),
 			'kod-definiciok-bank' => array(
 				'name'          => 'Kód-definíciók',
@@ -148,8 +147,8 @@ final class DemoData {
 				'order'         => 1,
 				'icon'          => null,
 				'description'   => '',
-				'expected_path' => '/dokumentacio/non-knowledgebase/kod-definiciok-bank/',
-				'case'          => '3rd level, without KB',
+				'expected_path' => '/dokumentacio/kezikonyv/kod-definiciok-bank/',
+				'case'          => '3rd level, KB inherited over two parents',
 			),
 			'penztar'             => array(
 				'name'          => 'Pénztár',
@@ -169,7 +168,7 @@ final class DemoData {
 				'icon'          => null,
 				'description'   => '',
 				'expected_path' => '/dokumentacio/kezikonyv/penztar-kodok/',
-				'case'          => '3rd level, with KB',
+				'case'          => '3rd level, own KB',
 			),
 			'altalanos-modulok'   => array(
 				'name'          => 'Általános modulok',
@@ -219,8 +218,8 @@ final class DemoData {
 				'status'        => 'publish',
 				'content'       => 'video',
 				'old_slugs'     => array(),
-				'expected_path' => '/dokumentacio/kezikonyv/panel/oktato-videok-panel/panelek-szerkezete/',
-				'case'          => 'video embed; doc URL carries the full category chain',
+				'expected_path' => '/dokumentacio/kezikonyv/oktato-videok-panel/panelek-szerkezete/',
+				'case'          => 'video embed; doc in a sub-category',
 			),
 			'beszamolok-nyomtatasa'        => array(
 				'title'         => 'Beszámolók nyomtatása',
@@ -249,8 +248,8 @@ final class DemoData {
 				'status'        => 'publish',
 				'content'       => 'short',
 				'old_slugs'     => array(),
-				'expected_path' => '/dokumentacio/kezikonyv/penzugy/bank/bankszamlak/',
-				'case'          => 'category without KB: doc keeps its own KB segment',
+				'expected_path' => '/dokumentacio/kezikonyv/bank/bankszamlak/',
+				'case'          => 'category without own KB (inherited)',
 			),
 			'banki-kodok'                  => array(
 				'title'         => 'Banki kódok',
@@ -259,7 +258,7 @@ final class DemoData {
 				'status'        => 'publish',
 				'content'       => 'table',
 				'old_slugs'     => array(),
-				'expected_path' => '/dokumentacio/kezikonyv/penzugy/bank/kod-definiciok-bank/banki-kodok/',
+				'expected_path' => '/dokumentacio/kezikonyv/kod-definiciok-bank/banki-kodok/',
 				'case'          => 'deepest category (3rd level); table',
 			),
 			'penztar'                      => array(
@@ -269,7 +268,7 @@ final class DemoData {
 				'status'        => 'publish',
 				'content'       => 'short',
 				'old_slugs'     => array(),
-				'expected_path' => '/dokumentacio/kezikonyv/penzugy/penztar/penztar-kodok/penztar/',
+				'expected_path' => '/dokumentacio/kezikonyv/penztar-kodok/penztar/',
 				'case'          => 'doc slug equal to a category slug',
 			),
 			'tetelsorok'                   => array(
@@ -279,8 +278,8 @@ final class DemoData {
 				'status'        => 'publish',
 				'content'       => 'short',
 				'old_slugs'     => array(),
-				'expected_path' => '/dokumentacio/non-knowledgebase/uncategorized/tetelsorok/',
-				'case'          => 'no KB and no category (old site: non-knowledgebase/uncategorized)',
+				'expected_path' => '/dokumentacio/kezikonyv/egyeb/tetelsorok/',
+				'case'          => 'no KB and no category: default KB + egyeb segment',
 			),
 			'crm-altalanosan'              => array(
 				'title'         => 'CRM (ügyfélkapcsolat-kezelés) a Flexiumban',
@@ -345,6 +344,85 @@ final class DemoData {
 				),
 			),
 		);
+	}
+
+	/**
+	 * Doc tags: slug => name and doc slugs.
+	 *
+	 * @return array<string, array{name: string, docs: string[]}>
+	 */
+	public static function tags(): array {
+		return array(
+			'nyomtatas' => array(
+				'name' => 'Nyomtatás',
+				'docs' => array( 'nyomtatas', 'beszamolok-nyomtatasa' ),
+			),
+		);
+	}
+
+	/**
+	 * Every URL check of the demo: canonical pages (200), redirects (301 with
+	 * target) and missing pages (404).
+	 *
+	 * @return array<int, array{type: string, slug: string, path: string, status: int, target: string, case: string}>
+	 */
+	public static function url_checks(): array {
+		$rows = array();
+		$add  = static function ( string $type, string $slug, string $path, int $status, string $target, string $note ) use ( &$rows ): void {
+			$rows[] = array(
+				'type'   => $type,
+				'slug'   => $slug,
+				'path'   => $path,
+				'status' => $status,
+				'target' => $target,
+				'case'   => $note,
+			);
+		};
+
+		foreach ( self::other_urls() as $row ) {
+			$add( $row['type'], '', $row['path'], 200, '', $row['case'] );
+		}
+		foreach ( self::categories() as $slug => $category ) {
+			$add( 'category', $slug, $category['expected_path'], 200, '', $category['case'] );
+		}
+		foreach ( self::docs() as $slug => $doc ) {
+			if ( '' !== $doc['expected_path'] ) {
+				$add( 'doc', $slug, $doc['expected_path'], 200, '', $doc['case'] );
+			}
+		}
+		foreach ( array_keys( self::tags() ) as $slug ) {
+			$add( 'tag', $slug, '/dokumentacio/cimke/' . $slug . '/', 200, '', 'tag archive' );
+		}
+
+		$redirects = array(
+			array( '/dokumentacio/kezikonyv/panel/beszamolok-nyomtatasa/', '/dokumentacio/kezikonyv/beszamolok/beszamolok-nyomtatasa/', 'doc under its other (non-URL) category' ),
+			array( '/dokumentacio/tudasbazis/panel/nyomtatas/', '/dokumentacio/kezikonyv/panel/nyomtatas/', 'doc under the wrong knowledge base' ),
+			array( '/dokumentacio/kezikonyv/nyomtatas/', '/dokumentacio/kezikonyv/panel/nyomtatas/', 'doc without its category segment' ),
+			array( '/dokumentacio/nyomtatas/', '/dokumentacio/kezikonyv/panel/nyomtatas/', 'doc directly under the base' ),
+			array( '/dokumentacio/kezikonyv/penzugy/bank/bankszamlak/', '/dokumentacio/kezikonyv/bank/bankszamlak/', 'old BetterDocs-style URL with the full category chain' ),
+			array( '/dokumentacio/tudasbazis/panel/', '/dokumentacio/kezikonyv/panel/', 'category under the wrong knowledge base' ),
+			array( '/dokumentacio/panel/', '/dokumentacio/kezikonyv/panel/', 'category without its knowledge base' ),
+			array( '/dokumentacio/tudasbazis/altalanos-modulok/crm/', '/dokumentacio/tudasbazis/altalanos-modulok/crm-altalanosan/', 'renamed doc (old slug)' ),
+			array( '/dokumentacio/kezikonyv/panel/nyomtatas', '/dokumentacio/kezikonyv/panel/nyomtatas/', 'missing trailing slash (WordPress canonical redirect)' ),
+		);
+		foreach ( $redirects as $r ) {
+			$add( 'redirect', '', $r[0], 301, $r[1], $r[2] );
+		}
+
+		$missing = array(
+			array( '/dokumentacio/kezikonyv/nincs-ilyen/', 'unknown category' ),
+			array( '/dokumentacio/kezikonyv/panel/nincs-ilyen/', 'unknown doc' ),
+			array( '/dokumentacio/nincs-ilyen-kb/', 'unknown knowledge base' ),
+			array( '/dokumentacio/kezikonyv/panel/keszletkezeles-vazlat/', 'draft doc is not public' ),
+			array( '/dokumentacio/kezikonyv/egyeb/', 'the fallback category segment has no archive' ),
+			array( '/dokumentacio/cimke/', 'tag base without a tag' ),
+			array( '/dokumentacio/kezikonyv/panel/page/2/', 'no pagination on archives' ),
+		);
+		foreach ( $missing as $m ) {
+			$add( 'not_found', '', $m[0], 404, '', $m[1] );
+		}
+
+		return $rows;
 	}
 
 	/**

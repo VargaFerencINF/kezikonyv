@@ -60,22 +60,29 @@ function fx_docs_get_kb_settings( int|string|WP_Term $kb ): array {
 
 /**
  * Whether the current request renders a Flexium Docs page (root, KB home,
- * category, tag, single doc, docs search). Front-end assets load only there.
+ * category, tag or single doc). Front-end assets load only there.
  *
- * Always false in standby. Until the routing layer exists (Phase 4/5) it is
- * false unless a filter says otherwise.
+ * Always false in standby. Use after the main query ran (template_redirect
+ * or later).
  */
 function fx_docs_is_docs_context(): bool {
 	if ( fx_docs_is_standby() ) {
 		return false;
 	}
 
+	$router     = fx_docs()->router();
+	$resolution = null !== $router ? $router->current() : null;
+	$is_docs    = ( null !== $resolution && $resolution->is_page() && ! is_404() )
+		|| is_singular( 'docs' )
+		|| is_post_type_archive( 'docs' )
+		|| is_tax( array( 'doc_category', 'doc_tag', 'knowledge_base' ) );
+
 	/**
 	 * Filters whether the current request is a docs page.
 	 *
 	 * @param bool $is_docs_context Detected value.
 	 */
-	return (bool) apply_filters( 'fx_docs_is_docs_context', false );
+	return (bool) apply_filters( 'fx_docs_is_docs_context', $is_docs );
 }
 
 /*
