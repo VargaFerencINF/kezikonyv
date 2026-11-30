@@ -1,6 +1,8 @@
 # Flexium Docs: working notes for Claude
 
-WordPress plugin replacing BetterDocs on flexium.hu: multiple independent knowledge bases (Kézikönyv, Tudásbázis), BetterDocs-identical URLs (**URL parity overrides everything else**), own templates, search and admin.
+WordPress plugin replacing BetterDocs on flexium.hu: multiple independent knowledge bases (Kézikönyv, Tudásbázis), own URL structure, own templates, search and admin.
+
+**URL structure (decided 2026-11-30):** three levels, knowledge base → category → doc: `/dokumentacio/{kb}/{category}/{doc}/` (base configurable). No 1:1 parity with the old site in the routing layer; old URLs are the job of the BetterDocs import module (phase 11b).
 
 - Brief and phases: `docs/PROJECT-BRIEF.md`. Work **one phase at a time**, then stop and report (built, files, verification, open questions) and wait for "OK, next phase". If a phase shows a later plan is wrong, say so in the report instead of silently changing it.
 - Source of truth for the old site: `docs/DISCOVERY.md` (+ `docs/discovery-data/`, `docs/url-inventory.csv`). Never guess old behaviour; if it is not there, ask.
@@ -15,7 +17,7 @@ WordPress plugin replacing BetterDocs on flexium.hu: multiple independent knowle
 - The design file (Claude Design mockups) arrives at the **start of Phase 5**.
 - Live site flexium.hu is read-only and fragile (503 at ~1 req/s): no crawling it; use the beta/test site.
 
-## Key facts from discovery (details in DISCOVERY.md)
+## Key facts from discovery (details in DISCOVERY.md; old-site reference for the import module)
 
 - Category archive URLs are **flat**: `/dokumentacio/{kb}/{category-slug}/` at any depth. Doc URLs carry the **full category chain**: `/dokumentacio/{kb}/{parent}/{child}/{doc}/`.
 - URL category of a doc = first of its categories **by name ASC, then term_id** (no primary category). Freeze it per doc (`_fx_docs_url_category`).

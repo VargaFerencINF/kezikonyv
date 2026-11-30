@@ -55,3 +55,7 @@ All notable changes to Flexium Docs. Phases refer to `docs/PROJECT-BRIEF.md`.
 - Fix: uninstall now removes the demo objects before deleting `_fx_docs_*` meta (previously they would have stayed as unmarked "real" content).
 - Hooks: `fx_docs_demo_seeded`, `fx_docs_demo_reset`.
 - Smoke test: 114 checks (demo seed, idempotency, expected URLs vs. data model for all 20 objects, conflict protection, reset, uninstall). All demo docs open without invalid blocks in the block editor.
+
+### Plan update (2026-11-30)
+
+- URL structure decided: knowledge base → category → doc, `/dokumentacio/{kb}/{category}/{doc}/`. No 1:1 old-site parity in the routing layer; old URLs move to the BetterDocs import module (phase 11b). Open Phase 4 details in `docs/ROADMAP.md`.
