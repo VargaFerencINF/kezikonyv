@@ -174,6 +174,7 @@ final class Plugin {
 
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			\WP_CLI::add_command( 'fx-docs tree', new Cli\TreeCommand( $this ) );
+			\WP_CLI::add_command( 'fx-docs demo', new Cli\DemoCommand( new Demo\Seeder( $this->meta, $this->kb_settings, $this->tree ) ) );
 		}
 
 		/**

@@ -110,6 +110,26 @@ add_action( 'fx_docs_tree_flushed', function () {
 } );
 ```
 
+### `fx_docs_demo_seeded`
+After `wp fx-docs demo seed` created or updated the demo database.
+- `array $ids` ids by type and slug: `attachments`, `knowledge_bases`, `categories`, `docs`
+
+```php
+add_action( 'fx_docs_demo_seeded', function ( $ids ) {
+	update_term_meta( $ids['categories']['panel'], 'my_theme_color', '#1f5fa8' );
+} );
+```
+
+### `fx_docs_demo_reset`
+After the demo objects were removed.
+- `array $counts` deleted objects by type
+
+```php
+add_action( 'fx_docs_demo_reset', function ( $counts ) {
+	delete_option( 'my_theme_demo_extras' );
+} );
+```
+
 ### `fx_docs_deactivated`
 When the plugin is deactivated.
 
@@ -266,6 +286,9 @@ add_filter( 'fx_docs_is_docs_context', fn( $is ) => $is || is_page( 'tamogatas' 
 | Command | Since | Purpose |
 |---|---|---|
 | `wp fx-docs status [--format=json]` | Phase 2 | version, mode, standby reason, detected BetterDocs, booted services |
+| `wp fx-docs demo seed [--reset]` | Phase 3b | create / update the demo database (2 KBs, 10 categories, 11 docs); refuses when a demo slug is used by real content |
+| `wp fx-docs demo reset [--yes]` | Phase 3b | delete every object marked `_fx_docs_demo` (nothing else) |
+| `wp fx-docs demo urls [--format=table\|csv\|json]` | Phase 3b | expected old-site URL of every demo object + redirects (input of the Phase 4 checks) |
 | `wp fx-docs tree [--kb=<slug>] [--docs] [--hide-ids] [--format=md\|json] [--fresh]` | Phase 3 | cached category tree; markdown matches `docs/discovery-data/category-tree.md` for diffing |
 
 ## Meta keys
@@ -280,3 +303,4 @@ Written only by Flexium Docs; BetterDocs keys are read as fallback, never writte
 | `_fx_docs_docs_order` | doc_category | int[] | `_docs_order` (CSV) |
 | `_fx_docs_url_category` | docs | doc_category term id | none (rule) |
 | `_fx_docs_kb_settings` | knowledge_base | array | none |
+| `_fx_docs_demo` | docs, attachment, doc_category, knowledge_base | marker of demo objects | none |

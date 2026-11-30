@@ -28,6 +28,11 @@ if ( defined( 'FX_DOCS_KEEP_DATA_ON_UNINSTALL' ) && FX_DOCS_KEEP_DATA_ON_UNINSTA
 function fx_docs_uninstall_site() {
 	global $wpdb;
 
+	// Demo objects (created by `wp fx-docs demo seed`, marked _fx_docs_demo)
+	// are our own data: remove them before the marker meta is deleted below,
+	// otherwise they would stay behind as unmarked "real" content.
+	fx_docs_uninstall_demo();
+
 	// Options and transients with our prefix.
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off uninstall lookup of our own option names.
 	$options = $wpdb->get_col(
@@ -60,6 +65,64 @@ function fx_docs_uninstall_site() {
 	foreach ( array( 'fx_docs_feedback', 'fx_docs_search', 'fx_docs_search_log', 'fx_docs_views' ) as $table ) {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- dropping our own tables on uninstall.
 		$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}{$table}" );
+	}
+}
+
+/**
+ * Deletes the demo docs, attachments and terms (only objects with the
+ * _fx_docs_demo marker; real content is never touched).
+ *
+ * @return void
+ */
+function fx_docs_uninstall_demo() {
+	$fx_docs_post_ids = get_posts(
+		array(
+			'post_type'        => array( 'docs', 'attachment' ),
+			'post_status'      => 'any',
+			'numberposts'      => -1,
+			'fields'           => 'ids',
+			'meta_key'         => '_fx_docs_demo', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- one-off uninstall.
+			'suppress_filters' => true,
+		)
+	);
+	foreach ( $fx_docs_post_ids as $fx_docs_post_id ) {
+		if ( 'attachment' === get_post_type( $fx_docs_post_id ) ) {
+			wp_delete_attachment( $fx_docs_post_id, true );
+		} else {
+			wp_delete_post( $fx_docs_post_id, true );
+		}
+	}
+
+	// The plugin is not loaded during uninstall: register the taxonomies
+	// minimally so the term API accepts them.
+	foreach ( array( 'doc_category', 'knowledge_base' ) as $fx_docs_taxonomy ) {
+		if ( ! taxonomy_exists( $fx_docs_taxonomy ) ) {
+			register_taxonomy(
+				$fx_docs_taxonomy,
+				'docs',
+				array(
+					'hierarchical' => true,
+					'public'       => false,
+					'rewrite'      => false,
+				)
+			);
+		}
+
+		$fx_docs_terms = get_terms(
+			array(
+				'taxonomy'   => $fx_docs_taxonomy,
+				'hide_empty' => false,
+				'fields'     => 'ids',
+				'meta_key'   => '_fx_docs_demo', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- one-off uninstall.
+				'orderby'    => 'term_id',
+				'order'      => 'DESC',
+			)
+		);
+		if ( is_array( $fx_docs_terms ) ) {
+			foreach ( $fx_docs_terms as $fx_docs_term_id ) {
+				wp_delete_term( (int) $fx_docs_term_id, $fx_docs_taxonomy );
+			}
+		}
 	}
 }
 

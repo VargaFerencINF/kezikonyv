@@ -7,8 +7,8 @@ Phase plan from `docs/PROJECT-BRIEF.md`, with the changes decided since (reasons
 | 1 | Discovery (read-only) | done (public data) | Server-side part (`tools/discovery/server-discovery.sh`) optional; needed before the BetterDocs import at the latest. |
 | 2 | Scaffold + BetterDocs guard | done | Guard kept as a safety net; the new site never runs BetterDocs. |
 | 3 | Data model | done | Writes only `_fx_docs_*`, reads BetterDocs keys as fallback (import-ready). |
-| **3b** | **Demo seed** | **next, not started** | New. Small demo: 2 KBs, a few categories (3 levels), ~10 doc templates covering the edge cases. Not a copy of the live site. |
-| 4 | Routing and URL parity | planned | Acceptance on demo data = one URL per pattern; the full 439-URL parity run moves after phase 11b. |
+| 3b | Demo seed | done | New. Small demo: 2 KBs, a few categories (3 levels), ~10 doc templates covering the edge cases. Not a copy of the live site. |
+| **4** | **Routing and URL parity** | **next** | Acceptance on demo data = one URL per pattern; the full 439-URL parity run moves after phase 11b. |
 | 5 | Template system and page structure | planned | **Design file (Claude Design mockups) arrives at the start of this phase.** |
 | 6 | Single doc components | planned | |
 | 7 | Search | planned | |

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260" font-family="sans-serif" font-size="18">
+<rect width="640" height="260" fill="#f4f7fb"/>
+<g fill="#ffffff" stroke="#1f5fa8" stroke-width="2"><rect x="30" y="95" width="150" height="70" rx="8"/><rect x="245" y="95" width="150" height="70" rx="8"/><rect x="460" y="95" width="150" height="70" rx="8"/></g>
+<g fill="#1f2937" text-anchor="middle"><text x="105" y="136">Ügyfél</text><text x="320" y="136">Ajánlat</text><text x="535" y="136">Megrendelés</text></g>
+<g stroke="#1f5fa8" stroke-width="2" fill="#1f5fa8"><path d="M180 130h58"/><path d="M238 124l10 6-10 6z"/><path d="M395 130h58"/><path d="M453 124l10 6-10 6z"/></g>
+<text x="320" y="225" text-anchor="middle" fill="#4b5563" font-size="15">Demo ábra: az értékesítési folyamat lépései</text>
+</svg>

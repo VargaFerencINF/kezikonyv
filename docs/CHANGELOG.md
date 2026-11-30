@@ -46,3 +46,12 @@ All notable changes to Flexium Docs. Phases refer to `docs/PROJECT-BRIEF.md`.
 - Phase 3b changed: a small demo database (2 KBs, a few categories, ~10 doc templates), not a copy of the live site.
 - New phase 11b: import of a BetterDocs export (`.zip` or plain export files) via admin screen and WP-CLI; the full URL parity run moves after it.
 - Added `docs/ROADMAP.md` (phase order, status, open decisions). Details in `docs/DISCOVERY.md` §14.
+
+### Phase 3b: Demo database (2026-11-30)
+
+- `wp fx-docs demo seed [--reset]`, `demo reset [--yes]`, `demo urls`: small fixed demo set (2 KBs, 10 categories over 3 levels, 10 published docs + 1 draft, 6 SVG files) with block content and the expected old-site URL of every object.
+- Every doc is a test case for later phases (TOC, video, table, image, multi-category URL rule, category without KB, deepest category, slug collision, uncategorized, old-slug redirect, draft).
+- Safety: objects marked `_fx_docs_demo`; seeding refuses when a demo slug is used by real content; reset touches marked objects only.
+- Fix: uninstall now removes the demo objects before deleting `_fx_docs_*` meta (previously they would have stayed as unmarked "real" content).
+- Hooks: `fx_docs_demo_seeded`, `fx_docs_demo_reset`.
+- Smoke test: 114 checks (demo seed, idempotency, expected URLs vs. data model for all 20 objects, conflict protection, reset, uninstall). All demo docs open without invalid blocks in the block editor.

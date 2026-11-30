@@ -446,6 +446,127 @@ switch ( $scenario ) {
 		$check( 'fixture removed', ! get_term_by( 'slug', 'fxs-panel', 'doc_category' ) && ! get_term_by( 'slug', 'fxs-kezikonyv', 'knowledge_base' ) );
 		break;
 
+	/*
+	 * Phase 3b: demo database. Seeds, checks every demo object against the
+	 * expected old-site URL (derived from the data model), checks the safety
+	 * rules, then removes the demo again (smoke.sh re-seeds if it was there).
+	 */
+	case 'demo':
+		$seeder = new Flexium\Docs\Demo\Seeder( fx_docs()->meta(), fx_docs()->kb_settings(), fx_docs()->tree() );
+		$seeder->reset();
+
+		// A real (unmarked) object outside the demo must survive everything.
+		$real_doc = wp_insert_post(
+			array(
+				'post_type'   => 'docs',
+				'post_title'  => 'FXS real doc',
+				'post_name'   => 'fxs-real-doc',
+				'post_status' => 'publish',
+			)
+		);
+
+		$counts = $seeder->seed();
+		$check(
+			'seed counts (6 files, 2 KBs, 10 categories, 11 docs)',
+			array(
+				'attachments'     => 6,
+				'knowledge_bases' => 2,
+				'categories'      => 10,
+				'docs'            => 11,
+			) === $counts,
+			$json( $counts )
+		);
+		$seeder->seed();
+		$marked = static fn( string $type ): int => count(
+			get_posts(
+				array(
+					'post_type'   => $type,
+					'post_status' => 'any',
+					'numberposts' => -1,
+					'fields'      => 'ids',
+					'meta_key'    => '_fx_docs_demo', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+				)
+			)
+		);
+		$check( 'second seed is idempotent (no duplicates)', 11 === $marked( 'docs' ) && 6 === $marked( 'attachment' ) && 10 === count( get_terms( array( 'taxonomy' => 'doc_category', 'hide_empty' => false, 'meta_key' => '_fx_docs_demo' ) ) ) ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound, WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+
+		// Expected URL of every object = what the data model implies (old-site rules).
+		$base     = fx_docs_get_setting( 'docs_base' );
+		$non_kb   = fx_docs_get_setting( 'non_kb_segment' );
+		$uncat    = fx_docs_get_setting( 'uncategorized_segment' );
+		$mismatch = array();
+		foreach ( Flexium\Docs\Demo\DemoData::categories() as $slug => $def ) {
+			$cat  = get_term_by( 'slug', $slug, 'doc_category' );
+			$kb   = fx_docs_get_kb_for_category( $cat );
+			$path = '/' . $base . '/' . ( $kb ? $kb->slug : $non_kb ) . '/' . $slug . '/';
+			if ( $path !== $def['expected_path'] ) {
+				$mismatch[] = "$slug: $path";
+			}
+		}
+		$published = 0;
+		foreach ( Flexium\Docs\Demo\DemoData::docs() as $slug => $def ) {
+			if ( '' === $def['expected_path'] ) {
+				continue;
+			}
+			++$published;
+			$doc   = get_page_by_path( $slug, OBJECT, 'docs' );
+			$kb    = fx_docs_get_doc_kb( $doc );
+			$cat   = fx_docs_get_doc_url_category( $doc );
+			$chain = $cat ? implode( '/', wp_list_pluck( fx_docs()->relations()->category_chain( $cat ), 'slug' ) ) : $uncat;
+			$path  = '/' . $base . '/' . ( $kb ? $kb->slug : $non_kb ) . '/' . $chain . '/' . $slug . '/';
+			if ( $path !== $def['expected_path'] ) {
+				$mismatch[] = "$slug: $path";
+			}
+		}
+		$check( 'every category and doc maps to its expected old-site URL (20 objects)', array() === $mismatch && 10 === $published, $json( $mismatch ) );
+		$check( 'expected URL list: 3 pages + 10 categories + 10 docs + 1 redirect', 24 === count( Flexium\Docs\Demo\Seeder::expected_urls() ) );
+
+		$kb_ids  = wp_list_pluck( fx_docs_get_knowledge_bases(), 'slug' );
+		$groups  = fx_docs_get_kb_settings( 'kezikonyv' )['landing_groups'];
+		$g_names = array_map( static fn( $g ) => $g['label'] . ':' . implode( ',', array_map( static fn( $id ) => get_term( $id )->slug, $g['term_ids'] ) ), $groups );
+		$check( 'KB order and landing groups', array( 'kezikonyv', 'tudasbazis' ) === array_values( array_intersect( $kb_ids, array( 'kezikonyv', 'tudasbazis' ) ) ) && array( 'Rendszer:panel,beszamolok', 'Modulok:penzugy' ) === $g_names, $json( $g_names ) );
+
+		$panel = get_term_by( 'slug', 'panel', 'doc_category' );
+		$img   = fx_docs_get_category_icon( $panel );
+		$check( 'category icon: SVG attachment with file and size', str_contains( $img, '.svg' ) && str_contains( $img, 'width="64"' ) && file_exists( get_attached_file( fx_docs_get_category_icon_id( $panel ) ) ), $img );
+		$node = fx_docs_get_category_node( $panel->term_id );
+		$check( 'manual doc order and draft excluded', array( 'beszamolok-nyomtatasa', 'nyomtatas' ) === array_map( static fn( $id ) => get_post_field( 'post_name', $id ), $node['docs'] ) );
+		$check( 'parent without direct docs counts its subtree', 0 === fx_docs_get_category_node( get_term_by( 'slug', 'penzugy', 'doc_category' )->term_id )['count'] && 3 === fx_docs_get_category_node( get_term_by( 'slug', 'penzugy', 'doc_category' )->term_id )['total'] );
+
+		$long = get_page_by_path( 'altalanos-szuresi-feltetelek', OBJECT, 'docs' );
+		$check( 'long doc: 12 headings (5 h2, 5 h3, 2 h4), duplicate and accented ones', 12 === preg_match_all( '/<h[2-4][ >]/', $long->post_content ) && 2 === substr_count( $long->post_content, '>Példa</h3>' ) && str_contains( $long->post_content, 'Árvíztűrő' ) );
+		$crm = get_page_by_path( 'crm-altalanosan', OBJECT, 'docs' );
+		$check( 'image doc: image block points to the demo attachment; old slug stored', 1 === preg_match( '/wp-image-(\d+)/', $crm->post_content, $m ) && 'attachment' === get_post_type( (int) $m[1] ) && array( 'crm' ) === get_post_meta( $crm->ID, '_wp_old_slug', false ) );
+		$check( 'block content parses (no freeform blocks)', array() === array_filter( parse_blocks( $long->post_content . $crm->post_content ), static fn( $b ) => null === $b['blockName'] && '' !== trim( $b['innerHTML'] ) ) );
+
+		// Reset removes demo objects only.
+		$removed = $seeder->reset();
+		$check(
+			'reset removes every demo object',
+			array(
+				'docs'            => 11,
+				'categories'      => 10,
+				'knowledge_bases' => 2,
+				'attachments'     => 6,
+			) === $removed && ! get_term_by( 'slug', 'kezikonyv', 'knowledge_base' ),
+			$json( $removed )
+		);
+		$check( 'reset keeps non-demo content', 'publish' === get_post_status( $real_doc ) );
+
+		// Conflict protection: a real category with a demo slug blocks seeding.
+		$real_cat = wp_insert_term( 'Beszámolók (valódi)', 'doc_category', array( 'slug' => 'beszamolok' ) );
+		try {
+			$seeder->seed();
+			$threw = false;
+		} catch ( RuntimeException $e ) {
+			$threw = str_contains( $e->getMessage(), 'doc_category: beszamolok' );
+		}
+		$check( 'seed refuses when a demo slug is taken by real content, writes nothing', $threw && ! get_term_by( 'slug', 'kezikonyv', 'knowledge_base' ) && ! get_term_by( 'slug', 'panel', 'doc_category' ) );
+
+		wp_delete_term( (int) $real_cat['term_id'], 'doc_category' );
+		wp_delete_post( $real_doc, true );
+		break;
+
 	case 'standby_betterdocs':
 		$check( 'standby because of BetterDocs', fx_docs_is_standby() && 'betterdocs' === fx_docs()->guard()->reason(), fx_docs()->guard()->reason() );
 		$check( 'no services booted', array() === fx_docs()->service_ids(), $json( fx_docs()->service_ids() ) );
@@ -482,6 +603,8 @@ switch ( $scenario ) {
 		update_term_meta( $term_id, '_docs_order', '1,2,3' );
 		update_option( 'betterdocs_smoke_sentinel', 1 );
 		update_option( 'fx_smoke_ids', array( $smoke_post_id, $term_id ) );
+		// Demo objects are our own data: uninstall must remove them.
+		( new Flexium\Docs\Demo\Seeder( fx_docs()->meta(), fx_docs()->kb_settings(), fx_docs()->tree() ) )->seed();
 		WP_CLI::line( "SEEDED $smoke_post_id $term_id" );
 		break;
 
@@ -495,6 +618,10 @@ switch ( $scenario ) {
 		$check( 'BetterDocs-like term meta kept', '5' === get_term_meta( $term_id, 'doc_category_order', true ) && '1,2,3' === get_term_meta( $term_id, '_docs_order', true ) );
 		$check( 'BetterDocs-like option kept', '1' === (string) get_option( 'betterdocs_smoke_sentinel' ) );
 		$check( 'posts and terms kept', null !== get_post( $smoke_post_id ) && null !== get_term( $term_id ) );
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- test assertion.
+		$demo_left = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_name IN ('nyomtatas','crm-altalanosan','keszletkezeles-vazlat') OR post_title LIKE 'Demo ikon:%'" );
+		$check( 'demo docs, files and terms removed by uninstall', 0 === $demo_left && null === term_exists( 'kezikonyv' ) && null === term_exists( 'kod-definiciok-bank' ), (string) $demo_left );
 
 		wp_delete_post( $smoke_post_id, true );
 		wp_delete_term( $term_id, 'category' );

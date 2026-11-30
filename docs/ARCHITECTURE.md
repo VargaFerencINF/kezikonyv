@@ -1,6 +1,6 @@
 # Architecture
 
-Status: **Phase 3** (data model). Update this file whenever the structure changes.
+Status: **Phase 3b** (demo database). Update this file whenever the structure changes.
 
 ## Repository layout
 
@@ -28,9 +28,13 @@ src/                      PSR-4, namespace Flexium\Docs (own autoloader, Compose
   Admin/DocsList.php      KB / category filter dropdowns in the docs list
   Cli/StatusCommand.php   wp fx-docs status
   Cli/TreeCommand.php     wp fx-docs tree
+  Cli/DemoCommand.php     wp fx-docs demo seed|reset|urls
+  Demo/DemoData.php       demo definition: KBs, categories, docs, expected URLs, block content
+  Demo/Seeder.php         idempotent seed / reset (objects marked _fx_docs_demo)
   Support/helpers.php     public fx_docs_* functions
 assets/js/admin-term-icon.js   icon picker (vanilla JS + wp.media)
 assets/css/admin.css
+assets/demo/                   demo icons + diagram (SVG), copied to uploads by the seeder
 languages/                flexium-docs.pot, hu_HU .po/.mo
 docs/                     ARCHITECTURE, HOOKS, CHANGELOG, CUTOVER (shipped); DISCOVERY + data (dev only)
 tests/                    smoke.sh + smoke-assertions.php (dev only)
@@ -38,7 +42,7 @@ tools/discovery/          Phase 1 scripts (dev only)
 composer.json, phpcs.xml.dist   dev tooling (PHPCS, WPCS, PHPCompatibility)
 ```
 
-Planned (later phases): `src/Routing`, `src/Templates`, `src/Front`, `src/Search`, `src/Shortcodes`, `src/Seo`, `src/Admin`, `src/Demo` (Phase 3b seeder), `templates/`, `assets/`.
+Planned (later phases): `src/Routing`, `src/Templates`, `src/Front`, `src/Search`, `src/Shortcodes`, `src/Seo`, `src/Admin` (settings, ordering, analytics), `src/Import` (BetterDocs import, phase 11b), `templates/`, `assets/`.
 
 ## Boot sequence
 
@@ -91,9 +95,16 @@ Per-KB keys: `landing_groups`, `docs_per_card` (0 = all), `card_title_tag` (`h2`
 - **Doc → URL category:** frozen `_fx_docs_url_category` when still assigned, else `wp_get_object_terms( orderby=name )` (DB collation, like BetterDocs), ties by term id. Filter `fx_docs_doc_url_category`.
 - **Tree:** one transient `fx_docs_category_forest` (object cache when present) with every category node; flushed on `save_post_docs`, `clean_post_cache` (docs), `set_object_terms`, `clean_term_cache`, `edited_term_taxonomy` (counts) and term meta changes of tree keys (ours and BetterDocs'). Sibling order: order, name, id. Doc order: saved order, unlisted docs first by id (BetterDocs behaviour). `total` = unique published docs in the subtree (matches all 27 old-site card counts).
 
+## Demo database (Phase 3b)
+
+`wp fx-docs demo seed` builds a small, fixed data set (`Demo\DemoData`): KBs `kezikonyv` and `tudasbazis`, 10 categories over 3 levels (two without KB → `non-knowledgebase`), 10 published docs + 1 draft. Each doc is a test case (short, long with 12 h2-h4 headings incl. duplicate and accented ones, video embed, table, image, two categories, category without KB, deepest category, slug equal to a category slug, no category/KB, renamed slug). Each object stores its `expected_path` (old-site rules); `wp fx-docs demo urls` prints them for the routing checks.
+
+Safety: every demo object carries `_fx_docs_demo`; seeding stops before writing if a demo slug belongs to unmarked content; reset and uninstall delete only marked objects. Demo data uses our `_fx_docs_*` keys (the BetterDocs fallback is covered by the smoke fixture).
+
 ## Data ownership
 
-- Flexium Docs writes only `fx_docs_*` options/transients, `_fx_docs_*` meta and `{prefix}fx_docs_*` tables.
+- Flexium Docs writes only `fx_docs_*` options/transients, `_fx_docs_*` meta and `{prefix}fx_docs_*` tables (plus the demo objects it creates on request).
+- Uninstall removes the demo objects first (they are our data), then our options/meta/tables.
 - It never modifies BetterDocs keys (`betterdocs_*`, `doc_category_*`, `_docs_order`, `kb_order`, …). The `docs` posts and `doc_category` / `doc_tag` / `knowledge_base` terms are shared objects: uninstall never deletes them.
 - `FX_DOCS_KEEP_DATA_ON_UNINSTALL` = true keeps even our own data on uninstall.
 

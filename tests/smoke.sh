@@ -99,6 +99,11 @@ record < <(assert "wp fx-docs tree rejects unknown KB" bash -c "! $WP_BIN --path
 scenario dm_verify
 scenario dm_cleanup
 
+# --- demo database (Phase 3b) ------------------------------------------------
+had_demo="$(w post list --post_type=docs --post_status=any --meta_key=_fx_docs_demo --format=count 2>/dev/null)"
+scenario demo
+record < <(assert "wp fx-docs demo seed / urls / reset --yes" bash -c "$WP_BIN --path='$WP_PATH' --allow-root fx-docs demo seed >/dev/null && [ \"\$($WP_BIN --path='$WP_PATH' --allow-root fx-docs demo urls --format=csv | wc -l)\" = 25 ] && $WP_BIN --path='$WP_PATH' --allow-root fx-docs demo reset --yes >/dev/null")
+
 # --- standby next to BetterDocs ---------------------------------------------
 if [ "$has_bd" = 1 ]; then
 	echo "== activate next to BetterDocs"
@@ -135,6 +140,11 @@ if [ -f "$log" ] && grep -Eqi 'flexium-docs|fx_docs|Flexium\\\\Docs' "$log"; the
 	record < <(grep -Ei 'flexium-docs|fx_docs|Flexium\\\\Docs' "$log" | head -20 | sed 's/^/FAIL notice: /')
 else
 	record < <(echo "PASS no PHP notices/warnings from Flexium Docs")
+fi
+
+# --- restore -------------------------------------------------------------------
+if [ "${had_demo:-0}" != "0" ]; then
+	w fx-docs demo seed >/dev/null 2>&1 && echo "(demo database restored)"
 fi
 
 echo
