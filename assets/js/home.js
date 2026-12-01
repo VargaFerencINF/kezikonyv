@@ -1,6 +1,7 @@
 /*!
  * Flexium Docs front-end script. Source: designs/flexium-kezikonyv-fooldal-v2.html (Claude Design mockup).
  * Plugin change: the search shortcut and the nav search button focus the real search input instead of clicking a BetterDocs modal trigger.
+ * Plugin change: aria-expanded only on the toggle link (role=button), not on its title span (axe aria-allowed-attr).
  */
 /* Flexium Kézikönyv főoldal v2: nested subcategory toggles, floating group nav (theme header offset, scroll-spy with sliding
    indicator, reading progress, anchor scroll), "/" search shortcut, hero load moment, full-bleed measurement.
@@ -31,7 +32,7 @@ TOP=Math.round(h);root.style.setProperty('--fxd-top',TOP+'px');if(pill)root.styl
 
 /* nested subcategories: toggle li.is-open + aria-expanded (BetterDocs' own script may toggle the inline display too; both react to the same click) */
 function setOpen(li,open){li.classList.toggle('is-open',open);var t=li.querySelector(':scope>.betterdocs-nested-category-title');if(!t)return;
-t.setAttribute('aria-expanded',open?'true':'false');var a=t.querySelector('a');if(a)a.setAttribute('aria-expanded',open?'true':'false')}
+var a=t.querySelector('a');if(a)a.setAttribute('aria-expanded',open?'true':'false')}
 [].forEach.call(root.querySelectorAll('.betterdocs-nested-category-wrapper'),function(li){var t=li.querySelector(':scope>.betterdocs-nested-category-title');if(!t)return;
 var a=t.querySelector('a');if(a&&a.getAttribute('href')==='#')a.setAttribute('role','button');
 var l=li.querySelector(':scope>.betterdocs-nested-category-list');setOpen(li,!!(l&&l.style.display&&l.style.display!=='none'))});

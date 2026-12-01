@@ -97,3 +97,16 @@ All notable changes to Flexium Docs. Phases refer to `docs/PROJECT-BRIEF.md`.
 - Hooks: `fx_docs_toc_headings`, `fx_docs_reading_time`, `fx_docs_related_doc_ids`, `fx_docs_related_title`, `fx_docs_feedback_require_nonce`, `fx_docs_rate_limit`, `fx_docs_visitor_ip`, `fx_docs_help_recipient`, `fx_docs_help_mail`, `fx_docs_doc_script_config`, actions `fx_docs_feedback_vote`, `fx_docs_feedback_message`, `fx_docs_help_request_sent`.
 - Block themes: header/footer template parts wrapped in `<header>` / `<footer>` like core (needed by print and theme styles).
 - Verified: smoke test 177 checks (TOC ids, reading time, related order and cache invalidation, REST vote/duplicate/message/rate limit/help mail, HTTP markup); browser test on 3 docs (short, long, deeply nested): vote + message, help form validation and sending, TOC jump, print view, axe-core WCAG 2.1 AA 0 violations, no horizontal overflow at 1440 / 390 px, no JS errors. Screenshots in `docs/screens/phase6/`.
+
+### Phase 7: Search (2026-12-01)
+
+- Version 0.5.0 (new tables `{prefix}fx_docs_search`, `{prefix}fx_docs_search_log`; index rebuilt after upgrades).
+- `Search\Normalizer` (Hungarian accent folding, length-preserving), `Search\Index` (sync on save / terms / trash / delete, KB re-sync on category changes, rebuild), `Search\Engine` (all terms as substrings, SQL ranking exact title > title prefix > title > headings > body, cached by index version), `Search\Highlighter` (`<mark>` on the original text, snippets), `Search\Log` (anonymous daily aggregates).
+- REST: `GET /flexium-docs/v1/search`, `POST /flexium-docs/v1/search/log`; shared `Support\Visitor` (visitor hash, rate limits, page nonce) used by the feedback routes too.
+- Live search dropdown on every search bar (`assets/js/search.js`, ARIA combobox, keyboard, screen-reader status, "all results" link); results page `/dokumentacio/{kb}/?fx_docs_s=` and `/dokumentacio/?fx_docs_s=` (no-JS fallback, noindex, "search every KB" link).
+- WP-CLI: `wp fx-docs reindex`, `wp fx-docs search`, `wp fx-docs search-log`.
+- Helpers `fx_docs_search()`, `fx_docs_search_url()`, `fx_docs_log_search()`; hooks `fx_docs_search_indexable`, `fx_docs_search_index_fields`, `fx_docs_search_results`, `fx_docs_search_item`, `fx_docs_search_cache_ttl`, `fx_docs_search_log_enabled`, `fx_docs_search_script_config`, `fx_docs_search_reindexed`.
+- Demo: "zárolás" text in one doc of each KB (accent and KB scope tests).
+- Fixed: the landing mockup script put `aria-expanded` on the nested category title `<span>` (axe `aria-allowed-attr`); now only on its toggle link. The hero no longer clips the open results dropdown.
+- Decision: LIKE (substring) matching instead of MySQL FULLTEXT, for Hungarian compounds (ARCHITECTURE.md › Search).
+- Verified: smoke test 213 checks ("zarolas" = "zárolás" = "ZÁROLÁS", KB scope in both KBs, ranking, index sync on edit / tag / trash / password / category KB change, REST, log aggregation without personal data, results page over HTTP); browser test of the live search (keyboard, ARIA, Esc, Enter, click outside, no-results, logging after 2 s, mobile, no-JS form), axe WCAG 2.1 AA 0 violations on the KB home with the dropdown open and on the results page; p95 78 ms uncached with 410 docs. Screenshots in `docs/screens/phase7/`.

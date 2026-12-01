@@ -13,6 +13,7 @@ use Flexium\Docs\Content\CategoryTree;
 use Flexium\Docs\Content\PostTypes;
 use Flexium\Docs\Content\Relations;
 use Flexium\Docs\Content\Taxonomies;
+use Flexium\Docs\Search\Frontend;
 use Flexium\Docs\Settings\KbSettings;
 use WP_Post;
 use WP_Term;
@@ -178,6 +179,11 @@ final class View {
 
 		if ( is_post_type_archive( PostTypes::POST_TYPE ) ) {
 			$items = array_slice( $items, 0, 2 );
+		}
+
+		// Search results page: "Search" after the root / KB.
+		if ( Frontend::is_search_page() ) {
+			$items[] = $this->crumb( __( 'Search', 'flexium-docs' ), (string) remove_query_arg( 'paged', (string) wp_unslash( $_SERVER['REQUEST_URI'] ?? '' ) ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- escaped on output.
 		}
 
 		$last                      = count( $items ) - 1;

@@ -186,6 +186,18 @@ Changes against the mockups (all small, all documented): the BetterDocs search t
 - Scripts: `assets/js/doc-extras.js` (print, vote, help form; config `window.fxDocsConfig`) next to the mockup's `single.js` (TOC scroll-spy, anchors, dialog). Print: `assets/css/fx-docs-print.css` (`media="print"`): title, dates, page URL and article only; external link URLs printed.
 - Block themes: header/footer template parts are wrapped in `<header>` / `<footer class="wp-block-template-part">` like core does.
 
+## Search (Phase 7)
+
+- **Index** `{prefix}fx_docs_search` (`Search\Index`): one row per published, password-free doc: `kb_id` (the doc's URL KB), `title_norm`, `headings_norm` (h1–h6 + tag names), `content_norm` (plain text + excerpt). Normalization (`Search\Normalizer`): lowercase, accents folded (á→a, ő→o, ű→u …), punctuation → space. Kept in sync on `wp_after_insert_post`, term changes, trash/delete; a category / KB term change re-syncs the KB ids at the end of the request. Full rebuild after every plugin upgrade (flag `fx_docs_search_needs_reindex`, run in admin / cron / CLI) and with `wp fx-docs reindex`.
+- **Matching** (`Search\Engine`): every query term must occur as a substring (`LIKE %term%`) in title, headings or body. **Decision: no MySQL FULLTEXT** (deviation from the brief): FULLTEXT matches whole words / word prefixes only, so Hungarian compounds would be missed (`számla` → *Bankszámlák*, `zárol` → *zárolás*), it ignores words under 3 (InnoDB) characters and is not available on every host. With a few hundred docs the LIKE scan of one small table is fast (measured: 410 docs, p95 78 ms for the whole REST request uncached, on SQLite and PHP's built-in server). Reconsider above ~5 000 docs.
+- **Ranking** in SQL: exact title (1000) > title starts with the query (300) > phrase in title (120) > per term: in title (40, +20 at a word start) > headings (12) > body (4); phrase in headings / body adds 40 / 15. Ties: shorter title, then alphabetical.
+- **Cache:** ranked ids in transients for 10 minutes, keyed by query, KB, limit, locale and the index version (bumped on every index write), so edits show up immediately.
+- **Result data:** title and snippet highlighted with `<mark>` on the original text (`Search\Highlighter`, positions from the length-preserving fold), path = KB › category chain, URL.
+- **REST** `GET /flexium-docs/v1/search` (public, read-only, rate-limited 300 / 10 min / visitor) and `POST /search/log` (nonce).
+- **Live search UI** (`assets/js/search.js`, every docs page): ARIA 1.2 combobox on the existing search bars (hero, category / doc header): 200 ms debounce, 2+ characters, ↑/↓ with `aria-activedescendant`, Enter opens the active result or submits, Esc closes / clears, status line for screen readers, "Az összes találat (N)" link. Options contain no links (axe `nested-interactive`); a click navigates (Ctrl/⌘ opens a new tab).
+- **Results page** (no-JS fallback and "all results"): `/dokumentacio/{kb}/?fx_docs_s=` (that KB) and `/dokumentacio/?fx_docs_s=` (every KB), `templates/search.php` + `parts/search-results.php`, up to 50 results, `noindex, follow`, link to search every KB.
+- **Log** `{prefix}fx_docs_search_log`: one row per day, KB and normalized query with the number of searches and the result count; no IP, user or raw query. Live searches count when a result is opened or the results stay on screen for 2 s (so "zar", "zaro" … are not logged); the results page always counts. `wp fx-docs search-log --zero-results` lists missing content; the admin report comes in Phase 11.
+
 ## Data ownership
 
 - Flexium Docs writes only `fx_docs_*` options/transients, `_fx_docs_*` meta and `{prefix}fx_docs_*` tables (plus the demo objects it creates on request).

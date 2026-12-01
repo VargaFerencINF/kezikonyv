@@ -408,7 +408,7 @@ msgid "Doc Category"
 msgstr "Kategória"
 
 #: src/Content/Taxonomies.php:82
-#: src/Front/View.php:253
+#: src/Front/View.php:259
 #: templates/kb-home.php:48
 #: templates/parts/group-nav.php:19
 msgid "Categories"
@@ -518,111 +518,154 @@ msgstr "Kapcsolódó dokumentumok"
 msgid "Link to this section: %s"
 msgstr "Hivatkozás erre a szakaszra: %s"
 
-#: src/Front/View.php:150
+#: src/Front/View.php:151
 msgid "Home"
 msgstr "Kezdőlap"
 
-#: src/Rest/FeedbackController.php:203
-msgid "The page has expired. Please reload it and try again."
-msgstr "Az oldal lejárt. Kérjük, töltsd újra, és próbáld meg ismét."
+#: src/Front/View.php:186
+#: templates/parts/group-nav.php:15
+#: templates/parts/search.php:19
+#: templates/search.php:26
+msgid "Search"
+msgstr "Keresés"
 
-#: src/Rest/FeedbackController.php:225
+#: src/Rest/FeedbackController.php:209
 msgid "You have already rated this article."
 msgstr "Ezt a cikket már értékelted."
 
-#: src/Rest/FeedbackController.php:232
-#: src/Rest/FeedbackController.php:266
-#: src/Templates/Loader.php:234
+#: src/Rest/FeedbackController.php:216
+#: src/Rest/FeedbackController.php:250
+#: src/Templates/Loader.php:240
 msgid "Something went wrong. Please try again later."
 msgstr "Hiba történt. Kérjük, próbáld újra később."
 
-#: src/Rest/FeedbackController.php:276
+#: src/Rest/FeedbackController.php:260
 msgid "Please write a message."
 msgstr "Kérjük, írj üzenetet."
 
-#: src/Rest/FeedbackController.php:280
+#: src/Rest/FeedbackController.php:264
 msgid "You have already sent a message about this article."
 msgstr "Ehhez a cikkhez már küldtél üzenetet."
 
-#: src/Rest/FeedbackController.php:306
+#: src/Rest/FeedbackController.php:290
 msgid "Thank you, we have received your message and will get back to you soon."
 msgstr "Köszönjük, megkaptuk az üzenetedet, hamarosan válaszolunk."
 
-#: src/Rest/FeedbackController.php:325
+#: src/Rest/FeedbackController.php:309
 msgid "Please enter your name."
 msgstr "Kérjük, add meg a neved."
 
-#: src/Rest/FeedbackController.php:328
+#: src/Rest/FeedbackController.php:312
 msgid "Please enter a valid e-mail address."
 msgstr "Kérjük, adj meg egy érvényes e-mail-címet."
 
-#: src/Rest/FeedbackController.php:331
+#: src/Rest/FeedbackController.php:315
 msgid "Please write a message (5 to 5000 characters)."
 msgstr "Kérjük, írj üzenetet (5–5000 karakter)."
 
 #. translators: 1: site name, 2: doc title.
-#: src/Rest/FeedbackController.php:364
+#: src/Rest/FeedbackController.php:348
 #, php-format
 msgid "[%1$s] Help request: %2$s"
 msgstr "[%1$s] Segítségkérés: %2$s"
 
 #. translators: %s: visitor name.
-#: src/Rest/FeedbackController.php:369
+#: src/Rest/FeedbackController.php:353
 #, php-format
 msgid "Name: %s"
 msgstr "Név: %s"
 
 #. translators: %s: visitor e-mail.
-#: src/Rest/FeedbackController.php:371
+#: src/Rest/FeedbackController.php:355
 #, php-format
 msgid "E-mail: %s"
 msgstr "E-mail: %s"
 
 #. translators: %s: doc URL.
-#: src/Rest/FeedbackController.php:373
+#: src/Rest/FeedbackController.php:357
 #, php-format
 msgid "Article: %s"
 msgstr "Cikk: %s"
 
-#: src/Rest/FeedbackController.php:400
+#: src/Rest/FeedbackController.php:384
 msgid "The message could not be sent. Please try again later."
 msgstr "Az üzenetet nem sikerült elküldeni. Kérjük, próbáld újra később."
 
-#: src/Rest/FeedbackController.php:436
+#: src/Rest/FeedbackController.php:420
 msgid "Article not found."
 msgstr "A cikk nem található."
 
-#: src/Rest/FeedbackController.php:440
+#: src/Rest/FeedbackController.php:424
 msgid "This feature is turned off."
 msgstr "Ez a funkció ki van kapcsolva."
 
-#: src/Rest/FeedbackController.php:497
+#: src/Rest/SearchController.php:190
+msgid "Unknown knowledge base."
+msgstr "Ismeretlen tudásbázis."
+
+#: src/Support/Visitor.php:67
 msgid "Too many requests. Please try again a little later."
 msgstr "Túl sok kérés. Kérjük, próbáld újra kicsit később."
 
-#: src/Templates/Loader.php:229
+#: src/Support/Visitor.php:99
+msgid "The page has expired. Please reload it and try again."
+msgstr "Az oldal lejárt. Kérjük, töltsd újra, és próbáld meg ismét."
+
+#: src/Templates/Loader.php:235
 msgid "Thank you for your feedback!"
 msgstr "Köszönjük a visszajelzést!"
 
-#: src/Templates/Loader.php:230
+#: src/Templates/Loader.php:236
 msgid "Thank you! What could we improve?"
 msgstr "Köszönjük! Min javíthatnánk?"
 
-#: src/Templates/Loader.php:231
+#: src/Templates/Loader.php:237
 msgid "Thank you, we have received your message."
 msgstr "Köszönjük, megkaptuk az üzenetedet."
 
-#: src/Templates/Loader.php:232
+#: src/Templates/Loader.php:238
 msgid "You have already rated this article. Thank you!"
 msgstr "Ezt a cikket már értékelted. Köszönjük!"
 
-#: src/Templates/Loader.php:233
+#: src/Templates/Loader.php:239
 msgid "Sending…"
 msgstr "Küldés…"
 
-#: src/Templates/Loader.php:235
+#: src/Templates/Loader.php:241
 msgid "Please fill in every field correctly."
 msgstr "Kérjük, tölts ki minden mezőt helyesen."
+
+#: src/Templates/Loader.php:276
+msgid "Search results"
+msgstr "Keresési találatok"
+
+#. translators: %d: number of results.
+#: src/Templates/Loader.php:278
+#, php-format
+msgid "%d results"
+msgstr "%d találat"
+
+#: src/Templates/Loader.php:279
+msgid "1 result"
+msgstr "1 találat"
+
+#: src/Templates/Loader.php:280
+msgid "No docs match your search."
+msgstr "Nincs a keresésnek megfelelő dokumentum."
+
+#: src/Templates/Loader.php:281
+msgid "Searching…"
+msgstr "Keresés…"
+
+#: src/Templates/Loader.php:282
+msgid "The search is not available right now."
+msgstr "A keresés most nem érhető el."
+
+#. translators: %d: number of results.
+#: src/Templates/Loader.php:284
+#, php-format
+msgid "All results (%d)"
+msgstr "Az összes találat (%d)"
 
 #: templates/archive-docs-root.php:37
 msgid "Knowledge bases"
@@ -682,11 +725,6 @@ msgstr "Nyomtatás"
 msgid "Category groups"
 msgstr "Kategóriacsoportok"
 
-#: templates/parts/group-nav.php:15
-#: templates/parts/search.php:17
-msgid "Search"
-msgstr "Keresés"
-
 #: templates/parts/help-form.php:22
 msgid "Need more help?"
 msgstr "Szükséged van még segítségre?"
@@ -738,6 +776,24 @@ msgstr "Nem"
 msgid "What was missing or unclear? (optional)"
 msgstr "Mi hiányzott, vagy mi nem volt érthető? (nem kötelező)"
 
+#: templates/parts/search-results.php:19
+msgid "Type at least 2 characters to search."
+msgstr "A kereséshez írj be legalább 2 karaktert."
+
+#: templates/parts/search-results.php:26
+msgid "No docs match your search. Try another word or a shorter form of it."
+msgstr "Nincs a keresésnek megfelelő dokumentum. Próbálj egy másik szót vagy a szó rövidebb alakját."
+
+#. translators: 1: shown results, 2: all results.
+#: templates/parts/search-results.php:48
+#, php-format
+msgid "Showing the first %1$s of %2$s results. Refine your search to see the others."
+msgstr "Az első %1$s találat látható a(z) %2$s közül. Pontosíts a keresésen a többi megtekintéséhez."
+
+#: templates/parts/search-results.php:54
+msgid "Search in every knowledge base"
+msgstr "Keresés az összes tudásbázisban"
+
 #: templates/parts/share.php:19
 msgid "Share this doc:"
 msgstr "Megosztás:"
@@ -749,6 +805,12 @@ msgstr "Tartalomjegyzék"
 #: templates/parts/updated.php:18
 msgid "Updated on"
 msgstr "Frissítve"
+
+#. translators: %s: search query.
+#: templates/search.php:29
+#, php-format
+msgid "Results for “%s”"
+msgstr "Találatok erre: „%s”"
 
 #: templates/single.php:89
 msgid "Image"

@@ -513,7 +513,7 @@ final class DemoData {
 							array( 'B03', 'Bankkártyás fizetés', 'Online felületen' ),
 						)
 					)
-					. self::p( 'A kódok a Pénzügy modul kód-definíciói között szerkeszthetők.' );
+					. self::p( 'A kódok a Pénzügy modul kód-definíciói között szerkeszthetők. Zárolt kód nem választható: a zárolás a kód adatlapján oldható fel.' );
 
 			case 'image':
 				return $intro
@@ -521,7 +521,7 @@ final class DemoData {
 					. self::p( 'Az alábbi ábra az értékesítési folyamat fő lépéseit mutatja.' )
 					. '{{image:diagram}}'
 					. self::h( 2, 'Főbb funkciók' )
-					. self::ul( array( 'Ügyféladatok egy helyen', 'Ajánlatok és megrendelések követése', 'Feladatok és emlékeztetők' ) );
+					. self::ul( array( 'Ügyféladatok egy helyen', 'Ajánlatok és megrendelések követése', 'Feladatok és emlékeztetők', 'Partnerek zárolása (ZÁROLÁS jelzés a partnerlistában)' ) );
 
 			case 'short':
 			default:

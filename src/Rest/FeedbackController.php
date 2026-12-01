@@ -15,6 +15,7 @@ use Flexium\Docs\Content\Relations;
 use Flexium\Docs\Data\Feedback;
 use Flexium\Docs\Front\View;
 use Flexium\Docs\Settings\Settings;
+use Flexium\Docs\Support\Visitor;
 use WP_Error;
 use WP_Post;
 use WP_REST_Request;
@@ -37,7 +38,7 @@ defined( 'ABSPATH' ) || exit;
 final class FeedbackController implements Service {
 
 	public const NAMESPACE    = 'flexium-docs/v1';
-	public const NONCE_ACTION = 'fx_docs_feedback';
+	public const NONCE_ACTION = Visitor::NONCE_ACTION;
 
 	/**
 	 * Vote storage.
@@ -176,31 +177,14 @@ final class FeedbackController implements Service {
 	}
 
 	/**
-	 * Permission callback: public routes guarded by a nonce printed on the
-	 * doc page. Cached pages older than the nonce lifetime fail here; sites
-	 * with long page caching can turn the check off with
-	 * `fx_docs_feedback_require_nonce` (rate limit and dedupe still apply).
+	 * Permission callback: public routes guarded by the page nonce
+	 * (Support\Visitor::check_nonce()).
 	 *
 	 * @param WP_REST_Request $request Request.
 	 * @return true|WP_Error
 	 */
 	public function check_nonce( WP_REST_Request $request ) {
-		/**
-		 * Filters whether the public feedback routes require the page nonce.
-		 *
-		 * @param bool            $require Default true.
-		 * @param WP_REST_Request $request Request.
-		 */
-		if ( ! apply_filters( 'fx_docs_feedback_require_nonce', true, $request ) ) {
-			return true;
-		}
-
-		$nonce = (string) $request->get_param( 'nonce' );
-		if ( '' !== $nonce && false !== wp_verify_nonce( $nonce, self::NONCE_ACTION ) ) {
-			return true;
-		}
-
-		return new WP_Error( 'fx_docs_bad_nonce', __( 'The page has expired. Please reload it and try again.', 'flexium-docs' ), array( 'status' => 403 ) );
+		return Visitor::check_nonce( $request );
 	}
 
 	/**
@@ -215,8 +199,8 @@ final class FeedbackController implements Service {
 			return $doc;
 		}
 
-		$visitor = $this->visitor_hash();
-		$limited = $this->rate_limited( 'vote', $visitor, 30 );
+		$visitor = Visitor::hash();
+		$limited = Visitor::rate_limited( 'vote', 30, $visitor );
 		if ( null !== $limited ) {
 			return $limited;
 		}
@@ -259,14 +243,14 @@ final class FeedbackController implements Service {
 	 */
 	public function message( WP_REST_Request $request ) {
 		$id      = (int) $request['id'];
-		$visitor = $this->visitor_hash();
+		$visitor = Visitor::hash();
 		$row     = $this->feedback->get( $id );
 
 		if ( null === $row || ! hash_equals( $this->token( $id, (string) $row['visitor_hash'] ), (string) $request['token'] ) ) {
 			return new WP_Error( 'fx_docs_bad_token', __( 'Something went wrong. Please try again later.', 'flexium-docs' ), array( 'status' => 403 ) );
 		}
 
-		$limited = $this->rate_limited( 'message', $visitor, 10 );
+		$limited = Visitor::rate_limited( 'message', 10, $visitor );
 		if ( null !== $limited ) {
 			return $limited;
 		}
@@ -341,7 +325,7 @@ final class FeedbackController implements Service {
 			);
 		}
 
-		$limited = $this->rate_limited( 'help', $this->visitor_hash(), 5 );
+		$limited = Visitor::rate_limited( 'help', 5, Visitor::hash() );
 		if ( null !== $limited ) {
 			return $limited;
 		}
@@ -444,24 +428,6 @@ final class FeedbackController implements Service {
 	}
 
 	/**
-	 * Salted hash of the visitor (IP + user agent); raw values are never stored.
-	 */
-	private function visitor_hash(): string {
-		$ip = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
-		$ua = isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '';
-
-		/**
-		 * Filters the visitor IP used for vote dedupe and rate limits (e.g. to
-		 * read a trusted proxy header).
-		 *
-		 * @param string $ip REMOTE_ADDR.
-		 */
-		$ip = (string) apply_filters( 'fx_docs_visitor_ip', $ip );
-
-		return hash_hmac( 'sha256', $ip . '|' . $ua, wp_salt( 'nonce' ) );
-	}
-
-	/**
 	 * Token that lets the voter add a message to their own vote.
 	 *
 	 * @param int    $id           Row id.
@@ -469,36 +435,5 @@ final class FeedbackController implements Service {
 	 */
 	private function token( int $id, string $visitor_hash ): string {
 		return hash_hmac( 'sha256', $id . '|' . $visitor_hash, wp_salt( 'auth' ) );
-	}
-
-	/**
-	 * Counts a request; returns an error over the limit (per 10 minutes).
-	 *
-	 * @param string $action  Bucket: vote, message, help.
-	 * @param string $visitor Visitor hash.
-	 * @param int    $limit   Default limit.
-	 */
-	private function rate_limited( string $action, string $visitor, int $limit ): ?WP_Error {
-		/**
-		 * Filters the per-visitor request limit of a public route (per 10 minutes).
-		 * 0 turns the limit off.
-		 *
-		 * @param int    $limit  Limit.
-		 * @param string $action vote, message or help.
-		 */
-		$limit = (int) apply_filters( 'fx_docs_rate_limit', $limit, $action );
-		if ( $limit <= 0 ) {
-			return null;
-		}
-
-		$key   = 'fx_docs_rl_' . $action . '_' . substr( $visitor, 0, 32 );
-		$count = (int) get_transient( $key );
-		if ( $count >= $limit ) {
-			return new WP_Error( 'fx_docs_rate_limited', __( 'Too many requests. Please try again a little later.', 'flexium-docs' ), array( 'status' => 429 ) );
-		}
-
-		set_transient( $key, $count + 1, 10 * MINUTE_IN_SECONDS );
-
-		return null;
 	}
 }

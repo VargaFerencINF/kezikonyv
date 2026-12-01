@@ -256,3 +256,60 @@ function fx_docs_footer(): void {
 function fx_docs_icon( string $name, int $size = 20 ): void {
 	echo wp_kses( Flexium\Docs\Front\Icons::svg( $name, $size ), Flexium\Docs\Front\Icons::allowed_html() );
 }
+
+/*
+ * ----------------------------------------------------------------------
+ * Search (Phase 7)
+ * ----------------------------------------------------------------------
+ */
+
+/**
+ * URL of the search results page: the KB home (that KB) or the docs root
+ * (every KB) with `?fx_docs_s=`.
+ *
+ * @param string       $query Query ('' = the page with an empty form).
+ * @param WP_Term|null $kb    KB scope.
+ */
+function fx_docs_search_url( string $query = '', ?WP_Term $kb = null ): string {
+	$base = $kb instanceof WP_Term ? get_term_link( $kb ) : get_post_type_archive_link( 'docs' );
+	$base = is_string( $base ) ? $base : home_url( '/' );
+
+	return add_query_arg( Flexium\Docs\Search\Frontend::QUERY_VAR, rawurlencode( $query ), $base );
+}
+
+/**
+ * Searches the docs (see Flexium\Docs\Search\Engine::search()).
+ *
+ * @param string                  $query Query.
+ * @param int|string|WP_Term|null $kb    KB (id, slug or term); null = every KB.
+ * @param int                     $limit Max results.
+ * @return array{query: string, normalized: string, terms: string[], kb: ?WP_Term, total: int, results: array<int, array<string, mixed>>}
+ */
+function fx_docs_search( string $query, int|string|WP_Term|null $kb = null, int $limit = 10 ): array {
+	$engine = fx_docs()->search();
+	if ( null !== $kb && ! $kb instanceof WP_Term ) {
+		$kb = is_int( $kb ) ? get_term( $kb, 'knowledge_base' ) : get_term_by( 'slug', (string) $kb, 'knowledge_base' );
+		$kb = $kb instanceof WP_Term ? $kb : null;
+	}
+
+	return null !== $engine ? $engine->search( $query, $kb, $limit ) : array(
+		'query'      => $query,
+		'normalized' => '',
+		'terms'      => array(),
+		'kb'         => null,
+		'total'      => 0,
+		'results'    => array(),
+	);
+}
+
+/**
+ * Counts a finished search in the search log (anonymous, per day).
+ *
+ * @param array<string, mixed> $result Result of fx_docs_search().
+ */
+function fx_docs_log_search( array $result ): bool {
+	$log = fx_docs()->search_log();
+	$kb  = $result['kb'] ?? null;
+
+	return null !== $log && $log->record( (string) ( $result['normalized'] ?? '' ), $kb instanceof WP_Term ? (int) $kb->term_id : 0, (int) ( $result['total'] ?? 0 ) );
+}

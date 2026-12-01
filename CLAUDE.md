@@ -14,6 +14,7 @@ WordPress plugin replacing BetterDocs on flexium.hu: multiple independent knowle
 - Phase order and status: `docs/ROADMAP.md`.
 - Development runs on a **small demo database** (`wp fx-docs demo seed`: 2 KBs, 10 categories, 11 docs, 1 tag covering edge cases), **not** a copy of the live site. `wp fx-docs parity --demo` checks every demo URL over HTTP.
 - Routing (Phase 4): sub-categories use their own slug; docs without category use `egyeb`; categories without KB inherit the parent's KB (default KB last). Details: `docs/ARCHITECTURE.md` › Routing.
+- Search (Phase 7): substring (`LIKE`) matching on a normalized index table, not FULLTEXT (Hungarian compounds); results page `/dokumentacio/{kb}/?fx_docs_s=`. Details: `docs/ARCHITECTURE.md` › Search.
 - Real content comes in through a **BetterDocs export import** (Phase 11b: `.zip` or plain export files, admin screen + WP-CLI, dry-run, idempotent). Keep the data model compatible with BetterDocs exports.
 - Design: `designs/` (Claude Design mockups: landing, category, doc). Their CSS/JS live in `assets/` unchanged; templates in `templates/` (theme override `{theme}/flexium-docs/`).
 - Live site flexium.hu is read-only and fragile (503 at ~1 req/s): no crawling it; use the beta/test site.

@@ -235,7 +235,7 @@ Run on staging with WP-CLI (ask me for SSH/path details if you do not have them;
 
 ---
 
-## PHASE 7: Search
+## PHASE 7: Search — done
 
 - **Index:** on `save_post_docs` build a normalized search text (lowercase, Hungarian diacritics folded: á→a, é→e, í→i, ó/ö/ő→o, ú/ü/ű→u) for title, headings and content separately; store in a custom table `{prefix}fx_docs_search` (post_id, kb_id, title_norm, headings_norm, content_norm, updated_at) with FULLTEXT where available, LIKE fallback otherwise. WP-CLI `wp fx-docs reindex`.
 - **REST:** `GET /flexium-docs/v1/search?q=&kb=&limit=`: KB-scoped by default, optional all-KB mode; ranking: exact title > title prefix > headings > content; returns title, URL, breadcrumb path, highlighted snippet. Public, rate-limited, cached for short periods.

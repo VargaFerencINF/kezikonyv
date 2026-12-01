@@ -3,7 +3,7 @@
  * Plugin Name:       Flexium Docs
  * Plugin URI:        https://flexium.hu/dokumentacio/
  * Description:       Multi knowledge base documentation for Flexium ERP: categories, docs, search and BetterDocs-identical URLs.
- * Version:           0.4.0
+ * Version:           0.5.0
  * Requires at least: 6.4
  * Requires PHP:      8.1
  * Author:            TTC-Soft Kft.
@@ -21,7 +21,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FX_DOCS_VERSION', '0.4.0' );
+define( 'FX_DOCS_VERSION', '0.5.0' );
 define( 'FX_DOCS_FILE', __FILE__ );
 define( 'FX_DOCS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FX_DOCS_URL', plugin_dir_url( __FILE__ ) );

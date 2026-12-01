@@ -849,6 +849,158 @@ switch ( $scenario ) {
 		delete_post_meta( $doc->ID, '_fx_docs_feedback_no' );
 		break;
 
+	case 'search':
+		$n = 'Flexium\Docs\Search\Normalizer';
+		$check( 'normalizer: Hungarian accents and case folded', 'zarolas' === $n::normalize( 'ZÁROLÁS' ) && 'arvizturo tukorfurogep' === $n::normalize( 'Árvíztűrő  tükörfúrógép!' ) );
+		$check( 'normalizer: fold keeps the length', mb_strlen( 'Őrült Ügy, ÁFA-kód' ) === mb_strlen( $n::fold( 'Őrült Ügy, ÁFA-kód' ) ) );
+		$check( 'normalizer: terms (unique, 1-letter dropped)', array( 'banki', 'kod' ) === $n::terms( 'Banki a kód banki' ) && array() === $n::terms( ' !? ' ) );
+		$hl = Flexium\Docs\Search\Highlighter::highlight( 'A zárolás <b> és Zárolt', array( 'zarol' ) );
+		$check( 'highlighter: accent-free match, escaped output', 'A <mark>zárol</mark>ás &lt;b&gt; és <mark>Zárol</mark>t' === $hl, $hl );
+
+		$index = fx_docs()->service( 'search_index' );
+		$index->rebuild();
+		$published = (int) wp_count_posts( 'docs' )->publish;
+		$check( 'index: every published doc, nothing else', $published === $index->count(), $index->count() . ' / ' . $published );
+
+		$ids = static function ( string $q, $kb = null, int $limit = 10 ): array {
+			return wp_list_pluck( fx_docs_search( $q, $kb, $limit )['results'], 'id' );
+		};
+		$z1  = $ids( 'zarolas' );
+		$check( 'search: zarolas = zárolás = ZÁROLÁS', 2 === count( $z1 ) && $z1 === $ids( 'zárolás' ) && $z1 === $ids( 'ZÁROLÁS' ), $json( $z1 ) );
+		$kb1 = get_term_by( 'slug', 'kezikonyv', 'knowledge_base' );
+		$kb2 = get_term_by( 'slug', 'tudasbazis', 'knowledge_base' );
+		$crm = get_page_by_path( 'crm-altalanosan', OBJECT, 'docs' );
+		$bk  = get_page_by_path( 'banki-kodok', OBJECT, 'docs' );
+		$check( 'search: KB scope (both KBs)', array( $bk->ID ) === $ids( 'zárolás', $kb1 ) && array( $crm->ID ) === $ids( 'zárolás', 'tudasbazis' ) && array() === $ids( 'ügyfélkapcsolat', $kb1 ) && array( $crm->ID ) === $ids( 'ügyfélkapcsolat', $kb2 ) );
+		$names = array_map( static fn( $id ) => get_post_field( 'post_name', $id ), $ids( 'nyomtatás' ) );
+		$check( 'search ranking: exact title > title match > body', array( 'nyomtatas', 'beszamolok-nyomtatasa', 'altalanos-szuresi-feltetelek' ) === $names, $json( $names ) );
+		$check( 'search: infix match in compounds (szamla → Bankszámlák)', in_array( get_page_by_path( 'bankszamlak', OBJECT, 'docs' )->ID, $ids( 'szamla' ), true ) );
+		$check( 'search: headings count (Relatív dátumok)', array( get_page_by_path( 'altalanos-szuresi-feltetelek', OBJECT, 'docs' )->ID ) === $ids( 'relativ datum' ) );
+		$check( 'search: shorter than 2 characters gives nothing', array() === $ids( 'a' ) && 0 === fx_docs_search( ' ' )['total'] );
+		$res  = fx_docs_search( 'zárolás', $kb1 );
+		$item = $res['results'][0];
+		$check( 'search result: url, path, highlighted snippet', get_permalink( $bk ) === $item['url'] && array( 'Kézikönyv', 'Pénzügy', 'Bank', 'Kód-definíciók' ) === $item['path'] && str_contains( $item['snippet'], '<mark>zárolás</mark>' ), $json( $item ) );
+		$check( 'search: limit and total', 1 === count( fx_docs_search( 'nyomtatas', null, 1 )['results'] ) && 3 === fx_docs_search( 'nyomtatas', null, 1 )['total'] );
+
+		// Index follows edits.
+		$draft = get_page_by_path( 'keszletkezeles-vazlat', OBJECT, 'docs' );
+		$check( 'index: draft not searchable', array() === $ids( 'keszletkezeles vazlat' ) );
+		wp_update_post(
+			array(
+				'ID'         => $bk->ID,
+				'post_title' => 'Banki kódok frissítve',
+			)
+		);
+		$check( 'index: title change found right away (cache invalidated)', array( $bk->ID ) === $ids( 'frissitve' ) );
+		wp_update_post(
+			array(
+				'ID'         => $bk->ID,
+				'post_title' => 'Banki kódok',
+			)
+		);
+		wp_set_object_terms( $bk->ID, 'nyomtatas', 'doc_tag', true );
+		$check( 'index: tag names searchable', in_array( $bk->ID, $ids( 'nyomtatas' ), true ) );
+		wp_remove_object_terms( $bk->ID, 'nyomtatas', 'doc_tag' );
+		$check( 'index: tag removal re-indexes', ! in_array( $bk->ID, $ids( 'nyomtatas' ), true ) );
+		wp_trash_post( $bk->ID );
+		$check( 'index: trashed doc removed', array() === $ids( 'banki kodok' ) );
+		wp_untrash_post( $bk->ID );
+		wp_publish_post( $bk->ID );
+		$check( 'index: restored doc back', array( $bk->ID ) === $ids( 'banki kodok' ) );
+		wp_update_post(
+			array(
+				'ID'            => $bk->ID,
+				'post_password' => 'x',
+			)
+		);
+		$check( 'index: password-protected doc not searchable', array() === $ids( 'banki kodok' ) );
+		wp_update_post(
+			array(
+				'ID'            => $bk->ID,
+				'post_password' => '',
+			)
+		);
+
+		// A doc without own KB inherits it from its category: moving the
+		// category to the other KB moves the doc in the index too.
+		$parent = get_term_by( 'slug', 'penzugy', 'doc_category' );
+		wp_remove_object_terms( $bk->ID, $kb1->term_id, 'knowledge_base' );
+		$check( 'index: KB inherited from the category', array( $bk->ID ) === $ids( 'banki kodok', $kb1 ) );
+		fx_docs()->meta()->set_category_kb( $parent->term_id, $kb2->term_id );
+		$check( 'index: category KB change re-syncs the KB ids', array( $bk->ID ) === $ids( 'banki kodok', $kb2 ) && array() === $ids( 'banki kodok', $kb1 ) );
+		fx_docs()->meta()->set_category_kb( $parent->term_id, $kb1->term_id );
+		wp_set_object_terms( $bk->ID, $kb1->term_id, 'knowledge_base', true );
+		$check( 'index: and back', array( $bk->ID ) === $ids( 'banki kodok', $kb1 ) );
+
+		// REST + log.
+		global $wpdb;
+		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i', Flexium\Docs\Data\Schema::table( 'search_log' ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		add_filter( 'fx_docs_rate_limit', '__return_zero' );
+		$_SERVER['REMOTE_ADDR'] = '192.0.2.20';
+		do_action( 'rest_api_init', rest_get_server() );
+		$get  = static function ( array $params ) {
+			$request = new WP_REST_Request( 'GET', '/flexium-docs/v1/search' );
+			$request->set_query_params( $params );
+			return rest_do_request( $request );
+		};
+		$r    = $get(
+			array(
+				'q'  => 'ZÁROLÁS',
+				'kb' => 'kezikonyv',
+			)
+		);
+		$data = $r->get_data();
+		$check( 'REST search: 200, KB scoped, more_url to the results page', 200 === $r->get_status() && 1 === $data['total'] && $bk->ID === $data['results'][0]['id'] && str_contains( $data['more_url'], '/dokumentacio/kezikonyv/?fx_docs_s=' ), $json( $data ) );
+		$check(
+			'REST search: unknown KB 400, missing q 400',
+			400 === $get(
+				array(
+					'q'  => 'x',
+					'kb' => 'nope',
+				)
+			)->get_status() && 400 === $get( array() )->get_status()
+		);
+		$check( 'REST search: no KB = every KB', 2 === $get( array( 'q' => 'zarolas' ) )->get_data()['total'] );
+		$post = static function ( array $body ) {
+			$request = new WP_REST_Request( 'POST', '/flexium-docs/v1/search/log' );
+			$request->set_header( 'Content-Type', 'application/json' );
+			$request->set_body( wp_json_encode( $body ) );
+			return rest_do_request( $request );
+		};
+		$check( 'REST search log: nonce required', 403 === $post( array( 'q' => 'zarolas' ) )->get_status() );
+		$nonce = wp_create_nonce( 'fx_docs_feedback' );
+		$post(
+			array(
+				'q'     => 'Zárolás',
+				'kb'    => 'kezikonyv',
+				'nonce' => $nonce,
+			)
+		);
+		$post(
+			array(
+				'q'     => 'ZAROLAS',
+				'kb'    => 'kezikonyv',
+				'nonce' => $nonce,
+			)
+		);
+		$post(
+			array(
+				'q'     => 'nincs ilyen szo',
+				'nonce' => $nonce,
+			)
+		);
+		$top = fx_docs()->search_log()->top( 1 );
+		$check( 'search log: normalized, aggregated per day and KB, result counts', array( 'zarolas', $kb1->term_id, 2, 1 ) === array_values( $top[0] ) && 'nincs ilyen szo' === ( fx_docs()->search_log()->top( 1, true )[0]['query_norm'] ?? '' ), $json( $top ) );
+		$columns = $wpdb->get_col( $wpdb->prepare( 'SHOW COLUMNS FROM %i', Flexium\Docs\Data\Schema::table( 'search_log' ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$check( 'search log: no personal data columns', array() === array_intersect( array( 'ip', 'user_id', 'visitor_hash', 'user_agent' ), (array) $columns ), $json( $columns ) );
+		remove_all_filters( 'fx_docs_rate_limit' );
+		add_filter( 'fx_docs_rate_limit', static fn( $limit, $action ) => 'search' === $action ? 1 : 0, 10, 2 );
+		$get( array( 'q' => 'bank' ) );
+		$check( 'REST search: rate limited (429)', 429 === $get( array( 'q' => 'bank' ) )->get_status() );
+		remove_all_filters( 'fx_docs_rate_limit' );
+		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i', Flexium\Docs\Data\Schema::table( 'search_log' ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		break;
+
 	case 'standby_betterdocs':
 		$check( 'standby because of BetterDocs', fx_docs_is_standby() && 'betterdocs' === fx_docs()->guard()->reason(), fx_docs()->guard()->reason() );
 		$check( 'no services booted', array() === fx_docs()->service_ids(), $json( fx_docs()->service_ids() ) );
@@ -903,7 +1055,8 @@ switch ( $scenario ) {
 		global $wpdb;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- test assertion.
 		$demo_left = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_name IN ('nyomtatas','crm-altalanosan','keszletkezeles-vazlat') OR post_title LIKE 'Demo ikon:%'" );
-		$check( 'own tables dropped', null === $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->prefix . 'fx_docs_feedback' ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$left      = array_filter( array( 'feedback', 'search', 'search_log' ), static fn( $t ) => null !== $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->prefix . 'fx_docs_' . $t ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$check( 'own tables dropped', array() === $left, implode( ',', $left ) );
 		$check( 'demo docs, files and terms removed by uninstall', 0 === $demo_left && null === term_exists( 'kezikonyv' ) && null === term_exists( 'kod-definiciok-bank' ), (string) $demo_left );
 
 		wp_delete_post( $smoke_post_id, true );

@@ -12,6 +12,7 @@ namespace Flexium\Docs\Templates;
 use Flexium\Docs\Content\PostTypes;
 use Flexium\Docs\Content\Taxonomies;
 use Flexium\Docs\Contracts\Service;
+use Flexium\Docs\Search\Frontend;
 use Flexium\Docs\Settings\Settings;
 
 defined( 'ABSPATH' ) || exit;
@@ -70,7 +71,8 @@ final class Loader implements Service {
 	}
 
 	/**
-	 * Page type from the main query: root, kb, category, tag, single or ''.
+	 * Page type from the main query: root, kb, category, tag, single, search
+	 * (results page on the root / a KB home) or ''.
 	 */
 	public function page_type(): string {
 		if ( is_404() ) {
@@ -83,13 +85,13 @@ final class Loader implements Service {
 			return 'category';
 		}
 		if ( is_tax( Taxonomies::KB ) ) {
-			return 'kb';
+			return null !== Frontend::query() ? 'search' : 'kb';
 		}
 		if ( is_tax( Taxonomies::TAG ) ) {
 			return 'tag';
 		}
 		if ( is_post_type_archive( PostTypes::POST_TYPE ) && ! is_search() ) {
-			return 'root';
+			return null !== Frontend::query() ? 'search' : 'root';
 		}
 
 		return '';
@@ -108,6 +110,7 @@ final class Loader implements Service {
 			'category' => 'category.php',
 			'tag'      => 'tag.php',
 			'single'   => 'single.php',
+			'search'   => 'search.php',
 		);
 
 		if ( '' === $this->page ) {
@@ -178,6 +181,7 @@ final class Loader implements Service {
 			'category' => array( 'fx-docs-category', 'category' ),
 			'tag'      => array( 'fx-docs-category', 'category' ),
 			'single'   => array( 'fx-docs-single', 'single' ),
+			'search'   => array( 'fx-docs-category', 'category' ),
 		);
 		list( $css, $js ) = $map[ $page ];
 
@@ -192,6 +196,8 @@ final class Loader implements Service {
 				'strategy'  => 'defer',
 			)
 		);
+
+		$this->enqueue_search();
 
 		if ( 'single' === $page ) {
 			$this->enqueue_single_extras();
@@ -244,5 +250,48 @@ final class Loader implements Service {
 		$config = (array) apply_filters( 'fx_docs_doc_script_config', $config );
 
 		wp_add_inline_script( 'fx-docs-doc-extras', 'window.fxDocsConfig=' . wp_json_encode( $config ) . ';', 'before' );
+	}
+
+	/**
+	 * Live search script (every docs page with a search bar).
+	 */
+	private function enqueue_search(): void {
+		wp_enqueue_script(
+			'fx-docs-search',
+			FX_DOCS_URL . 'assets/js/search.js',
+			array(),
+			FX_DOCS_VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+
+		$config = array(
+			'rest'     => esc_url_raw( rest_url( \Flexium\Docs\Rest\FeedbackController::NAMESPACE . '/' ) ),
+			'nonce'    => wp_create_nonce( \Flexium\Docs\Support\Visitor::NONCE_ACTION ),
+			'minChars' => \Flexium\Docs\Search\Engine::MIN_LENGTH,
+			'limit'    => 8,
+			'i18n'     => array(
+				'label'     => __( 'Search results', 'flexium-docs' ),
+				/* translators: %d: number of results. */
+				'results'   => __( '%d results', 'flexium-docs' ),
+				'one'       => __( '1 result', 'flexium-docs' ),
+				'none'      => __( 'No docs match your search.', 'flexium-docs' ),
+				'searching' => __( 'Searching…', 'flexium-docs' ),
+				'error'     => __( 'The search is not available right now.', 'flexium-docs' ),
+				/* translators: %d: number of results. */
+				'all'       => __( 'All results (%d)', 'flexium-docs' ),
+			),
+		);
+
+		/**
+		 * Filters the front-end config of the live search script.
+		 *
+		 * @param array<string, mixed> $config REST base, nonce, min chars, limit, strings.
+		 */
+		$config = (array) apply_filters( 'fx_docs_search_script_config', $config );
+
+		wp_add_inline_script( 'fx-docs-search', 'window.fxDocsSearch=' . wp_json_encode( $config ) . ';', 'before' );
 	}
 }

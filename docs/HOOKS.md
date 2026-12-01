@@ -40,6 +40,9 @@ define( 'FX_DOCS_FORCE_STANDBY', true );
 | `fx_docs_get_template_part( $name, $args = [] )` | loads `parts/{$name}.php` (theme override first) with `$args` |
 | `fx_docs_header()` / `fx_docs_footer()` | theme header / footer (classic or block theme) |
 | `fx_docs_icon( $name, $size = 20 )` | prints a design icon (`Front\Icons::names()`) |
+| `fx_docs_search( $query, $kb = null, $limit = 10 )` | `array{query, normalized, terms, kb, total, results}`: ranked search (KB id / slug / term, null = every KB); results have `id, title, title_html, url, kb, path, snippet` (HTML with `<mark>`) |
+| `fx_docs_search_url( $query = '', $kb = null )` | results page URL: `/dokumentacio/{kb}/?fx_docs_s=` or `/dokumentacio/?fx_docs_s=` |
+| `fx_docs_log_search( $result )` | counts a finished search (result of `fx_docs_search()`) in the anonymous search log |
 
 The data model and template helpers return `null` / empty values in standby.
 
@@ -155,6 +158,13 @@ add_action( 'fx_docs_loaded', function ( $plugin ) {
 	remove_action( 'fx_docs_single_rail', array( $single, 'render_related' ), 20 ); // no related docs box
 	add_action( 'fx_docs_before_single_content', array( $single, 'render_helpful' ) ); // vote above the article
 } );
+```
+
+### `fx_docs_search_reindexed`
+After a full search index rebuild (`int $count`).
+
+```php
+add_action( 'fx_docs_search_reindexed', fn( $count ) => error_log( "Docs search: $count docs indexed" ) );
 ```
 
 ### `fx_docs_tree_flushed`
@@ -432,6 +442,39 @@ add_filter( 'fx_docs_related_doc_ids', function ( $ids, $doc ) {
 }, 10, 2 );
 ```
 
+### `fx_docs_search_indexable`, `fx_docs_search_index_fields`
+Whether a doc is indexed (`bool $searchable, WP_Post $post`; default: published, no password) and its texts before normalization (`array{title, headings, content} $fields, WP_Post $post`; headings include the tag names). Run `wp fx-docs reindex` after changing them.
+
+```php
+add_filter( 'fx_docs_search_index_fields', function ( $fields, $post ) {
+	if ( 'bankszamlak' === $post->post_name ) {
+		$fields['headings'] .= ' folyószámla számlaszám'; // synonyms
+	}
+	return $fields;
+}, 10, 2 );
+```
+
+### `fx_docs_search_results`, `fx_docs_search_item`
+Ranked doc ids of a search (`int[] $ids, string $normalized_query, ?WP_Term $kb`) and one result (`array $item, WP_Post $post, string[] $terms`; keys `id, title, title_html, url, kb, path, snippet`).
+
+```php
+add_filter( 'fx_docs_search_item', function ( $item, $post ) {
+	$item['updated'] = get_the_modified_date( 'Y.m.d.', $post );
+	return $item;
+}, 10, 2 );
+```
+
+### `fx_docs_search_cache_ttl`, `fx_docs_search_log_enabled`, `fx_docs_search_script_config`
+Search result cache lifetime in seconds (default 600; the cache key includes the index version, so edits show up at once; 0 = off); whether a finished search is logged (`bool $log, string $normalized, int $kb_id`); config of `assets/js/search.js` (`window.fxDocsSearch`: `rest`, `nonce`, `minChars`, `limit`, `i18n`).
+
+```php
+add_filter( 'fx_docs_search_log_enabled', fn( $log, $q ) => $log && ! preg_match( '/^\d+$/', $q ), 10, 2 ); // skip number-only queries
+add_filter( 'fx_docs_search_script_config', function ( $config ) {
+	$config['limit'] = 5;
+	return $config;
+} );
+```
+
 ### `fx_docs_feedback_require_nonce`
 Whether the public feedback routes require the page nonce (`bool $require, WP_REST_Request $request`). Default true. Pages served from a cache older than the nonce lifetime (12–24 h) fail the check: turn it off there (dedupe and rate limits still apply).
 
@@ -440,7 +483,7 @@ add_filter( 'fx_docs_feedback_require_nonce', '__return_false' );
 ```
 
 ### `fx_docs_rate_limit`
-Requests per visitor per 10 minutes of a public route (`int $limit, string $action` = `vote` 30 / `message` 10 / `help` 5); 0 turns the limit off.
+Requests per visitor per 10 minutes of a public route (`int $limit, string $action` = `vote` 30 / `message` 10 / `help` 5 / `search` 300 / `search_log` 60); 0 turns the limit off.
 
 ```php
 add_filter( 'fx_docs_rate_limit', fn( $limit, $action ) => 'help' === $action ? 2 : $limit, 10, 2 );
@@ -534,6 +577,9 @@ add_filter( 'fx_docs_is_docs_context', fn( $is ) => $is || is_page( 'tamogatas' 
 | `wp fx-docs demo urls [--format=table\|csv\|json]` | Phase 3b | the demo's URL checks: canonical 200s, 301s (with target), 404s |
 | `wp fx-docs resolve <path>` | Phase 4 | how the router resolves a path (type, target, redirect, query vars) |
 | `wp fx-docs parity [--demo\|--csv=<file>] [--base-url=<url>] [--failures-only]` | Phase 4 | HTTP check of status codes and redirect targets; CSV columns `path[,status,target]` |
+| `wp fx-docs reindex` | Phase 7 | rebuild the search index (also runs after every plugin upgrade) |
+| `wp fx-docs search <query> [--kb=<slug>] [--limit=<n>] [--format=table\|csv\|json]` | Phase 7 | rank like the live search, with timing (not logged) |
+| `wp fx-docs search-log [--days=30] [--zero-results] [--limit=20] [--format=…]` | Phase 7 | most frequent searches; `--zero-results` lists missing content |
 | `wp fx-docs tree [--kb=<slug>] [--docs] [--hide-ids] [--format=md\|json] [--fresh]` | Phase 3 | cached category tree; markdown matches `docs/discovery-data/category-tree.md` for diffing |
 
 ## REST API
@@ -545,6 +591,8 @@ Namespace `flexium-docs/v1` (`Rest\FeedbackController`). Public routes for anony
 | `POST /feedback` | `doc_id`, `vote` (`yes`/`no`) | 201 `{id, token, counts}`; 409 already voted; 403 nonce/component off; 404 doc; 429 |
 | `POST /feedback/{id}/message` | `token` (from the vote), `message` (≤ 1000) | 200 `{saved}`; 403 wrong token; 409 message already sent |
 | `POST /help` | `doc_id`, `name`, `email`, `message`, `website` (honeypot) | 200 `{sent, message}`; 400 `{data.fields}`; 500 mail failed |
+| `GET /search` | `q` (≤ 100), `kb` (slug or id, empty = every KB), `limit` (1–20, default 8); no nonce (read-only) | 200 `{query, kb, total, results[], more_url}` (`Cache-Control: public, max-age=60`); 400 unknown KB; 429 |
+| `POST /search/log` | `q`, `kb` | 200 `{logged}`; the result count is computed on the server |
 
 ## Meta keys
 

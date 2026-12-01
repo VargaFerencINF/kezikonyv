@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Flexium Docs 0.4.0\n"
+"Project-Id-Version: Flexium Docs 0.5.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/flexium-docs\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T11:56:20+00:00\n"
+"POT-Creation-Date: 2026-12-01T12:49:30+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: flexium-docs\n"
@@ -412,7 +412,7 @@ msgid "Doc Category"
 msgstr ""
 
 #: src/Content/Taxonomies.php:82
-#: src/Front/View.php:253
+#: src/Front/View.php:259
 #: templates/kb-home.php:48
 #: templates/parts/group-nav.php:19
 msgid "Categories"
@@ -522,110 +522,153 @@ msgstr ""
 msgid "Link to this section: %s"
 msgstr ""
 
-#: src/Front/View.php:150
+#: src/Front/View.php:151
 msgid "Home"
 msgstr ""
 
-#: src/Rest/FeedbackController.php:203
-msgid "The page has expired. Please reload it and try again."
+#: src/Front/View.php:186
+#: templates/parts/group-nav.php:15
+#: templates/parts/search.php:19
+#: templates/search.php:26
+msgid "Search"
 msgstr ""
 
-#: src/Rest/FeedbackController.php:225
+#: src/Rest/FeedbackController.php:209
 msgid "You have already rated this article."
 msgstr ""
 
-#: src/Rest/FeedbackController.php:232
-#: src/Rest/FeedbackController.php:266
-#: src/Templates/Loader.php:234
+#: src/Rest/FeedbackController.php:216
+#: src/Rest/FeedbackController.php:250
+#: src/Templates/Loader.php:240
 msgid "Something went wrong. Please try again later."
 msgstr ""
 
-#: src/Rest/FeedbackController.php:276
+#: src/Rest/FeedbackController.php:260
 msgid "Please write a message."
 msgstr ""
 
-#: src/Rest/FeedbackController.php:280
+#: src/Rest/FeedbackController.php:264
 msgid "You have already sent a message about this article."
 msgstr ""
 
-#: src/Rest/FeedbackController.php:306
+#: src/Rest/FeedbackController.php:290
 msgid "Thank you, we have received your message and will get back to you soon."
 msgstr ""
 
-#: src/Rest/FeedbackController.php:325
+#: src/Rest/FeedbackController.php:309
 msgid "Please enter your name."
 msgstr ""
 
-#: src/Rest/FeedbackController.php:328
+#: src/Rest/FeedbackController.php:312
 msgid "Please enter a valid e-mail address."
 msgstr ""
 
-#: src/Rest/FeedbackController.php:331
+#: src/Rest/FeedbackController.php:315
 msgid "Please write a message (5 to 5000 characters)."
 msgstr ""
 
 #. translators: 1: site name, 2: doc title.
-#: src/Rest/FeedbackController.php:364
+#: src/Rest/FeedbackController.php:348
 #, php-format
 msgid "[%1$s] Help request: %2$s"
 msgstr ""
 
 #. translators: %s: visitor name.
-#: src/Rest/FeedbackController.php:369
+#: src/Rest/FeedbackController.php:353
 #, php-format
 msgid "Name: %s"
 msgstr ""
 
 #. translators: %s: visitor e-mail.
-#: src/Rest/FeedbackController.php:371
+#: src/Rest/FeedbackController.php:355
 #, php-format
 msgid "E-mail: %s"
 msgstr ""
 
 #. translators: %s: doc URL.
-#: src/Rest/FeedbackController.php:373
+#: src/Rest/FeedbackController.php:357
 #, php-format
 msgid "Article: %s"
 msgstr ""
 
-#: src/Rest/FeedbackController.php:400
+#: src/Rest/FeedbackController.php:384
 msgid "The message could not be sent. Please try again later."
 msgstr ""
 
-#: src/Rest/FeedbackController.php:436
+#: src/Rest/FeedbackController.php:420
 msgid "Article not found."
 msgstr ""
 
-#: src/Rest/FeedbackController.php:440
+#: src/Rest/FeedbackController.php:424
 msgid "This feature is turned off."
 msgstr ""
 
-#: src/Rest/FeedbackController.php:497
+#: src/Rest/SearchController.php:190
+msgid "Unknown knowledge base."
+msgstr ""
+
+#: src/Support/Visitor.php:67
 msgid "Too many requests. Please try again a little later."
 msgstr ""
 
-#: src/Templates/Loader.php:229
-msgid "Thank you for your feedback!"
-msgstr ""
-
-#: src/Templates/Loader.php:230
-msgid "Thank you! What could we improve?"
-msgstr ""
-
-#: src/Templates/Loader.php:231
-msgid "Thank you, we have received your message."
-msgstr ""
-
-#: src/Templates/Loader.php:232
-msgid "You have already rated this article. Thank you!"
-msgstr ""
-
-#: src/Templates/Loader.php:233
-msgid "Sending…"
+#: src/Support/Visitor.php:99
+msgid "The page has expired. Please reload it and try again."
 msgstr ""
 
 #: src/Templates/Loader.php:235
+msgid "Thank you for your feedback!"
+msgstr ""
+
+#: src/Templates/Loader.php:236
+msgid "Thank you! What could we improve?"
+msgstr ""
+
+#: src/Templates/Loader.php:237
+msgid "Thank you, we have received your message."
+msgstr ""
+
+#: src/Templates/Loader.php:238
+msgid "You have already rated this article. Thank you!"
+msgstr ""
+
+#: src/Templates/Loader.php:239
+msgid "Sending…"
+msgstr ""
+
+#: src/Templates/Loader.php:241
 msgid "Please fill in every field correctly."
+msgstr ""
+
+#: src/Templates/Loader.php:276
+msgid "Search results"
+msgstr ""
+
+#. translators: %d: number of results.
+#: src/Templates/Loader.php:278
+#, php-format
+msgid "%d results"
+msgstr ""
+
+#: src/Templates/Loader.php:279
+msgid "1 result"
+msgstr ""
+
+#: src/Templates/Loader.php:280
+msgid "No docs match your search."
+msgstr ""
+
+#: src/Templates/Loader.php:281
+msgid "Searching…"
+msgstr ""
+
+#: src/Templates/Loader.php:282
+msgid "The search is not available right now."
+msgstr ""
+
+#. translators: %d: number of results.
+#: src/Templates/Loader.php:284
+#, php-format
+msgid "All results (%d)"
 msgstr ""
 
 #: templates/archive-docs-root.php:37
@@ -686,11 +729,6 @@ msgstr ""
 msgid "Category groups"
 msgstr ""
 
-#: templates/parts/group-nav.php:15
-#: templates/parts/search.php:17
-msgid "Search"
-msgstr ""
-
 #: templates/parts/help-form.php:22
 msgid "Need more help?"
 msgstr ""
@@ -742,6 +780,24 @@ msgstr ""
 msgid "What was missing or unclear? (optional)"
 msgstr ""
 
+#: templates/parts/search-results.php:19
+msgid "Type at least 2 characters to search."
+msgstr ""
+
+#: templates/parts/search-results.php:26
+msgid "No docs match your search. Try another word or a shorter form of it."
+msgstr ""
+
+#. translators: 1: shown results, 2: all results.
+#: templates/parts/search-results.php:48
+#, php-format
+msgid "Showing the first %1$s of %2$s results. Refine your search to see the others."
+msgstr ""
+
+#: templates/parts/search-results.php:54
+msgid "Search in every knowledge base"
+msgstr ""
+
 #: templates/parts/share.php:19
 msgid "Share this doc:"
 msgstr ""
@@ -752,6 +808,12 @@ msgstr ""
 
 #: templates/parts/updated.php:18
 msgid "Updated on"
+msgstr ""
+
+#. translators: %s: search query.
+#: templates/search.php:29
+#, php-format
+msgid "Results for “%s”"
 msgstr ""
 
 #: templates/single.php:89

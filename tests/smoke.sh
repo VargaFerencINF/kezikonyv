@@ -147,6 +147,7 @@ echo "== templates"
 w fx-docs demo seed >/dev/null 2>&1
 scenario templates
 scenario components
+scenario search
 # HTTP checks need a running site: FX_DOCS_SMOKE_URL=http://localhost:8890
 if [ -n "${FX_DOCS_SMOKE_URL:-}" ]; then
 	echo "== HTTP (${FX_DOCS_SMOKE_URL})"
@@ -164,6 +165,13 @@ if [ -n "${FX_DOCS_SMOKE_URL:-}" ]; then
 	done
 	short="$(curl -s "$FX_DOCS_SMOKE_URL/dokumentacio/kezikonyv/bank/kod-definiciok-bank/banki-kodok/")"
 	if grep -qF 's05-tartalomjegyzek' <<<"$short"; then record < <(echo "FAIL TOC on a doc with too few headings"); else record < <(echo "PASS no TOC below toc_min_headings"); fi
+	# Phase 7: results page.
+	results="$(curl -s "$FX_DOCS_SMOKE_URL/dokumentacio/kezikonyv/?fx_docs_s=z%C3%A1rol%C3%A1s")"
+	for needle in 'noindex' 'class="fx-docs-result"' '<mark>zárolás</mark>' 'name="fx_docs_s"' 'id="fx-docs-search-js"'; do
+		if grep -qF -- "$needle" <<<"$results"; then record < <(echo "PASS results page has $needle"); else record < <(echo "FAIL results page misses $needle"); fi
+	done
+	status="$(curl -s -o /dev/null -w '%{http_code}' "$FX_DOCS_SMOKE_URL/wp-json/flexium-docs/v1/search?q=nyomtatas&kb=tudasbazis")"
+	if [ "$status" = 200 ]; then record < <(echo "PASS REST search over HTTP"); else record < <(echo "FAIL REST search over HTTP ($status)"); fi
 	home_css="$(curl -s "$FX_DOCS_SMOKE_URL/" | grep -c "fx-docs")"
 	if [ "$home_css" = 0 ]; then record < <(echo "PASS no docs assets on the site home page"); else record < <(echo "FAIL docs assets on the home page ($home_css)"); fi
 else

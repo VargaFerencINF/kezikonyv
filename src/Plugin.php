@@ -23,6 +23,7 @@ use Flexium\Docs\Front\SingleComponents;
 use Flexium\Docs\Front\Toc;
 use Flexium\Docs\Front\View;
 use Flexium\Docs\Rest\FeedbackController;
+use Flexium\Docs\Rest\SearchController;
 use Flexium\Docs\Routing\Router;
 use Flexium\Docs\Templates\Loader;
 use Flexium\Docs\Routing\Urls;
@@ -132,6 +133,20 @@ final class Plugin {
 	private ?View $view = null;
 
 	/**
+	 * Search engine; null in standby.
+	 *
+	 * @var Search\Engine|null
+	 */
+	private ?Search\Engine $search = null;
+
+	/**
+	 * Search log; null in standby.
+	 *
+	 * @var Search\Log|null
+	 */
+	private ?Search\Log $search_log = null;
+
+	/**
 	 * Builds the always-available stores. No hooks are added here.
 	 */
 	private function __construct() {
@@ -206,6 +221,10 @@ final class Plugin {
 			\WP_CLI::add_command( 'fx-docs demo', new Cli\DemoCommand( new Demo\Seeder( $this->meta, $this->kb_settings, $this->tree ) ) );
 			\WP_CLI::add_command( 'fx-docs resolve', new Cli\ResolveCommand( $this->router ) );
 			\WP_CLI::add_command( 'fx-docs parity', new Cli\ParityCommand() );
+			\WP_CLI::add_command( 'fx-docs reindex', new Cli\ReindexCommand( $this->services['search_index'] ) );
+			$search_command = new Cli\SearchCommand( $this->search, $this->search_log );
+			\WP_CLI::add_command( 'fx-docs search', $search_command );
+			\WP_CLI::add_command( 'fx-docs search-log', array( $search_command, 'log' ) );
 		}
 
 		/**
@@ -222,13 +241,16 @@ final class Plugin {
 	 * @return array<string, Service>
 	 */
 	private function service_definitions(): array {
-		$this->meta      = new Meta();
-		$this->relations = new Relations( $this->meta );
-		$this->tree      = new CategoryTree( $this->meta );
-		$this->urls      = new Urls( $this->relations, $this->settings );
-		$this->router    = new Router( $this->urls, $this->relations, $this->settings );
-		$this->view      = new View( $this->tree, $this->relations, $this->kb_settings );
-		$toc             = new Toc();
+		$this->meta       = new Meta();
+		$this->relations  = new Relations( $this->meta );
+		$this->tree       = new CategoryTree( $this->meta );
+		$this->urls       = new Urls( $this->relations, $this->settings );
+		$this->router     = new Router( $this->urls, $this->relations, $this->settings );
+		$this->view       = new View( $this->tree, $this->relations, $this->kb_settings );
+		$toc              = new Toc();
+		$index            = new Search\Index( $this->relations );
+		$this->search     = new Search\Engine( $index, $this->relations );
+		$this->search_log = new Search\Log();
 
 		$services = array(
 			'taxonomies'    => new Taxonomies(),
@@ -241,6 +263,9 @@ final class Plugin {
 			'toc'           => $toc,
 			'single'        => new SingleComponents( $toc, $this->view, $this->relations, $this->tree ),
 			'rest_feedback' => new FeedbackController( new Feedback(), $this->relations, $this->view, $this->settings ),
+			'search_index'  => $index,
+			'search'        => new Search\Frontend(),
+			'rest_search'   => new SearchController( $this->search, $this->search_log ),
 		);
 
 		if ( is_admin() ) {
@@ -359,5 +384,19 @@ final class Plugin {
 	 */
 	public function router(): ?Router {
 		return $this->router;
+	}
+
+	/**
+	 * Search engine (null in standby).
+	 */
+	public function search(): ?Search\Engine {
+		return $this->search;
+	}
+
+	/**
+	 * Search log (null in standby).
+	 */
+	public function search_log(): ?Search\Log {
+		return $this->search_log;
 	}
 }

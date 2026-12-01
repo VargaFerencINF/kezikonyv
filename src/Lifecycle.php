@@ -71,6 +71,9 @@ final class Lifecycle {
 		// Own tables (dbDelta: creates or updates, never drops).
 		Data\Schema::install();
 
+		// The index format may have changed: rebuild it (Search\Index::maybe_rebuild()).
+		update_option( Search\Index::REBUILD_FLAG, 1, false );
+
 		update_option( self::VERSION_OPTION, FX_DOCS_VERSION, true );
 
 		/**

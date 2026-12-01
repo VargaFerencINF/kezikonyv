@@ -55,5 +55,40 @@ final class Schema {
 			KEY created_at (created_at)
 			) {$charset};"
 		);
+
+		$search = self::table( 'search' );
+
+		// One row per published doc: normalized (lowercase, accents folded)
+		// title, headings and body text. Matched with LIKE (infix: Hungarian
+		// compounds such as "bankszamla" match "szamla").
+		dbDelta(
+			"CREATE TABLE {$search} (
+			post_id bigint(20) unsigned NOT NULL,
+			kb_id bigint(20) unsigned NOT NULL DEFAULT 0,
+			title_norm text NOT NULL,
+			headings_norm text NOT NULL,
+			content_norm longtext NOT NULL,
+			updated_at datetime NOT NULL,
+			PRIMARY KEY  (post_id),
+			KEY kb_id (kb_id)
+			) {$charset};"
+		);
+
+		$log = self::table( 'search_log' );
+
+		// Searches per day, KB and normalized query (no personal data).
+		dbDelta(
+			"CREATE TABLE {$log} (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			day date NOT NULL,
+			kb_id bigint(20) unsigned NOT NULL DEFAULT 0,
+			query_norm varchar(190) NOT NULL,
+			searches int(10) unsigned NOT NULL DEFAULT 0,
+			results int(10) unsigned NOT NULL DEFAULT 0,
+			PRIMARY KEY  (id),
+			UNIQUE KEY day_kb_query (day, kb_id, query_norm),
+			KEY query_norm (query_norm)
+			) {$charset};"
+		);
 	}
 }
