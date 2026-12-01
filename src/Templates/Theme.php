@@ -44,8 +44,13 @@ final class Theme {
 	private static function render_part( string $part ): string {
 		ob_start();
 		block_template_part( $part );
+		$html = (string) ob_get_clean();
 
-		return (string) ob_get_clean();
+		// Same wrapper as core's template part block (<header> / <footer>),
+		// so theme and print styles target it the usual way.
+		$tag = 'footer' === $part ? 'footer' : 'header';
+
+		return '' === trim( $html ) ? '' : '<' . $tag . ' class="wp-block-template-part">' . $html . '</' . $tag . '>';
 	}
 
 	/**

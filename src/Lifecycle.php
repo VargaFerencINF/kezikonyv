@@ -68,6 +68,9 @@ final class Lifecycle {
 		// doc capabilities (adds only, never removes).
 		Capabilities::grant();
 
+		// Own tables (dbDelta: creates or updates, never drops).
+		Data\Schema::install();
+
 		update_option( self::VERSION_OPTION, FX_DOCS_VERSION, true );
 
 		/**

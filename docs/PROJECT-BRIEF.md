@@ -218,7 +218,7 @@ Run on staging with WP-CLI (ask me for SSH/path details if you do not have them;
 
 ---
 
-## PHASE 6: Single doc components
+## PHASE 6: Single doc components — done
 
 - **Breadcrumbs:** Dokumentáció › KB › category path › doc. Semantic `<nav aria-label>` + `<ol>`. If Yoast/Rank Math breadcrumbs exist, feed our trail into their filter instead of outputting a second schema.
 - **Sidebar tree:** current KB only, current path expanded, current doc marked with `aria-current="page"`, collapsible branches with `aria-expanded`, keyboard operable, sticky on desktop, off-canvas drawer on mobile.

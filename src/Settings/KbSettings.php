@@ -35,6 +35,7 @@ final class KbSettings {
 		'prev_next',
 		'print',
 		'feedback',
+		'help_form',
 		'related',
 	);
 
@@ -80,6 +81,11 @@ final class KbSettings {
 			'reading_wpm'      => array(
 				'type'    => 'int',
 				'default' => 200,
+			),
+			// Max related docs in the doc page rail.
+			'related_limit'    => array(
+				'type'    => 'int',
+				'default' => 6,
 			),
 			// Component switches, all on by default.
 			'components'       => array(
@@ -210,6 +216,10 @@ final class KbSettings {
 			if ( isset( $clean[ $non_negative ] ) ) {
 				$clean[ $non_negative ] = max( 0, $clean[ $non_negative ] );
 			}
+		}
+
+		if ( isset( $clean['related_limit'] ) ) {
+			$clean['related_limit'] = min( 20, max( 0, $clean['related_limit'] ) );
 		}
 
 		if ( isset( $clean['reading_wpm'] ) ) {

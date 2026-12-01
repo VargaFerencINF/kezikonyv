@@ -193,11 +193,56 @@ final class Loader implements Service {
 			)
 		);
 
+		if ( 'single' === $page ) {
+			$this->enqueue_single_extras();
+		}
+
 		/**
 		 * Fires after the docs assets are enqueued (add theme styles here).
 		 *
 		 * @param string $page root, kb, category, tag or single.
 		 */
 		do_action( 'fx_docs_enqueue_assets', $page );
+	}
+
+	/**
+	 * Print stylesheet and the script of the doc components (print button,
+	 * helpful vote, help form), with its REST config.
+	 */
+	private function enqueue_single_extras(): void {
+		wp_enqueue_style( 'fx-docs-print', FX_DOCS_URL . 'assets/css/fx-docs-print.css', array( 'fx-docs' ), FX_DOCS_VERSION, 'print' );
+		wp_enqueue_script(
+			'fx-docs-doc-extras',
+			FX_DOCS_URL . 'assets/js/doc-extras.js',
+			array(),
+			FX_DOCS_VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+
+		$config = array(
+			'rest'  => esc_url_raw( rest_url( \Flexium\Docs\Rest\FeedbackController::NAMESPACE . '/' ) ),
+			'nonce' => wp_create_nonce( \Flexium\Docs\Rest\FeedbackController::NONCE_ACTION ),
+			'i18n'  => array(
+				'thanks'      => __( 'Thank you for your feedback!', 'flexium-docs' ),
+				'thanksNo'    => __( 'Thank you! What could we improve?', 'flexium-docs' ),
+				'messageSent' => __( 'Thank you, we have received your message.', 'flexium-docs' ),
+				'voted'       => __( 'You have already rated this article. Thank you!', 'flexium-docs' ),
+				'sending'     => __( 'Sending…', 'flexium-docs' ),
+				'error'       => __( 'Something went wrong. Please try again later.', 'flexium-docs' ),
+				'invalid'     => __( 'Please fill in every field correctly.', 'flexium-docs' ),
+			),
+		);
+
+		/**
+		 * Filters the front-end config of the doc components script.
+		 *
+		 * @param array<string, mixed> $config REST base, nonce, strings.
+		 */
+		$config = (array) apply_filters( 'fx_docs_doc_script_config', $config );
+
+		wp_add_inline_script( 'fx-docs-doc-extras', 'window.fxDocsConfig=' . wp_json_encode( $config ) . ';', 'before' );
 	}
 }

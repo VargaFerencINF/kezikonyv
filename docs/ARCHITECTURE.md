@@ -167,6 +167,25 @@ Changes against the mockups (all small, all documented): the BetterDocs search t
 - Sidebar: top-level categories in landing groups; the one holding the page is open: on its own page with in-page links to the sub-category sections (scroll-spy), on a doc page with collapsible sub-categories and the current doc marked, on a sub-category page with links.
 - Card "Tovább" link: when the card hides docs (limit) or has sub-categories (nested lists open with JS only, as in the mockup).
 
+## Single doc components (Phase 6)
+
+| Component | Where | KB switch (`components`) | Settings |
+|---|---|---|---|
+| Heading ids + `#` copy links | `Front\Toc` (`the_content`, main doc only, priority 20) | `toc` controls only the box | `toc_levels` |
+| Table of contents | rail (`parts/toc.php`, mockup `nav.fxa-toc`; folds above the article ≤ 999 px) | `toc` | `toc_min_headings` |
+| Reading time + print button | header (`fx_docs_header_after_meta`, `parts/doc-tools.php`) | `reading_time`, `print` | `reading_wpm` |
+| Related docs | rail (`parts/related.php`, mockup's popular docs box `.fxa-pop`) | `related` | `related_limit` |
+| "Hasznos volt ez a cikk?" vote | after the doc footer (`parts/helpful.php`, hidden without JS) | `feedback` | |
+| "Szükséged van még segítségre?" form | after the vote (`parts/help-form.php`, mockup's BetterDocs help dialog) | `help_form` | global `help_email` |
+
+- Hooked by `Front\SingleComponents` on the template actions; data logic (reading time, related docs) lives there too.
+- Related docs: same KB; docs sharing the most tags first, then the other docs of the URL category in sidebar order. Cached per doc in a transient; option `fx_docs_related_cache_version` is bumped on any tree flush and on tag changes.
+- Popular docs (the mockup's box) need view counts: Phase 11 (analytics) can feed them through `fx_docs_related_doc_ids` / `fx_docs_related_title` or a new rail part.
+- Votes: `{prefix}fx_docs_feedback` (`id, post_id, kb_id, vote, message, visitor_hash, created_at`; created by `Data\Schema` via `dbDelta` on upgrade) + counters `_fx_docs_feedback_yes/_no`. `visitor_hash` = HMAC-SHA256(IP + user agent, `wp_salt`), no raw IP stored. The browser remembers its votes in `localStorage` (`fxDocsVotes`) to show the result after reload.
+- Help form: REST → `wp_mail()` to `help_email` (or admin e-mail) with `Reply-To` the visitor; honeypot `website`; not stored.
+- Scripts: `assets/js/doc-extras.js` (print, vote, help form; config `window.fxDocsConfig`) next to the mockup's `single.js` (TOC scroll-spy, anchors, dialog). Print: `assets/css/fx-docs-print.css` (`media="print"`): title, dates, page URL and article only; external link URLs printed.
+- Block themes: header/footer template parts are wrapped in `<header>` / `<footer class="wp-block-template-part">` like core does.
+
 ## Data ownership
 
 - Flexium Docs writes only `fx_docs_*` options/transients, `_fx_docs_*` meta and `{prefix}fx_docs_*` tables (plus the demo objects it creates on request).

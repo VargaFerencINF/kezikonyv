@@ -122,7 +122,8 @@ Structural points of the templates. Each receives the queried object where it ma
 | `fx_docs_before_category_content` / `fx_docs_after_category_content` | category main column | `WP_Term $category` |
 | `fx_docs_before_single_content` | above the doc article | `WP_Post $doc` |
 | `fx_docs_after_single_content` | below the footer row and prev/next (feedback, related: phase 6) | `WP_Post $doc` |
-| `fx_docs_single_rail` | right rail of the doc page (TOC, popular docs: phase 6) | `WP_Post $doc` |
+| `fx_docs_single_rail` | right rail of the doc page; Phase 6 hooks the TOC (10) and related docs (20) | `WP_Post $doc` |
+| `fx_docs_header_after_meta` | doc header, after the "Updated on" line; Phase 6 hooks reading time + print button (10) | `array $args` of the header part |
 | `fx_docs_header_before_title` | header, after the breadcrumbs | `array $args` of the header part |
 | `fx_docs_enqueue_assets` | after the docs CSS/JS are enqueued | `string $page` root/kb/category/tag/single |
 
@@ -132,6 +133,27 @@ add_action( 'fx_docs_single_rail', function ( $doc ) {
 } );
 add_action( 'fx_docs_enqueue_assets', function ( $page ) {
 	wp_enqueue_style( 'my-docs-tweaks', get_stylesheet_directory_uri() . '/docs.css', array( 'fx-docs' ) );
+} );
+```
+
+### `fx_docs_feedback_vote`, `fx_docs_feedback_message`, `fx_docs_help_request_sent`
+After a "Was this helpful?" vote is stored (`int $id, WP_Post $doc, bool $helpful`), after its optional message is stored (`int $id, string $message`), and after the help form e-mail was sent (`WP_Post $doc, array $mail`).
+
+```php
+add_action( 'fx_docs_feedback_vote', function ( $id, $doc, $helpful ) {
+	if ( ! $helpful ) {
+		error_log( 'Negative feedback on ' . get_permalink( $doc ) );
+	}
+}, 10, 3 );
+```
+
+The single doc components hang on the template actions (`Front\SingleComponents`); move or remove one with the usual `remove_action()`:
+
+```php
+add_action( 'fx_docs_loaded', function ( $plugin ) {
+	$single = $plugin->service( 'single' );
+	remove_action( 'fx_docs_single_rail', array( $single, 'render_related' ), 20 ); // no related docs box
+	add_action( 'fx_docs_before_single_content', array( $single, 'render_helpful' ) ); // vote above the article
 } );
 ```
 
@@ -384,6 +406,71 @@ add_filter( 'fx_docs_icons', function ( $icons ) {
 } );
 ```
 
+### `fx_docs_toc_headings`
+TOC entries of a doc (`array{id, text, level}[] $headings, int $post_id`), collected by `Front\Toc` while `the_content` runs on the main doc (ids added to `h{toc_levels}`, Hungarian-safe, deduplicated; existing ids kept).
+
+```php
+add_filter( 'fx_docs_toc_headings', function ( $headings ) {
+	return array_filter( $headings, fn( $h ) => 'Gyakori kérdések' !== $h['text'] );
+} );
+```
+
+### `fx_docs_reading_time`
+Minutes (`int $minutes, int $words, WP_Post $doc`); default `ceil( words / reading_wpm )`, at least 1.
+
+```php
+add_filter( 'fx_docs_reading_time', fn( $minutes, $words ) => $words < 100 ? 1 : $minutes, 10, 2 );
+```
+
+### `fx_docs_related_doc_ids`, `fx_docs_related_title`
+Related doc ids, best match first (`int[] $ids, WP_Post $doc`; cached ids: docs sharing the most tags in the same KB, then the URL category's docs), and the box title (`string $title, WP_Post $doc`; default "Kapcsolódó dokumentumok").
+
+```php
+add_filter( 'fx_docs_related_title', fn() => 'Népszerű dokumentumok' );
+add_filter( 'fx_docs_related_doc_ids', function ( $ids, $doc ) {
+	return array_merge( array( 123 ), array_diff( $ids, array( 123 ) ) ); // pin a doc
+}, 10, 2 );
+```
+
+### `fx_docs_feedback_require_nonce`
+Whether the public feedback routes require the page nonce (`bool $require, WP_REST_Request $request`). Default true. Pages served from a cache older than the nonce lifetime (12–24 h) fail the check: turn it off there (dedupe and rate limits still apply).
+
+```php
+add_filter( 'fx_docs_feedback_require_nonce', '__return_false' );
+```
+
+### `fx_docs_rate_limit`
+Requests per visitor per 10 minutes of a public route (`int $limit, string $action` = `vote` 30 / `message` 10 / `help` 5); 0 turns the limit off.
+
+```php
+add_filter( 'fx_docs_rate_limit', fn( $limit, $action ) => 'help' === $action ? 2 : $limit, 10, 2 );
+```
+
+### `fx_docs_visitor_ip`
+IP used for the visitor hash (vote dedupe, rate limits); default `REMOTE_ADDR`. Only the salted HMAC of IP + user agent is stored.
+
+```php
+// Behind a trusted reverse proxy.
+add_filter( 'fx_docs_visitor_ip', fn( $ip ) => $_SERVER['HTTP_X_REAL_IP'] ?? $ip );
+```
+
+### `fx_docs_help_recipient`, `fx_docs_help_mail`
+Recipient of the "Need more help?" form (`string $email, WP_Post $doc`; default the `help_email` setting, else the site admin e-mail) and the whole `wp_mail()` argument array (`array{to, subject, message, headers} $mail, WP_Post $doc, array{name, email, message} $data`).
+
+```php
+add_filter( 'fx_docs_help_recipient', fn( $to, $doc ) => 'tudasbazis' === fx_docs_get_doc_kb( $doc )?->slug ? 'sales@example.com' : $to, 10, 2 );
+```
+
+### `fx_docs_doc_script_config`
+Config of `assets/js/doc-extras.js` (`window.fxDocsConfig`: `rest`, `nonce`, `i18n` strings).
+
+```php
+add_filter( 'fx_docs_doc_script_config', function ( $config ) {
+	$config['i18n']['thanks'] = 'Köszi!';
+	return $config;
+} );
+```
+
 ### `fx_docs_settings_schema`
 Global settings definitions: `key => [ 'type' => …, 'default' => … ]`. Types: `slug`, `bool`, `int`, `string`, `array`, `heading_tag`, `int_list`.
 
@@ -449,6 +536,16 @@ add_filter( 'fx_docs_is_docs_context', fn( $is ) => $is || is_page( 'tamogatas' 
 | `wp fx-docs parity [--demo\|--csv=<file>] [--base-url=<url>] [--failures-only]` | Phase 4 | HTTP check of status codes and redirect targets; CSV columns `path[,status,target]` |
 | `wp fx-docs tree [--kb=<slug>] [--docs] [--hide-ids] [--format=md\|json] [--fresh]` | Phase 3 | cached category tree; markdown matches `docs/discovery-data/category-tree.md` for diffing |
 
+## REST API
+
+Namespace `flexium-docs/v1` (`Rest\FeedbackController`). Public routes for anonymous visitors: each checks the page nonce (`fx_docs_feedback`, sent as `nonce`), that the doc is published and the component is on for its KB, and a per-visitor rate limit.
+
+| Route | Body | Response |
+|---|---|---|
+| `POST /feedback` | `doc_id`, `vote` (`yes`/`no`) | 201 `{id, token, counts}`; 409 already voted; 403 nonce/component off; 404 doc; 429 |
+| `POST /feedback/{id}/message` | `token` (from the vote), `message` (≤ 1000) | 200 `{saved}`; 403 wrong token; 409 message already sent |
+| `POST /help` | `doc_id`, `name`, `email`, `message`, `website` (honeypot) | 200 `{sent, message}`; 400 `{data.fields}`; 500 mail failed |
+
 ## Meta keys
 
 Written only by Flexium Docs; BetterDocs keys are read as fallback, never written (see `src/Content/Meta.php`).
@@ -461,4 +558,5 @@ Written only by Flexium Docs; BetterDocs keys are read as fallback, never writte
 | `_fx_docs_docs_order` | doc_category | int[] | `_docs_order` (CSV) |
 | `_fx_docs_url_category` | docs | doc_category term id | none (rule) |
 | `_fx_docs_kb_settings` | knowledge_base | array | none |
+| `_fx_docs_feedback_yes`, `_fx_docs_feedback_no` | docs | vote counters (details in `{prefix}fx_docs_feedback`) | none (BetterDocs reactions: import module, 11b) |
 | `_fx_docs_demo` | docs, attachment, doc_category, knowledge_base | marker of demo objects | none |

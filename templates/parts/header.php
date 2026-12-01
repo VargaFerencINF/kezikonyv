@@ -21,7 +21,7 @@ $fx_docs_count = $args['count'] ?? null;
 ?>
 <header class="fxc-head" id="s01-fejlec">
 	<div class="fxd-in fxc-head-in<?php echo '' === $fx_docs_image ? ' fxc-head-in--nophoto' : ''; ?>">
-		<div class="fxc-head-main">
+		<div class="fxc-head-main"<?php echo ( $args['updated'] ?? null ) instanceof WP_Post ? ' data-fx-docs-url="' . esc_attr( (string) get_permalink( $args['updated'] ) ) . '"' : ''; ?>>
 			<?php
 			fx_docs_get_template_part( 'breadcrumbs', array( 'items' => $fx_docs_view->breadcrumbs() ) );
 
@@ -36,7 +36,12 @@ $fx_docs_count = $args['count'] ?? null;
 				<?php endif; ?>
 			</div>
 			<?php if ( ( $args['updated'] ?? null ) instanceof WP_Post ) : ?>
-				<?php fx_docs_get_template_part( 'updated', array( 'doc' => $args['updated'] ) ); ?>
+				<?php
+				fx_docs_get_template_part( 'updated', array( 'doc' => $args['updated'] ) );
+
+				/** Fires after the "Updated on" line of a doc header (reading time, print). */
+				do_action( 'fx_docs_header_after_meta', $args );
+				?>
 			<?php else : ?>
 				<div class="fxc-desc" data-slot="category-description"><?php echo wp_kses_post( (string) ( $args['description'] ?? '' ) ); ?></div>
 			<?php endif; ?>

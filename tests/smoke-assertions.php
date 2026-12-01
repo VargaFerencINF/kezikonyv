@@ -633,6 +633,222 @@ switch ( $scenario ) {
 		$check( 'icons: kses keeps the SVG intact', str_starts_with( $icon, '<svg' ) && strtolower( $kept ) === strtolower( $icon ), $kept );
 		break;
 
+	case 'components':
+		$toc = new Flexium\Docs\Front\Toc();
+		$check( 'TOC id: Hungarian accents folded', 'arvizturo-tukorfurogep' === $toc::slugify( 'Árvíztűrő  tükörfúrógép!' ) && 'szakasz' === $toc::slugify( '???' ) );
+		$html = '<h2>Példa</h2><p id="pelda-2">x</p><h3 class="a">Példa</h3><h4 id="sajat">Saját id</h4><h5>Kimarad</h5><h2> </h2><h2>Kód &amp; <em>minta</em></h2>';
+		$out  = $toc->process( $html, array( 2, 3, 4 ), 42, 'https://example.com/doc/' );
+		$ids  = wp_list_pluck( $toc->headings( 42 ), 'id' );
+		$check( 'TOC ids: deduped, existing ids kept and never reused', array( 'pelda', 'pelda-3', 'sajat', 'kod-minta' ) === $ids, $json( $ids ) );
+		$check( 'TOC: levels filtered, empty headings skipped, text decoded', 4 === count( $toc->headings( 42 ) ) && 'Kód & minta' === $toc->headings( 42 )[3]['text'] && str_contains( $out, '<h5>Kimarad</h5>' ) );
+		$check( 'TOC: heading gets id + copy-link anchor', str_contains( $out, '<h3 id="pelda-3" class="a">Példa <a href="#pelda-3" class="batterdocs-anchor" data-clipboard-text="https://example.com/doc/#pelda-3"' ) );
+		$check( 'TOC: no levels, no change', $html === $toc->process( $html, array(), 43 ) && array() === $toc->headings( 43 ) );
+
+		$single = fx_docs()->service( 'single' );
+		$check( 'word count: UTF-8, markup and block comments ignored', 5 === $single::word_count( '<!-- wp:paragraph --><p>Árvíztűrő <strong>tükör-fúrógép</strong> 2024 x&nbsp;y</p><!-- /wp:paragraph -->' ) );
+		$long = new WP_Post(
+			(object) array(
+				'ID'           => 0,
+				'post_content' => str_repeat( 'szó ', 450 ),
+			)
+		);
+		$check( 'reading time: ceil(words / wpm), at least 1', 3 === $single->reading_time( $long ) && 1 === $single->reading_time( new WP_Post( (object) array( 'post_content' => '' ) ) ) );
+
+		$kb   = get_term_by( 'slug', 'kezikonyv', 'knowledge_base' );
+		$doc  = get_page_by_path( 'nyomtatas', OBJECT, 'docs' );
+		$long = get_page_by_path( 'altalanos-szuresi-feltetelek', OBJECT, 'docs' );
+		$rel  = static fn( WP_Post $d ): array => wp_list_pluck( $single->related( $d, $kb ), 'post_name' );
+		$check( 'related: shared tag first, then the URL category, never itself', array( 'beszamolok-nyomtatasa' ) === $rel( $doc ) && array( 'beszamolok-nyomtatasa' ) === $rel( $long ), $json( $rel( $doc ) ) );
+		$check( 'related: single-doc category gives none', array() === $rel( get_page_by_path( 'banki-kodok', OBJECT, 'docs' ) ) );
+		wp_set_object_terms( $long->ID, 'nyomtatas', 'doc_tag', true );
+		$check( 'related: cache invalidated by a tag change', array( 'beszamolok-nyomtatasa', 'altalanos-szuresi-feltetelek' ) === $rel( $doc ), $json( $rel( $doc ) ) );
+		wp_remove_object_terms( $long->ID, 'nyomtatas', 'doc_tag' );
+		$check( 'related: tag removal invalidates again', array( 'beszamolok-nyomtatasa' ) === $rel( $doc ), $json( $rel( $doc ) ) );
+		fx_docs()->kb_settings()->update( $kb, array( 'related_limit' => 0 ) );
+		$check( 'related: limit 0 turns it off', array() === $rel( $doc ) );
+		fx_docs()->kb_settings()->update( $kb, array( 'related_limit' => 6 ) );
+
+		// REST: vote, duplicate, message, help form.
+		global $wpdb;
+		$table = Flexium\Docs\Data\Schema::table( 'feedback' );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- test setup.
+		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE post_id = %d', $table, $doc->ID ) );
+		delete_post_meta( $doc->ID, '_fx_docs_feedback_yes' );
+		delete_post_meta( $doc->ID, '_fx_docs_feedback_no' );
+		add_filter( 'fx_docs_rate_limit', '__return_zero' );
+		$_SERVER['REMOTE_ADDR']     = '192.0.2.10';
+		$_SERVER['HTTP_USER_AGENT'] = 'fx-smoke';
+		do_action( 'rest_api_init', rest_get_server() );
+		$rest  = static function ( string $route, array $body ) {
+			$request = new WP_REST_Request( 'POST', '/flexium-docs/v1' . $route );
+			$request->set_header( 'Content-Type', 'application/json' );
+			$request->set_body( wp_json_encode( $body ) );
+			return rest_do_request( $request );
+		};
+		$nonce = wp_create_nonce( 'fx_docs_feedback' );
+
+		$r = $rest(
+			'/feedback',
+			array(
+				'doc_id' => $doc->ID,
+				'vote'   => 'yes',
+			)
+		);
+		$check( 'REST vote without nonce: 403', 403 === $r->get_status() );
+		$r = $rest(
+			'/feedback',
+			array(
+				'doc_id' => $doc->ID,
+				'vote'   => 'maybe',
+				'nonce'  => $nonce,
+			)
+		);
+		$check( 'REST vote: invalid value 400', 400 === $r->get_status() );
+		$r    = $rest(
+			'/feedback',
+			array(
+				'doc_id' => $doc->ID,
+				'vote'   => 'no',
+				'nonce'  => $nonce,
+			)
+		);
+		$vote = $r->get_data();
+		$hash = (string) $wpdb->get_var( $wpdb->prepare( 'SELECT visitor_hash FROM %i WHERE id = %d', $table, $vote['id'] ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$check(
+			'REST vote stored (201, counters, row without IP)',
+			201 === $r->get_status() && array(
+				'yes' => 0,
+				'no'  => 1,
+			) === $vote['counts'] && 64 === strlen( $hash ),
+			$json( $vote )
+		);
+		$r = $rest(
+			'/feedback',
+			array(
+				'doc_id' => $doc->ID,
+				'vote'   => 'yes',
+				'nonce'  => $nonce,
+			)
+		);
+		$check( 'REST vote: one per visitor and doc (409)', 409 === $r->get_status() );
+		$_SERVER['REMOTE_ADDR'] = '192.0.2.11';
+		$r                      = $rest(
+			'/feedback',
+			array(
+				'doc_id' => $doc->ID,
+				'vote'   => 'yes',
+				'nonce'  => $nonce,
+			)
+		);
+		$check(
+			'REST vote: another visitor counts',
+			201 === $r->get_status() && array(
+				'yes' => 1,
+				'no'  => 1,
+			) === $r->get_data()['counts']
+		);
+		$r = $rest(
+			'/feedback/' . $vote['id'] . '/message',
+			array(
+				'token'   => 'nope',
+				'message' => 'x',
+				'nonce'   => $nonce,
+			)
+		);
+		$check( 'REST message: wrong token 403', 403 === $r->get_status() );
+		$r = $rest(
+			'/feedback/' . $vote['id'] . '/message',
+			array(
+				'token'   => $vote['token'],
+				'message' => 'Hiányzik egy <b>példa</b>.',
+				'nonce'   => $nonce,
+			)
+		);
+		$check( 'REST message saved once, sanitized', 200 === $r->get_status() && 'Hiányzik egy példa.' === $wpdb->get_var( $wpdb->prepare( 'SELECT message FROM %i WHERE id = %d', $table, $vote['id'] ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$r = $rest(
+			'/feedback/' . $vote['id'] . '/message',
+			array(
+				'token'   => $vote['token'],
+				'message' => 'again',
+				'nonce'   => $nonce,
+			)
+		);
+		$check( 'REST message: second one 409', 409 === $r->get_status() );
+		$r = $rest(
+			'/feedback',
+			array(
+				'doc_id' => get_page_by_path( 'keszletkezeles-vazlat', OBJECT, 'docs' )->ID,
+				'vote'   => 'yes',
+				'nonce'  => $nonce,
+			)
+		);
+		$check( 'REST vote on a draft: 404', 404 === $r->get_status() );
+		fx_docs()->kb_settings()->update( $kb, array( 'components' => array( 'feedback' => false ) ) );
+		$r = $rest(
+			'/feedback',
+			array(
+				'doc_id' => $doc->ID,
+				'vote'   => 'yes',
+				'nonce'  => $nonce,
+			)
+		);
+		$check( 'REST vote with the component off: 403', 403 === $r->get_status() );
+		fx_docs()->kb_settings()->update( $kb, array( 'components' => array( 'feedback' => true ) ) );
+		remove_filter( 'fx_docs_rate_limit', '__return_zero' );
+		add_filter( 'fx_docs_rate_limit', static fn() => 1 );
+		$_SERVER['REMOTE_ADDR'] = '192.0.2.12';
+		$rest(
+			'/feedback',
+			array(
+				'doc_id' => $doc->ID,
+				'vote'   => 'yes',
+				'nonce'  => $nonce,
+			)
+		);
+		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE post_id = %d', $table, $doc->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$r = $rest(
+			'/feedback',
+			array(
+				'doc_id' => $doc->ID,
+				'vote'   => 'yes',
+				'nonce'  => $nonce,
+			)
+		);
+		$check( 'REST rate limit: 429', 429 === $r->get_status() );
+		remove_all_filters( 'fx_docs_rate_limit' );
+		add_filter( 'fx_docs_rate_limit', '__return_zero' );
+
+		$mails = array();
+		$catch = static function ( $short, $atts ) use ( &$mails ) {
+			$mails[] = $atts;
+			return true;
+		};
+		add_filter( 'pre_wp_mail', $catch, 10, 2 );
+		fx_docs()->settings()->update( array( 'help_email' => 'support@example.com' ) );
+		$form = array(
+			'doc_id'  => $doc->ID,
+			'name'    => 'Teszt Elek',
+			'email'   => 'elek@example.com',
+			'message' => 'Hogyan nyomtatok?',
+			'nonce'   => $nonce,
+		);
+		$r    = $rest( '/help', $form );
+		$mail = $mails[0] ?? array();
+		$check( 'REST help: e-mail to the setting, Reply-To the visitor', 200 === $r->get_status() && 1 === count( $mails ) && 'support@example.com' === $mail['to'] && str_contains( implode( "\n", (array) $mail['headers'] ), 'Reply-To: Teszt Elek <elek@example.com>' ) && str_contains( $mail['message'], (string) get_permalink( $doc ) ), $json( $mail ) );
+		$r = $rest( '/help', array_merge( $form, array( 'website' => 'http://spam' ) ) );
+		$check( 'REST help: honeypot pretends success, sends nothing', 200 === $r->get_status() && 1 === count( $mails ) );
+		$r = $rest( '/help', array_merge( $form, array( 'email' => 'nope' ) ) );
+		$check( 'REST help: invalid e-mail 400 with field errors', 400 === $r->get_status() && isset( $r->get_data()['data']['fields']['email'] ) && 1 === count( $mails ) );
+		fx_docs()->settings()->update( array( 'help_email' => '' ) );
+		$rest( '/help', $form );
+		$check( 'REST help: falls back to the admin e-mail', get_option( 'admin_email' ) === ( $mails[1]['to'] ?? '' ) );
+		remove_filter( 'pre_wp_mail', $catch, 10 );
+		remove_all_filters( 'fx_docs_rate_limit' );
+		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE post_id = %d', $table, $doc->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		delete_post_meta( $doc->ID, '_fx_docs_feedback_yes' );
+		delete_post_meta( $doc->ID, '_fx_docs_feedback_no' );
+		break;
+
 	case 'standby_betterdocs':
 		$check( 'standby because of BetterDocs', fx_docs_is_standby() && 'betterdocs' === fx_docs()->guard()->reason(), fx_docs()->guard()->reason() );
 		$check( 'no services booted', array() === fx_docs()->service_ids(), $json( fx_docs()->service_ids() ) );
@@ -687,6 +903,7 @@ switch ( $scenario ) {
 		global $wpdb;
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- test assertion.
 		$demo_left = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_name IN ('nyomtatas','crm-altalanosan','keszletkezeles-vazlat') OR post_title LIKE 'Demo ikon:%'" );
+		$check( 'own tables dropped', null === $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->prefix . 'fx_docs_feedback' ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$check( 'demo docs, files and terms removed by uninstall', 0 === $demo_left && null === term_exists( 'kezikonyv' ) && null === term_exists( 'kod-definiciok-bank' ), (string) $demo_left );
 
 		wp_delete_post( $smoke_post_id, true );

@@ -18,7 +18,11 @@ use Flexium\Docs\Content\PostTypes;
 use Flexium\Docs\Content\Relations;
 use Flexium\Docs\Content\Taxonomies;
 use Flexium\Docs\Contracts\Service;
+use Flexium\Docs\Data\Feedback;
+use Flexium\Docs\Front\SingleComponents;
+use Flexium\Docs\Front\Toc;
 use Flexium\Docs\Front\View;
+use Flexium\Docs\Rest\FeedbackController;
 use Flexium\Docs\Routing\Router;
 use Flexium\Docs\Templates\Loader;
 use Flexium\Docs\Routing\Urls;
@@ -224,6 +228,7 @@ final class Plugin {
 		$this->urls      = new Urls( $this->relations, $this->settings );
 		$this->router    = new Router( $this->urls, $this->relations, $this->settings );
 		$this->view      = new View( $this->tree, $this->relations, $this->kb_settings );
+		$toc             = new Toc();
 
 		$services = array(
 			'taxonomies'    => new Taxonomies(),
@@ -233,6 +238,9 @@ final class Plugin {
 			'urls'          => $this->urls,
 			'router'        => $this->router,
 			'templates'     => new Loader( $this->settings ),
+			'toc'           => $toc,
+			'single'        => new SingleComponents( $toc, $this->view, $this->relations, $this->tree ),
+			'rest_feedback' => new FeedbackController( new Feedback(), $this->relations, $this->view, $this->settings ),
 		);
 
 		if ( is_admin() ) {

@@ -1,0 +1,28 @@
+/*
+ * Flexium Docs: print stylesheet of the doc page (media="print").
+ * Prints the title, updated date and the article only: no theme chrome,
+ * sidebar, rail, search, share, navigation or feedback. Link targets are
+ * printed after external links; the page URL is printed under the title.
+ */
+@page{margin:16mm 14mm}
+body{background:#fff!important}
+/* theme chrome (classic + block themes) */
+header:not(.fxc-head),footer,.wp-site-blocks>header,.wp-site-blocks>footer,#wpadminbar,.skip-link{display:none!important}
+.fx-docs-doc .fxc-bc,.fx-docs-doc .fxc-search,.fx-docs-doc .fxc-photo,.fx-docs-doc .fxc-title-ic,
+.fx-docs-doc .fxc-side,.fx-docs-doc #s03-kategoriak,.fx-docs-doc .fxa-rail,.fx-docs-doc .fxc-fab,.fx-docs-doc .fxc-scrim,.fx-docs-doc .fxa-lb,
+.fx-docs-doc .fxa-print,.fx-docs-doc .betterdocs-social-share,.fx-docs-doc .docs-navigation,.fx-docs-doc .feedback-form,.fx-docs-doc .fxa-helpful,
+.fx-docs-doc .batterdocs-anchor,.fx-docs-doc .fxa-zoom-ic,.fx-docs-doc .fxa-yt-btn{display:none!important}
+.fx-docs-doc,.fx-docs-doc *{box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+.fx-docs-doc .fxc-head{padding:0 0 8mm!important;border:0!important;background:none!important}
+.fx-docs-doc .fxc-head-in{display:block!important}
+.fx-docs-doc .fxc-h1{font-size:22pt!important;color:#000!important}
+.fx-docs-doc .fxc-head-main::after{content:attr(data-fx-docs-url);display:block;margin-top:2mm;font-size:9pt;color:#555;word-break:break-all}
+.fx-docs-doc .fxa-layout{padding:0!important;background:none!important}
+.fx-docs-doc .fxa-grid{display:block!important}
+.fx-docs-doc .fxa-main{max-width:none!important}
+.fx-docs-doc .fxa-body{font-size:11pt;line-height:1.5;color:#000}
+.fx-docs-doc .fxa-body h2,.fx-docs-doc .fxa-body h3,.fx-docs-doc .fxa-body h4{break-after:avoid;page-break-after:avoid}
+.fx-docs-doc .fxa-body img,.fx-docs-doc .fxa-body figure,.fx-docs-doc .fxa-body table,.fx-docs-doc .fxa-body pre{break-inside:avoid;page-break-inside:avoid;max-width:100%!important}
+.fx-docs-doc .fxa-body a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;color:#555;word-break:break-all}
+.fx-docs-doc .fxa-after{margin-top:6mm!important}
+.fx-docs-doc .fxa-foot{border:0!important;padding:0!important}

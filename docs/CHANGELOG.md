@@ -85,3 +85,15 @@ All notable changes to Flexium Docs. Phases refer to `docs/PROJECT-BRIEF.md`.
 - Demo: header image, group icons. Hungarian strings for the front end (Kezdőlap, Keresés, Tovább, Frissítve, …).
 - Fixed during testing: block themes got the theme-compat header (deprecation notices, duplicate H1) and missed the navigation block's script module.
 - Verified: smoke test 137 checks (incl. HTTP: one H1 per page, assets only on docs pages, parity 40/40); browser test of the landing groups editor; screenshots of all templates at 1440 / 768 / 390 px in `docs/screens/phase5/` (no horizontal overflow, no JS errors).
+
+### Phase 6: Single doc components (2026-12-01)
+
+- Version 0.4.0 (creates table `{prefix}fx_docs_feedback` on upgrade, `Data\Schema`).
+- `Front\Toc`: stable, unique, Hungarian-safe heading ids (`Árvíztűrő` → `arvizturo`, `-2`, `-3` on duplicates, existing ids kept) and `#` copy links on `h{toc_levels}`; TOC box in the rail with level indent, hidden under `toc_min_headings`.
+- `Front\SingleComponents`: reading time (UTF-8 word count, `reading_wpm`), print button + `fx-docs-print.css`, related docs (tags → URL category, same KB, `related_limit`, cached), "Hasznos volt ez a cikk?" vote with optional message, "Szükséged van még segítségre?" help form (design markup). Each switchable per KB (`components`: `toc`, `reading_time`, `print`, `related`, `feedback`, new `help_form`).
+- REST `flexium-docs/v1`: `POST /feedback`, `POST /feedback/{id}/message`, `POST /help` (nonce, one vote per visitor and doc via salted hash, rate limits, honeypot).
+- Settings: global `help_email`; KB `related_limit` (0–20).
+- `assets/js/doc-extras.js`; new icons clock, printer, thumbs-up, thumbs-down; template action `fx_docs_header_after_meta`.
+- Hooks: `fx_docs_toc_headings`, `fx_docs_reading_time`, `fx_docs_related_doc_ids`, `fx_docs_related_title`, `fx_docs_feedback_require_nonce`, `fx_docs_rate_limit`, `fx_docs_visitor_ip`, `fx_docs_help_recipient`, `fx_docs_help_mail`, `fx_docs_doc_script_config`, actions `fx_docs_feedback_vote`, `fx_docs_feedback_message`, `fx_docs_help_request_sent`.
+- Block themes: header/footer template parts wrapped in `<header>` / `<footer>` like core (needed by print and theme styles).
+- Verified: smoke test 177 checks (TOC ids, reading time, related order and cache invalidation, REST vote/duplicate/message/rate limit/help mail, HTTP markup); browser test on 3 docs (short, long, deeply nested): vote + message, help form validation and sending, TOC jump, print view, axe-core WCAG 2.1 AA 0 violations, no horizontal overflow at 1440 / 390 px, no JS errors. Screenshots in `docs/screens/phase6/`.

@@ -146,6 +146,7 @@ fi
 echo "== templates"
 w fx-docs demo seed >/dev/null 2>&1
 scenario templates
+scenario components
 # HTTP checks need a running site: FX_DOCS_SMOKE_URL=http://localhost:8890
 if [ -n "${FX_DOCS_SMOKE_URL:-}" ]; then
 	echo "== HTTP (${FX_DOCS_SMOKE_URL})"
@@ -156,6 +157,13 @@ if [ -n "${FX_DOCS_SMOKE_URL:-}" ]; then
 		css="$(printf '%s' "$html" | grep -c "id='fx-docs-css'")"
 		if [ "$h1" = 1 ] && [ "$css" = 1 ]; then record < <(echo "PASS $path: one H1, docs CSS loaded"); else record < <(echo "FAIL $path: h1=$h1 css=$css"); fi
 	done
+	# Phase 6: doc page components.
+	doc="$(curl -s "$FX_DOCS_SMOKE_URL/dokumentacio/kezikonyv/beszamolok/altalanos-szuresi-feltetelek/")"
+	for needle in 'id="s05-tartalomjegyzek"' 'href="#arvizturo-tukorfurogep"' 'id="pelda-2"' 'class="batterdocs-anchor"' 'data-slot="reading-time"' 'data-fx-docs-print' 'data-fx-docs-helpful' 'id="betterdocs-feedback-form"' 'id="s09-kapcsolodo"' "id='fx-docs-print-css'" 'window.fxDocsConfig'; do
+		if grep -qF -- "$needle" <<<"$doc"; then record < <(echo "PASS doc page has $needle"); else record < <(echo "FAIL doc page misses $needle"); fi
+	done
+	short="$(curl -s "$FX_DOCS_SMOKE_URL/dokumentacio/kezikonyv/bank/kod-definiciok-bank/banki-kodok/")"
+	if grep -qF 's05-tartalomjegyzek' <<<"$short"; then record < <(echo "FAIL TOC on a doc with too few headings"); else record < <(echo "PASS no TOC below toc_min_headings"); fi
 	home_css="$(curl -s "$FX_DOCS_SMOKE_URL/" | grep -c "fx-docs")"
 	if [ "$home_css" = 0 ]; then record < <(echo "PASS no docs assets on the site home page"); else record < <(echo "FAIL docs assets on the home page ($home_css)"); fi
 else
