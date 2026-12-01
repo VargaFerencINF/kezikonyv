@@ -9,11 +9,11 @@ Phase plan from `docs/PROJECT-BRIEF.md`, with the changes decided since (reasons
 | 3 | Data model | done | Writes only `_fx_docs_*`, reads BetterDocs keys as fallback (import-ready). |
 | 3b | Demo seed | done | New. Small demo: 2 KBs, a few categories (3 levels), ~10 doc templates covering the edge cases. Not a copy of the live site. |
 | 4 | Routing | done | Own structure: `/dokumentacio/{kb}/{category}/{doc}/` (decided 2026-11-30). No old-site parity here; the demo's expected URLs are rewritten to the new structure. |
-| **5** | **Template system and page structure** | **next** | **Design file (Claude Design mockups) arrives at the start of this phase.** |
-| 6 | Single doc components | planned | |
+| 5 | Template system and page structure | done | **Design file (Claude Design mockups) arrives at the start of this phase.** |
+| **6** | **Single doc components** | **next** | TOC (rail), feedback (the mockup shows the BetterDocs "help" e-mail form, the brief a "Hasznos volt?" vote: decide), popular docs, print, reading time; markup and scripts already in the design (`single.js`). |
 | 7 | Search | planned | |
 | 8 | Shortcodes, blocks, BetterDocs compatibility | planned | Compat layer probably unnecessary (0 BetterDocs shortcodes in content). |
-| 9 | Design integration | planned | Only ports the CSS if the design came at phase 5. |
+| 9 | Design integration | mostly done in phase 5 | The mockups' CSS/JS are in; phase 9 = side-by-side comparison and fixes, new mockup versions. |
 | 10 | SEO and structured data | planned | Decide category indexing first (DISCOVERY.md risk 5). |
 | 11 | Admin experience and analytics | planned | |
 | **11b** | **BetterDocs import** | planned | New. Import a BetterDocs export (`.zip` or plain export files) through an admin screen and WP-CLI; dry-run, idempotent, maps BetterDocs meta 1:1; handles the old URLs (301 map old → new structure, built from `docs/url-inventory.csv`-style data of the export). Can be pulled earlier if needed. |

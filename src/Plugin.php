@@ -18,7 +18,9 @@ use Flexium\Docs\Content\PostTypes;
 use Flexium\Docs\Content\Relations;
 use Flexium\Docs\Content\Taxonomies;
 use Flexium\Docs\Contracts\Service;
+use Flexium\Docs\Front\View;
 use Flexium\Docs\Routing\Router;
+use Flexium\Docs\Templates\Loader;
 use Flexium\Docs\Routing\Urls;
 use Flexium\Docs\Settings\KbSettings;
 use Flexium\Docs\Settings\Settings;
@@ -119,6 +121,13 @@ final class Plugin {
 	private ?Router $router = null;
 
 	/**
+	 * Template view data; null in standby.
+	 *
+	 * @var View|null
+	 */
+	private ?View $view = null;
+
+	/**
 	 * Builds the always-available stores. No hooks are added here.
 	 */
 	private function __construct() {
@@ -214,6 +223,7 @@ final class Plugin {
 		$this->tree      = new CategoryTree( $this->meta );
 		$this->urls      = new Urls( $this->relations, $this->settings );
 		$this->router    = new Router( $this->urls, $this->relations, $this->settings );
+		$this->view      = new View( $this->tree, $this->relations, $this->kb_settings );
 
 		$services = array(
 			'taxonomies'    => new Taxonomies(),
@@ -222,11 +232,13 @@ final class Plugin {
 			'category_tree' => $this->tree,
 			'urls'          => $this->urls,
 			'router'        => $this->router,
+			'templates'     => new Loader( $this->settings ),
 		);
 
 		if ( is_admin() ) {
 			$services['admin_term_fields'] = new TermFields( $this->meta, $this->relations );
 			$services['admin_docs_list']   = new DocsList();
+			$services['admin_kb_landing']  = new \Flexium\Docs\Admin\KbLanding( $this->kb_settings, $this->tree );
 		}
 
 		/**
@@ -325,6 +337,13 @@ final class Plugin {
 	 */
 	public function urls(): ?Urls {
 		return $this->urls;
+	}
+
+	/**
+	 * Template view data (null in standby).
+	 */
+	public function view(): ?View {
+		return $this->view;
 	}
 
 	/**

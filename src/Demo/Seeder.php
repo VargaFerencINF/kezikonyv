@@ -137,10 +137,16 @@ final class Seeder {
 			foreach ( $groups as $group ) {
 				$value[] = array(
 					'label'    => $group['label'],
+					'icon'     => $group['icon'] ?? '',
 					'term_ids' => array_map( static fn( string $slug ): int => $categories[ $slug ], $group['categories'] ),
 				);
 			}
 			$this->kb_settings->update( $kbs[ $kb_slug ], array( 'landing_groups' => $value ) );
+		}
+
+		// Both KBs use the demo header image (hero, category / doc headers).
+		foreach ( $kbs as $kb_id ) {
+			$this->kb_settings->update( $kb_id, array( 'hero_image_id' => $attachments['hero'] ) );
 		}
 
 		$this->tree->flush();

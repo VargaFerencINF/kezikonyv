@@ -43,3 +43,14 @@
 	color: #646970;
 	font-style: italic;
 }
+/* KB edit screen: header image and landing groups editor */
+.fx-docs-icon-picker--wide .fx-docs-icon-picker__preview img{width:220px;height:110px;object-fit:cover;padding:0}
+.fx-docs-groups{display:flex;flex-direction:column;gap:12px;max-width:640px}
+.fx-docs-group{margin:0;padding:10px 12px 12px;border:1px solid #dcdcde;border-radius:6px;background:#fff}
+.fx-docs-group legend{padding:0 4px;font-weight:600}
+.fx-docs-group__head{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
+.fx-docs-group__head input[type="text"]{flex:1 1 200px;width:auto}
+.fx-docs-group__list{margin:0 0 8px 1.6em}
+.fx-docs-group__list li{display:flex;align-items:center;gap:4px;margin:0 0 4px}
+.fx-docs-group__name{flex:1 1 auto}
+.fx-docs-group__empty{color:#646970;font-style:italic}

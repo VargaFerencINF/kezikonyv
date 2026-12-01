@@ -142,6 +142,26 @@ else
 	record < <(echo "PASS no PHP notices/warnings from Flexium Docs")
 fi
 
+# --- templates (Phase 5) -------------------------------------------------------
+echo "== templates"
+w fx-docs demo seed >/dev/null 2>&1
+scenario templates
+# HTTP checks need a running site: FX_DOCS_SMOKE_URL=http://localhost:8890
+if [ -n "${FX_DOCS_SMOKE_URL:-}" ]; then
+	echo "== HTTP (${FX_DOCS_SMOKE_URL})"
+	record < <(assert "wp fx-docs parity --demo" w fx-docs parity --demo --base-url="$FX_DOCS_SMOKE_URL")
+	for path in /dokumentacio/ /dokumentacio/kezikonyv/ /dokumentacio/tudasbazis/ /dokumentacio/kezikonyv/penzugy/ /dokumentacio/kezikonyv/bank/ /dokumentacio/kezikonyv/beszamolok/altalanos-szuresi-feltetelek/ /dokumentacio/cimke/nyomtatas/; do
+		html="$(curl -s "$FX_DOCS_SMOKE_URL$path")"
+		h1="$(printf '%s' "$html" | grep -o '<h1' | wc -l)"
+		css="$(printf '%s' "$html" | grep -c "id='fx-docs-css'")"
+		if [ "$h1" = 1 ] && [ "$css" = 1 ]; then record < <(echo "PASS $path: one H1, docs CSS loaded"); else record < <(echo "FAIL $path: h1=$h1 css=$css"); fi
+	done
+	home_css="$(curl -s "$FX_DOCS_SMOKE_URL/" | grep -c "fx-docs")"
+	if [ "$home_css" = 0 ]; then record < <(echo "PASS no docs assets on the site home page"); else record < <(echo "FAIL docs assets on the home page ($home_css)"); fi
+else
+	echo "  SKIP HTTP checks (set FX_DOCS_SMOKE_URL)"
+fi
+
 # --- restore -------------------------------------------------------------------
 if [ "${had_demo:-0}" != "0" ]; then
 	w fx-docs demo seed >/dev/null 2>&1 && echo "(demo database restored)"

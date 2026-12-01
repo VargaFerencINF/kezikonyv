@@ -53,6 +53,11 @@ final class DemoData {
 				'title' => 'Demo ikon: pályázat',
 				'alt'   => '',
 			),
+			'hero'         => array(
+				'file'  => 'hero.svg',
+				'title' => 'Demo fejléckép',
+				'alt'   => '',
+			),
 			'diagram'      => array(
 				'file'  => 'diagram.svg',
 				'title' => 'Demo ábra: értékesítési folyamat',
@@ -336,10 +341,12 @@ final class DemoData {
 			'kezikonyv' => array(
 				array(
 					'label'      => 'Rendszer',
+					'icon'       => 'monitor-cog',
 					'categories' => array( 'panel', 'beszamolok' ),
 				),
 				array(
 					'label'      => 'Modulok',
+					'icon'       => 'blocks',
 					'categories' => array( 'penzugy' ),
 				),
 			),

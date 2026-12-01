@@ -36,7 +36,18 @@ define( 'FX_DOCS_FORCE_STANDBY', true );
 | `fx_docs_get_kb_tree( $kb )` | `array`: cached category tree of a KB (node shape below) |
 | `fx_docs_get_category_node( $category_id )` | `?array`: one node with children, docs and counts |
 
-The data model helpers return `null` / empty values in standby.
+| `fx_docs_view()` | `?Flexium\Docs\Front\View`: template data builders |
+| `fx_docs_get_template_part( $name, $args = [] )` | loads `parts/{$name}.php` (theme override first) with `$args` |
+| `fx_docs_header()` / `fx_docs_footer()` | theme header / footer (classic or block theme) |
+| `fx_docs_icon( $name, $size = 20 )` | prints a design icon (`Front\Icons::names()`) |
+
+The data model and template helpers return `null` / empty values in standby.
+
+```php
+// {theme}/flexium-docs/parts/doc-list.php can call the same helpers:
+fx_docs_get_template_part( 'breadcrumbs', array( 'items' => fx_docs_view()->breadcrumbs() ) );
+fx_docs_icon( 'folder', 20 );
+```
 
 ```php
 $base = fx_docs_get_setting( 'docs_base' );                 // 'dokumentacio'
@@ -99,6 +110,29 @@ After the stored plugin version changed (first install included).
 add_action( 'fx_docs_upgraded', function ( $from, $to ) {
 	// One-off migrations of theme data.
 }, 10, 2 );
+```
+
+### Template actions
+Structural points of the templates. Each receives the queried object where it makes sense.
+
+| Action | Where | Args |
+|---|---|---|
+| `fx_docs_before_root` / `fx_docs_after_root` | docs root | — |
+| `fx_docs_before_kb_home` / `fx_docs_after_kb_home` | KB home | `WP_Term $kb` |
+| `fx_docs_before_category_content` / `fx_docs_after_category_content` | category main column | `WP_Term $category` |
+| `fx_docs_before_single_content` | above the doc article | `WP_Post $doc` |
+| `fx_docs_after_single_content` | below the footer row and prev/next (feedback, related: phase 6) | `WP_Post $doc` |
+| `fx_docs_single_rail` | right rail of the doc page (TOC, popular docs: phase 6) | `WP_Post $doc` |
+| `fx_docs_header_before_title` | header, after the breadcrumbs | `array $args` of the header part |
+| `fx_docs_enqueue_assets` | after the docs CSS/JS are enqueued | `string $page` root/kb/category/tag/single |
+
+```php
+add_action( 'fx_docs_single_rail', function ( $doc ) {
+	echo '<div class="my-rail-box">…</div>';
+} );
+add_action( 'fx_docs_enqueue_assets', function ( $page ) {
+	wp_enqueue_style( 'my-docs-tweaks', get_stylesheet_directory_uri() . '/docs.css', array( 'fx-docs' ) );
+} );
 ```
 
 ### `fx_docs_tree_flushed`
@@ -274,6 +308,80 @@ Status code of the router's canonical redirects.
 
 ```php
 add_filter( 'fx_docs_redirect_status', fn() => 302 ); // while testing
+```
+
+### `fx_docs_template_path`
+Path of a template or part (after the theme lookup).
+- `string $path` absolute path (`''` = not found)
+- `string $file` relative file, e.g. `single.php`, `parts/sidebar.php`
+
+```php
+add_filter( 'fx_docs_template_path', function ( $path, $file ) {
+	return 'single.php' === $file ? __DIR__ . '/docs-single.php' : $path;
+}, 10, 2 );
+```
+
+### `fx_docs_template_part_args`
+Arguments of a template part.
+- `array $args`
+- `string $name` part name
+
+```php
+add_filter( 'fx_docs_template_part_args', function ( $args, $name ) {
+	if ( 'category-card' === $name ) {
+		$args['limit'] = 5;
+	}
+	return $args;
+}, 10, 2 );
+```
+
+### `fx_docs_component_enabled`
+Whether a component renders (default: the KB's `components` setting).
+- `bool $enabled`
+- `string $component` search, breadcrumbs, sidebar, toc, reading_time, last_updated, prev_next, print, feedback, related
+- `WP_Term|null $kb`
+
+```php
+add_filter( 'fx_docs_component_enabled', fn( $on, $component ) => 'search' === $component ? false : $on, 10, 2 );
+```
+
+### `fx_docs_header_image`
+Header image URL of a KB (hero photo, header folder photo).
+- `string $url` (`''` = no image)
+- `WP_Term|null $kb`
+
+```php
+add_filter( 'fx_docs_header_image', fn( $url ) => $url ?: get_stylesheet_directory_uri() . '/img/docs.webp' );
+```
+
+### `fx_docs_view_breadcrumbs`, `fx_docs_view_groups`, `fx_docs_view_adjacent`, `fx_docs_view_share_links`
+Data of the templates (`Front\View`): breadcrumb items (`label`, `url`, `current`), landing groups (`id`, `label`, `icon`, `nodes`; args `$groups, WP_Term $kb`), previous/next doc (`prev`, `next`; args `$result, WP_Post $doc`), share links (`label`, `icon`, `url`; args `$links, string $url`).
+
+```php
+add_filter( 'fx_docs_view_breadcrumbs', function ( $items ) {
+	array_shift( $items ); // no "Kezdőlap"
+	return $items;
+} );
+add_filter( 'fx_docs_view_share_links', '__return_empty_array' ); // no share links
+```
+
+### `fx_docs_is_video_doc`
+Whether a doc gets the video icon in lists (default: contains a YouTube / Vimeo embed or `<video>`).
+- `bool $video`
+- `WP_Post $doc`
+
+```php
+add_filter( 'fx_docs_is_video_doc', fn( $video, $doc ) => $video || has_term( 'video', 'doc_tag', $doc ), 10, 2 );
+```
+
+### `fx_docs_icons`
+The icon set (`name => [viewBox, stroke-width, inner SVG]`), also the choices of the landing group icon.
+
+```php
+add_filter( 'fx_docs_icons', function ( $icons ) {
+	$icons['star'] = array( '0 0 24 24', '2', '<path d="M12 2l3 7 7 .6-5.3 4.7L18 22l-6-3.6L6 22l1.3-7.7L2 9.6 9 9z"/>' );
+	return $icons;
+} );
 ```
 
 ### `fx_docs_settings_schema`

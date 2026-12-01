@@ -67,6 +67,11 @@ final class Settings {
 				'type'    => 'slug',
 				'default' => 'cimke',
 			),
+			// Load the Inter font (Google Fonts) on docs pages; off when the theme loads it.
+			'load_font'             => array(
+				'type'    => 'bool',
+				'default' => true,
+			),
 		);
 
 		/**

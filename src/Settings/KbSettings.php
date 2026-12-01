@@ -56,10 +56,15 @@ final class KbSettings {
 				'type'    => 'int',
 				'default' => 0,
 			),
-			// Heading tag of category card titles (current site: h2).
+			// Heading tag of category card titles (design: h3 under the group H2).
 			'card_title_tag'   => array(
 				'type'    => 'heading_tag',
-				'default' => 'h2',
+				'default' => 'h3',
+			),
+			// Header image of the KB pages (hero photo, category/doc header folder photo); 0 = none.
+			'hero_image_id'    => array(
+				'type'    => 'int',
+				'default' => 0,
 			),
 			// Heading levels collected into the TOC.
 			'toc_levels'       => array(
@@ -215,11 +220,12 @@ final class KbSettings {
 	}
 
 	/**
-	 * Landing groups: list of ['label' => string, 'term_ids' => int[]]; a term
+	 * Landing groups: list of ['label' => string, 'icon' => string, 'term_ids' => int[]]
+	 * (icon: a Front\Icons name or ''); a term
 	 * id may appear in one group only (first wins), empty labels are dropped.
 	 *
 	 * @param mixed $groups Raw value.
-	 * @return array<int, array{label: string, term_ids: int[]}>
+	 * @return array<int, array{label: string, icon: string, term_ids: int[]}>
 	 */
 	private function sanitize_landing_groups( mixed $groups ): array {
 		if ( ! is_array( $groups ) ) {
@@ -241,8 +247,10 @@ final class KbSettings {
 
 			$ids     = array_values( array_diff( Sanitizer::int_list( $group['term_ids'] ?? array() ), $seen ) );
 			$seen    = array_merge( $seen, $ids );
+			$icon    = sanitize_key( (string) ( $group['icon'] ?? '' ) );
 			$clean[] = array(
 				'label'    => $label,
+				'icon'     => in_array( $icon, \Flexium\Docs\Front\Icons::names(), true ) ? $icon : '',
 				'term_ids' => $ids,
 			);
 		}

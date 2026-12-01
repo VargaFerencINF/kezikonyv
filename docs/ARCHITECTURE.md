@@ -1,6 +1,6 @@
 # Architecture
 
-Status: **Phase 4** (routing). Update this file whenever the structure changes.
+Status: **Phase 5** (templates, design integrated). Update this file whenever the structure changes.
 
 ## Repository layout
 
@@ -34,12 +34,21 @@ src/                      PSR-4, namespace Flexium\Docs (own autoloader, Compose
   Routing/Urls.php        canonical URLs + post_type_link / term_link / archive link filters
   Routing/Router.php      catch-all rewrite rule, path resolution, canonical 301s, flush handling
   Routing/Resolution.php  value object: what a path points to
+  Templates/Loader.php    template_include, theme override lookup, body classes, assets (docs pages only)
+  Templates/Theme.php     theme header/footer for classic and block themes
+  Front/View.php          data for the templates (breadcrumbs, groups, sidebar, adjacent docs, share links)
+  Front/Icons.php         line icons of the design (inline SVG + kses rules)
+  Admin/KbLanding.php     KB edit screen: header image, landing groups editor
   Cli/ResolveCommand.php  wp fx-docs resolve
   Cli/ParityCommand.php   wp fx-docs parity
   Support/helpers.php     public fx_docs_* functions
 assets/js/admin-term-icon.js   icon picker (vanilla JS + wp.media)
 assets/css/admin.css
-assets/demo/                   demo icons + diagram (SVG), copied to uploads by the seeder
+assets/demo/                   demo icons, diagram and header image (SVG), copied to uploads by the seeder
+assets/css/fx-docs*.css        design CSS (shared base + home / category / single) + plugin additions
+assets/js/home.js, category.js, single.js   design scripts; admin-landing-groups.js
+templates/                     page templates + parts/ (overridable from the theme)
+designs/                       the Claude Design mockups (source of the CSS/JS/markup; not shipped)
 languages/                flexium-docs.pot, hu_HU .po/.mo
 docs/                     ARCHITECTURE, HOOKS, CHANGELOG, CUTOVER (shipped); DISCOVERY + data (dev only)
 tests/                    smoke.sh + smoke-assertions.php (dev only)
@@ -47,7 +56,7 @@ tools/discovery/          Phase 1 scripts (dev only)
 composer.json, phpcs.xml.dist   dev tooling (PHPCS, WPCS, PHPCompatibility)
 ```
 
-Planned (later phases): `src/Templates`, `src/Front`, `src/Search`, `src/Shortcodes`, `src/Seo`, `src/Admin` (settings, ordering, analytics), `src/Import` (BetterDocs import, phase 11b), `templates/`, `assets/`.
+Planned (later phases): `src/Templates`, `src/Front`, `src/Search`, `src/Shortcodes`, `src/Seo`, `src/Admin` (settings page, ordering, analytics), `src/Search`, `src/Import` (BetterDocs import, phase 11b), `templates/`, `assets/`.
 
 ## Boot sequence
 
@@ -124,6 +133,39 @@ URL structure (decided 2026-11-30): **knowledge base → category → doc**.
 - No feeds and no archive pagination; feed links are hidden on docs pages.
 - Debug: with `WP_DEBUG`, responses carry `X-FX-Docs-Route: <type>`; `wp fx-docs resolve <path>`; `wp fx-docs parity --demo` checks all demo URLs over HTTP.
 - Rewrite rules are flushed once after activation and after a base/tag-base change (`fx_docs_flush_rewrite_rules` flag); deactivation deletes the stored rules.
+
+## Front end (Phase 5)
+
+**Design source:** `designs/flexium-kezikonyv-{fooldal-v2,kategoria-v1,cikk-v1}.html` (Claude Design). Their CSS and JS are copied **1:1** into `assets/`:
+
+| Asset | From | Loaded on |
+|---|---|---|
+| `css/fx-docs.css` | shared `.fx-docs` base (identical in all three mockups) + **plugin additions block** at the end | every docs page |
+| `css/fx-docs-home.css` + `js/home.js` | landing mockup | docs root, KB home |
+| `css/fx-docs-category.css` + `js/category.js` | category mockup | category, tag |
+| `css/fx-docs-single.css` + `js/single.js` | doc mockup | single doc |
+| Inter (Google Fonts) | the mockups' `@import` | when setting `load_font` is on |
+
+Changes against the mockups (all small, all documented): the BetterDocs search trigger is a real `<form role="search">` with an `<input>` (home.js focuses it instead of clicking a modal trigger); optional header image (`--nophoto` modifiers); dynamic first/last group spacing instead of `#s03-rendszer` / `#s06-videok`; previous-doc arrow; docs-root KB cards; screen-reader text; empty states.
+
+**Markup contract:** the templates print the **mockups' class names** (`fxd-*`, `fxc-*`, `fxa-*` and the `betterdocs-*` classes the design CSS targets), not the `fx-docs__*` BEM names planned in the brief: that way the design CSS applies unchanged and a new mockup version can be dropped in. JS hooks stay on the mockups' classes / `data-*` attributes as in the design scripts.
+
+**Templates** (`templates/`, override in `{child or parent theme}/flexium-docs/`, filter `fx_docs_template_path`):
+
+| Page | Template | Main parts |
+|---|---|---|
+| Docs root | `archive-docs-root.php` | hero, KB cards |
+| KB home | `kb-home.php` | hero, group-nav, group-folder → category-card → card-items |
+| Category | `category.php` | header (breadcrumbs, search, image), sidebar → sidebar-tree, doc-list, subcategory (recursive) |
+| Tag | `tag.php` | header, doc-list |
+| Single doc | `single.php` | header, sidebar, content, updated, share, doc-nav, rail (`fx_docs_single_rail`) |
+
+- One H1 per page; landing groups H2, cards H3 (`card_title_tag`); sub-categories H2/H3/H4.
+- Classic themes: `get_header()` / `get_footer()`. Block themes without `header.php`: the page is wrapped like core's block template canvas (template parts rendered **before** `wp_head()` so their styles and script modules are registered).
+- Data comes from `Front\View` (all builders filterable); parts get `$args` via `fx_docs_get_template_part()`.
+- Per-KB settings used: `landing_groups` (label, icon, ordered top-level categories), `hero_image_id`, `docs_per_card`, `card_title_tag`, `components` (search, sidebar, prev_next, last_updated, …).
+- Sidebar: top-level categories in landing groups; the one holding the page is open: on its own page with in-page links to the sub-category sections (scroll-spy), on a doc page with collapsible sub-categories and the current doc marked, on a sub-category page with links.
+- Card "Tovább" link: when the card hides docs (limit) or has sub-categories (nested lists open with JS only, as in the mockup).
 
 ## Data ownership
 

@@ -1,0 +1,168 @@
+/*!
+ * Flexium Docs: shared base (.fx-docs)
+ * Source: designs/*.html (identical in all three) (Claude Design mockup), copied 1:1.
+ * Plugin changes are listed in docs/ARCHITECTURE.md (Front end) and kept
+ * in the marked block at the end of fx-docs.css.
+ */
+/* Inter is enqueued separately by the plugin (setting: load_font). */
+
+/* =====================================================================
+   .fx-docs : SHARED BASE for the 3 documentation templates
+   (KB landing, category archive, single doc). Reuse this block 1:1.
+   Styles BetterDocs' own markup only; !important is used only where
+   BetterDocs' plugin CSS has to be overridden (layout, card chrome).
+   ===================================================================== */
+.fx-docs{--fxd-brand:#662D91;--fxd-brand-dark:#4e2270;--fxd-deep:#3B1857;--fxd-pink:#F163A3;--fxd-ink:#1a1a2e;--fxd-ink-strong:#150a22;--fxd-sub:#6B7280;--fxd-body:#4B5563;
+  --fxd-tint:#FAF6FA;--fxd-tint-2:#F5EBF5;--fxd-edge:#EFE2F3;--fxd-line:#ECE4F0;--fxd-lav:#E3CDF4;--fxd-hover-line:#DCC6EC;
+  --fxd-top:0px;--fxd-nav-h:72px;
+  position:relative;display:block;width:100%;max-width:none!important;margin-top:0!important;margin-bottom:0!important;padding:0;
+  font-family:'Inter','Roboto',system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;font-weight:400;line-height:1.5;letter-spacing:normal;text-align:left;color:var(--fxd-ink);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+/* full-bleed inside a narrower theme content column (remove the class to turn it off); --fx-sbw = scrollbar width, set by the script */
+.fx-docs.fx-docs--bleed{width:calc(100vw - var(--fx-sbw,0px))!important;margin-left:calc(50% - 50vw + var(--fx-sbw,0px) / 2)!important;margin-right:calc(50% - 50vw + var(--fx-sbw,0px) / 2)!important}
+.fx-docs,.fx-docs *,.fx-docs *::before,.fx-docs *::after{box-sizing:border-box}
+/* theme reset (typical .entry-content rules) */
+.fx-docs h1,.fx-docs h2,.fx-docs h3{margin:0;padding:0;border:0;background:none;font-family:inherit;font-style:normal;text-transform:none;text-shadow:none}
+.fx-docs h1::before,.fx-docs h1::after,.fx-docs h2::before,.fx-docs h2::after,.fx-docs h3::before,.fx-docs h3::after{content:none}
+.fx-docs ul,.fx-docs li{list-style:none}
+.fx-docs li::marker{content:none}
+.fx-docs a{text-decoration:none;box-shadow:none;background-image:none}
+.fx-docs img{box-shadow:none;border:0;margin:0}
+.fx-docs kbd{box-shadow:none}
+.fx-docs .fxd-in{width:100%;max-width:1240px;margin:0 auto}
+
+/* ---------- typography ---------- */
+.fx-docs .fxd-h1{margin:0;font-size:clamp(40px,5.5vw,72px);font-weight:800;line-height:1.06;letter-spacing:-0.03em;color:var(--fxd-ink-strong);text-wrap:balance}
+.fx-docs .fxd-h2{margin:0;font-size:clamp(30px,3.5vw,44px);font-weight:700;line-height:1.2;letter-spacing:-0.01em;color:var(--fxd-ink);text-wrap:balance}
+.fx-docs .fxd-tab-ic svg,.fx-docs .fxd-chip-ic svg{fill:none}
+
+/* ---------- focus ---------- */
+.fx-docs a:focus-visible,.fx-docs [tabindex]:focus-visible{outline:2px solid var(--fxd-brand);outline-offset:2px;border-radius:8px}
+.fx-docs .fxd-h2:focus{outline:none}
+
+/* ---------- search trigger: betterdocs_search_form shortcode ---------- */
+.fx-docs .betterdocs-search-form-widget-wrapper{width:100%;max-width:720px;margin:0 auto;padding:0!important;background:none!important}
+.fx-docs .betterdocs-search-form-widget-wrapper .betterdocs-search-modal-layout-1,
+.fx-docs .betterdocs-search-form-widget-wrapper .betterdocs-search-layout-1{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+.fx-docs .betterdocs-search-layout-1 .search-bar{display:flex!important;align-items:center;width:100%!important;min-height:64px;margin:0!important;padding:0 22px!important;background:#fff!important;border:1px solid var(--fxd-edge)!important;border-radius:16px!important;box-shadow:0 1px 2px rgba(46,14,70,.05),0 14px 36px rgba(46,14,70,.10)!important;cursor:pointer;transition:border-color .2s ease,box-shadow .25s ease,transform .25s ease}
+.fx-docs .betterdocs-search-layout-1 .search-bar:hover{border-color:var(--fxd-hover-line)!important;box-shadow:0 1px 2px rgba(46,14,70,.05),0 20px 46px rgba(102,45,145,.16)!important;transform:translateY(-1px)}
+.fx-docs .betterdocs-search-layout-1 .search-input-wrapper{display:flex!important;align-items:center;gap:14px;width:100%;margin:0!important;padding:0!important;background:none!important;border:0!important}
+.fx-docs .betterdocs-search-layout-1 .search-input-wrapper svg{flex:0 0 22px;width:22px!important;height:22px!important;margin:0!important;color:var(--fxd-brand)}
+/* the plugin's own icon is fill-based and grey (#98A2B3): recolour fills and strokes to the brand colour */
+.fx-docs .betterdocs-search-layout-1 .search-input-wrapper svg [fill]:not([fill="none"]){fill:currentColor!important}
+.fx-docs .betterdocs-search-layout-1 .search-input-wrapper svg [stroke]:not([stroke="none"]){stroke:currentColor!important}
+.fx-docs .betterdocs-search-layout-1 .search-input{flex:1 1 auto;min-width:0;margin:0!important;padding:0!important;font-family:inherit!important;font-size:17px!important;font-weight:500!important;line-height:1.4!important;color:var(--fxd-sub)!important;text-align:left;background:none!important;border:0!important}
+
+/* ---------- category grid: betterdocs_category_grid shortcode ---------- */
+.fx-docs .betterdocs-category-grid-wrapper{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:none!important}
+.fx-docs .betterdocs-category-grid-wrapper .betterdocs-category-grid-inner-wrapper{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important;align-items:start!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+.fx-docs .betterdocs-category-grid-wrapper .betterdocs-category-grid-inner-wrapper>.clearfix{display:none!important}
+.fx-docs .betterdocs-category-grid-wrapper .betterdocs-single-category-wrapper{display:flex!important;flex:none!important;float:none!important;width:auto!important;max-width:none!important;min-width:0;height:auto!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+.fx-docs .betterdocs-category-grid-wrapper .betterdocs-single-category-inner{position:relative;display:flex!important;flex-direction:column;width:100%!important;height:auto!important;margin:0!important;padding:24px 24px 20px!important;background:#fff!important;border:1px solid var(--fxd-line)!important;border-radius:20px!important;box-shadow:none!important;transition:transform .2s ease,box-shadow .25s ease,border-color .25s ease}
+.fx-docs .betterdocs-category-grid-wrapper .betterdocs-single-category-inner:hover{transform:translateY(-3px);border-color:#D9BFEC!important;box-shadow:0 20px 44px rgba(102,45,145,.12)!important}
+.fx-docs .betterdocs-category-grid-wrapper .betterdocs-single-category-inner:focus-within{border-color:#D9BFEC!important}
+
+/* card header: icon tile and doc count on the first row, the category title below (long compound names never break mid-word) */
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-header{margin:0!important;padding:0 0 16px!important;background:none!important;border:0!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-header-inner{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;margin:0!important;padding:0!important;text-align:left!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-icon{display:flex!important;align-items:center;justify-content:center;flex:0 0 48px;width:48px!important;height:48px!important;margin:0!important;padding:0!important;border-radius:14px!important;background:var(--fxd-tint-2)!important;box-shadow:none}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-icon-img{display:block!important;width:24px!important;height:24px!important;max-width:none!important;margin:0!important;padding:0!important;object-fit:contain;border-radius:0!important;opacity:.88}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-title{order:3;flex:1 0 100%;min-width:0;margin:0!important;padding:0!important;font-family:inherit!important;font-size:20px!important;font-weight:700!important;line-height:1.3!important;letter-spacing:0!important;color:var(--fxd-brand)!important;text-align:left!important;text-transform:none!important;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-header-inner{flex-wrap:wrap!important;row-gap:16px!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-items-counts{order:2;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;min-width:0!important;width:auto!important;height:28px!important;margin:0 0 0 auto!important;padding:0 11px 0 10px!important;border:1px solid var(--fxd-edge)!important;border-radius:999px!important;background:var(--fxd-tint)!important;box-shadow:none!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-items-counts::before{content:"";flex:0 0 12px;width:12px;height:12px;background-color:#A882C4;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%207h-3a2%202%200%200%201-2-2V2%22%3E%3C/path%3E%3Cpath%20d%3D%22M9%2018a2%202%200%200%201-2-2V4a2%202%200%200%201%202-2h7l4%204v10a2%202%200%200%201-2%202Z%22%3E%3C/path%3E%3Cpath%20d%3D%22M3%207.6v12.8A1.6%201.6%200%200%200%204.6%2022h9.8%22%3E%3C/path%3E%3C/svg%3E") center/12px 12px no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%207h-3a2%202%200%200%201-2-2V2%22%3E%3C/path%3E%3Cpath%20d%3D%22M9%2018a2%202%200%200%201-2-2V4a2%202%200%200%201%202-2h7l4%204v10a2%202%200%200%201-2%202Z%22%3E%3C/path%3E%3Cpath%20d%3D%22M3%207.6v12.8A1.6%201.6%200%200%200%204.6%2022h9.8%22%3E%3C/path%3E%3C/svg%3E") center/12px 12px no-repeat}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-items-counts span{display:inline!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;font-family:inherit!important;font-size:13px!important;font-weight:700!important;line-height:1!important;color:var(--fxd-brand-dark)!important;font-variant-numeric:tabular-nums}
+
+/* card body: doc list */
+.fx-docs .betterdocs-single-category-inner .betterdocs-body{flex:1 1 auto;margin:0!important;padding:10px 0 0!important;border-top:1px solid #F1E9F5!important;background:none!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list,
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-list{list-style:none!important;margin:0!important;padding:0!important;background:none!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li{position:relative;display:flex!important;align-items:flex-start;gap:10px;margin:0!important;padding:7px 10px!important;border:0!important;border-radius:10px;background:none;font-size:15px!important;line-height:1.45!important;color:var(--fxd-body);list-style:none!important;transition:background-color .15s ease}
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li::before{content:none!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li:not(.betterdocs-nested-category-wrapper):hover{background:var(--fxd-tint)}
+/* doc icon: the plugin's Font Awesome <i> is kept, its glyph replaced by a CSS-drawn line icon */
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li>i{display:block!important;flex:0 0 16px;width:16px!important;height:16px!important;margin:2px 0 0!important;padding:0!important;font-size:0!important;line-height:0!important;background-color:#B79BCB;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V7Z%22%3E%3C/path%3E%3Cpath%20d%3D%22M14%202v4a2%202%200%200%200%202%202h4%22%3E%3C/path%3E%3Cpath%20d%3D%22M10%209H8%22%3E%3C/path%3E%3Cpath%20d%3D%22M16%2013H8%22%3E%3C/path%3E%3Cpath%20d%3D%22M16%2017H8%22%3E%3C/path%3E%3C/svg%3E") center/16px 16px no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V7Z%22%3E%3C/path%3E%3Cpath%20d%3D%22M14%202v4a2%202%200%200%200%202%202h4%22%3E%3C/path%3E%3Cpath%20d%3D%22M10%209H8%22%3E%3C/path%3E%3Cpath%20d%3D%22M16%2013H8%22%3E%3C/path%3E%3Cpath%20d%3D%22M16%2017H8%22%3E%3C/path%3E%3C/svg%3E") center/16px 16px no-repeat;transition:background-color .15s ease}
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li>i::before{content:none!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li:hover>i{background-color:var(--fxd-brand)}
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li>a{flex:1 1 auto;min-width:0;margin:0!important;padding:0!important;font-family:inherit!important;font-size:inherit!important;font-weight:500!important;line-height:inherit!important;color:var(--fxd-ink)!important;text-decoration:none!important;overflow-wrap:anywhere;transition:color .15s ease}
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li>a span{font:inherit!important;color:inherit!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li:not(.betterdocs-nested-category-wrapper)>a::after{content:"";position:absolute;inset:0;border-radius:10px}
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li:not(.betterdocs-nested-category-wrapper):hover>a{color:var(--fxd-brand)!important}
+
+/* nested subcategories: collapsible rows (JS toggles li.is-open + aria-expanded) */
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li.betterdocs-nested-category-wrapper{display:block!important;padding:0!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-title{display:flex!important;align-items:center;gap:10px;margin:0!important;padding:7px 10px!important;border-radius:10px;cursor:pointer;-webkit-user-select:none;user-select:none;transition:background-color .15s ease}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-title:hover{background:var(--fxd-tint)}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-wrapper.is-open>.betterdocs-nested-category-title{background:var(--fxd-tint-2)}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-title .toggle-arrow{display:none!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-title::before{content:"";flex:0 0 16px;width:16px;height:16px;background-color:var(--fxd-brand);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m9%2018%206-6-6-6%22%3E%3C/path%3E%3C/svg%3E") center/14px 14px no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m9%2018%206-6-6-6%22%3E%3C/path%3E%3C/svg%3E") center/14px 14px no-repeat;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-wrapper.is-open>.betterdocs-nested-category-title::before{transform:rotate(90deg)}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-title a{flex:1 1 auto;min-width:0;font-family:inherit!important;font-size:15px!important;font-weight:600!important;line-height:1.45!important;color:var(--fxd-ink)!important;text-decoration:none!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-title:hover a,
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-wrapper.is-open>.betterdocs-nested-category-title a{color:var(--fxd-brand-dark)!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-list{margin:4px 0 6px 17px!important;padding:0 0 0 9px!important;border-left:1.5px solid #E9DAF3!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-wrapper.is-open>.betterdocs-nested-category-list{display:block!important;animation:fxdDrop .28s cubic-bezier(.2,.8,.2,1)}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-list li{font-size:14.5px!important}
+@keyframes fxdDrop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* card footer: "Tovább" (only on categories with more docs than shown) */
+.fx-docs .betterdocs-single-category-inner .betterdocs-footer{margin:0!important;padding:14px 0 0!important;background:none!important;border:0!important;text-align:left!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-link-btn{display:inline-flex!important;align-items:center;gap:8px;width:auto!important;min-height:40px;margin:0!important;padding:9px 16px 9px 18px!important;background:var(--fxd-tint-2)!important;border:0!important;border-radius:999px!important;box-shadow:none!important;font-family:inherit!important;font-size:14px!important;font-weight:600!important;line-height:1.2!important;letter-spacing:0!important;text-transform:none!important;color:var(--fxd-brand)!important;text-decoration:none!important;transition:background-color .2s ease,color .2s ease,box-shadow .25s ease}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-link-btn:hover{background:var(--fxd-brand)!important;color:#fff!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-link-btn i{display:block!important;width:14px!important;height:14px!important;margin:0!important;font-size:0!important;line-height:0!important;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m9%2018%206-6-6-6%22%3E%3C/path%3E%3C/svg%3E") center/12px 12px no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m9%2018%206-6-6-6%22%3E%3C/path%3E%3C/svg%3E") center/12px 12px no-repeat;transition:transform .2s ease}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-link-btn i::before{content:none!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-link-btn:hover i{transform:translateX(3px)}
+
+/* ---------- breakpoints (same as the reference pages) ---------- */
+@media (max-width:1024px){
+.fx-docs .betterdocs-category-grid-wrapper .betterdocs-category-grid-inner-wrapper{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important}
+}
+@media (max-width:767px){
+.fx-docs .betterdocs-category-grid-wrapper .betterdocs-category-grid-inner-wrapper{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+.fx-docs .betterdocs-category-grid-wrapper .betterdocs-single-category-inner{padding:20px 18px 16px!important;border-radius:18px!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-title{font-size:19px!important}
+.fx-docs .betterdocs-search-layout-1 .search-bar{min-height:56px;padding:0 16px!important;border-radius:14px!important}
+.fx-docs .betterdocs-search-layout-1 .search-input{font-size:16px!important}
+}
+@media (max-width:600px){
+.fx-docs .fxd-h1{font-size:clamp(32px,8.5vw,40px)}
+}
+@media (prefers-reduced-motion:reduce){
+.fx-docs *,.fx-docs *::before,.fx-docs *::after{transition:none!important;animation:none!important}
+}
+
+/* =====================================================================
+   FLEXIUM DOCS PLUGIN ADDITIONS (not in the mockups)
+   ===================================================================== */
+/* screen-reader text (themes usually ship it; kept here so the templates never depend on it) */
+.fx-docs .fx-docs-sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+/* search: the mockup's trigger bar is a real form here (input instead of the BetterDocs modal trigger) */
+.fx-docs .betterdocs-search-layout-1 form.search-bar{cursor:text}
+.fx-docs .betterdocs-search-layout-1 .search-bar:focus-within{border-color:var(--fxd-brand)!important;box-shadow:0 0 0 4px rgba(102,45,145,.14),0 14px 36px rgba(46,14,70,.10)!important}
+.fx-docs .betterdocs-search-layout-1 label.search-input-wrapper{cursor:text}
+.fx-docs .betterdocs-search-layout-1 input.search-input{display:block;width:100%;height:auto;min-height:0;color:var(--fxd-ink)!important;box-shadow:none!important;outline:0!important;border-radius:0!important;-webkit-appearance:none;appearance:none}
+.fx-docs .betterdocs-search-layout-1 input.search-input::placeholder{color:var(--fxd-sub);opacity:1}
+.fx-docs .betterdocs-search-layout-1 input.search-input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+/* category / doc header without a header image (KB setting) */
+.fx-docs .fxc-head-in.fxc-head-in--nophoto{grid-template-columns:minmax(0,1fr)}
+/* landing / docs root hero without a photo: a soft brand tint instead */
+.fx-docs-home .fxd-hero.fxd-hero--nophoto{background:linear-gradient(135deg,var(--fxd-tint-2),var(--fxd-tint) 60%,#fff)}
+/* category card title as a link (docs root KB cards) */
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-title a{color:inherit!important;text-decoration:none!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-title a::after{content:"";position:absolute;inset:0;border-radius:20px}
+.fx-docs .betterdocs-single-category-inner .fx-docs-kb-desc{margin:0;padding:6px 10px 0;font-size:15px;line-height:1.6;color:var(--fxd-body)}
+/* empty states */
+.fx-docs .fx-docs-empty{margin:0;padding:18px 20px;border:1px dashed var(--fxd-hover-line);border-radius:16px;background:var(--fxd-tint);color:var(--fxd-sub)}
+/* previous doc card: the mockup only shows "next"; the arrow points back */
+.fx-docs-doc .docs-navigation a[rel="prev"] .fxa-dir svg{transform:rotate(180deg)}
+/* landing groups are dynamic: first/last section spacing (the mockup keys it on #s03-rendszer / #s06-videok) */
+.fx-docs-home .fxd-sec.fxd-sec--first{padding-top:56px}
+.fx-docs-home .fxd-sec.fxd-sec--last{padding-bottom:104px}
+@media (max-width:767px){
+.fx-docs-home .fxd-sec.fxd-sec--first{padding-top:44px}
+.fx-docs-home .fxd-sec.fxd-sec--last{padding-bottom:72px}
+}
+/* hero without group nav (KB with a single group, docs root) */
+.fx-docs-home .fxd-hero+.fxd-sec.fxd-sec--first{padding-top:56px}
+/* tag archive: no sidebar column */
+.fx-docs-cat .fxc-grid.fxc-grid--wide{grid-template-columns:minmax(0,1fr)}

@@ -195,7 +195,7 @@ Run on staging with WP-CLI (ask me for SSH/path details if you do not have them;
 
 ---
 
-## PHASE 5: Template system and page structure
+## PHASE 5: Template system and page structure — done
 
 - `Templates/Loader`: hook `template_include`; lookup order `child-theme/flexium-docs/{file}` → `theme/flexium-docs/{file}` → plugin `templates/{file}`. Filter `fx_docs_template_path`. Document in HOOKS.md.
 - **Design file:** the Claude Design mockups arrive at the start of this phase; build the markup for them.

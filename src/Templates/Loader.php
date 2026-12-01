@@ -1,0 +1,203 @@
+<?php
+/**
+ * Template selection, theme overrides and front-end assets.
+ *
+ * @package Flexium\Docs
+ */
+
+declare( strict_types = 1 );
+
+namespace Flexium\Docs\Templates;
+
+use Flexium\Docs\Content\PostTypes;
+use Flexium\Docs\Content\Taxonomies;
+use Flexium\Docs\Contracts\Service;
+use Flexium\Docs\Settings\Settings;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Template files (lookup order, first match wins):
+ *
+ * 1. {child theme}/flexium-docs/{file}
+ * 2. {parent theme}/flexium-docs/{file}
+ * 3. {plugin}/templates/{file}
+ *
+ * | Page          | File                     |
+ * |---------------|--------------------------|
+ * | docs root     | archive-docs-root.php    |
+ * | KB home       | kb-home.php              |
+ * | category      | category.php             |
+ * | tag           | tag.php                  |
+ * | single doc    | single.php               |
+ *
+ * Parts live in parts/ and are loaded with fx_docs_get_template_part().
+ */
+final class Loader implements Service {
+
+	public const THEME_DIR = 'flexium-docs';
+
+	/**
+	 * Settings.
+	 *
+	 * @var Settings
+	 */
+	private Settings $settings;
+
+	/**
+	 * Page type of the current request ('' = not a docs page).
+	 *
+	 * @var string
+	 */
+	private string $page = '';
+
+	/**
+	 * Constructor.
+	 *
+	 * @param Settings $settings Settings.
+	 */
+	public function __construct( Settings $settings ) {
+		$this->settings = $settings;
+	}
+
+	/**
+	 * {@inheritDoc}
+	 */
+	public function register(): void {
+		add_filter( 'template_include', array( $this, 'template_include' ), 99 );
+		add_filter( 'body_class', array( $this, 'body_class' ) );
+		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue' ) );
+	}
+
+	/**
+	 * Page type from the main query: root, kb, category, tag, single or ''.
+	 */
+	public function page_type(): string {
+		if ( is_404() ) {
+			return '';
+		}
+		if ( is_singular( PostTypes::POST_TYPE ) ) {
+			return 'single';
+		}
+		if ( is_tax( Taxonomies::CATEGORY ) ) {
+			return 'category';
+		}
+		if ( is_tax( Taxonomies::KB ) ) {
+			return 'kb';
+		}
+		if ( is_tax( Taxonomies::TAG ) ) {
+			return 'tag';
+		}
+		if ( is_post_type_archive( PostTypes::POST_TYPE ) && ! is_search() ) {
+			return 'root';
+		}
+
+		return '';
+	}
+
+	/**
+	 * Swaps in our template on docs pages.
+	 *
+	 * @param string $template Template chosen by WordPress.
+	 */
+	public function template_include( $template ): string {
+		$this->page = $this->page_type();
+		$files      = array(
+			'root'     => 'archive-docs-root.php',
+			'kb'       => 'kb-home.php',
+			'category' => 'category.php',
+			'tag'      => 'tag.php',
+			'single'   => 'single.php',
+		);
+
+		if ( '' === $this->page ) {
+			return (string) $template;
+		}
+
+		$located = self::locate( $files[ $this->page ] );
+
+		return '' !== $located ? $located : (string) $template;
+	}
+
+	/**
+	 * Finds a template file (theme override first).
+	 *
+	 * @param string $file Relative file, e.g. 'single.php' or 'parts/doc-list.php'.
+	 * @return string Absolute path or ''.
+	 */
+	public static function locate( string $file ): string {
+		$file  = ltrim( $file, '/' );
+		$theme = locate_template( array( self::THEME_DIR . '/' . $file ), false, false );
+		$path  = '' !== $theme ? $theme : ( is_readable( FX_DOCS_DIR . 'templates/' . $file ) ? FX_DOCS_DIR . 'templates/' . $file : '' );
+
+		/**
+		 * Filters the path of a Flexium Docs template file.
+		 *
+		 * @param string $path Absolute path ('' when not found).
+		 * @param string $file Relative template file.
+		 */
+		return (string) apply_filters( 'fx_docs_template_path', $path, $file );
+	}
+
+	/**
+	 * Body classes on docs pages.
+	 *
+	 * @param string[] $classes Classes.
+	 * @return string[]
+	 */
+	public function body_class( array $classes ): array {
+		$page = '' !== $this->page ? $this->page : $this->page_type();
+		if ( '' !== $page ) {
+			$classes[] = 'fx-docs-page';
+			$classes[] = 'fx-docs-page--' . $page;
+		}
+
+		return $classes;
+	}
+
+	/**
+	 * Front-end assets, only on docs pages.
+	 */
+	public function enqueue(): void {
+		$page = $this->page_type();
+		if ( '' === $page || ! fx_docs_is_docs_context() ) {
+			return;
+		}
+
+		$deps = array();
+		if ( $this->settings->get( 'load_font', true ) ) {
+			wp_enqueue_style( 'fx-docs-font', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google Fonts URL is versioned by its query.
+			$deps[] = 'fx-docs-font';
+		}
+
+		wp_enqueue_style( 'fx-docs', FX_DOCS_URL . 'assets/css/fx-docs.css', $deps, FX_DOCS_VERSION );
+
+		$map              = array(
+			'root'     => array( 'fx-docs-home', 'home' ),
+			'kb'       => array( 'fx-docs-home', 'home' ),
+			'category' => array( 'fx-docs-category', 'category' ),
+			'tag'      => array( 'fx-docs-category', 'category' ),
+			'single'   => array( 'fx-docs-single', 'single' ),
+		);
+		list( $css, $js ) = $map[ $page ];
+
+		wp_enqueue_style( $css, FX_DOCS_URL . 'assets/css/' . $css . '.css', array( 'fx-docs' ), FX_DOCS_VERSION );
+		wp_enqueue_script(
+			'fx-docs-' . $js,
+			FX_DOCS_URL . 'assets/js/' . $js . '.js',
+			array(),
+			FX_DOCS_VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+
+		/**
+		 * Fires after the docs assets are enqueued (add theme styles here).
+		 *
+		 * @param string $page root, kb, category, tag or single.
+		 */
+		do_action( 'fx_docs_enqueue_assets', $page );
+	}
+}

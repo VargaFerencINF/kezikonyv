@@ -1,0 +1,136 @@
+/*!
+ * Flexium Docs: KB landing page (.fx-docs-home)
+ * Source: designs/flexium-kezikonyv-fooldal-v2.html (Claude Design mockup), copied 1:1.
+ * Plugin changes are listed in docs/ARCHITECTURE.md (Front end) and kept
+ * in the marked block at the end of fx-docs.css.
+ */
+/* =====================================================================
+   .fx-docs-home : KB LANDING PAGE ONLY
+   hero (photo + glass card + paper stack), floating group nav, folders
+   ===================================================================== */
+/* ---- s01 hero: the original photo, full width (natural colours), with a white folder card on it:
+        the same folder shape as the group sections below, tab with the manual icon, H1 and search inside ---- */
+.fx-docs-home .fxd-hero{position:relative;display:flex;align-items:center;min-height:clamp(500px,44vw,640px);margin:0;padding:72px 32px 96px;background:#dfe7ef;border:0;overflow:hidden;isolation:isolate}
+.fx-docs-home .fxd-photo{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.fx-docs-home .fxd-photo-img{position:absolute;inset:0;background-position:center 42%;background-size:cover;background-repeat:no-repeat}
+.fx-docs-home .fxd-hero>.fxd-in{position:relative}
+.fx-docs-home .fxd-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:28px;width:min(640px,100%);margin-top:62px;padding:40px 44px 44px;border-radius:0 28px 28px 28px;background:#fff;box-shadow:0 2px 6px rgba(20,30,50,.08),0 34px 80px rgba(20,30,50,.28)}
+.fx-docs-home .fxd-card-tab{position:absolute;left:0;bottom:100%;display:flex;align-items:center;height:62px;padding:0 26px 0 12px;border-radius:20px 20px 0 0;background:#fff}
+.fx-docs-home .fxd-card-tab::after{content:"";position:absolute;right:-22px;bottom:0;width:22px;height:22px;background:radial-gradient(circle at 100% 0,transparent 21.5px,#fff 22px)}
+.fx-docs-home .fxd-card .fxd-h1{text-align:left}
+.fx-docs-home .fxd-search{position:relative;width:100%}
+.fx-docs-home .fxd-search .fx-docs-sc{width:100%}
+.fx-docs-home .fxd-search .betterdocs-search-form-widget-wrapper{max-width:none}
+.fx-docs-home .fxd-search .betterdocs-search-layout-1 .search-bar{min-height:66px;background:var(--fxd-tint)!important;border-color:var(--fxd-edge)!important;box-shadow:none!important}
+.fx-docs-home .fxd-search .betterdocs-search-layout-1 .search-bar:hover{background:#fff!important;border-color:var(--fxd-hover-line)!important;box-shadow:0 12px 30px rgba(102,45,145,.12)!important}
+.fx-docs-home .fxd-search.is-pulse .betterdocs-search-layout-1 .search-bar{box-shadow:0 0 0 4px rgba(102,45,145,.18),0 20px 46px rgba(102,45,145,.16)!important}
+
+/* ---- s02 floating group nav (sticky pill, sliding indicator, reading progress) ---- */
+.fx-docs-home .fxd-nav{position:sticky;top:calc(var(--fxd-top,0px) + 12px);z-index:40;display:flex;justify-content:center;margin:-29px 0 0;padding:0 16px;pointer-events:none}
+.fx-docs-home .fxd-nav-pill{position:relative;max-width:100%;padding:6px;border-radius:999px;pointer-events:auto;overflow:hidden;
+  background:rgba(255,255,255,.94);border:1px solid var(--fxd-edge);box-shadow:0 2px 4px rgba(46,14,70,.04),0 12px 32px rgba(46,14,70,.10);transition:box-shadow .3s ease}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+.fx-docs-home .fxd-nav-pill{background:rgba(255,255,255,.80);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+}
+.fx-docs-home .fxd-nav.is-stuck .fxd-nav-pill{box-shadow:0 2px 4px rgba(46,14,70,.05),0 16px 40px rgba(46,14,70,.16)}
+.fx-docs-home .fxd-nav-pill{display:flex;align-items:center}
+.fx-docs-home .fxd-nav-search{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:0;height:44px;margin:0;padding:0;border:0;border-radius:999px;background:none;color:var(--fxd-brand);cursor:pointer;opacity:0;visibility:hidden;overflow:hidden;
+  transition:width .35s cubic-bezier(.2,.8,.2,1),margin .35s cubic-bezier(.2,.8,.2,1),opacity .25s ease,visibility 0s linear .35s,background-color .2s ease;font:inherit;-webkit-appearance:none;appearance:none;box-shadow:none;text-transform:none;min-width:0;min-height:0}
+.fx-docs-home .fxd-nav-search svg{flex:0 0 20px;width:20px;height:20px;fill:none}
+.fx-docs-home .fxd-nav.is-stuck .fxd-nav-search{width:44px;margin-right:6px;opacity:1;visibility:visible;transition:width .35s cubic-bezier(.2,.8,.2,1),margin .35s cubic-bezier(.2,.8,.2,1),opacity .25s ease .1s,visibility 0s,background-color .2s ease}
+.fx-docs-home .fxd-nav-search:hover{background:var(--fxd-tint-2)}
+.fx-docs-home .fxd-nav-search:focus-visible{outline:2px solid var(--fxd-brand);outline-offset:2px}
+.fx-docs-home .fxd-nav-list{position:relative;flex:1 1 auto;min-width:0;display:flex;gap:4px;margin:0!important;padding:0!important;list-style:none!important;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.fx-docs-home .fxd-nav-list::-webkit-scrollbar{display:none}
+.fx-docs-home .fxd-nav-list>li{flex:0 0 auto;margin:0!important;padding:0!important}
+.fx-docs-home .fxd-nav-list>li::before{content:none!important}
+.fx-docs-home .fxd-nav-list>li.fxd-nav-ind{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:999px;background:var(--fxd-brand);box-shadow:none;opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),opacity .2s ease;pointer-events:none}
+.fx-docs-home .fxd-nav-list.is-ready>li.fxd-nav-ind{opacity:1}
+.fx-docs-home .fxd-chip{position:relative;z-index:1;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:6px 18px 6px 6px;border-radius:999px;font-size:15px;font-weight:600;line-height:1.2;color:var(--fxd-sub)!important;text-decoration:none!important;white-space:nowrap;transition:color .3s ease,background-color .2s ease}
+.fx-docs-home .fxd-chip:not([aria-current="true"]):hover{color:var(--fxd-ink)!important;background:var(--fxd-tint)}
+.fx-docs-home .fxd-chip-ic{display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--fxd-tint-2);color:var(--fxd-brand);transition:background-color .3s ease,color .3s ease}
+.fx-docs-home .fxd-chip[aria-current="true"]{color:#fff!important}
+.fx-docs-home .fxd-chip[aria-current="true"] .fxd-chip-ic{background:rgba(255,255,255,.18);color:#fff}
+.fx-docs-home .fxd-nav-list:not(.is-ready) .fxd-chip[aria-current="true"]{background:var(--fxd-brand)}
+
+/* ---- s03-s06 groups as folders: H2 on the folder tab, papers peeking out, cards inside ---- */
+.fx-docs-home .fxd-sec{position:relative;margin:0;padding:40px 32px 24px;background:#fff;border:0;scroll-margin-top:calc(var(--fxd-top,0px) + var(--fxd-nav-h,72px) + 16px)}
+.fx-docs-home #s03-rendszer{padding-top:56px}
+.fx-docs-home #s06-videok{padding-bottom:104px}
+.fx-docs-home .fxd-folder{--f:#F5EBF5;--tab-h:84px;--k:0;--reserve:380px;position:relative}
+.fx-docs-home .fxd-folder--b{--f:#FAF6FA}
+/* staggered tabs, like hanging files in a drawer: every group's tab sits further right, so all four read as one cabinet */
+.fx-docs-home .fxd-folder--t1{--k:.34}
+.fx-docs-home .fxd-folder--t2{--k:.67}
+.fx-docs-home .fxd-folder--t3{--k:1}
+.fx-docs-home .fxd-tab{position:relative;z-index:3;display:inline-flex;align-items:center;gap:14px;height:var(--tab-h);margin-left:calc(var(--k) * (100% - var(--reserve)));padding:0 32px 0 14px;border-radius:24px 24px 0 0;background:var(--f)}
+.fx-docs-home .fxd-tab::before,.fx-docs-home .fxd-tab::after{content:"";position:absolute;bottom:0;width:24px;height:24px}
+.fx-docs-home .fxd-tab::after{right:-24px;background:radial-gradient(circle at 100% 0,transparent 23.5px,var(--f) 24px)}
+.fx-docs-home .fxd-tab::before{left:-24px;background:radial-gradient(circle at 0 0,transparent 23.5px,var(--f) 24px)}
+.fx-docs-home .fxd-folder--t0 .fxd-tab::before{display:none}
+.fx-docs-home .fxd-tab-ic{display:inline-flex;align-items:center;justify-content:center;flex:0 0 52px;width:52px;height:52px;border-radius:15px;background:var(--fxd-brand);color:#fff;box-shadow:none}
+.fx-docs-home .fxd-folder-body{position:relative;z-index:2;padding:30px;border-radius:28px;background:var(--f)}
+.fx-docs-home .fxd-folder--t0 .fxd-folder-body{border-top-left-radius:0}
+
+/* ---- motion: one load moment (the paper stack slides out under the photo, the glass card settles); the rest only answers actions ---- */
+.fx-docs-home.fxd-anim .fxd-photo-img{animation:fxdPhoto 1.4s cubic-bezier(.2,.8,.2,1) both}
+.fx-docs-home.fxd-anim .fxd-card{animation:fxdCard .9s cubic-bezier(.2,.8,.2,1) .2s both}
+@keyframes fxdPhoto{from{transform:scale(1.06)}to{transform:none}}
+@keyframes fxdCard{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.fx-docs-home .fxd-folder.is-flash .fxd-tab-ic{animation:fxdFlash .9s ease}
+@keyframes fxdFlash{0%{box-shadow:0 0 0 0 rgba(102,45,145,.45)}100%{box-shadow:0 0 0 14px rgba(102,45,145,0)}}
+
+/* ---- tablet ---- */
+@media (max-width:1024px){
+.fx-docs-home .fxd-hero{min-height:480px;padding:64px 24px 88px}
+.fx-docs-home .fxd-sec{padding:36px 24px 20px}
+.fx-docs-home .fxd-folder-body{padding:22px;border-radius:24px}
+.fx-docs-home .fxd-folder{--reserve:300px}
+}
+/* ---- mobile ---- */
+@media (max-width:767px){
+.fx-docs-home .fxd-hero{min-height:460px;padding:48px 12px 80px}
+.fx-docs-home .fxd-photo-img{background-position:62% 42%}
+.fx-docs-home .fxd-card{gap:20px;margin-top:50px;padding:26px 18px 20px;border-radius:0 22px 22px 22px}
+.fx-docs-home .fxd-card-tab{height:50px;padding:0 20px 0 8px;border-radius:16px 16px 0 0}
+.fx-docs-home .fxd-card-tab::after{right:-16px;width:16px;height:16px;background:radial-gradient(circle at 100% 0,transparent 15.5px,#fff 16px)}
+.fx-docs-home .fxd-card .fxd-tab-ic{flex-basis:36px;width:36px;height:36px;border-radius:11px}
+.fx-docs-home .fxd-nav{padding:0 10px}
+.fx-docs-home .fxd-nav-pill{padding:5px}
+.fx-docs-home .fxd-nav-list{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+.fx-docs-home .fxd-chip{gap:7px;min-height:42px;padding:5px 14px 5px 5px;font-size:14.5px}
+.fx-docs-home .fxd-chip-ic{flex-basis:30px;width:30px;height:30px}
+.fx-docs-home .fxd-sec{padding:28px 12px 12px}
+.fx-docs-home #s03-rendszer{padding-top:44px}
+.fx-docs-home #s06-videok{padding-bottom:72px}
+.fx-docs-home .fxd-folder{--tab-h:64px}
+.fx-docs-home .fxd-tab{gap:12px;padding:0 22px 0 8px;border-radius:18px 18px 0 0}
+.fx-docs-home .fxd-tab::before,.fx-docs-home .fxd-tab::after{width:18px;height:18px}
+.fx-docs-home .fxd-tab::after{right:-18px;background:radial-gradient(circle at 100% 0,transparent 17.5px,var(--f) 18px)}
+.fx-docs-home .fxd-tab::before{left:-18px;background:radial-gradient(circle at 0 0,transparent 17.5px,var(--f) 18px)}
+.fx-docs-home .fxd-folder{--reserve:230px}
+.fx-docs-home .fxd-tab-ic{flex-basis:42px;width:42px;height:42px;border-radius:12px}
+.fx-docs-home .fxd-folder-body{padding:12px;border-radius:20px}
+}
+@media (max-width:767px){
+.fx-docs-home .fxd-nav-search{display:none}
+.fx-docs-home .fxd-nav-pill{width:100%}
+.fx-docs-home .fxd-nav-list{-webkit-mask-image:none;mask-image:none}
+.fx-docs-home .fxd-nav-list>li:not(.fxd-nav-ind){flex:1 1 0;min-width:max-content}
+.fx-docs-home .fxd-chip{width:100%;justify-content:center;padding:5px 10px;font-size:14px}
+.fx-docs-home .fxd-chip-ic{display:none}
+}
+@media (max-width:360px){
+.fx-docs-home .fxd-chip{padding:5px 6px;font-size:13px}
+.fx-docs .betterdocs-category-grid-wrapper .betterdocs-single-category-inner{padding:18px 15px 15px!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-title{font-size:18px!important}
+}
+@media (max-width:300px){
+.fx-docs-home .fxd-chip{padding:5px 4px;font-size:12px}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-title{font-size:17px!important}
+}
+@media (max-width:420px){
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-list .betterdocs-nested-category-list{margin-left:8px!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li{padding-right:12px!important}
+
+}

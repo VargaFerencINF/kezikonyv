@@ -72,3 +72,16 @@ All notable changes to Flexium Docs. Phases refer to `docs/PROJECT-BRIEF.md`.
 - Demo: new expected URLs, 1 tag, 40 URL checks (24 × 200, 9 × 301, 7 × 404).
 - `docs/PROJECT-BRIEF.md` rewritten to the decisions so far (demo database, own URLs, BetterDocs import module 11b, cutover).
 - Verified: smoke test 118 checks; `wp fx-docs parity --demo` 40/40 over HTTP; base change flushes rules.
+
+### Phase 5: Templates and design (2026-12-01)
+
+- Version 0.3.0.
+- Claude Design mockups (`designs/`) integrated: shared base, landing, category and doc CSS + scripts copied 1:1 into `assets/`; plugin additions in a marked block (real search form, optional header image, docs root cards, empty states).
+- `Templates\Loader`: template selection with theme override (`{theme}/flexium-docs/`), `fx_docs_template_path`, body classes, assets only on docs pages, optional Inter font (`load_font`). `Templates\Theme`: classic and block theme wrappers (block template parts rendered before `wp_head`).
+- Templates: docs root, KB home (hero, group nav, folders with category cards), category (header, sidebar, docs, recursive sub-category folders), tag, single doc (header, sidebar, content, updated, share, prev/next, rail action). One H1 per page.
+- `Front\View` (breadcrumbs, landing groups, sidebar, adjacent docs, share links), `Front\Icons` (design icon set).
+- Admin: KB edit screen with header image picker and an accessible landing groups editor (label, icon, ordered categories).
+- KB settings: `hero_image_id`, group `icon`, `card_title_tag` default `h3`; global `load_font`.
+- Demo: header image, group icons. Hungarian strings for the front end (Kezdőlap, Keresés, Tovább, Frissítve, …).
+- Fixed during testing: block themes got the theme-compat header (deprecation notices, duplicate H1) and missed the navigation block's script module.
+- Verified: smoke test 137 checks (incl. HTTP: one H1 per page, assets only on docs pages, parity 40/40); browser test of the landing groups editor; screenshots of all templates at 1440 / 768 / 390 px in `docs/screens/phase5/` (no horizontal overflow, no JS errors).

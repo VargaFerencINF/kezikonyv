@@ -196,3 +196,63 @@ function fx_docs_get_category_node( int $category_id ): ?array {
 
 	return null !== $tree ? $tree->node( $category_id ) : null;
 }
+
+/*
+ * ----------------------------------------------------------------------
+ * Templates (Phase 5)
+ * ----------------------------------------------------------------------
+ */
+
+/**
+ * View data builder of the templates (null in standby).
+ */
+function fx_docs_view(): ?Flexium\Docs\Front\View {
+	return fx_docs()->view();
+}
+
+/**
+ * Loads a template part (theme override first): parts/{$name}.php.
+ * The part receives $args.
+ *
+ * @param string               $name Part name, e.g. 'breadcrumbs'.
+ * @param array<string, mixed> $args Arguments for the part.
+ */
+function fx_docs_get_template_part( string $name, array $args = array() ): void {
+	$file = Flexium\Docs\Templates\Loader::locate( 'parts/' . $name . '.php' );
+
+	/**
+	 * Filters the arguments of a template part.
+	 *
+	 * @param array<string, mixed> $args Arguments.
+	 * @param string               $name Part name.
+	 */
+	$args = (array) apply_filters( 'fx_docs_template_part_args', $args, $name );
+
+	if ( '' !== $file ) {
+		load_template( $file, false, $args );
+	}
+}
+
+/**
+ * Prints the theme header (classic or block theme).
+ */
+function fx_docs_header(): void {
+	Flexium\Docs\Templates\Theme::header();
+}
+
+/**
+ * Prints the theme footer (classic or block theme).
+ */
+function fx_docs_footer(): void {
+	Flexium\Docs\Templates\Theme::footer();
+}
+
+/**
+ * Prints an icon of the template icon set (decorative SVG).
+ *
+ * @param string $name Icon name (Flexium\Docs\Front\Icons::names()).
+ * @param int    $size Size in px.
+ */
+function fx_docs_icon( string $name, int $size = 20 ): void {
+	echo wp_kses( Flexium\Docs\Front\Icons::svg( $name, $size ), Flexium\Docs\Front\Icons::allowed_html() );
+}

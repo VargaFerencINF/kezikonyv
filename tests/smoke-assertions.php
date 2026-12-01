@@ -134,10 +134,12 @@ switch ( $scenario ) {
 			array(
 				array(
 					'label'    => 'Rendszer',
+					'icon'     => '',
 					'term_ids' => array( 346, 342 ),
 				),
 				array(
 					'label'    => 'Általános',
+					'icon'     => '',
 					'term_ids' => array( 330, 350 ),
 				),
 			) === $got['landing_groups'],
@@ -467,9 +469,9 @@ switch ( $scenario ) {
 
 		$counts = $seeder->seed();
 		$check(
-			'seed counts (6 files, 2 KBs, 10 categories, 11 docs, 1 tag)',
+			'seed counts (7 files, 2 KBs, 10 categories, 11 docs, 1 tag)',
 			array(
-				'attachments'     => 6,
+				'attachments'     => 7,
 				'knowledge_bases' => 2,
 				'categories'      => 10,
 				'docs'            => 11,
@@ -489,7 +491,7 @@ switch ( $scenario ) {
 				)
 			)
 		);
-		$check( 'second seed is idempotent (no duplicates)', 11 === $marked( 'docs' ) && 6 === $marked( 'attachment' ) && 10 === count( get_terms( array( 'taxonomy' => 'doc_category', 'hide_empty' => false, 'meta_key' => '_fx_docs_demo' ) ) ) ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound, WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+		$check( 'second seed is idempotent (no duplicates)', 11 === $marked( 'docs' ) && 7 === $marked( 'attachment' ) && 10 === count( get_terms( array( 'taxonomy' => 'doc_category', 'hide_empty' => false, 'meta_key' => '_fx_docs_demo' ) ) ) ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound, WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 
 		// Canonical URLs: get_permalink() / get_term_link() return the expected paths.
 		$path_of  = static fn( string $url ): string => (string) wp_parse_url( $url, PHP_URL_PATH );
@@ -566,7 +568,7 @@ switch ( $scenario ) {
 				'categories'      => 10,
 				'knowledge_bases' => 2,
 				'tags'            => 1,
-				'attachments'     => 6,
+				'attachments'     => 7,
 			) === $removed && ! get_term_by( 'slug', 'kezikonyv', 'knowledge_base' ),
 			$json( $removed )
 		);
@@ -584,6 +586,51 @@ switch ( $scenario ) {
 
 		wp_delete_term( (int) $real_cat['term_id'], 'doc_category' );
 		wp_delete_post( $real_doc, true );
+		break;
+
+	/*
+	 * Phase 5: templates. Needs the demo database (smoke.sh seeds it).
+	 */
+	case 'templates':
+		$loader = new Flexium\Docs\Templates\Loader( fx_docs()->settings() );
+		$check( 'templates found in the plugin', str_ends_with( $loader::locate( 'single.php' ), 'templates/single.php' ) && str_ends_with( $loader::locate( 'parts/sidebar.php' ), 'templates/parts/sidebar.php' ) && '' === $loader::locate( 'nope.php' ) );
+
+		// Theme override: {theme}/flexium-docs/single.php wins.
+		$dir = get_stylesheet_directory() . '/flexium-docs';
+		$own = ! is_dir( $dir );
+		wp_mkdir_p( $dir );
+		file_put_contents( $dir . '/single.php', '<?php // fx smoke override' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+		$check( 'theme override takes precedence', $dir . '/single.php' === $loader::locate( 'single.php' ) );
+		$filter = static fn( $path, $file ) => 'single.php' === $file ? '/tmp/custom.php' : $path;
+		add_filter( 'fx_docs_template_path', $filter, 10, 2 );
+		$check( 'fx_docs_template_path filter', '/tmp/custom.php' === $loader::locate( 'single.php' ) );
+		remove_filter( 'fx_docs_template_path', $filter, 10 );
+		wp_delete_file( $dir . '/single.php' );
+		if ( $own ) {
+			rmdir( $dir ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
+		}
+
+		$view   = fx_docs_view();
+		$kb     = get_term_by( 'slug', 'kezikonyv', 'knowledge_base' );
+		$groups = $view->groups( $kb );
+		$check( 'landing groups with icons; other KB without groups gets one unlabeled group', array( 'Rendszer:monitor-cog', 'Modulok:blocks' ) === array_map( static fn( $g ) => $g['label'] . ':' . $g['icon'], $groups ) && array( '' ) === wp_list_pluck( $view->groups( get_term_by( 'slug', 'tudasbazis', 'knowledge_base' ) ), 'label' ), $json( wp_list_pluck( $groups, 'label' ) ) );
+
+		$doc = get_page_by_path( 'nyomtatas', OBJECT, 'docs' );
+		$adj = $view->adjacent( $doc );
+		$check( 'prev / next follow the category doc order', 'beszamolok-nyomtatasa' === $adj['prev']?->post_name && null === $adj['next'] );
+		$bank = get_term_by( 'slug', 'bank', 'doc_category' );
+		$side = $view->sidebar( $kb, $bank->term_id );
+		$check( 'sidebar marks the top-level ancestor as current', get_term_by( 'slug', 'penzugy', 'doc_category' )->term_id === $side['current_root'] );
+		$check( 'video doc detected', $view->is_video( get_page_by_path( 'panelek-szerkezete', OBJECT, 'docs' ) ) && ! $view->is_video( $doc ) );
+		$check( 'header image from the KB setting', str_contains( $view->header_image( $kb ), 'fx-docs-demo-hero' ) );
+
+		fx_docs()->kb_settings()->update( $kb, array( 'components' => array( 'sidebar' => false ) ) );
+		$check( 'component toggle per KB', false === $view->component( 'sidebar', $kb ) && true === $view->component( 'search', $kb ) );
+		fx_docs()->kb_settings()->update( $kb, array( 'components' => array( 'sidebar' => true ) ) );
+
+		$icon = Flexium\Docs\Front\Icons::svg( 'folder', 20 );
+		$kept = wp_kses( $icon, Flexium\Docs\Front\Icons::allowed_html() );
+		$check( 'icons: kses keeps the SVG intact', str_starts_with( $icon, '<svg' ) && strtolower( $kept ) === strtolower( $icon ), $kept );
 		break;
 
 	case 'standby_betterdocs':

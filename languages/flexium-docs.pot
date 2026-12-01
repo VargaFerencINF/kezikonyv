@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T22:51:08+00:00\n"
+"POT-Creation-Date: 2026-12-01T11:17:43+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: flexium-docs\n"
@@ -70,6 +70,93 @@ msgstr ""
 msgid "Filter by category"
 msgstr ""
 
+#: src/Admin/KbLanding.php:87
+msgid "Choose header image"
+msgstr ""
+
+#: src/Admin/KbLanding.php:88
+msgid "Use as header image"
+msgstr ""
+
+#: src/Admin/KbLanding.php:117
+msgid "Group"
+msgstr ""
+
+#: src/Admin/KbLanding.php:118
+msgid "Group name"
+msgstr ""
+
+#: src/Admin/KbLanding.php:119
+#: src/Admin/TermFields.php:128
+#: src/Admin/TermFields.php:170
+#: src/Admin/TermFields.php:209
+msgid "Icon"
+msgstr ""
+
+#: src/Admin/KbLanding.php:120
+msgid "— Default (folder) —"
+msgstr ""
+
+#: src/Admin/KbLanding.php:121
+msgid "Add category…"
+msgstr ""
+
+#: src/Admin/KbLanding.php:122
+msgid "Add group"
+msgstr ""
+
+#: src/Admin/KbLanding.php:123
+msgid "Move up"
+msgstr ""
+
+#: src/Admin/KbLanding.php:124
+msgid "Move down"
+msgstr ""
+
+#: src/Admin/KbLanding.php:125
+msgid "Remove"
+msgstr ""
+
+#: src/Admin/KbLanding.php:126
+msgid "Remove group"
+msgstr ""
+
+#: src/Admin/KbLanding.php:127
+msgid "No categories in this group yet."
+msgstr ""
+
+#: src/Admin/KbLanding.php:128
+msgid "Moved."
+msgstr ""
+
+#: src/Admin/KbLanding.php:133
+msgid "Header image"
+msgstr ""
+
+#: src/Admin/KbLanding.php:143
+msgid "Choose image"
+msgstr ""
+
+#: src/Admin/KbLanding.php:144
+msgid "Remove image"
+msgstr ""
+
+#: src/Admin/KbLanding.php:145
+msgid "Photo of the landing page hero and of the category / doc page headers. Without an image a soft colour band is shown."
+msgstr ""
+
+#: src/Admin/KbLanding.php:150
+msgid "Landing groups"
+msgstr ""
+
+#: src/Admin/KbLanding.php:155
+msgid "The landing groups editor needs JavaScript."
+msgstr ""
+
+#: src/Admin/KbLanding.php:156
+msgid "Groups of the top-level categories on the knowledge base home page and in the sidebar, in this order. Categories in no group are listed last under \"Categories\"."
+msgstr ""
+
 #: src/Admin/TermFields.php:99
 msgid "Choose category icon"
 msgstr ""
@@ -101,12 +188,6 @@ msgstr ""
 #: src/Admin/TermFields.php:125
 #: src/Admin/TermFields.php:166
 msgid "Lower numbers come first."
-msgstr ""
-
-#: src/Admin/TermFields.php:128
-#: src/Admin/TermFields.php:170
-#: src/Admin/TermFields.php:209
-msgid "Icon"
 msgstr ""
 
 #. translators: %s: knowledge base name.
@@ -162,103 +243,103 @@ msgstr ""
 msgid "Read the cutover guide"
 msgstr ""
 
-#: src/Content/PostTypes.php:37
+#: src/Content/PostTypes.php:54
 msgctxt "post type general name"
 msgid "Docs"
 msgstr ""
 
-#: src/Content/PostTypes.php:38
+#: src/Content/PostTypes.php:55
 msgctxt "post type singular name"
 msgid "Doc"
 msgstr ""
 
-#: src/Content/PostTypes.php:39
+#: src/Content/PostTypes.php:56
 msgctxt "admin menu"
 msgid "Docs"
 msgstr ""
 
-#: src/Content/PostTypes.php:40
+#: src/Content/PostTypes.php:57
 msgctxt "add new on admin bar"
 msgid "Doc"
 msgstr ""
 
-#: src/Content/PostTypes.php:41
+#: src/Content/PostTypes.php:58
 msgid "Add New"
 msgstr ""
 
-#: src/Content/PostTypes.php:42
+#: src/Content/PostTypes.php:59
 msgid "Add New Doc"
 msgstr ""
 
-#: src/Content/PostTypes.php:43
+#: src/Content/PostTypes.php:60
 msgid "New Doc"
 msgstr ""
 
-#: src/Content/PostTypes.php:44
+#: src/Content/PostTypes.php:61
 msgid "Edit Doc"
 msgstr ""
 
-#: src/Content/PostTypes.php:45
+#: src/Content/PostTypes.php:62
 msgid "View Doc"
 msgstr ""
 
-#: src/Content/PostTypes.php:46
+#: src/Content/PostTypes.php:63
 msgid "View Docs"
 msgstr ""
 
-#: src/Content/PostTypes.php:47
+#: src/Content/PostTypes.php:64
 msgid "All Docs"
 msgstr ""
 
-#: src/Content/PostTypes.php:48
+#: src/Content/PostTypes.php:65
 msgid "Search Docs"
 msgstr ""
 
-#: src/Content/PostTypes.php:49
+#: src/Content/PostTypes.php:66
 msgid "No docs found."
 msgstr ""
 
-#: src/Content/PostTypes.php:50
+#: src/Content/PostTypes.php:67
 msgid "No docs found in Trash."
 msgstr ""
 
-#: src/Content/PostTypes.php:51
+#: src/Content/PostTypes.php:68
 msgid "Doc Archives"
 msgstr ""
 
-#: src/Content/PostTypes.php:52
+#: src/Content/PostTypes.php:69
 msgid "Doc Attributes"
 msgstr ""
 
-#: src/Content/PostTypes.php:53
+#: src/Content/PostTypes.php:70
 msgid "Insert into doc"
 msgstr ""
 
-#: src/Content/PostTypes.php:54
+#: src/Content/PostTypes.php:71
 msgid "Uploaded to this doc"
 msgstr ""
 
-#: src/Content/PostTypes.php:55
+#: src/Content/PostTypes.php:72
 msgid "Filter docs list"
 msgstr ""
 
-#: src/Content/PostTypes.php:56
+#: src/Content/PostTypes.php:73
 msgid "Docs list navigation"
 msgstr ""
 
-#: src/Content/PostTypes.php:57
+#: src/Content/PostTypes.php:74
 msgid "Docs list"
 msgstr ""
 
-#: src/Content/PostTypes.php:58
+#: src/Content/PostTypes.php:75
 msgid "Doc published."
 msgstr ""
 
-#: src/Content/PostTypes.php:59
+#: src/Content/PostTypes.php:76
 msgid "Doc updated."
 msgstr ""
 
-#: src/Content/PostTypes.php:64
+#: src/Content/PostTypes.php:81
 msgid "Documentation articles of the knowledge bases."
 msgstr ""
 
@@ -331,6 +412,9 @@ msgid "Doc Category"
 msgstr ""
 
 #: src/Content/Taxonomies.php:82
+#: src/Front/View.php:253
+#: templates/kb-home.php:48
+#: templates/parts/group-nav.php:19
 msgid "Categories"
 msgstr ""
 
@@ -426,4 +510,80 @@ msgstr ""
 
 #: src/Content/Taxonomies.php:115
 msgid "&larr; Go to Tags"
+msgstr ""
+
+#: src/Front/View.php:150
+msgid "Home"
+msgstr ""
+
+#: templates/archive-docs-root.php:37
+msgid "Knowledge bases"
+msgstr ""
+
+#: templates/archive-docs-root.php:49
+#: templates/parts/category-card.php:29
+#: templates/parts/header.php:35
+msgid "Docs:"
+msgstr ""
+
+#: templates/archive-docs-root.php:61
+msgid "There are no knowledge bases yet."
+msgstr ""
+
+#: templates/category.php:72
+msgid "This category has no docs yet."
+msgstr ""
+
+#: templates/kb-home.php:57
+msgid "This knowledge base has no categories yet."
+msgstr ""
+
+#: templates/parts/breadcrumbs.php:18
+msgid "Breadcrumb"
+msgstr ""
+
+#: templates/parts/category-card.php:47
+msgid "More"
+msgstr ""
+
+#: templates/parts/doc-nav.php:19
+msgid "Docs navigation"
+msgstr ""
+
+#: templates/parts/doc-nav.php:21
+msgid "Previous:"
+msgstr ""
+
+#: templates/parts/doc-nav.php:24
+msgid "Next:"
+msgstr ""
+
+#: templates/parts/group-nav.php:13
+msgid "Category groups"
+msgstr ""
+
+#: templates/parts/group-nav.php:15
+#: templates/parts/search.php:17
+msgid "Search"
+msgstr ""
+
+#: templates/parts/share.php:19
+msgid "Share this doc:"
+msgstr ""
+
+#: templates/parts/sidebar.php:21
+#: templates/single.php:89
+msgid "Close"
+msgstr ""
+
+#: templates/parts/updated.php:18
+msgid "Updated on"
+msgstr ""
+
+#: templates/single.php:89
+msgid "Image"
+msgstr ""
+
+#: templates/tag.php:42
+msgid "No docs with this tag."
 msgstr ""
