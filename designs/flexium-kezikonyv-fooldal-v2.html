@@ -1,0 +1,2200 @@
+<!doctype html>
+<html lang="hu"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kézikönyv | Flexium · v2</title>
+<style>
+/* ===== page background (outside the template) ===== */
+body{margin:0;background:#fff;font-family:'Inter',system-ui,sans-serif}
+</style>
+</head>
+<body>
+<main>
+<!-- WP BLOCK START -->
+<style>
+/* Remove this @import if the theme already loads Inter (it would load twice). */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* =====================================================================
+   .fx-docs : SHARED BASE for the 3 documentation templates
+   (KB landing, category archive, single doc). Reuse this block 1:1.
+   Styles BetterDocs' own markup only; !important is used only where
+   BetterDocs' plugin CSS has to be overridden (layout, card chrome).
+   ===================================================================== */
+.fx-docs{--fxd-brand:#662D91;--fxd-brand-dark:#4e2270;--fxd-deep:#3B1857;--fxd-pink:#F163A3;--fxd-ink:#1a1a2e;--fxd-ink-strong:#150a22;--fxd-sub:#6B7280;--fxd-body:#4B5563;
+  --fxd-tint:#FAF6FA;--fxd-tint-2:#F5EBF5;--fxd-edge:#EFE2F3;--fxd-line:#ECE4F0;--fxd-lav:#E3CDF4;--fxd-hover-line:#DCC6EC;
+  --fxd-top:0px;--fxd-nav-h:72px;
+  position:relative;display:block;width:100%;max-width:none!important;margin-top:0!important;margin-bottom:0!important;padding:0;
+  font-family:'Inter','Roboto',system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;font-weight:400;line-height:1.5;letter-spacing:normal;text-align:left;color:var(--fxd-ink);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+/* full-bleed inside a narrower theme content column (remove the class to turn it off); --fx-sbw = scrollbar width, set by the script */
+.fx-docs.fx-docs--bleed{width:calc(100vw - var(--fx-sbw,0px))!important;margin-left:calc(50% - 50vw + var(--fx-sbw,0px) / 2)!important;margin-right:calc(50% - 50vw + var(--fx-sbw,0px) / 2)!important}
+.fx-docs,.fx-docs *,.fx-docs *::before,.fx-docs *::after{box-sizing:border-box}
+/* theme reset (typical .entry-content rules) */
+.fx-docs h1,.fx-docs h2,.fx-docs h3{margin:0;padding:0;border:0;background:none;font-family:inherit;font-style:normal;text-transform:none;text-shadow:none}
+.fx-docs h1::before,.fx-docs h1::after,.fx-docs h2::before,.fx-docs h2::after,.fx-docs h3::before,.fx-docs h3::after{content:none}
+.fx-docs ul,.fx-docs li{list-style:none}
+.fx-docs li::marker{content:none}
+.fx-docs a{text-decoration:none;box-shadow:none;background-image:none}
+.fx-docs img{box-shadow:none;border:0;margin:0}
+.fx-docs kbd{box-shadow:none}
+.fx-docs .fxd-in{width:100%;max-width:1240px;margin:0 auto}
+
+/* ---------- typography ---------- */
+.fx-docs .fxd-h1{margin:0;font-size:clamp(40px,5.5vw,72px);font-weight:800;line-height:1.06;letter-spacing:-0.03em;color:var(--fxd-ink-strong);text-wrap:balance}
+.fx-docs .fxd-h2{margin:0;font-size:clamp(30px,3.5vw,44px);font-weight:700;line-height:1.2;letter-spacing:-0.01em;color:var(--fxd-ink);text-wrap:balance}
+.fx-docs .fxd-tab-ic svg,.fx-docs .fxd-chip-ic svg{fill:none}
+
+/* ---------- focus ---------- */
+.fx-docs a:focus-visible,.fx-docs [tabindex]:focus-visible{outline:2px solid var(--fxd-brand);outline-offset:2px;border-radius:8px}
+.fx-docs .fxd-h2:focus{outline:none}
+
+/* ---------- search trigger: betterdocs_search_form shortcode ---------- */
+.fx-docs .betterdocs-search-form-widget-wrapper{width:100%;max-width:720px;margin:0 auto;padding:0!important;background:none!important}
+.fx-docs .betterdocs-search-form-widget-wrapper .betterdocs-search-modal-layout-1,
+.fx-docs .betterdocs-search-form-widget-wrapper .betterdocs-search-layout-1{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+.fx-docs .betterdocs-search-layout-1 .search-bar{display:flex!important;align-items:center;width:100%!important;min-height:64px;margin:0!important;padding:0 22px!important;background:#fff!important;border:1px solid var(--fxd-edge)!important;border-radius:16px!important;box-shadow:0 1px 2px rgba(46,14,70,.05),0 14px 36px rgba(46,14,70,.10)!important;cursor:pointer;transition:border-color .2s ease,box-shadow .25s ease,transform .25s ease}
+.fx-docs .betterdocs-search-layout-1 .search-bar:hover{border-color:var(--fxd-hover-line)!important;box-shadow:0 1px 2px rgba(46,14,70,.05),0 20px 46px rgba(102,45,145,.16)!important;transform:translateY(-1px)}
+.fx-docs .betterdocs-search-layout-1 .search-input-wrapper{display:flex!important;align-items:center;gap:14px;width:100%;margin:0!important;padding:0!important;background:none!important;border:0!important}
+.fx-docs .betterdocs-search-layout-1 .search-input-wrapper svg{flex:0 0 22px;width:22px!important;height:22px!important;margin:0!important;color:var(--fxd-brand)}
+/* the plugin's own icon is fill-based and grey (#98A2B3): recolour fills and strokes to the brand colour */
+.fx-docs .betterdocs-search-layout-1 .search-input-wrapper svg [fill]:not([fill="none"]){fill:currentColor!important}
+.fx-docs .betterdocs-search-layout-1 .search-input-wrapper svg [stroke]:not([stroke="none"]){stroke:currentColor!important}
+.fx-docs .betterdocs-search-layout-1 .search-input{flex:1 1 auto;min-width:0;margin:0!important;padding:0!important;font-family:inherit!important;font-size:17px!important;font-weight:500!important;line-height:1.4!important;color:var(--fxd-sub)!important;text-align:left;background:none!important;border:0!important}
+
+/* ---------- category grid: betterdocs_category_grid shortcode ---------- */
+.fx-docs .betterdocs-category-grid-wrapper{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:none!important}
+.fx-docs .betterdocs-category-grid-wrapper .betterdocs-category-grid-inner-wrapper{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important;align-items:start!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+.fx-docs .betterdocs-category-grid-wrapper .betterdocs-category-grid-inner-wrapper>.clearfix{display:none!important}
+.fx-docs .betterdocs-category-grid-wrapper .betterdocs-single-category-wrapper{display:flex!important;flex:none!important;float:none!important;width:auto!important;max-width:none!important;min-width:0;height:auto!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+.fx-docs .betterdocs-category-grid-wrapper .betterdocs-single-category-inner{position:relative;display:flex!important;flex-direction:column;width:100%!important;height:auto!important;margin:0!important;padding:24px 24px 20px!important;background:#fff!important;border:1px solid var(--fxd-line)!important;border-radius:20px!important;box-shadow:none!important;transition:transform .2s ease,box-shadow .25s ease,border-color .25s ease}
+.fx-docs .betterdocs-category-grid-wrapper .betterdocs-single-category-inner:hover{transform:translateY(-3px);border-color:#D9BFEC!important;box-shadow:0 20px 44px rgba(102,45,145,.12)!important}
+.fx-docs .betterdocs-category-grid-wrapper .betterdocs-single-category-inner:focus-within{border-color:#D9BFEC!important}
+
+/* card header: icon tile and doc count on the first row, the category title below (long compound names never break mid-word) */
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-header{margin:0!important;padding:0 0 16px!important;background:none!important;border:0!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-header-inner{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;margin:0!important;padding:0!important;text-align:left!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-icon{display:flex!important;align-items:center;justify-content:center;flex:0 0 48px;width:48px!important;height:48px!important;margin:0!important;padding:0!important;border-radius:14px!important;background:var(--fxd-tint-2)!important;box-shadow:none}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-icon-img{display:block!important;width:24px!important;height:24px!important;max-width:none!important;margin:0!important;padding:0!important;object-fit:contain;border-radius:0!important;opacity:.88}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-title{order:3;flex:1 0 100%;min-width:0;margin:0!important;padding:0!important;font-family:inherit!important;font-size:20px!important;font-weight:700!important;line-height:1.3!important;letter-spacing:0!important;color:var(--fxd-brand)!important;text-align:left!important;text-transform:none!important;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-header-inner{flex-wrap:wrap!important;row-gap:16px!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-items-counts{order:2;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;min-width:0!important;width:auto!important;height:28px!important;margin:0 0 0 auto!important;padding:0 11px 0 10px!important;border:1px solid var(--fxd-edge)!important;border-radius:999px!important;background:var(--fxd-tint)!important;box-shadow:none!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-items-counts::before{content:"";flex:0 0 12px;width:12px;height:12px;background-color:#A882C4;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%207h-3a2%202%200%200%201-2-2V2%22%3E%3C/path%3E%3Cpath%20d%3D%22M9%2018a2%202%200%200%201-2-2V4a2%202%200%200%201%202-2h7l4%204v10a2%202%200%200%201-2%202Z%22%3E%3C/path%3E%3Cpath%20d%3D%22M3%207.6v12.8A1.6%201.6%200%200%200%204.6%2022h9.8%22%3E%3C/path%3E%3C/svg%3E") center/12px 12px no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%207h-3a2%202%200%200%201-2-2V2%22%3E%3C/path%3E%3Cpath%20d%3D%22M9%2018a2%202%200%200%201-2-2V4a2%202%200%200%201%202-2h7l4%204v10a2%202%200%200%201-2%202Z%22%3E%3C/path%3E%3Cpath%20d%3D%22M3%207.6v12.8A1.6%201.6%200%200%200%204.6%2022h9.8%22%3E%3C/path%3E%3C/svg%3E") center/12px 12px no-repeat}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-items-counts span{display:inline!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;font-family:inherit!important;font-size:13px!important;font-weight:700!important;line-height:1!important;color:var(--fxd-brand-dark)!important;font-variant-numeric:tabular-nums}
+
+/* card body: doc list */
+.fx-docs .betterdocs-single-category-inner .betterdocs-body{flex:1 1 auto;margin:0!important;padding:10px 0 0!important;border-top:1px solid #F1E9F5!important;background:none!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list,
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-list{list-style:none!important;margin:0!important;padding:0!important;background:none!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li{position:relative;display:flex!important;align-items:flex-start;gap:10px;margin:0!important;padding:7px 10px!important;border:0!important;border-radius:10px;background:none;font-size:15px!important;line-height:1.45!important;color:var(--fxd-body);list-style:none!important;transition:background-color .15s ease}
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li::before{content:none!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li:not(.betterdocs-nested-category-wrapper):hover{background:var(--fxd-tint)}
+/* doc icon: the plugin's Font Awesome <i> is kept, its glyph replaced by a CSS-drawn line icon */
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li>i{display:block!important;flex:0 0 16px;width:16px!important;height:16px!important;margin:2px 0 0!important;padding:0!important;font-size:0!important;line-height:0!important;background-color:#B79BCB;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V7Z%22%3E%3C/path%3E%3Cpath%20d%3D%22M14%202v4a2%202%200%200%200%202%202h4%22%3E%3C/path%3E%3Cpath%20d%3D%22M10%209H8%22%3E%3C/path%3E%3Cpath%20d%3D%22M16%2013H8%22%3E%3C/path%3E%3Cpath%20d%3D%22M16%2017H8%22%3E%3C/path%3E%3C/svg%3E") center/16px 16px no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V7Z%22%3E%3C/path%3E%3Cpath%20d%3D%22M14%202v4a2%202%200%200%200%202%202h4%22%3E%3C/path%3E%3Cpath%20d%3D%22M10%209H8%22%3E%3C/path%3E%3Cpath%20d%3D%22M16%2013H8%22%3E%3C/path%3E%3Cpath%20d%3D%22M16%2017H8%22%3E%3C/path%3E%3C/svg%3E") center/16px 16px no-repeat;transition:background-color .15s ease}
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li>i::before{content:none!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li:hover>i{background-color:var(--fxd-brand)}
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li>a{flex:1 1 auto;min-width:0;margin:0!important;padding:0!important;font-family:inherit!important;font-size:inherit!important;font-weight:500!important;line-height:inherit!important;color:var(--fxd-ink)!important;text-decoration:none!important;overflow-wrap:anywhere;transition:color .15s ease}
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li>a span{font:inherit!important;color:inherit!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li:not(.betterdocs-nested-category-wrapper)>a::after{content:"";position:absolute;inset:0;border-radius:10px}
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li:not(.betterdocs-nested-category-wrapper):hover>a{color:var(--fxd-brand)!important}
+
+/* nested subcategories: collapsible rows (JS toggles li.is-open + aria-expanded) */
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li.betterdocs-nested-category-wrapper{display:block!important;padding:0!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-title{display:flex!important;align-items:center;gap:10px;margin:0!important;padding:7px 10px!important;border-radius:10px;cursor:pointer;-webkit-user-select:none;user-select:none;transition:background-color .15s ease}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-title:hover{background:var(--fxd-tint)}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-wrapper.is-open>.betterdocs-nested-category-title{background:var(--fxd-tint-2)}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-title .toggle-arrow{display:none!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-title::before{content:"";flex:0 0 16px;width:16px;height:16px;background-color:var(--fxd-brand);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m9%2018%206-6-6-6%22%3E%3C/path%3E%3C/svg%3E") center/14px 14px no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m9%2018%206-6-6-6%22%3E%3C/path%3E%3C/svg%3E") center/14px 14px no-repeat;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-wrapper.is-open>.betterdocs-nested-category-title::before{transform:rotate(90deg)}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-title a{flex:1 1 auto;min-width:0;font-family:inherit!important;font-size:15px!important;font-weight:600!important;line-height:1.45!important;color:var(--fxd-ink)!important;text-decoration:none!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-title:hover a,
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-wrapper.is-open>.betterdocs-nested-category-title a{color:var(--fxd-brand-dark)!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-list{margin:4px 0 6px 17px!important;padding:0 0 0 9px!important;border-left:1.5px solid #E9DAF3!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-wrapper.is-open>.betterdocs-nested-category-list{display:block!important;animation:fxdDrop .28s cubic-bezier(.2,.8,.2,1)}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-list li{font-size:14.5px!important}
+@keyframes fxdDrop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* card footer: "Tovább" (only on categories with more docs than shown) */
+.fx-docs .betterdocs-single-category-inner .betterdocs-footer{margin:0!important;padding:14px 0 0!important;background:none!important;border:0!important;text-align:left!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-link-btn{display:inline-flex!important;align-items:center;gap:8px;width:auto!important;min-height:40px;margin:0!important;padding:9px 16px 9px 18px!important;background:var(--fxd-tint-2)!important;border:0!important;border-radius:999px!important;box-shadow:none!important;font-family:inherit!important;font-size:14px!important;font-weight:600!important;line-height:1.2!important;letter-spacing:0!important;text-transform:none!important;color:var(--fxd-brand)!important;text-decoration:none!important;transition:background-color .2s ease,color .2s ease,box-shadow .25s ease}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-link-btn:hover{background:var(--fxd-brand)!important;color:#fff!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-link-btn i{display:block!important;width:14px!important;height:14px!important;margin:0!important;font-size:0!important;line-height:0!important;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m9%2018%206-6-6-6%22%3E%3C/path%3E%3C/svg%3E") center/12px 12px no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m9%2018%206-6-6-6%22%3E%3C/path%3E%3C/svg%3E") center/12px 12px no-repeat;transition:transform .2s ease}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-link-btn i::before{content:none!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-link-btn:hover i{transform:translateX(3px)}
+
+/* ---------- breakpoints (same as the reference pages) ---------- */
+@media (max-width:1024px){
+.fx-docs .betterdocs-category-grid-wrapper .betterdocs-category-grid-inner-wrapper{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important}
+}
+@media (max-width:767px){
+.fx-docs .betterdocs-category-grid-wrapper .betterdocs-category-grid-inner-wrapper{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+.fx-docs .betterdocs-category-grid-wrapper .betterdocs-single-category-inner{padding:20px 18px 16px!important;border-radius:18px!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-title{font-size:19px!important}
+.fx-docs .betterdocs-search-layout-1 .search-bar{min-height:56px;padding:0 16px!important;border-radius:14px!important}
+.fx-docs .betterdocs-search-layout-1 .search-input{font-size:16px!important}
+}
+@media (max-width:600px){
+.fx-docs .fxd-h1{font-size:clamp(32px,8.5vw,40px)}
+}
+@media (prefers-reduced-motion:reduce){
+.fx-docs *,.fx-docs *::before,.fx-docs *::after{transition:none!important;animation:none!important}
+}
+
+/* =====================================================================
+   .fx-docs-home : KB LANDING PAGE ONLY
+   hero (photo + glass card + paper stack), floating group nav, folders
+   ===================================================================== */
+/* ---- s01 hero: the original photo, full width (natural colours), with a white folder card on it:
+        the same folder shape as the group sections below, tab with the manual icon, H1 and search inside ---- */
+.fx-docs-home .fxd-hero{position:relative;display:flex;align-items:center;min-height:clamp(500px,44vw,640px);margin:0;padding:72px 32px 96px;background:#dfe7ef;border:0;overflow:hidden;isolation:isolate}
+.fx-docs-home .fxd-photo{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.fx-docs-home .fxd-photo-img{position:absolute;inset:0;background-position:center 42%;background-size:cover;background-repeat:no-repeat}
+.fx-docs-home .fxd-hero>.fxd-in{position:relative}
+.fx-docs-home .fxd-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:28px;width:min(640px,100%);margin-top:62px;padding:40px 44px 44px;border-radius:0 28px 28px 28px;background:#fff;box-shadow:0 2px 6px rgba(20,30,50,.08),0 34px 80px rgba(20,30,50,.28)}
+.fx-docs-home .fxd-card-tab{position:absolute;left:0;bottom:100%;display:flex;align-items:center;height:62px;padding:0 26px 0 12px;border-radius:20px 20px 0 0;background:#fff}
+.fx-docs-home .fxd-card-tab::after{content:"";position:absolute;right:-22px;bottom:0;width:22px;height:22px;background:radial-gradient(circle at 100% 0,transparent 21.5px,#fff 22px)}
+.fx-docs-home .fxd-card .fxd-h1{text-align:left}
+.fx-docs-home .fxd-search{position:relative;width:100%}
+.fx-docs-home .fxd-search .fx-docs-sc{width:100%}
+.fx-docs-home .fxd-search .betterdocs-search-form-widget-wrapper{max-width:none}
+.fx-docs-home .fxd-search .betterdocs-search-layout-1 .search-bar{min-height:66px;background:var(--fxd-tint)!important;border-color:var(--fxd-edge)!important;box-shadow:none!important}
+.fx-docs-home .fxd-search .betterdocs-search-layout-1 .search-bar:hover{background:#fff!important;border-color:var(--fxd-hover-line)!important;box-shadow:0 12px 30px rgba(102,45,145,.12)!important}
+.fx-docs-home .fxd-search.is-pulse .betterdocs-search-layout-1 .search-bar{box-shadow:0 0 0 4px rgba(102,45,145,.18),0 20px 46px rgba(102,45,145,.16)!important}
+
+/* ---- s02 floating group nav (sticky pill, sliding indicator, reading progress) ---- */
+.fx-docs-home .fxd-nav{position:sticky;top:calc(var(--fxd-top,0px) + 12px);z-index:40;display:flex;justify-content:center;margin:-29px 0 0;padding:0 16px;pointer-events:none}
+.fx-docs-home .fxd-nav-pill{position:relative;max-width:100%;padding:6px;border-radius:999px;pointer-events:auto;overflow:hidden;
+  background:rgba(255,255,255,.94);border:1px solid var(--fxd-edge);box-shadow:0 2px 4px rgba(46,14,70,.04),0 12px 32px rgba(46,14,70,.10);transition:box-shadow .3s ease}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+.fx-docs-home .fxd-nav-pill{background:rgba(255,255,255,.80);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+}
+.fx-docs-home .fxd-nav.is-stuck .fxd-nav-pill{box-shadow:0 2px 4px rgba(46,14,70,.05),0 16px 40px rgba(46,14,70,.16)}
+.fx-docs-home .fxd-nav-pill{display:flex;align-items:center}
+.fx-docs-home .fxd-nav-search{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:0;height:44px;margin:0;padding:0;border:0;border-radius:999px;background:none;color:var(--fxd-brand);cursor:pointer;opacity:0;visibility:hidden;overflow:hidden;
+  transition:width .35s cubic-bezier(.2,.8,.2,1),margin .35s cubic-bezier(.2,.8,.2,1),opacity .25s ease,visibility 0s linear .35s,background-color .2s ease;font:inherit;-webkit-appearance:none;appearance:none;box-shadow:none;text-transform:none;min-width:0;min-height:0}
+.fx-docs-home .fxd-nav-search svg{flex:0 0 20px;width:20px;height:20px;fill:none}
+.fx-docs-home .fxd-nav.is-stuck .fxd-nav-search{width:44px;margin-right:6px;opacity:1;visibility:visible;transition:width .35s cubic-bezier(.2,.8,.2,1),margin .35s cubic-bezier(.2,.8,.2,1),opacity .25s ease .1s,visibility 0s,background-color .2s ease}
+.fx-docs-home .fxd-nav-search:hover{background:var(--fxd-tint-2)}
+.fx-docs-home .fxd-nav-search:focus-visible{outline:2px solid var(--fxd-brand);outline-offset:2px}
+.fx-docs-home .fxd-nav-list{position:relative;flex:1 1 auto;min-width:0;display:flex;gap:4px;margin:0!important;padding:0!important;list-style:none!important;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.fx-docs-home .fxd-nav-list::-webkit-scrollbar{display:none}
+.fx-docs-home .fxd-nav-list>li{flex:0 0 auto;margin:0!important;padding:0!important}
+.fx-docs-home .fxd-nav-list>li::before{content:none!important}
+.fx-docs-home .fxd-nav-list>li.fxd-nav-ind{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:999px;background:var(--fxd-brand);box-shadow:none;opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),opacity .2s ease;pointer-events:none}
+.fx-docs-home .fxd-nav-list.is-ready>li.fxd-nav-ind{opacity:1}
+.fx-docs-home .fxd-chip{position:relative;z-index:1;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:6px 18px 6px 6px;border-radius:999px;font-size:15px;font-weight:600;line-height:1.2;color:var(--fxd-sub)!important;text-decoration:none!important;white-space:nowrap;transition:color .3s ease,background-color .2s ease}
+.fx-docs-home .fxd-chip:not([aria-current="true"]):hover{color:var(--fxd-ink)!important;background:var(--fxd-tint)}
+.fx-docs-home .fxd-chip-ic{display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--fxd-tint-2);color:var(--fxd-brand);transition:background-color .3s ease,color .3s ease}
+.fx-docs-home .fxd-chip[aria-current="true"]{color:#fff!important}
+.fx-docs-home .fxd-chip[aria-current="true"] .fxd-chip-ic{background:rgba(255,255,255,.18);color:#fff}
+.fx-docs-home .fxd-nav-list:not(.is-ready) .fxd-chip[aria-current="true"]{background:var(--fxd-brand)}
+
+/* ---- s03-s06 groups as folders: H2 on the folder tab, papers peeking out, cards inside ---- */
+.fx-docs-home .fxd-sec{position:relative;margin:0;padding:40px 32px 24px;background:#fff;border:0;scroll-margin-top:calc(var(--fxd-top,0px) + var(--fxd-nav-h,72px) + 16px)}
+.fx-docs-home #s03-rendszer{padding-top:56px}
+.fx-docs-home #s06-videok{padding-bottom:104px}
+.fx-docs-home .fxd-folder{--f:#F5EBF5;--tab-h:84px;--k:0;--reserve:380px;position:relative}
+.fx-docs-home .fxd-folder--b{--f:#FAF6FA}
+/* staggered tabs, like hanging files in a drawer: every group's tab sits further right, so all four read as one cabinet */
+.fx-docs-home .fxd-folder--t1{--k:.34}
+.fx-docs-home .fxd-folder--t2{--k:.67}
+.fx-docs-home .fxd-folder--t3{--k:1}
+.fx-docs-home .fxd-tab{position:relative;z-index:3;display:inline-flex;align-items:center;gap:14px;height:var(--tab-h);margin-left:calc(var(--k) * (100% - var(--reserve)));padding:0 32px 0 14px;border-radius:24px 24px 0 0;background:var(--f)}
+.fx-docs-home .fxd-tab::before,.fx-docs-home .fxd-tab::after{content:"";position:absolute;bottom:0;width:24px;height:24px}
+.fx-docs-home .fxd-tab::after{right:-24px;background:radial-gradient(circle at 100% 0,transparent 23.5px,var(--f) 24px)}
+.fx-docs-home .fxd-tab::before{left:-24px;background:radial-gradient(circle at 0 0,transparent 23.5px,var(--f) 24px)}
+.fx-docs-home .fxd-folder--t0 .fxd-tab::before{display:none}
+.fx-docs-home .fxd-tab-ic{display:inline-flex;align-items:center;justify-content:center;flex:0 0 52px;width:52px;height:52px;border-radius:15px;background:var(--fxd-brand);color:#fff;box-shadow:none}
+.fx-docs-home .fxd-folder-body{position:relative;z-index:2;padding:30px;border-radius:28px;background:var(--f)}
+.fx-docs-home .fxd-folder--t0 .fxd-folder-body{border-top-left-radius:0}
+
+/* ---- motion: one load moment (the paper stack slides out under the photo, the glass card settles); the rest only answers actions ---- */
+.fx-docs-home.fxd-anim .fxd-photo-img{animation:fxdPhoto 1.4s cubic-bezier(.2,.8,.2,1) both}
+.fx-docs-home.fxd-anim .fxd-card{animation:fxdCard .9s cubic-bezier(.2,.8,.2,1) .2s both}
+@keyframes fxdPhoto{from{transform:scale(1.06)}to{transform:none}}
+@keyframes fxdCard{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.fx-docs-home .fxd-folder.is-flash .fxd-tab-ic{animation:fxdFlash .9s ease}
+@keyframes fxdFlash{0%{box-shadow:0 0 0 0 rgba(102,45,145,.45)}100%{box-shadow:0 0 0 14px rgba(102,45,145,0)}}
+
+/* ---- tablet ---- */
+@media (max-width:1024px){
+.fx-docs-home .fxd-hero{min-height:480px;padding:64px 24px 88px}
+.fx-docs-home .fxd-sec{padding:36px 24px 20px}
+.fx-docs-home .fxd-folder-body{padding:22px;border-radius:24px}
+.fx-docs-home .fxd-folder{--reserve:300px}
+}
+/* ---- mobile ---- */
+@media (max-width:767px){
+.fx-docs-home .fxd-hero{min-height:460px;padding:48px 12px 80px}
+.fx-docs-home .fxd-photo-img{background-position:62% 42%}
+.fx-docs-home .fxd-card{gap:20px;margin-top:50px;padding:26px 18px 20px;border-radius:0 22px 22px 22px}
+.fx-docs-home .fxd-card-tab{height:50px;padding:0 20px 0 8px;border-radius:16px 16px 0 0}
+.fx-docs-home .fxd-card-tab::after{right:-16px;width:16px;height:16px;background:radial-gradient(circle at 100% 0,transparent 15.5px,#fff 16px)}
+.fx-docs-home .fxd-card .fxd-tab-ic{flex-basis:36px;width:36px;height:36px;border-radius:11px}
+.fx-docs-home .fxd-nav{padding:0 10px}
+.fx-docs-home .fxd-nav-pill{padding:5px}
+.fx-docs-home .fxd-nav-list{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+.fx-docs-home .fxd-chip{gap:7px;min-height:42px;padding:5px 14px 5px 5px;font-size:14.5px}
+.fx-docs-home .fxd-chip-ic{flex-basis:30px;width:30px;height:30px}
+.fx-docs-home .fxd-sec{padding:28px 12px 12px}
+.fx-docs-home #s03-rendszer{padding-top:44px}
+.fx-docs-home #s06-videok{padding-bottom:72px}
+.fx-docs-home .fxd-folder{--tab-h:64px}
+.fx-docs-home .fxd-tab{gap:12px;padding:0 22px 0 8px;border-radius:18px 18px 0 0}
+.fx-docs-home .fxd-tab::before,.fx-docs-home .fxd-tab::after{width:18px;height:18px}
+.fx-docs-home .fxd-tab::after{right:-18px;background:radial-gradient(circle at 100% 0,transparent 17.5px,var(--f) 18px)}
+.fx-docs-home .fxd-tab::before{left:-18px;background:radial-gradient(circle at 0 0,transparent 17.5px,var(--f) 18px)}
+.fx-docs-home .fxd-folder{--reserve:230px}
+.fx-docs-home .fxd-tab-ic{flex-basis:42px;width:42px;height:42px;border-radius:12px}
+.fx-docs-home .fxd-folder-body{padding:12px;border-radius:20px}
+}
+@media (max-width:767px){
+.fx-docs-home .fxd-nav-search{display:none}
+.fx-docs-home .fxd-nav-pill{width:100%}
+.fx-docs-home .fxd-nav-list{-webkit-mask-image:none;mask-image:none}
+.fx-docs-home .fxd-nav-list>li:not(.fxd-nav-ind){flex:1 1 0;min-width:max-content}
+.fx-docs-home .fxd-chip{width:100%;justify-content:center;padding:5px 10px;font-size:14px}
+.fx-docs-home .fxd-chip-ic{display:none}
+}
+@media (max-width:360px){
+.fx-docs-home .fxd-chip{padding:5px 6px;font-size:13px}
+.fx-docs .betterdocs-category-grid-wrapper .betterdocs-single-category-inner{padding:18px 15px 15px!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-title{font-size:18px!important}
+}
+@media (max-width:300px){
+.fx-docs-home .fxd-chip{padding:5px 4px;font-size:12px}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-title{font-size:17px!important}
+}
+@media (max-width:420px){
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-list .betterdocs-nested-category-list{margin-left:8px!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li{padding-right:12px!important}
+
+}
+
+</style>
+<div class="fx-docs fx-docs-home fx-docs--bleed" id="fx-docs-home" lang="hu">
+<!-- ========== s01-hero ========== -->
+<section class="fxd-hero" id="s01-hero">
+<div class="fxd-photo" aria-hidden="true"><div class="fxd-photo-img" style="background-image:url('https://flexium.hu/wp-content/uploads/2024/03/docs-scaled.webp')"></div></div>
+<div class="fxd-in">
+<div class="fxd-card">
+<div class="fxd-card-tab" aria-hidden="true"><span class="fxd-tab-ic"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"></path><path d="M16 12h2"></path><path d="M16 8h2"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path><path d="M6 12h2"></path><path d="M6 8h2"></path></svg></span></div>
+<h1 class="fxd-h1">Kézikönyv</h1>
+<div class="fxd-search">
+<div class="fx-docs-sc" data-shortcode="&#91;betterdocs_search_form placeholder=&quot;Keresés&quot;&#93;">
+<!-- SHORTCODE: [betterdocs_search_form placeholder="Keresés"] -->
+<!-- BEGIN static replica of BetterDocs output (replaced by the shortcode in WordPress) -->
+<div class="betterdocs-search-form-widget-wrapper"><div class="betterdocs-search-modal-layout-1" id="betterdocs-search-modal" data-placeholder="Keresés" data-headingtag="h1" data-subheadingtag="p" data-buttontext="Search" data-numberofdocs="5" data-numberoffaqs="5" data-enable_faq_search="1" data-enable_docs_search="1"><div class="betterdocs-search-layout-1"><div class="search-bar"><div class="search-input-wrapper"><svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_7075_27802)"><path d="M14.4631 13.6407L17.8394 17.0162L16.724 18.1317L13.3485 14.7554C12.0925 15.7622 10.5303 16.3098 8.92061 16.3075C5.00435 16.3075 1.82593 13.1291 1.82593 9.21285C1.82593 5.29658 5.00435 2.11816 8.92061 2.11816C12.8369 2.11816 16.0153 5.29658 16.0153 9.21285C16.0176 10.8226 15.47 12.3848 14.4631 13.6407ZM12.8818 13.0558C13.8823 12.027 14.441 10.6479 14.4387 9.21285C14.4387 6.16371 11.969 3.69476 8.92061 3.69476C5.87147 3.69476 3.40252 6.16371 3.40252 9.21285C3.40252 12.2612 5.87147 14.7309 8.92061 14.7309C10.3557 14.7332 11.7347 14.1745 12.7636 13.174L12.8818 13.0558Z" fill="#98A2B3"></path></g><defs><clipPath id="clip0_7075_27802"><rect width="18.9192" height="18.9192" fill="white" transform="translate(0.248535 0.540039)"></rect></clipPath></defs></svg><span class="search-input">Keresés</span></div></div></div></div></div>
+<!-- END static replica -->
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========== s02-csoport-nav ========== -->
+<nav class="fxd-nav" id="s02-csoport-nav" aria-label="Kézikönyv csoportok">
+<div class="fxd-nav-pill">
+<button class="fxd-nav-search" type="button" aria-label="Keresés"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></button>
+<ul class="fxd-nav-list">
+<li class="fxd-nav-ind" aria-hidden="true"></li>
+<li><a class="fxd-chip" href="#s03-rendszer"><span class="fxd-chip-ic"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 17v4"></path><path d="m15.2 4.9-.9-.4"></path><path d="m15.2 7.1-.9.4"></path><path d="m16.9 3.2-.4-.9"></path><path d="m16.9 8.8-.4.9"></path><path d="m19.5 2.3-.4.9"></path><path d="m19.5 9.7-.4-.9"></path><path d="m21.7 4.5-.9.4"></path><path d="m21.7 7.5-.9-.4"></path><path d="M22 13v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7"></path><path d="M8 21h8"></path><circle cx="18" cy="6" r="3"></circle></svg></span><span class="fxd-chip-t">Rendszer</span></a></li>
+<li><a class="fxd-chip" href="#s04-altalanos"><span class="fxd-chip-ic"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg></span><span class="fxd-chip-t">Általános</span></a></li>
+<li><a class="fxd-chip" href="#s05-modulok"><span class="fxd-chip-ic"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="7" x="14" y="3" rx="1"></rect><path d="M10 21V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H3"></path></svg></span><span class="fxd-chip-t">Modulok</span></a></li>
+<li><a class="fxd-chip" href="#s06-videok"><span class="fxd-chip-ic"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg></span><span class="fxd-chip-t">Videók</span></a></li>
+</ul>
+</div>
+</nav>
+<!-- ========== s03-rendszer ========== -->
+<section class="fxd-sec" id="s03-rendszer" aria-labelledby="s03-rendszer-h">
+<div class="fxd-in">
+<div class="fxd-folder fxd-folder--a fxd-folder--t0">
+<div class="fxd-tab"><span class="fxd-tab-ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 17v4"></path><path d="m15.2 4.9-.9-.4"></path><path d="m15.2 7.1-.9.4"></path><path d="m16.9 3.2-.4-.9"></path><path d="m16.9 8.8-.4.9"></path><path d="m19.5 2.3-.4.9"></path><path d="m19.5 9.7-.4-.9"></path><path d="m21.7 4.5-.9.4"></path><path d="m21.7 7.5-.9-.4"></path><path d="M22 13v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7"></path><path d="M8 21h8"></path><circle cx="18" cy="6" r="3"></circle></svg></span><h2 class="fxd-h2" id="s03-rendszer-h">Rendszer</h2></div>
+<div class="fxd-folder-body">
+<div class="fx-docs-sc" data-shortcode="&#91;betterdocs_category_grid terms=&quot;346,342,320,310,328,448,325,327&quot; column=&quot;3&quot; show_count=&quot;true&quot; show_icon=&quot;true&quot; masonry=&quot;false&quot; nested_subcategory=&quot;true&quot; multiple_knowledge_base=&quot;true&quot; kb_slug=&quot;kezikonyv&quot; title_tag=&quot;h3&quot;&#93;">
+<!-- SHORTCODE: [betterdocs_category_grid terms="346,342,320,310,328,448,325,327" column="3" show_count="true" show_icon="true" masonry="false" nested_subcategory="true" multiple_knowledge_base="true" kb_slug="kezikonyv" title_tag="h3"] -->
+<!-- BEGIN static replica of BetterDocs output (replaced by the shortcode in WordPress) -->
+<div class="betterdocs-category-grid-wrapper">
+<div class="betterdocs-category-grid-inner-wrapper betterdocs-category-grid grid layout-flex">
+<article class="betterdocs-single-category-wrapper category-grid default" data-id="346">
+<div class="betterdocs-single-category-inner">
+<div class="betterdocs-category-header">
+<div class="betterdocs-category-header-inner">
+<div class="betterdocs-category-icon">
+<img class="betterdocs-category-icon-img" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231a1a1a%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%3E%3C/path%3E%3C/svg%3E" alt="betterdocs-category-icon">
+</div>
+<h3 class="betterdocs-category-title">Panel általános működése</h3>
+<div class="betterdocs-category-items-counts" data-count="7"><span>7</span></div>
+</div>
+</div>
+<div class="betterdocs-body">
+<ul class="betterdocs-articles-list">
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Beszámolók nyomtatása</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Nyomtatás</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Lefúrásos technológia</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Tételsor</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Panel működési módok</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Panel kinézet</span></a>
+</li>
+<li class="betterdocs-nested-category-wrapper" data-bd-term-id="0">
+<span class="betterdocs-nested-category-title">
+<svg class="toggle-arrow arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg>
+<svg class="toggle-arrow arrow-down" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"></path></svg>
+<a href="#">Oktató videók</a>
+</span>
+<ul class="betterdocs-nested-category-list" style="display:none">
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Panelek szerkezete</a>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="betterdocs-footer">
+<a class="docs-cat-link-btn betterdocs-category-link-btn" href="#">Tovább <i class="fas fa-angle-right"></i></a>
+</div>
+</div>
+</article>
+<article class="betterdocs-single-category-wrapper category-grid default" data-id="342">
+<div class="betterdocs-single-category-inner">
+<div class="betterdocs-category-header">
+<div class="betterdocs-category-header-inner">
+<div class="betterdocs-category-icon">
+<img class="betterdocs-category-icon-img" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231a1a1a%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%3E%3C/path%3E%3C/svg%3E" alt="betterdocs-category-icon">
+</div>
+<h3 class="betterdocs-category-title">Menü struktúra</h3>
+<div class="betterdocs-category-items-counts" data-count="4"><span>4</span></div>
+</div>
+</div>
+<div class="betterdocs-body">
+<ul class="betterdocs-articles-list">
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Menü struktúra – Általános</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Adatok menü</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Táblázat menük</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Panel menük</span></a>
+</li>
+</ul>
+</div>
+</div>
+</article>
+<article class="betterdocs-single-category-wrapper category-grid default" data-id="320">
+<div class="betterdocs-single-category-inner">
+<div class="betterdocs-category-header">
+<div class="betterdocs-category-header-inner">
+<div class="betterdocs-category-icon">
+<img class="betterdocs-category-icon-img" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231a1a1a%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%3E%3C/path%3E%3C/svg%3E" alt="betterdocs-category-icon">
+</div>
+<h3 class="betterdocs-category-title">Egyéb</h3>
+<div class="betterdocs-category-items-counts" data-count="8"><span>8</span></div>
+</div>
+</div>
+<div class="betterdocs-body">
+<ul class="betterdocs-articles-list">
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Licenc kulcsok telepítése és beállítása</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Gyorsbillentyűk</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Kliens telepítése</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Alkalmazás indítása</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Státuszsor</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Parancssor kapcsolók</span></a>
+</li>
+<li class="betterdocs-nested-category-wrapper" data-bd-term-id="0">
+<span class="betterdocs-nested-category-title">
+<svg class="toggle-arrow arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg>
+<svg class="toggle-arrow arrow-down" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"></path></svg>
+<a href="#">Oktató videók</a>
+</span>
+<ul class="betterdocs-nested-category-list" style="display:none">
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Alkalmazás indítása, első lépések</a>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="betterdocs-footer">
+<a class="docs-cat-link-btn betterdocs-category-link-btn" href="#">Tovább <i class="fas fa-angle-right"></i></a>
+</div>
+</div>
+</article>
+<article class="betterdocs-single-category-wrapper category-grid default" data-id="310">
+<div class="betterdocs-single-category-inner">
+<div class="betterdocs-category-header">
+<div class="betterdocs-category-header-inner">
+<div class="betterdocs-category-icon">
+<img class="betterdocs-category-icon-img" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231a1a1a%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%3E%3C/path%3E%3C/svg%3E" alt="betterdocs-category-icon">
+</div>
+<h3 class="betterdocs-category-title">Adat-tárolás struktúrája</h3>
+<div class="betterdocs-category-items-counts" data-count="6"><span>6</span></div>
+</div>
+</div>
+<div class="betterdocs-body">
+<ul class="betterdocs-articles-list">
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Zárolások kezelése</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Root-child kapcsolat</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Objektum típusok</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Törzsadatok</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Bizonylatok</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Archiválás</span></a>
+</li>
+</ul>
+</div>
+</div>
+</article>
+<article class="betterdocs-single-category-wrapper category-grid default" data-id="328">
+<div class="betterdocs-single-category-inner">
+<div class="betterdocs-category-header">
+<div class="betterdocs-category-header-inner">
+<div class="betterdocs-category-icon">
+<img class="betterdocs-category-icon-img" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231a1a1a%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%3E%3C/path%3E%3C/svg%3E" alt="betterdocs-category-icon">
+</div>
+<h3 class="betterdocs-category-title">Keresés</h3>
+<div class="betterdocs-category-items-counts" data-count="4"><span>4</span></div>
+</div>
+</div>
+<div class="betterdocs-body">
+<ul class="betterdocs-articles-list">
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Egyszerű keresés</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Kiterjesztett keresés</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Keresési sablonok</span></a>
+</li>
+<li class="betterdocs-nested-category-wrapper" data-bd-term-id="0">
+<span class="betterdocs-nested-category-title">
+<svg class="toggle-arrow arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg>
+<svg class="toggle-arrow arrow-down" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"></path></svg>
+<a href="#">Oktató videók</a>
+</span>
+<ul class="betterdocs-nested-category-list" style="display:none">
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Belső keresések</a>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</article>
+<article class="betterdocs-single-category-wrapper category-grid default" data-id="448">
+<div class="betterdocs-single-category-inner">
+<div class="betterdocs-category-header">
+<div class="betterdocs-category-header-inner">
+<div class="betterdocs-category-icon">
+<img class="betterdocs-category-icon-img" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231a1a1a%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%3E%3C/path%3E%3C/svg%3E" alt="betterdocs-category-icon">
+</div>
+<h3 class="betterdocs-category-title">Beszámolók</h3>
+<div class="betterdocs-category-items-counts" data-count="3"><span>3</span></div>
+</div>
+</div>
+<div class="betterdocs-body">
+<ul class="betterdocs-articles-list">
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Beszámolók nyomtatása</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Általános szűrési feltételek</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Beszámolók táblázat-beállítása</span></a>
+</li>
+</ul>
+</div>
+</div>
+</article>
+<article class="betterdocs-single-category-wrapper category-grid default" data-id="325">
+<div class="betterdocs-single-category-inner">
+<div class="betterdocs-category-header">
+<div class="betterdocs-category-header-inner">
+<div class="betterdocs-category-icon">
+<img class="betterdocs-category-icon-img" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231a1a1a%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%3E%3C/path%3E%3C/svg%3E" alt="betterdocs-category-icon">
+</div>
+<h3 class="betterdocs-category-title">Jogosultságok/Biztonság</h3>
+<div class="betterdocs-category-items-counts" data-count="7"><span>7</span></div>
+</div>
+</div>
+<div class="betterdocs-body">
+<ul class="betterdocs-articles-list">
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Zárolás</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Felhasználói jogosultságok (Rights – RIGHT)</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Adat-tulajdon jogosultság</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Naplózás</span></a>
+</li>
+<li class="betterdocs-nested-category-wrapper" data-bd-term-id="0">
+<span class="betterdocs-nested-category-title">
+<svg class="toggle-arrow arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg>
+<svg class="toggle-arrow arrow-down" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"></path></svg>
+<a href="#">Oktató videók</a>
+</span>
+<ul class="betterdocs-nested-category-list" style="display:none">
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Jogosultságok beállítása beszámolóknál</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Jogosultságok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Haladó szintű jogosultság-kezelés (adat-tulajdon használata)</a>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="betterdocs-footer">
+<a class="docs-cat-link-btn betterdocs-category-link-btn" href="#">Tovább <i class="fas fa-angle-right"></i></a>
+</div>
+</div>
+</article>
+<article class="betterdocs-single-category-wrapper category-grid default" data-id="327">
+<div class="betterdocs-single-category-inner">
+<div class="betterdocs-category-header">
+<div class="betterdocs-category-header-inner">
+<div class="betterdocs-category-icon">
+<img class="betterdocs-category-icon-img" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231a1a1a%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%3E%3C/path%3E%3C/svg%3E" alt="betterdocs-category-icon">
+</div>
+<h3 class="betterdocs-category-title">Kerekítés</h3>
+<div class="betterdocs-category-items-counts" data-count="2"><span>2</span></div>
+</div>
+</div>
+<div class="betterdocs-body">
+<ul class="betterdocs-articles-list">
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Kerekítés beállításai</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Kerekítési különbözetek kezelése</span></a>
+</li>
+</ul>
+</div>
+</div>
+</article>
+<div class="clearfix"></div>
+</div>
+</div>
+<!-- END static replica -->
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========== s04-altalanos ========== -->
+<section class="fxd-sec" id="s04-altalanos" aria-labelledby="s04-altalanos-h">
+<div class="fxd-in">
+<div class="fxd-folder fxd-folder--b fxd-folder--t1">
+<div class="fxd-tab"><span class="fxd-tab-ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg></span><h2 class="fxd-h2" id="s04-altalanos-h">Általános</h2></div>
+<div class="fxd-folder-body">
+<div class="fx-docs-sc" data-shortcode="&#91;betterdocs_category_grid terms=&quot;330,350,317&quot; column=&quot;3&quot; show_count=&quot;true&quot; show_icon=&quot;true&quot; masonry=&quot;false&quot; nested_subcategory=&quot;true&quot; multiple_knowledge_base=&quot;true&quot; kb_slug=&quot;kezikonyv&quot; title_tag=&quot;h3&quot;&#93;">
+<!-- SHORTCODE: [betterdocs_category_grid terms="330,350,317" column="3" show_count="true" show_icon="true" masonry="false" nested_subcategory="true" multiple_knowledge_base="true" kb_slug="kezikonyv" title_tag="h3"] -->
+<!-- BEGIN static replica of BetterDocs output (replaced by the shortcode in WordPress) -->
+<div class="betterdocs-category-grid-wrapper">
+<div class="betterdocs-category-grid-inner-wrapper betterdocs-category-grid grid layout-flex">
+<article class="betterdocs-single-category-wrapper category-grid default" data-id="330">
+<div class="betterdocs-single-category-inner">
+<div class="betterdocs-category-header">
+<div class="betterdocs-category-header-inner">
+<div class="betterdocs-category-icon">
+<img class="betterdocs-category-icon-img" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231a1a1a%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%3E%3C/path%3E%3C/svg%3E" alt="betterdocs-category-icon">
+</div>
+<h3 class="betterdocs-category-title">Kód-definíciók</h3>
+<div class="betterdocs-category-items-counts" data-count="2"><span>2</span></div>
+</div>
+</div>
+<div class="betterdocs-body">
+<ul class="betterdocs-articles-list">
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Halmazok kezelése</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Tulajdonságok kezelése</span></a>
+</li>
+</ul>
+</div>
+</div>
+</article>
+<article class="betterdocs-single-category-wrapper category-grid default" data-id="350">
+<div class="betterdocs-single-category-inner">
+<div class="betterdocs-category-header">
+<div class="betterdocs-category-header-inner">
+<div class="betterdocs-category-icon">
+<img class="betterdocs-category-icon-img" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231a1a1a%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%3E%3C/path%3E%3C/svg%3E" alt="betterdocs-category-icon">
+</div>
+<h3 class="betterdocs-category-title">Rendszer beállítások</h3>
+<div class="betterdocs-category-items-counts" data-count="7"><span>7</span></div>
+</div>
+</div>
+<div class="betterdocs-body">
+<ul class="betterdocs-articles-list">
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Pénznemek</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Személyek/Felhasználók felvitele, beállításai</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Kód-definíciók</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Számkörök</span></a>
+</li>
+<li class="betterdocs-nested-category-wrapper" data-bd-term-id="0">
+<span class="betterdocs-nested-category-title">
+<svg class="toggle-arrow arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg>
+<svg class="toggle-arrow arrow-down" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"></path></svg>
+<a href="#">Eszközök</a>
+</span>
+<ul class="betterdocs-nested-category-list" style="display:none">
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Rendszer fájlok</a>
+</li>
+</ul>
+</li>
+<li class="betterdocs-nested-category-wrapper" data-bd-term-id="0">
+<span class="betterdocs-nested-category-title">
+<svg class="toggle-arrow arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg>
+<svg class="toggle-arrow arrow-down" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"></path></svg>
+<a href="#">Oktató videók</a>
+</span>
+<ul class="betterdocs-nested-category-list" style="display:none">
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Haladó szintű jogosultság-kezelés (adat-tulajdon használata)</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Jogosultságok beállítása beszámolóknál</a>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="betterdocs-footer">
+<a class="docs-cat-link-btn betterdocs-category-link-btn" href="#">Tovább <i class="fas fa-angle-right"></i></a>
+</div>
+</div>
+</article>
+<article class="betterdocs-single-category-wrapper category-grid default" data-id="317">
+<div class="betterdocs-single-category-inner">
+<div class="betterdocs-category-header">
+<div class="betterdocs-category-header-inner">
+<div class="betterdocs-category-icon">
+<img class="betterdocs-category-icon-img" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231a1a1a%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%3E%3C/path%3E%3C/svg%3E" alt="betterdocs-category-icon">
+</div>
+<h3 class="betterdocs-category-title">Bizonylatok</h3>
+<div class="betterdocs-category-items-counts" data-count="3"><span>3</span></div>
+</div>
+</div>
+<div class="betterdocs-body">
+<ul class="betterdocs-articles-list">
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Naplók</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Stornózás</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Bizonylatok közötti kapcsolatok</span></a>
+</li>
+</ul>
+</div>
+</div>
+</article>
+<div class="clearfix"></div>
+</div>
+</div>
+<!-- END static replica -->
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========== s05-modulok ========== -->
+<section class="fxd-sec" id="s05-modulok" aria-labelledby="s05-modulok-h">
+<div class="fxd-in">
+<div class="fxd-folder fxd-folder--a fxd-folder--t2">
+<div class="fxd-tab"><span class="fxd-tab-ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="7" x="14" y="3" rx="1"></rect><path d="M10 21V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H3"></path></svg></span><h2 class="fxd-h2" id="s05-modulok-h">Modulok</h2></div>
+<div class="fxd-folder-body">
+<div class="fx-docs-sc" data-shortcode="&#91;betterdocs_category_grid terms=&quot;347,319,353,311,362,359,360,349,322,340,348,451,497&quot; column=&quot;3&quot; show_count=&quot;true&quot; show_icon=&quot;true&quot; masonry=&quot;false&quot; nested_subcategory=&quot;true&quot; multiple_knowledge_base=&quot;true&quot; kb_slug=&quot;kezikonyv&quot; title_tag=&quot;h3&quot;&#93;">
+<!-- SHORTCODE: [betterdocs_category_grid terms="347,319,353,311,362,359,360,349,322,340,348,451,497" column="3" show_count="true" show_icon="true" masonry="false" nested_subcategory="true" multiple_knowledge_base="true" kb_slug="kezikonyv" title_tag="h3"] -->
+<!-- BEGIN static replica of BetterDocs output (replaced by the shortcode in WordPress) -->
+<div class="betterdocs-category-grid-wrapper">
+<div class="betterdocs-category-grid-inner-wrapper betterdocs-category-grid grid layout-flex">
+<article class="betterdocs-single-category-wrapper category-grid default" data-id="347">
+<div class="betterdocs-single-category-inner">
+<div class="betterdocs-category-header">
+<div class="betterdocs-category-header-inner">
+<div class="betterdocs-category-icon">
+<img class="betterdocs-category-icon-img" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231a1a1a%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%3E%3C/path%3E%3C/svg%3E" alt="betterdocs-category-icon">
+</div>
+<h3 class="betterdocs-category-title">Partner törzs</h3>
+<div class="betterdocs-category-items-counts" data-count="9"><span>9</span></div>
+</div>
+</div>
+<div class="betterdocs-body">
+<ul class="betterdocs-articles-list">
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Partnerek</span></a>
+</li>
+<li class="betterdocs-nested-category-wrapper" data-bd-term-id="0">
+<span class="betterdocs-nested-category-title">
+<svg class="toggle-arrow arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg>
+<svg class="toggle-arrow arrow-down" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"></path></svg>
+<a href="#">Kód-definíciók</a>
+</span>
+<ul class="betterdocs-nested-category-list" style="display:none">
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Partner halmazok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Partner kapcsolatok törzs</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Partner cím törzs</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Partner tulajdonságok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Partner csoportok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Partner dokumentum típus</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Partner beosztás típus</a>
+</li>
+</ul>
+</li>
+<li class="betterdocs-nested-category-wrapper" data-bd-term-id="0">
+<span class="betterdocs-nested-category-title">
+<svg class="toggle-arrow arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg>
+<svg class="toggle-arrow arrow-down" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"></path></svg>
+<a href="#">Oktató videók</a>
+</span>
+<ul class="betterdocs-nested-category-list" style="display:none">
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Partner törzs: vevők/szállítók</a>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="betterdocs-footer">
+<a class="docs-cat-link-btn betterdocs-category-link-btn" href="#">Tovább <i class="fas fa-angle-right"></i></a>
+</div>
+</div>
+</article>
+<article class="betterdocs-single-category-wrapper category-grid default" data-id="319">
+<div class="betterdocs-single-category-inner">
+<div class="betterdocs-category-header">
+<div class="betterdocs-category-header-inner">
+<div class="betterdocs-category-icon">
+<img class="betterdocs-category-icon-img" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231a1a1a%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%3E%3C/path%3E%3C/svg%3E" alt="betterdocs-category-icon">
+</div>
+<h3 class="betterdocs-category-title">Cikk törzs</h3>
+<div class="betterdocs-category-items-counts" data-count="24"><span>24</span></div>
+</div>
+</div>
+<div class="betterdocs-body">
+<ul class="betterdocs-articles-list">
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Cikkek</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Katalógus számok</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Sorozatszámok</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Sorozatszám gyűjtő</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Sarzsszámok</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Sarzsszám gyűjtő</span></a>
+</li>
+<li class="betterdocs-nested-category-wrapper" data-bd-term-id="0">
+<span class="betterdocs-nested-category-title">
+<svg class="toggle-arrow arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg>
+<svg class="toggle-arrow arrow-down" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"></path></svg>
+<a href="#">Kód-definíciók</a>
+</span>
+<ul class="betterdocs-nested-category-list" style="display:none">
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Cikk főkönyvi szám kijelölése</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Cikk tulajdonságok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Cikk csoportok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Cikk halmazok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Mértékegységek</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">VTSZ/SZJ számok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Jutalék csoportok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Termékdíj besorolási kategóriák</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Szavatossági idő számítási módja</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Garancia lejárat számítási módja</a>
+</li>
+<li class="betterdocs-nested-category-wrapper" data-bd-term-id="0">
+<span class="betterdocs-nested-category-title">
+<svg class="toggle-arrow arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg>
+<svg class="toggle-arrow arrow-down" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"></path></svg>
+<a href="#">Sarzsszámok</a>
+</span>
+<ul class="betterdocs-nested-category-list" style="display:none">
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Sarzszám tulajdonságok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Sarzsszám-státuszok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Sarzsszám dokumentum típus</a>
+</li>
+</ul>
+</li>
+<li class="betterdocs-nested-category-wrapper" data-bd-term-id="0">
+<span class="betterdocs-nested-category-title">
+<svg class="toggle-arrow arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg>
+<svg class="toggle-arrow arrow-down" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"></path></svg>
+<a href="#">Sorozatszámok</a>
+</span>
+<ul class="betterdocs-nested-category-list" style="display:none">
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Sorozatszám tulajdonságok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Sorozatszám-státuszok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Sorozatszám dokumentum típus</a>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="betterdocs-nested-category-wrapper" data-bd-term-id="0">
+<span class="betterdocs-nested-category-title">
+<svg class="toggle-arrow arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg>
+<svg class="toggle-arrow arrow-down" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"></path></svg>
+<a href="#">Oktató videók</a>
+</span>
+<ul class="betterdocs-nested-category-list" style="display:none">
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Kiterjesztett gyártói felelősségi rendszer (EPR) használata – kezdeti lépések</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Cikk-törzsadatok</a>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="betterdocs-footer">
+<a class="docs-cat-link-btn betterdocs-category-link-btn" href="#">Tovább <i class="fas fa-angle-right"></i></a>
+</div>
+</div>
+</article>
+<article class="betterdocs-single-category-wrapper category-grid default" data-id="353">
+<div class="betterdocs-single-category-inner">
+<div class="betterdocs-category-header">
+<div class="betterdocs-category-header-inner">
+<div class="betterdocs-category-icon">
+<img class="betterdocs-category-icon-img" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231a1a1a%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%3E%3C/path%3E%3C/svg%3E" alt="betterdocs-category-icon">
+</div>
+<h3 class="betterdocs-category-title">Termék</h3>
+<div class="betterdocs-category-items-counts" data-count="10"><span>10</span></div>
+</div>
+</div>
+<div class="betterdocs-body">
+<ul class="betterdocs-articles-list">
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Termék törzslap</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Vevői/Szállítói árajánlat</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Termék változtatás</span></a>
+</li>
+<li class="betterdocs-nested-category-wrapper" data-bd-term-id="0">
+<span class="betterdocs-nested-category-title">
+<svg class="toggle-arrow arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg>
+<svg class="toggle-arrow arrow-down" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"></path></svg>
+<a href="#">Kód-definíciók</a>
+</span>
+<ul class="betterdocs-nested-category-list" style="display:none">
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Költség-típusok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Dokumentum típusok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Termék változás prioritás</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Termék változás jellege</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Termék változás oka</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Termék változás hatásai</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Termék tulajdonságok</a>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="betterdocs-footer">
+<a class="docs-cat-link-btn betterdocs-category-link-btn" href="#">Tovább <i class="fas fa-angle-right"></i></a>
+</div>
+</div>
+</article>
+<article class="betterdocs-single-category-wrapper category-grid default" data-id="311">
+<div class="betterdocs-single-category-inner">
+<div class="betterdocs-category-header">
+<div class="betterdocs-category-header-inner">
+<div class="betterdocs-category-icon">
+<img class="betterdocs-category-icon-img" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231a1a1a%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%3E%3C/path%3E%3C/svg%3E" alt="betterdocs-category-icon">
+</div>
+<h3 class="betterdocs-category-title">Ár-kezelés</h3>
+<div class="betterdocs-category-items-counts" data-count="21"><span>21</span></div>
+</div>
+</div>
+<div class="betterdocs-body">
+<ul class="betterdocs-articles-list">
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Ár-kezelés</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Árlisták</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Árak</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Ár feltételek</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Ár-csoportok</span></a>
+</li>
+<li class="betterdocs-nested-category-wrapper" data-bd-term-id="0">
+<span class="betterdocs-nested-category-title">
+<svg class="toggle-arrow arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg>
+<svg class="toggle-arrow arrow-down" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"></path></svg>
+<a href="#">Ár-kezelés példák</a>
+</span>
+<ul class="betterdocs-nested-category-list" style="display:none">
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Nagyker / kisker kezelése két különálló árlistával</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Nagyker / kisker kezelése két egymásból származó árlistával</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Általános kedvezmény kezelés kivéve göngyöleg</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Időszaki akció néhány cikkre egy kisker árlista felett</a>
+</li>
+</ul>
+</li>
+<li class="betterdocs-nested-category-wrapper" data-bd-term-id="0">
+<span class="betterdocs-nested-category-title">
+<svg class="toggle-arrow arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg>
+<svg class="toggle-arrow arrow-down" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"></path></svg>
+<a href="#">Kód-definíciók</a>
+</span>
+<ul class="betterdocs-nested-category-list" style="display:none">
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Árlista tulajdonságok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Ár-csoport tulajdonságok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Árak kerekítése</a>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="betterdocs-footer">
+<a class="docs-cat-link-btn betterdocs-category-link-btn" href="#">Tovább <i class="fas fa-angle-right"></i></a>
+</div>
+</div>
+</article>
+<article class="betterdocs-single-category-wrapper category-grid default" data-id="362">
+<div class="betterdocs-single-category-inner">
+<div class="betterdocs-category-header">
+<div class="betterdocs-category-header-inner">
+<div class="betterdocs-category-icon">
+<img class="betterdocs-category-icon-img" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231a1a1a%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%3E%3C/path%3E%3C/svg%3E" alt="betterdocs-category-icon">
+</div>
+<h3 class="betterdocs-category-title">Logisztika</h3>
+<div class="betterdocs-category-items-counts" data-count="30"><span>30</span></div>
+</div>
+</div>
+<div class="betterdocs-body">
+<ul class="betterdocs-articles-list">
+<li class="betterdocs-nested-category-wrapper" data-bd-term-id="0">
+<span class="betterdocs-nested-category-title">
+<svg class="toggle-arrow arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg>
+<svg class="toggle-arrow arrow-down" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"></path></svg>
+<a href="#">Beszámolók</a>
+</span>
+<ul class="betterdocs-nested-category-list" style="display:none">
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Forgalmi beszámoló</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Készlet-beszámoló</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Sorozatszám készlet kimutatás</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Sarzsszám készlet kimutatás</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Készlet-karton</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Logisztikai bizonylatok listája</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Telephelyközi árumozgatás-történet</a>
+</li>
+</ul>
+</li>
+<li class="betterdocs-nested-category-wrapper" data-bd-term-id="0">
+<span class="betterdocs-nested-category-title">
+<svg class="toggle-arrow arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg>
+<svg class="toggle-arrow arrow-down" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"></path></svg>
+<a href="#">Kód-definíciók</a>
+</span>
+<ul class="betterdocs-nested-category-list" style="display:none">
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Meghíúsulás oka</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Időszakos előrejelzés típusok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Visszáru okok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Telephelyek</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Szállítási feltétel</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Szállítási mód</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Gépkocsik</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Raktár</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Raktári mozgás típusok</a>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="betterdocs-footer">
+<a class="docs-cat-link-btn betterdocs-category-link-btn" href="#">Tovább <i class="fas fa-angle-right"></i></a>
+</div>
+</div>
+</article>
+<article class="betterdocs-single-category-wrapper category-grid default" data-id="359">
+<div class="betterdocs-single-category-inner">
+<div class="betterdocs-category-header">
+<div class="betterdocs-category-header-inner">
+<div class="betterdocs-category-icon">
+<img class="betterdocs-category-icon-img" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231a1a1a%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%3E%3C/path%3E%3C/svg%3E" alt="betterdocs-category-icon">
+</div>
+<h3 class="betterdocs-category-title">Értékesítés</h3>
+<div class="betterdocs-category-items-counts" data-count="33"><span>33</span></div>
+</div>
+</div>
+<div class="betterdocs-body">
+<ul class="betterdocs-articles-list">
+<li class="betterdocs-nested-category-wrapper" data-bd-term-id="0">
+<span class="betterdocs-nested-category-title">
+<svg class="toggle-arrow arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg>
+<svg class="toggle-arrow arrow-down" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"></path></svg>
+<a href="#">Bizonylatok</a>
+</span>
+<ul class="betterdocs-nested-category-list" style="display:none">
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Kimenő ajánlat</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Értékesítési időszakos előrejelzés</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Értékesítési előrejelzés</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Vevői rendelés</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Vevői rendelés visszaigazolás</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Kimenő szállítólevél</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Kimenő szállítólevél visszaigazolás</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Vevői visszáru</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Kimenő számla</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Kimenő számla stornó</a>
+</li>
+</ul>
+</li>
+<li class="betterdocs-nested-category-wrapper" data-bd-term-id="0">
+<span class="betterdocs-nested-category-title">
+<svg class="toggle-arrow arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg>
+<svg class="toggle-arrow arrow-down" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"></path></svg>
+<a href="#">Kód-definíciók</a>
+</span>
+<ul class="betterdocs-nested-category-list" style="display:none">
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Előrejelzés rendelés dátum kalkuláció</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Ajánlat rendelés dátum kalkuláció</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Ajánlat érvényesség kalkuláció</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Raktár</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Raktári mozgás típusok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Telephelyek</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Gépkocsik</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Szállítási mód</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Szállítási feltétel</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Időszakos előrejelzés típusok</a>
+</li>
+<li class="betterdocs-nested-category-wrapper" data-bd-term-id="0">
+<span class="betterdocs-nested-category-title">
+<svg class="toggle-arrow arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg>
+<svg class="toggle-arrow arrow-down" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"></path></svg>
+<a href="#">IntraStat kódok</a>
+</span>
+<ul class="betterdocs-nested-category-list" style="display:none">
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Szállítási feltételek</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Ügylet kódok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Fuvarozási módok</a>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="betterdocs-footer">
+<a class="docs-cat-link-btn betterdocs-category-link-btn" href="#">Tovább <i class="fas fa-angle-right"></i></a>
+</div>
+</div>
+</article>
+<article class="betterdocs-single-category-wrapper category-grid default" data-id="360">
+<div class="betterdocs-single-category-inner">
+<div class="betterdocs-category-header">
+<div class="betterdocs-category-header-inner">
+<div class="betterdocs-category-icon">
+<img class="betterdocs-category-icon-img" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231a1a1a%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%3E%3C/path%3E%3C/svg%3E" alt="betterdocs-category-icon">
+</div>
+<h3 class="betterdocs-category-title">Beszerzés</h3>
+<div class="betterdocs-category-items-counts" data-count="19"><span>19</span></div>
+</div>
+</div>
+<div class="betterdocs-body">
+<ul class="betterdocs-articles-list">
+<li class="betterdocs-nested-category-wrapper" data-bd-term-id="0">
+<span class="betterdocs-nested-category-title">
+<svg class="toggle-arrow arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg>
+<svg class="toggle-arrow arrow-down" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"></path></svg>
+<a href="#">Kód-definíciók</a>
+</span>
+<ul class="betterdocs-nested-category-list" style="display:none">
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Raktár</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Raktári mozgás típusok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Telephelyek</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Gépkocsik</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Szállítási mód</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Szállítási feltétel</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Időszakos előrejelzés típusok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Meghíúsulás oka</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Visszáru okok</a>
+</li>
+</ul>
+</li>
+<li class="betterdocs-nested-category-wrapper" data-bd-term-id="0">
+<span class="betterdocs-nested-category-title">
+<svg class="toggle-arrow arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg>
+<svg class="toggle-arrow arrow-down" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"></path></svg>
+<a href="#">Bizonylatok</a>
+</span>
+<ul class="betterdocs-nested-category-list" style="display:none">
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Szállítói rendelés</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Szállítói rendelés visszaigazolás</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Bejövő szállítólevél</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Bejövő számla</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Bejövő számla stornó</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Bejövő helyesbítő számla</a>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="betterdocs-footer">
+<a class="docs-cat-link-btn betterdocs-category-link-btn" href="#">Tovább <i class="fas fa-angle-right"></i></a>
+</div>
+</div>
+</article>
+<article class="betterdocs-single-category-wrapper category-grid default" data-id="349">
+<div class="betterdocs-single-category-inner">
+<div class="betterdocs-category-header">
+<div class="betterdocs-category-header-inner">
+<div class="betterdocs-category-icon">
+<img class="betterdocs-category-icon-img" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231a1a1a%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%3E%3C/path%3E%3C/svg%3E" alt="betterdocs-category-icon">
+</div>
+<h3 class="betterdocs-category-title">Projekt</h3>
+<div class="betterdocs-category-items-counts" data-count="16"><span>16</span></div>
+</div>
+</div>
+<div class="betterdocs-body">
+<ul class="betterdocs-articles-list">
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Projekt</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Projekt-egység</span></a>
+</li>
+<li class="betterdocs-nested-category-wrapper" data-bd-term-id="0">
+<span class="betterdocs-nested-category-title">
+<svg class="toggle-arrow arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg>
+<svg class="toggle-arrow arrow-down" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"></path></svg>
+<a href="#">Beszámolók</a>
+</span>
+<ul class="betterdocs-nested-category-list" style="display:none">
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Projekt alapú készletbeszámoló</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Projektre optimalizált forgalmi beszámoló</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Összefoglaló forgalmi elemzés beszámoló</a>
+</li>
+</ul>
+</li>
+<li class="betterdocs-nested-category-wrapper" data-bd-term-id="0">
+<span class="betterdocs-nested-category-title">
+<svg class="toggle-arrow arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg>
+<svg class="toggle-arrow arrow-down" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"></path></svg>
+<a href="#">Kód-definíciók</a>
+</span>
+<ul class="betterdocs-nested-category-list" style="display:none">
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Projekt tulajdonságok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Projekt-egység tulajdonságok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Projekt fázis</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Projekt típus</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Projekt partner besorolás</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Projekt dokumentum típus</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Projekt-halmazok</a>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="betterdocs-footer">
+<a class="docs-cat-link-btn betterdocs-category-link-btn" href="#">Tovább <i class="fas fa-angle-right"></i></a>
+</div>
+</div>
+</article>
+<article class="betterdocs-single-category-wrapper category-grid default" data-id="322">
+<div class="betterdocs-single-category-inner">
+<div class="betterdocs-category-header">
+<div class="betterdocs-category-header-inner">
+<div class="betterdocs-category-icon">
+<img class="betterdocs-category-icon-img" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231a1a1a%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%3E%3C/path%3E%3C/svg%3E" alt="betterdocs-category-icon">
+</div>
+<h3 class="betterdocs-category-title">Gyártás</h3>
+<div class="betterdocs-category-items-counts" data-count="11"><span>11</span></div>
+</div>
+</div>
+<div class="betterdocs-body">
+<ul class="betterdocs-articles-list">
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Receptúrák</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Gyártási előrejelzés</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Gyártási rendelés</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Egyszerűsített gyártás</span></a>
+</li>
+<li class="betterdocs-nested-category-wrapper" data-bd-term-id="0">
+<span class="betterdocs-nested-category-title">
+<svg class="toggle-arrow arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg>
+<svg class="toggle-arrow arrow-down" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"></path></svg>
+<a href="#">Kód-definíciók</a>
+</span>
+<ul class="betterdocs-nested-category-list" style="display:none">
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Receptúra tulajdonságok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Receptúra dokumentum típusok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Gyártó eszköz típusok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Gyártó eszköz dokumentum típusok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Gyártó eszköz tulajdonságok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Humán tevékenységek</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Technológiai műveletek</a>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="betterdocs-footer">
+<a class="docs-cat-link-btn betterdocs-category-link-btn" href="#">Tovább <i class="fas fa-angle-right"></i></a>
+</div>
+</div>
+</article>
+<article class="betterdocs-single-category-wrapper category-grid default" data-id="340">
+<div class="betterdocs-single-category-inner">
+<div class="betterdocs-category-header">
+<div class="betterdocs-category-header-inner">
+<div class="betterdocs-category-icon">
+<img class="betterdocs-category-icon-img" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231a1a1a%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%3E%3C/path%3E%3C/svg%3E" alt="betterdocs-category-icon">
+</div>
+<h3 class="betterdocs-category-title">Könyvelés</h3>
+<div class="betterdocs-category-items-counts" data-count="26"><span>26</span></div>
+</div>
+</div>
+<div class="betterdocs-body">
+<ul class="betterdocs-articles-list">
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Könyvelési napló</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Számlarend</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Vegyes könyvelés</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Árfolyamok</span></a>
+</li>
+<li class="betterdocs-nested-category-wrapper" data-bd-term-id="0">
+<span class="betterdocs-nested-category-title">
+<svg class="toggle-arrow arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg>
+<svg class="toggle-arrow arrow-down" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"></path></svg>
+<a href="#">Beszámolók</a>
+</span>
+<ul class="betterdocs-nested-category-list" style="display:none">
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Főkönyvi karton</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Főkönyvi kivonat</a>
+</li>
+<li class="betterdocs-nested-category-wrapper" data-bd-term-id="0">
+<span class="betterdocs-nested-category-title">
+<svg class="toggle-arrow arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg>
+<svg class="toggle-arrow arrow-down" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"></path></svg>
+<a href="#">Eredménykimutatás</a>
+</span>
+<ul class="betterdocs-nested-category-list" style="display:none">
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Eredménykimutatás pivot-táblák használata</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Eredménykimutatás</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Eredménykimutatás sablon</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Eredménykimutatás Sablon tétel konfigurálása</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Eredménykimutatás alternatív felhasználása</a>
+</li>
+</ul>
+</li>
+<li class="betterdocs-nested-category-wrapper" data-bd-term-id="0">
+<span class="betterdocs-nested-category-title">
+<svg class="toggle-arrow arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg>
+<svg class="toggle-arrow arrow-down" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"></path></svg>
+<a href="#">Mérleg</a>
+</span>
+<ul class="betterdocs-nested-category-list" style="display:none">
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Mérleg</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Mérleg sablon</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Mérleg sablon tétel konfigurálása</a>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="betterdocs-nested-category-wrapper" data-bd-term-id="0">
+<span class="betterdocs-nested-category-title">
+<svg class="toggle-arrow arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg>
+<svg class="toggle-arrow arrow-down" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"></path></svg>
+<a href="#">Kód-definíciók</a>
+</span>
+<ul class="betterdocs-nested-category-list" style="display:none">
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">ÁFA bizonylat típusok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Fizetési módok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Fizetési feltételek</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Vegyes könyvelés típusa</a>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="betterdocs-footer">
+<a class="docs-cat-link-btn betterdocs-category-link-btn" href="#">Tovább <i class="fas fa-angle-right"></i></a>
+</div>
+</div>
+</article>
+<article class="betterdocs-single-category-wrapper category-grid default" data-id="348">
+<div class="betterdocs-single-category-inner">
+<div class="betterdocs-category-header">
+<div class="betterdocs-category-header-inner">
+<div class="betterdocs-category-icon">
+<img class="betterdocs-category-icon-img" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231a1a1a%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%3E%3C/path%3E%3C/svg%3E" alt="betterdocs-category-icon">
+</div>
+<h3 class="betterdocs-category-title">Pénzügy</h3>
+<div class="betterdocs-category-items-counts" data-count="27"><span>27</span></div>
+</div>
+</div>
+<div class="betterdocs-body">
+<ul class="betterdocs-articles-list">
+<li class="betterdocs-nested-category-wrapper" data-bd-term-id="0">
+<span class="betterdocs-nested-category-title">
+<svg class="toggle-arrow arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg>
+<svg class="toggle-arrow arrow-down" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"></path></svg>
+<a href="#">Bank</a>
+</span>
+<ul class="betterdocs-nested-category-list" style="display:none">
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Banki kivonat</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Banki tétel</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Új bank létrehozása</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Számlán utalandó bank</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Számlán lévő saját bank működése</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Általános bank</a>
+</li>
+<li class="betterdocs-nested-category-wrapper" data-bd-term-id="0">
+<span class="betterdocs-nested-category-title">
+<svg class="toggle-arrow arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg>
+<svg class="toggle-arrow arrow-down" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"></path></svg>
+<a href="#">kód-definíciók</a>
+</span>
+<ul class="betterdocs-nested-category-list" style="display:none">
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Banki jogcímek</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Saját bank</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Banki sorszámozás</a>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="betterdocs-nested-category-wrapper" data-bd-term-id="0">
+<span class="betterdocs-nested-category-title">
+<svg class="toggle-arrow arrow-right" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg>
+<svg class="toggle-arrow arrow-down" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path d="M143 352.3L7 216.3c-9.4-9.4-9.4-24.6 0-33.9l22.6-22.6c9.4-9.4 24.6-9.4 33.9 0l96.4 96.4 96.4-96.4c9.4-9.4 24.6-9.4 33.9 0l22.6 22.6c9.4 9.4 9.4 24.6 0 33.9l-136 136c-9.2 9.4-24.4 9.4-33.8 0z"></path></svg>
+<a href="#">Összepontozás</a>
+</span>
+<ul class="betterdocs-nested-category-list" style="display:none">
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Összepontozott bizonylatok</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Összepontozási napló</a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a data-bd-doc-id="0" href="#">Összepontozás</a>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="betterdocs-footer">
+<a class="docs-cat-link-btn betterdocs-category-link-btn" href="#">Tovább <i class="fas fa-angle-right"></i></a>
+</div>
+</div>
+</article>
+<article class="betterdocs-single-category-wrapper category-grid default" data-id="451">
+<div class="betterdocs-single-category-inner">
+<div class="betterdocs-category-header">
+<div class="betterdocs-category-header-inner">
+<div class="betterdocs-category-icon">
+<img class="betterdocs-category-icon-img" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231a1a1a%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%3E%3C/path%3E%3C/svg%3E" alt="betterdocs-category-icon">
+</div>
+<h3 class="betterdocs-category-title">Kontrolling</h3>
+<div class="betterdocs-category-items-counts" data-count="1"><span>1</span></div>
+</div>
+</div>
+<div class="betterdocs-body">
+<ul class="betterdocs-articles-list">
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Bizonylatok elemzése</span></a>
+</li>
+</ul>
+</div>
+</div>
+</article>
+<article class="betterdocs-single-category-wrapper category-grid default" data-id="497">
+<div class="betterdocs-single-category-inner">
+<div class="betterdocs-category-header">
+<div class="betterdocs-category-header-inner">
+<div class="betterdocs-category-icon">
+<img class="betterdocs-category-icon-img" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231a1a1a%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%3E%3C/path%3E%3C/svg%3E" alt="betterdocs-category-icon">
+</div>
+<h3 class="betterdocs-category-title">CRM</h3>
+<div class="betterdocs-category-items-counts" data-count="1"><span>1</span></div>
+</div>
+</div>
+<div class="betterdocs-body">
+<ul class="betterdocs-articles-list">
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>CRM-Partner</span></a>
+</li>
+</ul>
+</div>
+</div>
+</article>
+<div class="clearfix"></div>
+</div>
+</div>
+<!-- END static replica -->
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ========== s06-videok ========== -->
+<section class="fxd-sec" id="s06-videok" aria-labelledby="s06-videok-h">
+<div class="fxd-in">
+<div class="fxd-folder fxd-folder--b fxd-folder--t3">
+<div class="fxd-tab"><span class="fxd-tab-ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg></span><h2 class="fxd-h2" id="s06-videok-h">Videók</h2></div>
+<div class="fxd-folder-body">
+<div class="fx-docs-sc" data-shortcode="&#91;betterdocs_category_grid terms=&quot;438,437,439&quot; column=&quot;3&quot; show_count=&quot;true&quot; show_icon=&quot;true&quot; masonry=&quot;false&quot; nested_subcategory=&quot;true&quot; multiple_knowledge_base=&quot;true&quot; kb_slug=&quot;kezikonyv&quot; title_tag=&quot;h3&quot;&#93;">
+<!-- SHORTCODE: [betterdocs_category_grid terms="438,437,439" column="3" show_count="true" show_icon="true" masonry="false" nested_subcategory="true" multiple_knowledge_base="true" kb_slug="kezikonyv" title_tag="h3"] -->
+<!-- BEGIN static replica of BetterDocs output (replaced by the shortcode in WordPress) -->
+<div class="betterdocs-category-grid-wrapper">
+<div class="betterdocs-category-grid-inner-wrapper betterdocs-category-grid grid layout-flex">
+<article class="betterdocs-single-category-wrapper category-grid default" data-id="438">
+<div class="betterdocs-single-category-inner">
+<div class="betterdocs-category-header">
+<div class="betterdocs-category-header-inner">
+<div class="betterdocs-category-icon">
+<img class="betterdocs-category-icon-img" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231a1a1a%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%3E%3C/path%3E%3C/svg%3E" alt="betterdocs-category-icon">
+</div>
+<h3 class="betterdocs-category-title">Rendszerhasználat és paraméterezés</h3>
+<div class="betterdocs-category-items-counts" data-count="7"><span>7</span></div>
+</div>
+</div>
+<div class="betterdocs-body">
+<ul class="betterdocs-articles-list">
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Alkalmazás indítása, első lépések</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Panelek szerkezete</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Belső keresések</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Jogosultságok</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Jogosultságok beállítása beszámolóknál</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Haladó szintű jogosultság-kezelés (adat-tulajdon használata)</span></a>
+</li>
+</ul>
+</div>
+<div class="betterdocs-footer">
+<a class="docs-cat-link-btn betterdocs-category-link-btn" href="#">Tovább <i class="fas fa-angle-right"></i></a>
+</div>
+</div>
+</article>
+<article class="betterdocs-single-category-wrapper category-grid default" data-id="437">
+<div class="betterdocs-single-category-inner">
+<div class="betterdocs-category-header">
+<div class="betterdocs-category-header-inner">
+<div class="betterdocs-category-icon">
+<img class="betterdocs-category-icon-img" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231a1a1a%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%3E%3C/path%3E%3C/svg%3E" alt="betterdocs-category-icon">
+</div>
+<h3 class="betterdocs-category-title">Adatkezelés</h3>
+<div class="betterdocs-category-items-counts" data-count="5"><span>5</span></div>
+</div>
+</div>
+<div class="betterdocs-body">
+<ul class="betterdocs-articles-list">
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Adatok kezelése</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Migráció – általános</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Migráció – import</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Migráció – export</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Valós idejű feldolgozás</span></a>
+</li>
+</ul>
+</div>
+</div>
+</article>
+<article class="betterdocs-single-category-wrapper category-grid default" data-id="439">
+<div class="betterdocs-single-category-inner">
+<div class="betterdocs-category-header">
+<div class="betterdocs-category-header-inner">
+<div class="betterdocs-category-icon">
+<img class="betterdocs-category-icon-img" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2248%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231a1a1a%22%20stroke-width%3D%221.25%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2020a2%202%200%200%200%202-2V8a2%202%200%200%200-2-2h-7.9a2%202%200%200%201-1.69-.9L9.6%203.9A2%202%200%200%200%207.93%203H4a2%202%200%200%200-2%202v13a2%202%200%200%200%202%202Z%22%3E%3C/path%3E%3C/svg%3E" alt="betterdocs-category-icon">
+</div>
+<h3 class="betterdocs-category-title">Modulokkal kapcsolatos</h3>
+<div class="betterdocs-category-items-counts" data-count="13"><span>13</span></div>
+</div>
+</div>
+<div class="betterdocs-body">
+<ul class="betterdocs-articles-list">
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Partner törzs: vevők/szállítók</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Cikk-törzsadatok</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Projekt törzs</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Projekt-beszámolók</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Projekt alapú készlet</span></a>
+</li>
+<li>
+<i class="far fa-file-alt"></i>
+<a href="#"><span>Készlet adatok mentése</span></a>
+</li>
+</ul>
+</div>
+<div class="betterdocs-footer">
+<a class="docs-cat-link-btn betterdocs-category-link-btn" href="#">Tovább <i class="fas fa-angle-right"></i></a>
+</div>
+</div>
+</article>
+<div class="clearfix"></div>
+</div>
+</div>
+<!-- END static replica -->
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<script>
+/* Flexium Kézikönyv főoldal v2: nested subcategory toggles, floating group nav (theme header offset, scroll-spy with sliding
+   indicator, reading progress, anchor scroll), "/" search shortcut, hero load moment, full-bleed measurement.
+   Vanilla JS, one IIFE, works only inside #fx-docs-home; the page is fully usable without it. */
+(function(){
+"use strict";
+/* long names joined by "/" (e.g. Jogosultságok/Biztonság): allow a line break after the slash instead of mid-word */
+function slashBreaks(root,sel){[].forEach.call(root.querySelectorAll(sel),function(el){var w=document.createTreeWalker(el,4,null),n,list=[];while((n=w.nextNode()))if(/\S\/\S/.test(n.nodeValue))list.push(n);
+list.forEach(function(t){var parts=t.nodeValue.split('/'),f=document.createDocumentFragment();parts.forEach(function(p,i){f.appendChild(document.createTextNode(p+(i<parts.length-1?'/':'')));if(i<parts.length-1)f.appendChild(document.createElement('wbr'))});t.parentNode.replaceChild(f,t)})})}
+function init(){
+var root=document.getElementById('fx-docs-home');if(!root||root.getAttribute('data-fxd-js'))return;root.setAttribute('data-fxd-js','1');
+try{slashBreaks(root,'.betterdocs-category-title,.betterdocs-articles-list a,.fxd-h1,.fxd-h2')}catch(e){}
+var RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var nav=root.querySelector('.fxd-nav'),pill=root.querySelector('.fxd-nav-pill'),list=root.querySelector('.fxd-nav-list'),ind=root.querySelector('.fxd-nav-ind');
+var chips=[].slice.call(root.querySelectorAll('.fxd-chip'));
+var secs=chips.map(function(a){return document.getElementById((a.getAttribute('href')||'').slice(1))});
+function safe(f){try{f()}catch(e){if(window.console)console.warn('[fx-docs]',e)}}
+
+/* full-bleed: scrollbar width */
+function sbw(){var w=window.innerWidth-document.documentElement.clientWidth;root.style.setProperty('--fx-sbw',(w>0&&w<40?w:0)+'px')}
+
+/* theme header offset: fixed / sticky bars at the top of the viewport (WP admin bar, theme header) */
+var TOP=0;
+function hdr(){var els=[].slice.call(document.querySelectorAll('#wpadminbar,header,#masthead,.site-header,.elementor-location-header,[data-elementor-type="header"]'));
+var bars=[];els.forEach(function(el){if(root.contains(el))return;var p=getComputedStyle(el).position;if(p!=='fixed'&&p!=='sticky')return;var r=el.getBoundingClientRect();if(r.height>0&&r.height<240)bars.push(r)});
+bars.sort(function(a,b){return a.top-b.top});var h=0;bars.forEach(function(r){if(r.top<=h+1&&r.bottom>h)h=r.bottom});
+TOP=Math.round(h);root.style.setProperty('--fxd-top',TOP+'px');if(pill)root.style.setProperty('--fxd-nav-h',(pill.offsetHeight+12)+'px')}
+
+/* nested subcategories: toggle li.is-open + aria-expanded (BetterDocs' own script may toggle the inline display too; both react to the same click) */
+function setOpen(li,open){li.classList.toggle('is-open',open);var t=li.querySelector(':scope>.betterdocs-nested-category-title');if(!t)return;
+t.setAttribute('aria-expanded',open?'true':'false');var a=t.querySelector('a');if(a)a.setAttribute('aria-expanded',open?'true':'false')}
+[].forEach.call(root.querySelectorAll('.betterdocs-nested-category-wrapper'),function(li){var t=li.querySelector(':scope>.betterdocs-nested-category-title');if(!t)return;
+var a=t.querySelector('a');if(a&&a.getAttribute('href')==='#')a.setAttribute('role','button');
+var l=li.querySelector(':scope>.betterdocs-nested-category-list');setOpen(li,!!(l&&l.style.display&&l.style.display!=='none'))});
+root.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.betterdocs-nested-category-title');if(!t||!root.contains(t))return;
+var a=e.target.closest('a');if(a&&a.getAttribute('href')==='#')e.preventDefault();var li=t.parentElement;setOpen(li,!li.classList.contains('is-open'))});
+root.addEventListener('keydown',function(e){if(e.key!==' '&&e.key!=='Spacebar')return;var a=e.target.closest&&e.target.closest('.betterdocs-nested-category-title a[role="button"]');if(!a)return;e.preventDefault();a.click()});
+
+/* floating nav: sliding indicator + scroll-spy + reading progress */
+var cur=-1;
+function placeInd(){if(!ind||!list)return;var c=chips[cur];if(!c){list.classList.remove('is-ready');return}
+ind.style.width=c.offsetWidth+'px';ind.style.transform='translateX('+c.offsetLeft+'px)';list.classList.add('is-ready')}
+function centerChip(smooth){var c=chips[cur];if(c&&list&&list.scrollWidth>list.clientWidth+2){var x=c.offsetLeft-(list.clientWidth-c.offsetWidth)/2;try{list.scrollTo({left:x,behavior:(smooth&&!RM)?'smooth':'auto'})}catch(err){list.scrollLeft=x}}}
+function setActive(i){if(i===cur)return;cur=i;chips.forEach(function(c,j){if(j===i)c.setAttribute('aria-current','true');else c.removeAttribute('aria-current')});placeInd();centerChip(true)}
+function spy(){if(!pill)return;var pb=pill.getBoundingClientRect().bottom,y=pb+28,i=-1;
+secs.forEach(function(s,j){if(s&&s.getBoundingClientRect().top+(parseFloat(getComputedStyle(s).paddingTop)||0)<=y)i=j});
+var last=secs[secs.length-1];if(last&&last.getBoundingClientRect().bottom<=window.innerHeight&&i>=0)i=secs.length-1;
+setActive(i);
+var st=nav.getBoundingClientRect().top<=TOP+12.5&&window.pageYOffset>0;if(st!==nav.classList.contains('is-stuck')){nav.classList.toggle('is-stuck',st);if(RM)centerChip(false);setTimeout(function(){placeInd();centerChip(true)},380)}
+}
+chips.forEach(function(c,j){c.addEventListener('click',function(e){var s=secs[j];if(!s)return;e.preventDefault();
+var off=TOP+12+(pill?pill.offsetHeight:0)+18,pt=parseFloat(getComputedStyle(s).paddingTop)||0;
+var y=s.getBoundingClientRect().top+window.pageYOffset+pt-off;
+try{window.scrollTo({top:y,behavior:RM?'auto':'smooth'})}catch(err){window.scrollTo(0,y)}
+setActive(j);try{history.replaceState(null,'','#'+s.id)}catch(err){}
+var h=s.querySelector('h2');if(h){h.setAttribute('tabindex','-1');try{h.focus({preventScroll:true})}catch(err){}}
+var f=s.querySelector('.fxd-folder');if(f&&!RM){f.classList.remove('is-flash');void f.offsetWidth;f.classList.add('is-flash');setTimeout(function(){f.classList.remove('is-flash')},950)}})});
+
+/* "/" (or Ctrl/Cmd+K) opens the search: clicks BetterDocs' trigger bar, which opens its own search modal */
+document.addEventListener('keydown',function(e){var t=e.target,tag=t&&t.tagName;if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||(t&&t.isContentEditable))return;
+var k=(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey)||((e.ctrlKey||e.metaKey)&&(e.key==='k'||e.key==='K'));if(!k)return;
+var bar=root.querySelector('.betterdocs-search-layout-1 .search-bar');if(!bar)return;e.preventDefault();
+var wrap=root.querySelector('.fxd-search');if(wrap){wrap.classList.add('is-pulse');setTimeout(function(){wrap.classList.remove('is-pulse')},700)}bar.click()});
+
+
+/* nav search button (shown while the nav is stuck): opens BetterDocs' search like the hero bar */
+var ns=root.querySelector('.fxd-nav-search');if(ns)ns.addEventListener('click',function(){var bar=root.querySelector('.betterdocs-search-layout-1 .search-bar');if(bar)bar.click()});
+
+/* one load moment (CSS), only when motion is allowed */
+if(!RM)root.classList.add('fxd-anim');
+
+var tk=false;function onScroll(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;safe(hdr);safe(spy)})}
+function all(){safe(sbw);safe(hdr);safe(spy);safe(placeInd);safe(function(){centerChip(false)})}
+all();window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',all);window.addEventListener('load',all);setTimeout(all,400);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){safe(placeInd)});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+
+</script>
+<!-- WP BLOCK END -->
+</main>
+</body></html>

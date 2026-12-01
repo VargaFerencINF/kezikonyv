@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="hu"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kézikönyv kategória | Flexium · v1</title>
+<style>
+/* ===== page background (outside the template) ===== */
+body{margin:0;background:#fff;font-family:'Inter',system-ui,sans-serif}
+</style>
+</head>
+<body>
+<main>
+<!-- TEMPLATE START: BetterDocs category archive (taxonomy doc_category, post type docs). The <style> and <script> are shared by every category.
+     Where each data-slot gets its data (current term = the queried doc_category term):
+     breadcrumb            Kezdőlap / Dokumentáció / Kézikönyv (BetterDocs docs page) / current term name
+     category-title        term name (the only H1)
+     category-count        docs in the term including its child terms (the live page shows 24 = 6 + 16 + 2)
+     category-description  term description; leave the element empty when there is none (it then renders nothing)
+     doc-list              docs assigned directly to the term (no child terms), in the BetterDocs order; video docs get the class fxc-doc--video
+     subcategory           one per child term (H2), nested child terms inside it (H3); id = term slug, header button aria-controls = slug-b
+     sidebar-categories    all top-level terms with counts; the current one gets is-current is-open, aria-current and its tree (docs + child-term anchors)
+     search                the BetterDocs search shortcode, see the comment inside the slot
+     Mobile drawer: keep the .fxc-fab button and .fxc-scrim once per page. -->
+<style>
+/* Remove this @import if the theme already loads Inter (it would load twice). */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* =====================================================================
+   .fx-docs : SHARED BASE for the 3 documentation templates
+   (KB landing, category archive, single doc). Reuse this block 1:1.
+   Styles BetterDocs' own markup only; !important is used only where
+   BetterDocs' plugin CSS has to be overridden (layout, card chrome).
+   ===================================================================== */
+.fx-docs{--fxd-brand:#662D91;--fxd-brand-dark:#4e2270;--fxd-deep:#3B1857;--fxd-pink:#F163A3;--fxd-ink:#1a1a2e;--fxd-ink-strong:#150a22;--fxd-sub:#6B7280;--fxd-body:#4B5563;
+  --fxd-tint:#FAF6FA;--fxd-tint-2:#F5EBF5;--fxd-edge:#EFE2F3;--fxd-line:#ECE4F0;--fxd-lav:#E3CDF4;--fxd-hover-line:#DCC6EC;
+  --fxd-top:0px;--fxd-nav-h:72px;
+  position:relative;display:block;width:100%;max-width:none!important;margin-top:0!important;margin-bottom:0!important;padding:0;
+  font-family:'Inter','Roboto',system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;font-weight:400;line-height:1.5;letter-spacing:normal;text-align:left;color:var(--fxd-ink);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+/* full-bleed inside a narrower theme content column (remove the class to turn it off); --fx-sbw = scrollbar width, set by the script */
+.fx-docs.fx-docs--bleed{width:calc(100vw - var(--fx-sbw,0px))!important;margin-left:calc(50% - 50vw + var(--fx-sbw,0px) / 2)!important;margin-right:calc(50% - 50vw + var(--fx-sbw,0px) / 2)!important}
+.fx-docs,.fx-docs *,.fx-docs *::before,.fx-docs *::after{box-sizing:border-box}
+/* theme reset (typical .entry-content rules) */
+.fx-docs h1,.fx-docs h2,.fx-docs h3{margin:0;padding:0;border:0;background:none;font-family:inherit;font-style:normal;text-transform:none;text-shadow:none}
+.fx-docs h1::before,.fx-docs h1::after,.fx-docs h2::before,.fx-docs h2::after,.fx-docs h3::before,.fx-docs h3::after{content:none}
+.fx-docs ul,.fx-docs li{list-style:none}
+.fx-docs li::marker{content:none}
+.fx-docs a{text-decoration:none;box-shadow:none;background-image:none}
+.fx-docs img{box-shadow:none;border:0;margin:0}
+.fx-docs kbd{box-shadow:none}
+.fx-docs .fxd-in{width:100%;max-width:1240px;margin:0 auto}
+
+/* ---------- typography ---------- */
+.fx-docs .fxd-h1{margin:0;font-size:clamp(40px,5.5vw,72px);font-weight:800;line-height:1.06;letter-spacing:-0.03em;color:var(--fxd-ink-strong);text-wrap:balance}
+.fx-docs .fxd-h2{margin:0;font-size:clamp(30px,3.5vw,44px);font-weight:700;line-height:1.2;letter-spacing:-0.01em;color:var(--fxd-ink);text-wrap:balance}
+.fx-docs .fxd-tab-ic svg,.fx-docs .fxd-chip-ic svg{fill:none}
+
+/* ---------- focus ---------- */
+.fx-docs a:focus-visible,.fx-docs [tabindex]:focus-visible{outline:2px solid var(--fxd-brand);outline-offset:2px;border-radius:8px}
+.fx-docs .fxd-h2:focus{outline:none}
+
+/* ---------- search trigger: betterdocs_search_form shortcode ---------- */
+.fx-docs .betterdocs-search-form-widget-wrapper{width:100%;max-width:720px;margin:0 auto;padding:0!important;background:none!important}
+.fx-docs .betterdocs-search-form-widget-wrapper .betterdocs-search-modal-layout-1,
+.fx-docs .betterdocs-search-form-widget-wrapper .betterdocs-search-layout-1{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+.fx-docs .betterdocs-search-layout-1 .search-bar{display:flex!important;align-items:center;width:100%!important;min-height:64px;margin:0!important;padding:0 22px!important;background:#fff!important;border:1px solid var(--fxd-edge)!important;border-radius:16px!important;box-shadow:0 1px 2px rgba(46,14,70,.05),0 14px 36px rgba(46,14,70,.10)!important;cursor:pointer;transition:border-color .2s ease,box-shadow .25s ease,transform .25s ease}
+.fx-docs .betterdocs-search-layout-1 .search-bar:hover{border-color:var(--fxd-hover-line)!important;box-shadow:0 1px 2px rgba(46,14,70,.05),0 20px 46px rgba(102,45,145,.16)!important;transform:translateY(-1px)}
+.fx-docs .betterdocs-search-layout-1 .search-input-wrapper{display:flex!important;align-items:center;gap:14px;width:100%;margin:0!important;padding:0!important;background:none!important;border:0!important}
+.fx-docs .betterdocs-search-layout-1 .search-input-wrapper svg{flex:0 0 22px;width:22px!important;height:22px!important;margin:0!important;color:var(--fxd-brand)}
+/* the plugin's own icon is fill-based and grey (#98A2B3): recolour fills and strokes to the brand colour */
+.fx-docs .betterdocs-search-layout-1 .search-input-wrapper svg [fill]:not([fill="none"]){fill:currentColor!important}
+.fx-docs .betterdocs-search-layout-1 .search-input-wrapper svg [stroke]:not([stroke="none"]){stroke:currentColor!important}
+.fx-docs .betterdocs-search-layout-1 .search-input{flex:1 1 auto;min-width:0;margin:0!important;padding:0!important;font-family:inherit!important;font-size:17px!important;font-weight:500!important;line-height:1.4!important;color:var(--fxd-sub)!important;text-align:left;background:none!important;border:0!important}
+
+/* ---------- category grid: betterdocs_category_grid shortcode ---------- */
+.fx-docs .betterdocs-category-grid-wrapper{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:none!important}
+.fx-docs .betterdocs-category-grid-wrapper .betterdocs-category-grid-inner-wrapper{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important;align-items:start!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+.fx-docs .betterdocs-category-grid-wrapper .betterdocs-category-grid-inner-wrapper>.clearfix{display:none!important}
+.fx-docs .betterdocs-category-grid-wrapper .betterdocs-single-category-wrapper{display:flex!important;flex:none!important;float:none!important;width:auto!important;max-width:none!important;min-width:0;height:auto!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+.fx-docs .betterdocs-category-grid-wrapper .betterdocs-single-category-inner{position:relative;display:flex!important;flex-direction:column;width:100%!important;height:auto!important;margin:0!important;padding:24px 24px 20px!important;background:#fff!important;border:1px solid var(--fxd-line)!important;border-radius:20px!important;box-shadow:none!important;transition:transform .2s ease,box-shadow .25s ease,border-color .25s ease}
+.fx-docs .betterdocs-category-grid-wrapper .betterdocs-single-category-inner:hover{transform:translateY(-3px);border-color:#D9BFEC!important;box-shadow:0 20px 44px rgba(102,45,145,.12)!important}
+.fx-docs .betterdocs-category-grid-wrapper .betterdocs-single-category-inner:focus-within{border-color:#D9BFEC!important}
+
+/* card header: icon tile and doc count on the first row, the category title below (long compound names never break mid-word) */
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-header{margin:0!important;padding:0 0 16px!important;background:none!important;border:0!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-header-inner{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;margin:0!important;padding:0!important;text-align:left!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-icon{display:flex!important;align-items:center;justify-content:center;flex:0 0 48px;width:48px!important;height:48px!important;margin:0!important;padding:0!important;border-radius:14px!important;background:var(--fxd-tint-2)!important;box-shadow:none}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-icon-img{display:block!important;width:24px!important;height:24px!important;max-width:none!important;margin:0!important;padding:0!important;object-fit:contain;border-radius:0!important;opacity:.88}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-title{order:3;flex:1 0 100%;min-width:0;margin:0!important;padding:0!important;font-family:inherit!important;font-size:20px!important;font-weight:700!important;line-height:1.3!important;letter-spacing:0!important;color:var(--fxd-brand)!important;text-align:left!important;text-transform:none!important;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-header-inner{flex-wrap:wrap!important;row-gap:16px!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-items-counts{order:2;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;min-width:0!important;width:auto!important;height:28px!important;margin:0 0 0 auto!important;padding:0 11px 0 10px!important;border:1px solid var(--fxd-edge)!important;border-radius:999px!important;background:var(--fxd-tint)!important;box-shadow:none!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-items-counts::before{content:"";flex:0 0 12px;width:12px;height:12px;background-color:#A882C4;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%207h-3a2%202%200%200%201-2-2V2%22%3E%3C/path%3E%3Cpath%20d%3D%22M9%2018a2%202%200%200%201-2-2V4a2%202%200%200%201%202-2h7l4%204v10a2%202%200%200%201-2%202Z%22%3E%3C/path%3E%3Cpath%20d%3D%22M3%207.6v12.8A1.6%201.6%200%200%200%204.6%2022h9.8%22%3E%3C/path%3E%3C/svg%3E") center/12px 12px no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%207h-3a2%202%200%200%201-2-2V2%22%3E%3C/path%3E%3Cpath%20d%3D%22M9%2018a2%202%200%200%201-2-2V4a2%202%200%200%201%202-2h7l4%204v10a2%202%200%200%201-2%202Z%22%3E%3C/path%3E%3Cpath%20d%3D%22M3%207.6v12.8A1.6%201.6%200%200%200%204.6%2022h9.8%22%3E%3C/path%3E%3C/svg%3E") center/12px 12px no-repeat}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-items-counts span{display:inline!important;width:auto!important;height:auto!important;margin:0!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important;font-family:inherit!important;font-size:13px!important;font-weight:700!important;line-height:1!important;color:var(--fxd-brand-dark)!important;font-variant-numeric:tabular-nums}
+
+/* card body: doc list */
+.fx-docs .betterdocs-single-category-inner .betterdocs-body{flex:1 1 auto;margin:0!important;padding:10px 0 0!important;border-top:1px solid #F1E9F5!important;background:none!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list,
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-list{list-style:none!important;margin:0!important;padding:0!important;background:none!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li{position:relative;display:flex!important;align-items:flex-start;gap:10px;margin:0!important;padding:7px 10px!important;border:0!important;border-radius:10px;background:none;font-size:15px!important;line-height:1.45!important;color:var(--fxd-body);list-style:none!important;transition:background-color .15s ease}
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li::before{content:none!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li:not(.betterdocs-nested-category-wrapper):hover{background:var(--fxd-tint)}
+/* doc icon: the plugin's Font Awesome <i> is kept, its glyph replaced by a CSS-drawn line icon */
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li>i{display:block!important;flex:0 0 16px;width:16px!important;height:16px!important;margin:2px 0 0!important;padding:0!important;font-size:0!important;line-height:0!important;background-color:#B79BCB;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V7Z%22%3E%3C/path%3E%3Cpath%20d%3D%22M14%202v4a2%202%200%200%200%202%202h4%22%3E%3C/path%3E%3Cpath%20d%3D%22M10%209H8%22%3E%3C/path%3E%3Cpath%20d%3D%22M16%2013H8%22%3E%3C/path%3E%3Cpath%20d%3D%22M16%2017H8%22%3E%3C/path%3E%3C/svg%3E") center/16px 16px no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V7Z%22%3E%3C/path%3E%3Cpath%20d%3D%22M14%202v4a2%202%200%200%200%202%202h4%22%3E%3C/path%3E%3Cpath%20d%3D%22M10%209H8%22%3E%3C/path%3E%3Cpath%20d%3D%22M16%2013H8%22%3E%3C/path%3E%3Cpath%20d%3D%22M16%2017H8%22%3E%3C/path%3E%3C/svg%3E") center/16px 16px no-repeat;transition:background-color .15s ease}
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li>i::before{content:none!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li:hover>i{background-color:var(--fxd-brand)}
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li>a{flex:1 1 auto;min-width:0;margin:0!important;padding:0!important;font-family:inherit!important;font-size:inherit!important;font-weight:500!important;line-height:inherit!important;color:var(--fxd-ink)!important;text-decoration:none!important;overflow-wrap:anywhere;transition:color .15s ease}
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li>a span{font:inherit!important;color:inherit!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li:not(.betterdocs-nested-category-wrapper)>a::after{content:"";position:absolute;inset:0;border-radius:10px}
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li:not(.betterdocs-nested-category-wrapper):hover>a{color:var(--fxd-brand)!important}
+
+/* nested subcategories: collapsible rows (JS toggles li.is-open + aria-expanded) */
+.fx-docs .betterdocs-single-category-inner .betterdocs-articles-list li.betterdocs-nested-category-wrapper{display:block!important;padding:0!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-title{display:flex!important;align-items:center;gap:10px;margin:0!important;padding:7px 10px!important;border-radius:10px;cursor:pointer;-webkit-user-select:none;user-select:none;transition:background-color .15s ease}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-title:hover{background:var(--fxd-tint)}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-wrapper.is-open>.betterdocs-nested-category-title{background:var(--fxd-tint-2)}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-title .toggle-arrow{display:none!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-title::before{content:"";flex:0 0 16px;width:16px;height:16px;background-color:var(--fxd-brand);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m9%2018%206-6-6-6%22%3E%3C/path%3E%3C/svg%3E") center/14px 14px no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m9%2018%206-6-6-6%22%3E%3C/path%3E%3C/svg%3E") center/14px 14px no-repeat;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-wrapper.is-open>.betterdocs-nested-category-title::before{transform:rotate(90deg)}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-title a{flex:1 1 auto;min-width:0;font-family:inherit!important;font-size:15px!important;font-weight:600!important;line-height:1.45!important;color:var(--fxd-ink)!important;text-decoration:none!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-title:hover a,
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-wrapper.is-open>.betterdocs-nested-category-title a{color:var(--fxd-brand-dark)!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-list{margin:4px 0 6px 17px!important;padding:0 0 0 9px!important;border-left:1.5px solid #E9DAF3!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-wrapper.is-open>.betterdocs-nested-category-list{display:block!important;animation:fxdDrop .28s cubic-bezier(.2,.8,.2,1)}
+.fx-docs .betterdocs-single-category-inner .betterdocs-nested-category-list li{font-size:14.5px!important}
+@keyframes fxdDrop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* card footer: "Tovább" (only on categories with more docs than shown) */
+.fx-docs .betterdocs-single-category-inner .betterdocs-footer{margin:0!important;padding:14px 0 0!important;background:none!important;border:0!important;text-align:left!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-link-btn{display:inline-flex!important;align-items:center;gap:8px;width:auto!important;min-height:40px;margin:0!important;padding:9px 16px 9px 18px!important;background:var(--fxd-tint-2)!important;border:0!important;border-radius:999px!important;box-shadow:none!important;font-family:inherit!important;font-size:14px!important;font-weight:600!important;line-height:1.2!important;letter-spacing:0!important;text-transform:none!important;color:var(--fxd-brand)!important;text-decoration:none!important;transition:background-color .2s ease,color .2s ease,box-shadow .25s ease}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-link-btn:hover{background:var(--fxd-brand)!important;color:#fff!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-link-btn i{display:block!important;width:14px!important;height:14px!important;margin:0!important;font-size:0!important;line-height:0!important;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m9%2018%206-6-6-6%22%3E%3C/path%3E%3C/svg%3E") center/12px 12px no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m9%2018%206-6-6-6%22%3E%3C/path%3E%3C/svg%3E") center/12px 12px no-repeat;transition:transform .2s ease}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-link-btn i::before{content:none!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-link-btn:hover i{transform:translateX(3px)}
+
+/* ---------- breakpoints (same as the reference pages) ---------- */
+@media (max-width:1024px){
+.fx-docs .betterdocs-category-grid-wrapper .betterdocs-category-grid-inner-wrapper{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important}
+}
+@media (max-width:767px){
+.fx-docs .betterdocs-category-grid-wrapper .betterdocs-category-grid-inner-wrapper{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+.fx-docs .betterdocs-category-grid-wrapper .betterdocs-single-category-inner{padding:20px 18px 16px!important;border-radius:18px!important}
+.fx-docs .betterdocs-single-category-inner .betterdocs-category-title{font-size:19px!important}
+.fx-docs .betterdocs-search-layout-1 .search-bar{min-height:56px;padding:0 16px!important;border-radius:14px!important}
+.fx-docs .betterdocs-search-layout-1 .search-input{font-size:16px!important}
+}
+@media (max-width:600px){
+.fx-docs .fxd-h1{font-size:clamp(32px,8.5vw,40px)}
+}
+@media (prefers-reduced-motion:reduce){
+.fx-docs *,.fx-docs *::before,.fx-docs *::after{transition:none!important;animation:none!important}
+}
+
+
+/* =====================================================================
+   .fx-docs-cat : CATEGORY ARCHIVE TEMPLATE ONLY
+   light header (breadcrumb, H1 + count, BetterDocs search, the manual's folder photo),
+   sticky category sidebar (drawer on mobile), docs and subcategory folders
+   ===================================================================== */
+.fx-docs-cat{--fxc-side-w:300px}
+
+/* ---- s01 header: light band ---- */
+.fx-docs-cat .fxc-head{position:relative;margin:0;padding:32px 32px 48px;background:var(--fxd-tint);border:0;border-bottom:1px solid var(--fxd-edge)}
+.fx-docs-cat .fxc-head-in{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:end}
+.fx-docs-cat .fxc-head-main{min-width:0}
+/* breadcrumb */
+.fx-docs-cat .fxc-bc ol{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;margin:0 0 22px!important;padding:0!important;list-style:none!important}
+.fx-docs-cat .fxc-bc li{display:inline-flex;align-items:center;margin:0!important;padding:0!important;font-size:14px;line-height:1.4;color:var(--fxd-sub)}
+.fx-docs-cat .fxc-bc li::before{content:none}
+.fx-docs-cat .fxc-bc li+li::before{content:"›";margin:0 9px;color:#B9A4CC}
+.fx-docs-cat .fxc-bc a{color:var(--fxd-sub)!important;text-decoration:none!important;border-radius:4px;transition:color .2s ease}
+.fx-docs-cat .fxc-bc a:hover{color:var(--fxd-brand)!important}
+.fx-docs-cat .fxc-bc a[aria-current="page"]{color:var(--fxd-brand-dark)!important;font-weight:600}
+/* title row */
+.fx-docs-cat .fxc-title{display:flex;align-items:center;flex-wrap:wrap;gap:14px 18px}
+.fx-docs-cat .fxc-title-ic{display:inline-flex;align-items:center;justify-content:center;flex:0 0 56px;width:56px;height:56px;border-radius:16px;background:var(--fxd-brand);color:#fff}
+.fx-docs-cat .fxc-title-ic svg{fill:none}
+.fx-docs-cat .fxc-h1{min-width:0;font-size:clamp(34px,4.4vw,56px);overflow-wrap:break-word}
+.fx-docs-cat .fxc-count{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px 0 12px;border:1px solid var(--fxd-edge);border-radius:999px;background:#fff;font-size:15px;font-weight:700;line-height:1;color:var(--fxd-brand-dark);font-variant-numeric:tabular-nums}
+.fx-docs-cat .fxc-count-ic{width:15px;height:15px;background-color:#A882C4;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%207h-3a2%202%200%200%201-2-2V2%22%3E%3C/path%3E%3Cpath%20d%3D%22M9%2018a2%202%200%200%201-2-2V4a2%202%200%200%201%202-2h7l4%204v10a2%202%200%200%201-2%202Z%22%3E%3C/path%3E%3Cpath%20d%3D%22M3%207.6v12.8A1.6%201.6%200%200%200%204.6%2022h9.8%22%3E%3C/path%3E%3C/svg%3E") center/15px 15px no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%207h-3a2%202%200%200%201-2-2V2%22%3E%3C/path%3E%3Cpath%20d%3D%22M9%2018a2%202%200%200%201-2-2V4a2%202%200%200%201%202-2h7l4%204v10a2%202%200%200%201-2%202Z%22%3E%3C/path%3E%3Cpath%20d%3D%22M3%207.6v12.8A1.6%201.6%200%200%200%204.6%2022h9.8%22%3E%3C/path%3E%3C/svg%3E") center/15px 15px no-repeat}
+/* optional description: renders nothing when the slot is empty */
+.fx-docs-cat .fxc-desc{max-width:62ch;margin:18px 0 0;font-size:clamp(16px,1.5vw,17px);line-height:1.6;color:var(--fxd-sub)}
+.fx-docs-cat .fxc-desc:empty{display:none}
+.fx-docs-cat .fxc-desc p{margin:0}
+/* search: BetterDocs trigger bar */
+.fx-docs-cat .fxc-search{max-width:640px;margin-top:26px}
+.fx-docs-cat .fxc-search .betterdocs-search-form-widget-wrapper{max-width:none}
+.fx-docs-cat .fxc-search .betterdocs-search-layout-1 .search-bar{min-height:58px;box-shadow:0 1px 2px rgba(46,14,70,.04),0 10px 26px rgba(46,14,70,.07)!important}
+/* the manual's folder photo (natural colours) inside a white folder: the same folder tab as the landing hero card */
+.fx-docs-cat .fxc-photo{position:relative;display:block;height:196px;margin-top:46px;padding:8px;border-radius:0 24px 24px 24px;background:#fff;box-shadow:0 1px 2px rgba(46,14,70,.05),0 18px 44px rgba(46,14,70,.10)}
+.fx-docs-cat .fxc-photo-img{position:absolute;inset:8px;border-radius:0 18px 18px 18px;background-color:#dfe7ef;background-position:center 42%;background-size:cover;background-repeat:no-repeat}
+.fx-docs-cat .fxc-photo-tab{position:absolute;z-index:1;left:0;bottom:100%;display:flex;align-items:center;height:46px;padding:0 18px 0 8px;border-radius:16px 16px 0 0;background:#fff}
+.fx-docs-cat .fxc-photo-tab::after{content:"";position:absolute;right:-16px;bottom:0;width:16px;height:16px;background:radial-gradient(circle at 100% 0,transparent 15.5px,#fff 16px)}
+.fx-docs-cat .fxc-photo-tab-ic{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:11px;background:var(--fxd-brand);color:#fff}
+.fx-docs-cat .fxc-photo-tab-ic svg{fill:none}
+
+/* ---- s02 layout ---- */
+.fx-docs-cat .fxc-layout{margin:0;padding:44px 32px 104px;background:#fff}
+.fx-docs-cat .fxc-grid{display:grid;grid-template-columns:var(--fxc-side-w) minmax(0,1fr);gap:48px;align-items:start}
+
+/* ---- s03 sidebar: sticky, scrolls inside itself ---- */
+.fx-docs-cat .fxc-side{position:sticky;top:calc(var(--fxd-top,0px) + 24px);min-width:0;margin:0;padding:0;border:0;background:none}
+.fx-docs-cat .fxc-side-in{max-height:calc(100vh - var(--fxd-top,0px) - 48px);overflow:auto;overscroll-behavior:contain;padding:10px;border:1px solid var(--fxd-line);border-radius:20px;background:#fff;scrollbar-width:thin;scrollbar-color:#DCC6EC transparent}
+.fx-docs-cat .fxc-drawer-head{display:none}
+.fx-docs-cat .fxc-ngrp+.fxc-ngrp{margin-top:6px;padding-top:6px;border-top:1px solid #F1E9F5}
+.fx-docs-cat .fxc-ngrp-t{display:flex;align-items:center;gap:8px;margin:0;padding:10px 10px 6px;font-size:13px;font-weight:700;line-height:1.3;color:var(--fxd-sub)}
+.fx-docs-cat .fxc-ngrp-ic{display:inline-flex;color:var(--fxd-brand)}
+.fx-docs-cat .fxc-ngrp-ic svg{fill:none}
+.fx-docs-cat .fxc-cats,.fx-docs-cat .fxc-tree,.fx-docs-cat .fxc-tree ul{margin:0!important;padding:0!important;list-style:none!important}
+.fx-docs-cat .fxc-cats>li,.fx-docs-cat .fxc-tree li{margin:0!important;padding:0!important}
+.fx-docs-cat .fxc-cats>li::before,.fx-docs-cat .fxc-tree li::before{content:none!important}
+.fx-docs-cat .fxc-cat-row{position:relative;display:flex;align-items:center;gap:6px;border-radius:10px;transition:background-color .15s ease}
+.fx-docs-cat .fxc-cat-row:hover{background:var(--fxd-tint)}
+.fx-docs-cat .fxc-cat-a{flex:1 1 auto;min-width:0;padding:8px 4px 8px 10px;font-size:14.5px;font-weight:500;line-height:1.35;color:var(--fxd-ink)!important;text-decoration:none!important;border-radius:10px}
+.fx-docs-cat .fxc-cat-row:hover .fxc-cat-a{color:var(--fxd-brand)!important}
+.fx-docs-cat .fxc-pill{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:26px;height:22px;padding:0 8px;border:1px solid var(--fxd-edge);border-radius:999px;background:var(--fxd-tint);font-size:12px;font-weight:700;line-height:1;color:var(--fxd-brand-dark);font-variant-numeric:tabular-nums}
+.fx-docs-cat .fxc-cat-row>.fxc-pill{margin-right:8px}
+.fx-docs-cat .fxc-cat.is-current>.fxc-cat-row{background:var(--fxd-tint-2)}
+.fx-docs-cat .fxc-cat.is-current>.fxc-cat-row::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--fxd-brand)}
+.fx-docs-cat .fxc-cat.is-current .fxc-cat-a{font-weight:700;color:var(--fxd-brand-dark)!important}
+.fx-docs-cat .fxc-cat.is-current>.fxc-cat-row>.fxc-pill{background:#fff;margin-right:0}
+.fx-docs-cat .fxc-cat-tg{display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px;width:32px;height:32px;margin:0 2px 0 0;padding:0;border:0;border-radius:8px;background:none;color:var(--fxd-brand);cursor:pointer;-webkit-appearance:none;appearance:none;box-shadow:none;min-width:0;min-height:0}
+.fx-docs-cat .fxc-cat-tg:hover{background:rgba(102,45,145,.08)}
+.fx-docs-cat .fxc-chev{display:block;width:14px;height:14px;background-color:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%3E%3C/path%3E%3C/svg%3E") center/14px 14px no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%3E%3C/path%3E%3C/svg%3E") center/14px 14px no-repeat;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.fx-docs-cat [aria-expanded="false"] .fxc-chev{transform:rotate(-90deg)}
+/* current category tree (compact): its docs and subcategory groups; groups highlight while you read them */
+.fx-docs-cat .fxc-tree{margin:4px 0 10px 18px!important;padding:2px 0 2px 10px!important;border-left:1.5px solid #E9DAF3}
+.fx-docs-cat .fxc-cat:not(.is-open)>.fxc-tree{display:none}
+.fx-docs-cat .fxc-tree a{display:block;padding:5px 8px;border-radius:8px;font-size:13.5px;line-height:1.4;color:var(--fxd-body)!important;text-decoration:none!important;transition:background-color .15s ease,color .15s ease}
+.fx-docs-cat .fxc-tree a:hover{background:var(--fxd-tint);color:var(--fxd-brand)!important}
+.fx-docs-cat .fxc-tree .fxc-tree-grp{margin-top:4px;font-weight:600;color:var(--fxd-ink)!important}
+.fx-docs-cat .fxc-tree ul .fxc-tree-grp{margin:0 0 0 12px;font-weight:500}
+.fx-docs-cat .fxc-tree a.is-active{background:var(--fxd-tint-2);color:var(--fxd-brand-dark)!important}
+
+/* ---- s04 docs and subcategory folders ---- */
+.fx-docs-cat .fxc-main{min-width:0;container-type:inline-size;display:flex;flex-direction:column;gap:36px}
+.fx-docs-cat .fxc-docs{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0!important;padding:0!important;list-style:none!important}
+.fx-docs-cat .fxc-docs>li{margin:0!important;padding:0!important}
+.fx-docs-cat .fxc-docs>li::before{content:none!important}
+.fx-docs-cat .fxc-doc{position:relative;display:flex;align-items:flex-start;gap:12px;height:100%;padding:12px 40px 12px 12px;border:1px solid transparent;border-radius:14px;font-size:15.5px;font-weight:500;line-height:1.45;color:var(--fxd-ink)!important;text-decoration:none!important;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.fx-docs-cat .fxc-doc-ic{flex:0 0 32px;width:32px;height:32px;margin-top:-4px;border-radius:9px;background:var(--fxd-tint-2);position:relative;transition:background-color .15s ease}
+.fx-docs-cat .fxc-doc-ic::before{content:"";position:absolute;inset:0;background-color:var(--fxd-brand);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V7Z%22%3E%3C/path%3E%3Cpath%20d%3D%22M14%202v4a2%202%200%200%200%202%202h4%22%3E%3C/path%3E%3Cpath%20d%3D%22M10%209H8%22%3E%3C/path%3E%3Cpath%20d%3D%22M16%2013H8%22%3E%3C/path%3E%3Cpath%20d%3D%22M16%2017H8%22%3E%3C/path%3E%3C/svg%3E") center/16px 16px no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M15%202H6a2%202%200%200%200-2%202v16a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V7Z%22%3E%3C/path%3E%3Cpath%20d%3D%22M14%202v4a2%202%200%200%200%202%202h4%22%3E%3C/path%3E%3Cpath%20d%3D%22M10%209H8%22%3E%3C/path%3E%3Cpath%20d%3D%22M16%2013H8%22%3E%3C/path%3E%3Cpath%20d%3D%22M16%2017H8%22%3E%3C/path%3E%3C/svg%3E") center/16px 16px no-repeat;transition:background-color .15s ease}
+.fx-docs-cat .fxc-doc--video .fxc-doc-ic::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%3E%3C/circle%3E%3Cpolygon%20points%3D%2210%208%2016%2012%2010%2016%2010%208%22%3E%3C/polygon%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%3E%3C/circle%3E%3Cpolygon%20points%3D%2210%208%2016%2012%2010%2016%2010%208%22%3E%3C/polygon%3E%3C/svg%3E")}
+.fx-docs-cat .fxc-doc-t{min-width:0;padding-top:1px;overflow-wrap:break-word}
+.fx-docs-cat .fxc-doc::after{content:"";position:absolute;right:14px;top:50%;width:16px;height:16px;margin-top:-8px;background-color:var(--fxd-brand);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2012h14%22%3E%3C/path%3E%3Cpath%20d%3D%22m12%205%207%207-7%207%22%3E%3C/path%3E%3C/svg%3E") center/16px 16px no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2012h14%22%3E%3C/path%3E%3Cpath%20d%3D%22m12%205%207%207-7%207%22%3E%3C/path%3E%3C/svg%3E") center/16px 16px no-repeat;opacity:0;transform:translateX(-5px);transition:opacity .2s ease,transform .2s ease}
+.fx-docs-cat .fxc-doc:hover{background:var(--fxd-tint);color:var(--fxd-brand-dark)!important}
+.fx-docs-cat .fxc-doc:hover::after,.fx-docs-cat .fxc-doc:focus-visible::after{opacity:1;transform:none}
+.fx-docs-cat .fxc-doc:hover .fxc-doc-ic{background:var(--fxd-brand)}
+.fx-docs-cat .fxc-doc:hover .fxc-doc-ic::before{background-color:#fff}
+/* direct docs: one white panel */
+.fx-docs-cat .fxc-direct{padding:12px;border:1px solid var(--fxd-line);border-radius:20px;background:#fff}
+/* small flat category (no subcategories, at most 6 docs): the docs become cards on a folder panel, so the page never looks empty */
+.fx-docs-cat .fxc-main:not(:has(.fxc-grp)) .fxc-direct:not(:has(li:nth-child(7))){padding:18px;border:0;border-radius:24px;background:var(--fxd-tint)}
+.fx-docs-cat .fxc-main:not(:has(.fxc-grp)) .fxc-direct:not(:has(li:nth-child(7))) .fxc-docs{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.fx-docs-cat .fxc-main:not(:has(.fxc-grp)) .fxc-direct:not(:has(li:nth-child(7))) .fxc-doc{flex-direction:column;gap:18px;min-height:150px;padding:20px 20px 22px;border-color:var(--fxd-line);border-radius:20px;background:#fff;font-size:17px;font-weight:600;line-height:1.35;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.fx-docs-cat .fxc-main:not(:has(.fxc-grp)) .fxc-direct:not(:has(li:nth-child(7))) .fxc-doc-ic{flex:0 0 44px;width:44px;height:44px;margin:0;border-radius:13px}
+.fx-docs-cat .fxc-main:not(:has(.fxc-grp)) .fxc-direct:not(:has(li:nth-child(7))) .fxc-doc-ic::before{-webkit-mask-size:20px 20px;mask-size:20px 20px}
+.fx-docs-cat .fxc-main:not(:has(.fxc-grp)) .fxc-direct:not(:has(li:nth-child(7))) .fxc-doc::after{top:auto;right:20px;bottom:24px;margin:0;opacity:1;transform:none;background-color:#C9AEDD}
+.fx-docs-cat .fxc-main:not(:has(.fxc-grp)) .fxc-direct:not(:has(li:nth-child(7))) .fxc-doc-t{padding-right:22px}
+.fx-docs-cat .fxc-main:not(:has(.fxc-grp)) .fxc-direct:not(:has(li:nth-child(7))) .fxc-doc:hover{transform:translateY(-3px);border-color:#D9BFEC;background:#fff;box-shadow:0 20px 44px rgba(102,45,145,.12)}
+.fx-docs-cat .fxc-main:not(:has(.fxc-grp)) .fxc-direct:not(:has(li:nth-child(7))) .fxc-doc:hover::after{background-color:var(--fxd-brand);transform:translateX(3px)}
+/* subcategory = folder (same shape as the landing page groups): H2 on the tab, docs inside */
+.fx-docs-cat .fxc-grp{--f:#F5EBF5;position:relative;scroll-margin-top:calc(var(--fxd-top,0px) + 24px)}
+.fx-docs-cat .fxc-grp--b{--f:#FAF6FA}
+.fx-docs-cat .fxc-grp-tab{position:relative;z-index:1;display:inline-flex;align-items:center;gap:12px;max-width:calc(100% - 24px);min-height:62px;padding:8px 18px 8px 10px;border-radius:20px 20px 0 0;background:var(--f)}
+.fx-docs-cat .fxc-grp-tab::after{content:"";position:absolute;right:-20px;bottom:0;width:20px;height:20px;background:radial-gradient(circle at 100% 0,transparent 19.5px,var(--f) 20px)}
+.fx-docs-cat .fxc-grp-ic{display:inline-flex;align-items:center;justify-content:center;flex:0 0 42px;width:42px;height:42px;border-radius:13px;background:var(--fxd-brand);color:#fff}
+.fx-docs-cat .fxc-grp-ic svg{fill:none}
+.fx-docs-cat .fxc-h2{margin:0;font-size:clamp(22px,2.2vw,28px);font-weight:700;line-height:1.2;letter-spacing:-0.01em;color:var(--fxd-ink)}
+.fx-docs-cat .fxc-h3{margin:0;font-size:18px;font-weight:700;line-height:1.3;color:var(--fxd-brand)}
+/* the whole heading is the collapse button: no extra label needed */
+.fx-docs-cat .fxc-tg{display:inline-flex;align-items:center;gap:10px;margin:0;padding:4px 6px;border:0;border-radius:10px;background:none;font:inherit;color:inherit;text-align:left;letter-spacing:inherit;text-transform:none;cursor:pointer;-webkit-appearance:none;appearance:none;box-shadow:none;min-width:0;min-height:0}
+.fx-docs-cat .fxc-tg:hover .fxc-chev{background-color:var(--fxd-brand)}
+.fx-docs-cat .fxc-tg .fxc-chev{flex:0 0 14px;background-color:#A882C4}
+.fx-docs-cat .fxc-tg:focus-visible,.fx-docs-cat .fxc-cat-tg:focus-visible,.fx-docs-cat .fxc-fab:focus-visible,.fx-docs-cat .fxc-close:focus-visible{outline:2px solid var(--fxd-brand);outline-offset:2px}
+.fx-docs-cat .fxc-grp-body{display:flex;flex-direction:column;gap:18px;padding:22px;border-radius:0 24px 24px 24px;background:var(--f)}
+.fx-docs-cat .fxc-grp-body[hidden],.fx-docs-cat .fxc-sub-body[hidden]{display:none}
+.fx-docs-cat .fxc-grp-body .fxc-docs:not(.fxc-docs--one) .fxc-doc{background:#fff;border-color:var(--fxd-line)}
+.fx-docs-cat .fxc-grp-body .fxc-docs:not(.fxc-docs--one) .fxc-doc:hover{border-color:#D9BFEC;background:#fff}
+/* sub-subcategory (H3): white nested panel with a guide line */
+.fx-docs-cat .fxc-subs{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.fx-docs-cat .fxc-sub{min-width:0;padding:14px 14px 10px;border:1px solid var(--fxd-line);border-radius:18px;background:#fff;scroll-margin-top:calc(var(--fxd-top,0px) + 24px)}
+.fx-docs-cat .fxc-sub-head{display:flex;align-items:center;gap:8px;padding:0 0 8px;margin:0 0 6px;border-bottom:1px solid #F1E9F5}
+.fx-docs-cat .fxc-sub-head .fxc-pill{margin-left:auto}
+.fx-docs-cat .fxc-sub-body .fxc-docs{gap:2px;padding-left:10px!important;border-left:1.5px solid #E9DAF3}
+.fx-docs-cat .fxc-sub .fxc-doc{padding-top:9px;padding-bottom:9px;font-size:15px}
+/* two columns once the main column is wide enough (container query: follows the column, not the viewport) */
+@container (min-width:620px){
+.fx-docs-cat .fxc-docs:not(.fxc-docs--one){grid-template-columns:repeat(2,minmax(0,1fr))}
+.fx-docs-cat .fxc-subs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.fx-docs-cat .fxc-grp.is-flash .fxc-grp-ic,.fx-docs-cat .fxc-sub.is-flash .fxc-sub-head{animation:fxcFlash .9s ease}
+@keyframes fxcFlash{0%{box-shadow:0 0 0 0 rgba(102,45,145,.35)}100%{box-shadow:0 0 0 12px rgba(102,45,145,0)}}
+
+/* ---- mobile drawer trigger ---- */
+.fx-docs-cat .fxc-fab,.fx-docs-cat .fxc-scrim{display:none}
+
+/* ---- tablet ---- */
+@media (max-width:1100px){
+.fx-docs-cat{--fxc-side-w:260px}
+.fx-docs-cat .fxc-head-in{grid-template-columns:minmax(0,1fr) 260px;gap:36px}
+.fx-docs-cat .fxc-photo{height:172px}
+.fx-docs-cat .fxc-grid{gap:32px}
+}
+@media (max-width:1024px){
+.fx-docs-cat .fxc-head{padding:30px 24px 44px}
+.fx-docs-cat .fxc-layout{padding:36px 24px 88px}
+}
+@media (max-width:900px){
+.fx-docs-cat .fxc-head-in{grid-template-columns:minmax(0,1fr)}
+.fx-docs-cat .fxc-photo{display:none}
+}
+/* ---- mobile: sidebar becomes a slide-in drawer opened by a round icon button ---- */
+@media (max-width:767px){
+.fx-docs-cat .fxc-head{padding:22px 16px 34px}
+.fx-docs-cat .fxc-bc ol{margin-bottom:16px!important}
+.fx-docs-cat .fxc-bc li{font-size:13px}
+.fx-docs-cat .fxc-title{gap:12px}
+.fx-docs-cat .fxc-title-ic{flex-basis:46px;width:46px;height:46px;border-radius:14px}
+.fx-docs-cat .fxc-h1{font-size:clamp(30px,8vw,40px)}
+.fx-docs-cat .fxc-count{height:30px;font-size:14px}
+.fx-docs-cat .fxc-search{margin-top:20px}
+.fx-docs-cat .fxc-layout{padding:24px 12px 96px}
+.fx-docs-cat .fxc-grid{grid-template-columns:minmax(0,1fr);gap:0}
+.fx-docs-cat .fxc-side{position:static;order:2;margin-top:28px}
+/* with JS the sidebar becomes a slide-in drawer (without JS it simply follows the docs) */
+.fx-docs-cat.fxc-js .fxc-side{order:0;margin:0;position:fixed;z-index:1000;top:0;bottom:0;left:0;width:min(340px,88vw);transform:translateX(-104%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s linear .32s}
+.fx-docs-cat.fxc-js .fxc-side.is-open{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.fx-docs-cat.fxc-js .fxc-side-in{height:100%;max-height:none;padding:0 10px 24px;border:0;border-radius:0 22px 22px 0;box-shadow:0 0 60px rgba(20,6,32,.25)}
+.fx-docs-cat.fxc-js .fxc-drawer-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;margin:0 -10px 4px;padding:14px 14px 10px 18px;background:#fff;border-bottom:1px solid #F1E9F5}
+.fx-docs-cat .fxc-drawer-ic{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:11px;background:var(--fxd-brand);color:#fff}
+.fx-docs-cat .fxc-drawer-ic svg{fill:none}
+.fx-docs-cat .fxc-close{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:12px;background:var(--fxd-tint);color:var(--fxd-ink);cursor:pointer;-webkit-appearance:none;appearance:none;box-shadow:none;min-width:0;min-height:0}
+.fx-docs-cat .fxc-close svg{fill:none}
+.fx-docs-cat.fxc-js .fxc-fab{position:fixed;z-index:990;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;margin:0;padding:0;border:0;border-radius:18px;background:var(--fxd-brand);color:#fff;box-shadow:0 12px 30px rgba(102,45,145,.38);cursor:pointer;-webkit-appearance:none;appearance:none;min-width:0;min-height:0}
+.fx-docs-cat .fxc-fab svg{fill:none}
+.fx-docs-cat.fxc-js .fxc-scrim{position:fixed;z-index:999;inset:0;display:block;background:rgba(20,6,32,.42);opacity:0;transition:opacity .3s ease}
+.fx-docs-cat .fxc-scrim[hidden]{display:none!important}
+.fx-docs-cat .fxc-scrim.is-on{opacity:1}
+.fx-docs-cat .fxc-cat-a,.fx-docs-cat .fxc-tree a{min-height:40px;display:flex;align-items:center}
+.fx-docs-cat .fxc-tg{min-height:40px}
+.fx-docs-cat .fxc-main{gap:28px}
+.fx-docs-cat .fxc-direct{padding:8px;border-radius:18px}
+.fx-docs-cat .fxc-doc{padding:11px 12px;font-size:15px}
+.fx-docs-cat .fxc-doc::after{display:none}
+.fx-docs-cat .fxc-main:not(:has(.fxc-grp)) .fxc-direct:not(:has(li:nth-child(7))){padding:10px;border-radius:20px}
+.fx-docs-cat .fxc-main:not(:has(.fxc-grp)) .fxc-direct:not(:has(li:nth-child(7))) .fxc-docs{grid-template-columns:minmax(0,1fr);gap:10px}
+.fx-docs-cat .fxc-main:not(:has(.fxc-grp)) .fxc-direct:not(:has(li:nth-child(7))) .fxc-doc{flex-direction:row;align-items:center;gap:14px;min-height:0;padding:14px 16px;font-size:16px}
+.fx-docs-cat .fxc-main:not(:has(.fxc-grp)) .fxc-direct:not(:has(li:nth-child(7))) .fxc-doc-ic{flex-basis:40px;width:40px;height:40px}
+.fx-docs-cat .fxc-grp-tab{min-height:56px;padding:6px 14px 6px 8px;border-radius:18px 18px 0 0}
+.fx-docs-cat .fxc-grp-tab::after{right:-16px;width:16px;height:16px;background:radial-gradient(circle at 100% 0,transparent 15.5px,var(--f) 16px)}
+.fx-docs-cat .fxc-grp-ic{flex-basis:36px;width:36px;height:36px;border-radius:11px}
+.fx-docs-cat .fxc-grp-body{padding:10px;gap:12px;border-radius:0 20px 20px 20px}
+.fx-docs-cat .fxc-sub{padding:12px 10px 8px}
+}
+@media (max-width:360px){
+.fx-docs-cat .fxc-grp-ic{display:none}
+.fx-docs-cat .fxc-grp-tab{padding-left:10px}
+.fx-docs-cat .fxc-h2{font-size:21px}
+}
+@media (prefers-reduced-motion:reduce){
+.fx-docs-cat .fxc-doc:hover,.fx-docs-cat .fxc-doc:hover::after{transform:none!important}
+}
+
+</style>
+
+<div class="fx-docs fx-docs-cat fx-docs--bleed" id="fx-docs-cat" lang="hu">
+<!-- ========== s01-fejlec ========== -->
+<header class="fxc-head" id="s01-fejlec">
+<div class="fxd-in fxc-head-in">
+<div class="fxc-head-main">
+<nav class="fxc-bc" aria-label="Morzsamenü" data-slot="breadcrumb">
+<ol>
+<li><a href="https://flexium.hu/">Kezdőlap</a></li>
+<li><a href="https://flexium.hu/dokumentacio/">Dokumentáció</a></li>
+<li><a href="https://flexium.hu/dokumentacio/kezikonyv/">Kézikönyv</a></li>
+<li><a href="https://flexium.hu/dokumentacio/kezikonyv/cikk-torzs/" aria-current="page">Cikk törzs</a></li>
+</ol>
+</nav>
+<div class="fxc-title">
+<span class="fxc-title-ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"></path></svg></span>
+<h1 class="fxd-h1 fxc-h1" data-slot="category-title">Cikk törzs</h1>
+<span class="fxc-count" data-slot="category-count"><span class="fxc-count-ic" aria-hidden="true"></span>24</span>
+</div>
+<div class="fxc-desc" data-slot="category-description"></div>
+<div class="fxc-search fx-docs-sc" data-slot="search" data-shortcode="&#91;betterdocs_search_form placeholder=&quot;Keresés&quot;&#93;">
+<!-- SHORTCODE: [betterdocs_search_form placeholder="Keresés"] -->
+<!-- BEGIN static replica of BetterDocs output (replaced by the shortcode in WordPress) -->
+<div class="betterdocs-search-form-widget-wrapper"><div class="betterdocs-search-modal-layout-1" id="betterdocs-search-modal" data-placeholder="Keresés" data-headingtag="h1" data-subheadingtag="p" data-buttontext="Search" data-numberofdocs="5" data-numberoffaqs="5" data-enable_faq_search="1" data-enable_docs_search="1"><div class="betterdocs-search-layout-1"><div class="search-bar"><div class="search-input-wrapper"><svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#clip0_7075_27802)"><path d="M14.4631 13.6407L17.8394 17.0162L16.724 18.1317L13.3485 14.7554C12.0925 15.7622 10.5303 16.3098 8.92061 16.3075C5.00435 16.3075 1.82593 13.1291 1.82593 9.21285C1.82593 5.29658 5.00435 2.11816 8.92061 2.11816C12.8369 2.11816 16.0153 5.29658 16.0153 9.21285C16.0176 10.8226 15.47 12.3848 14.4631 13.6407ZM12.8818 13.0558C13.8823 12.027 14.441 10.6479 14.4387 9.21285C14.4387 6.16371 11.969 3.69476 8.92061 3.69476C5.87147 3.69476 3.40252 6.16371 3.40252 9.21285C3.40252 12.2612 5.87147 14.7309 8.92061 14.7309C10.3557 14.7332 11.7347 14.1745 12.7636 13.174L12.8818 13.0558Z" fill="#98A2B3"></path></g><defs><clipPath id="clip0_7075_27802"><rect width="18.9192" height="18.9192" fill="white" transform="translate(0.248535 0.540039)"></rect></clipPath></defs></svg><span class="search-input">Keresés</span></div></div></div></div></div>
+<!-- END static replica -->
+</div>
+</div>
+<div class="fxc-photo" aria-hidden="true"><span class="fxc-photo-tab"><span class="fxc-photo-tab-ic"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"></path><path d="M16 12h2"></path><path d="M16 8h2"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path><path d="M6 12h2"></path><path d="M6 8h2"></path></svg></span></span><span class="fxc-photo-img" style="background-image:url('https://flexium.hu/wp-content/uploads/2024/03/docs-scaled.webp')"></span></div>
+</div>
+</header>
+<!-- ========== s02-tartalom ========== -->
+<div class="fxc-layout" id="s02-tartalom">
+<div class="fxd-in fxc-grid">
+<!-- ========== s03-kategoriak ========== -->
+<aside class="fxc-side" id="s03-kategoriak">
+<div class="fxc-side-in">
+<div class="fxc-drawer-head"><span class="fxc-drawer-ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"></path><path d="M16 12h2"></path><path d="M16 8h2"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path><path d="M6 12h2"></path><path d="M6 8h2"></path></svg></span><button class="fxc-close" type="button" aria-label="Bezárás"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div>
+<nav class="fxc-nav" aria-label="Kézikönyv" data-slot="sidebar-categories">
+<div class="fxc-ngrp">
+<p class="fxc-ngrp-t"><span class="fxc-ngrp-ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 17v4"></path><path d="m15.2 4.9-.9-.4"></path><path d="m15.2 7.1-.9.4"></path><path d="m16.9 3.2-.4-.9"></path><path d="m16.9 8.8-.4.9"></path><path d="m19.5 2.3-.4.9"></path><path d="m19.5 9.7-.4-.9"></path><path d="m21.7 4.5-.9.4"></path><path d="m21.7 7.5-.9-.4"></path><path d="M22 13v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7"></path><path d="M8 21h8"></path><circle cx="18" cy="6" r="3"></circle></svg></span>Rendszer</p>
+<ul class="fxc-cats">
+<li class="fxc-cat"><div class="fxc-cat-row"><a class="fxc-cat-a" href="#">Panel általános működése</a><span class="fxc-pill">7</span></div></li>
+<li class="fxc-cat"><div class="fxc-cat-row"><a class="fxc-cat-a" href="#">Menü struktúra</a><span class="fxc-pill">4</span></div></li>
+<li class="fxc-cat"><div class="fxc-cat-row"><a class="fxc-cat-a" href="#">Egyéb</a><span class="fxc-pill">8</span></div></li>
+<li class="fxc-cat"><div class="fxc-cat-row"><a class="fxc-cat-a" href="#">Adat-tárolás struktúrája</a><span class="fxc-pill">6</span></div></li>
+<li class="fxc-cat"><div class="fxc-cat-row"><a class="fxc-cat-a" href="#">Keresés</a><span class="fxc-pill">4</span></div></li>
+<li class="fxc-cat"><div class="fxc-cat-row"><a class="fxc-cat-a" href="https://flexium.hu/dokumentacio/kezikonyv/beszamolok/">Beszámolók</a><span class="fxc-pill">3</span></div></li>
+<li class="fxc-cat"><div class="fxc-cat-row"><a class="fxc-cat-a" href="#">Jogosultságok/Biztonság</a><span class="fxc-pill">7</span></div></li>
+<li class="fxc-cat"><div class="fxc-cat-row"><a class="fxc-cat-a" href="#">Kerekítés</a><span class="fxc-pill">2</span></div></li>
+</ul>
+</div>
+<div class="fxc-ngrp">
+<p class="fxc-ngrp-t"><span class="fxc-ngrp-ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="7" x="3" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="3" rx="1"></rect><rect width="7" height="7" x="14" y="14" rx="1"></rect><rect width="7" height="7" x="3" y="14" rx="1"></rect></svg></span>Általános</p>
+<ul class="fxc-cats">
+<li class="fxc-cat"><div class="fxc-cat-row"><a class="fxc-cat-a" href="#">Kód-definíciók</a><span class="fxc-pill">2</span></div></li>
+<li class="fxc-cat"><div class="fxc-cat-row"><a class="fxc-cat-a" href="#">Rendszer beállítások</a><span class="fxc-pill">7</span></div></li>
+<li class="fxc-cat"><div class="fxc-cat-row"><a class="fxc-cat-a" href="#">Bizonylatok</a><span class="fxc-pill">3</span></div></li>
+</ul>
+</div>
+<div class="fxc-ngrp">
+<p class="fxc-ngrp-t"><span class="fxc-ngrp-ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="7" x="14" y="3" rx="1"></rect><path d="M10 21V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H3"></path></svg></span>Modulok</p>
+<ul class="fxc-cats">
+<li class="fxc-cat"><div class="fxc-cat-row"><a class="fxc-cat-a" href="#">Partner törzs</a><span class="fxc-pill">9</span></div></li>
+<li class="fxc-cat is-current is-open">
+<div class="fxc-cat-row"><a class="fxc-cat-a" href="https://flexium.hu/dokumentacio/kezikonyv/cikk-torzs/" aria-current="page">Cikk törzs</a><span class="fxc-pill">24</span><button class="fxc-cat-tg" type="button" aria-expanded="true" aria-controls="fxc-tree" aria-label="Cikk törzs"><span class="fxc-chev" aria-hidden="true"></span></button></div>
+<ul class="fxc-tree" id="fxc-tree">
+<li><a class="fxc-tree-doc" href="https://flexium.hu/dokumentacio/kezikonyv/cikk-torzs/cikkek/">Cikkek</a></li>
+<li><a class="fxc-tree-doc" href="https://flexium.hu/dokumentacio/kezikonyv/cikk-torzs/katalogus-szamok/">Katalógus számok</a></li>
+<li><a class="fxc-tree-doc" href="https://flexium.hu/dokumentacio/kezikonyv/cikk-torzs/sorozatszamok/">Sorozatszámok</a></li>
+<li><a class="fxc-tree-doc" href="https://flexium.hu/dokumentacio/kezikonyv/cikk-torzs/sorozatszam-gyujto/">Sorozatszám gyűjtő</a></li>
+<li><a class="fxc-tree-doc" href="https://flexium.hu/dokumentacio/kezikonyv/cikk-torzs/sarzsszamok/">Sarzsszámok</a></li>
+<li><a class="fxc-tree-doc" href="https://flexium.hu/dokumentacio/kezikonyv/cikk-torzs/sarzsszam-gyujto/">Sarzsszám gyűjtő</a></li>
+<li class="fxc-tree-g"><a class="fxc-tree-grp" href="#kod-definiciok" data-spy="kod-definiciok">Kód-definíciók</a><ul><li><a class="fxc-tree-grp fxc-tree-grp--sub" href="#sarzsszamok" data-spy="sarzsszamok">Sarzsszámok</a></li><li><a class="fxc-tree-grp fxc-tree-grp--sub" href="#sorozatszamok" data-spy="sorozatszamok">Sorozatszámok</a></li></ul></li>
+<li class="fxc-tree-g"><a class="fxc-tree-grp" href="#oktato-videok" data-spy="oktato-videok">Oktató videók</a></li>
+</ul>
+</li>
+<li class="fxc-cat"><div class="fxc-cat-row"><a class="fxc-cat-a" href="#">Termék</a><span class="fxc-pill">10</span></div></li>
+<li class="fxc-cat"><div class="fxc-cat-row"><a class="fxc-cat-a" href="#">Ár-kezelés</a><span class="fxc-pill">21</span></div></li>
+<li class="fxc-cat"><div class="fxc-cat-row"><a class="fxc-cat-a" href="#">Logisztika</a><span class="fxc-pill">30</span></div></li>
+<li class="fxc-cat"><div class="fxc-cat-row"><a class="fxc-cat-a" href="#">Értékesítés</a><span class="fxc-pill">33</span></div></li>
+<li class="fxc-cat"><div class="fxc-cat-row"><a class="fxc-cat-a" href="#">Beszerzés</a><span class="fxc-pill">19</span></div></li>
+<li class="fxc-cat"><div class="fxc-cat-row"><a class="fxc-cat-a" href="#">Projekt</a><span class="fxc-pill">16</span></div></li>
+<li class="fxc-cat"><div class="fxc-cat-row"><a class="fxc-cat-a" href="#">Gyártás</a><span class="fxc-pill">11</span></div></li>
+<li class="fxc-cat"><div class="fxc-cat-row"><a class="fxc-cat-a" href="#">Könyvelés</a><span class="fxc-pill">26</span></div></li>
+<li class="fxc-cat"><div class="fxc-cat-row"><a class="fxc-cat-a" href="#">Pénzügy</a><span class="fxc-pill">27</span></div></li>
+<li class="fxc-cat"><div class="fxc-cat-row"><a class="fxc-cat-a" href="#">Kontrolling</a><span class="fxc-pill">1</span></div></li>
+<li class="fxc-cat"><div class="fxc-cat-row"><a class="fxc-cat-a" href="#">CRM</a><span class="fxc-pill">1</span></div></li>
+</ul>
+</div>
+<div class="fxc-ngrp">
+<p class="fxc-ngrp-t"><span class="fxc-ngrp-ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg></span>Videók</p>
+<ul class="fxc-cats">
+<li class="fxc-cat"><div class="fxc-cat-row"><a class="fxc-cat-a" href="#">Rendszerhasználat és paraméterezés</a><span class="fxc-pill">7</span></div></li>
+<li class="fxc-cat"><div class="fxc-cat-row"><a class="fxc-cat-a" href="#">Adatkezelés</a><span class="fxc-pill">5</span></div></li>
+<li class="fxc-cat"><div class="fxc-cat-row"><a class="fxc-cat-a" href="#">Modulokkal kapcsolatos</a><span class="fxc-pill">13</span></div></li>
+</ul>
+</div>
+</nav>
+</div>
+</aside>
+<!-- ========== s04-dokumentumok ========== -->
+<div class="fxc-main" id="s04-dokumentumok">
+<div class="fxc-direct">
+<ul class="fxc-docs" data-slot="doc-list">
+<li><a class="fxc-doc" href="https://flexium.hu/dokumentacio/kezikonyv/cikk-torzs/cikkek/"><span class="fxc-doc-ic" aria-hidden="true"></span><span class="fxc-doc-t">Cikkek</span></a></li>
+<li><a class="fxc-doc" href="https://flexium.hu/dokumentacio/kezikonyv/cikk-torzs/katalogus-szamok/"><span class="fxc-doc-ic" aria-hidden="true"></span><span class="fxc-doc-t">Katalógus számok</span></a></li>
+<li><a class="fxc-doc" href="https://flexium.hu/dokumentacio/kezikonyv/cikk-torzs/sorozatszamok/"><span class="fxc-doc-ic" aria-hidden="true"></span><span class="fxc-doc-t">Sorozatszámok</span></a></li>
+<li><a class="fxc-doc" href="https://flexium.hu/dokumentacio/kezikonyv/cikk-torzs/sorozatszam-gyujto/"><span class="fxc-doc-ic" aria-hidden="true"></span><span class="fxc-doc-t">Sorozatszám gyűjtő</span></a></li>
+<li><a class="fxc-doc" href="https://flexium.hu/dokumentacio/kezikonyv/cikk-torzs/sarzsszamok/"><span class="fxc-doc-ic" aria-hidden="true"></span><span class="fxc-doc-t">Sarzsszámok</span></a></li>
+<li><a class="fxc-doc" href="https://flexium.hu/dokumentacio/kezikonyv/cikk-torzs/sarzsszam-gyujto/"><span class="fxc-doc-ic" aria-hidden="true"></span><span class="fxc-doc-t">Sarzsszám gyűjtő</span></a></li>
+</ul>
+</div>
+<section class="fxc-grp fxc-grp--a" id="kod-definiciok" data-slot="subcategory" aria-labelledby="kod-definiciok-h">
+<div class="fxc-grp-tab"><span class="fxc-grp-ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg></span><h2 class="fxc-h2"><button class="fxc-tg" type="button" id="kod-definiciok-h" aria-expanded="true" aria-controls="kod-definiciok-b"><span class="fxc-tg-t">Kód-definíciók</span><span class="fxc-chev" aria-hidden="true"></span></button></h2><span class="fxc-pill">16</span></div>
+<div class="fxc-grp-body" id="kod-definiciok-b">
+<ul class="fxc-docs" data-slot="doc-list">
+<li><a class="fxc-doc" href="https://flexium.hu/dokumentacio/kezikonyv/cikk-torzs/kod-definiciok-cikk-torzs/cikk-fokonyvi-szam-kijelolese/"><span class="fxc-doc-ic" aria-hidden="true"></span><span class="fxc-doc-t">Cikk főkönyvi szám kijelölése</span></a></li>
+<li><a class="fxc-doc" href="https://flexium.hu/dokumentacio/kezikonyv/cikk-torzs/kod-definiciok-cikk-torzs/cikk-tulajdonsagok/"><span class="fxc-doc-ic" aria-hidden="true"></span><span class="fxc-doc-t">Cikk tulajdonságok</span></a></li>
+<li><a class="fxc-doc" href="https://flexium.hu/dokumentacio/kezikonyv/cikk-torzs/kod-definiciok-cikk-torzs/cikk-csoportok/"><span class="fxc-doc-ic" aria-hidden="true"></span><span class="fxc-doc-t">Cikk csoportok</span></a></li>
+<li><a class="fxc-doc" href="https://flexium.hu/dokumentacio/kezikonyv/cikk-torzs/kod-definiciok-cikk-torzs/cikk-halmazok/"><span class="fxc-doc-ic" aria-hidden="true"></span><span class="fxc-doc-t">Cikk halmazok</span></a></li>
+<li><a class="fxc-doc" href="https://flexium.hu/dokumentacio/kezikonyv/cikk-torzs/kod-definiciok-cikk-torzs/mertekegysegek/"><span class="fxc-doc-ic" aria-hidden="true"></span><span class="fxc-doc-t">Mértékegységek</span></a></li>
+<li><a class="fxc-doc" href="https://flexium.hu/dokumentacio/kezikonyv/cikk-torzs/kod-definiciok-cikk-torzs/vtsz-szj-szamok/"><span class="fxc-doc-ic" aria-hidden="true"></span><span class="fxc-doc-t">VTSZ/SZJ számok</span></a></li>
+<li><a class="fxc-doc" href="https://flexium.hu/dokumentacio/kezikonyv/cikk-torzs/kod-definiciok-cikk-torzs/jutalek-csoportok/"><span class="fxc-doc-ic" aria-hidden="true"></span><span class="fxc-doc-t">Jutalék csoportok</span></a></li>
+<li><a class="fxc-doc" href="https://flexium.hu/dokumentacio/kezikonyv/cikk-torzs/kod-definiciok-cikk-torzs/termekdij-besorolasi-kategoriak/"><span class="fxc-doc-ic" aria-hidden="true"></span><span class="fxc-doc-t">Termékdíj besorolási kategóriák</span></a></li>
+<li><a class="fxc-doc" href="https://flexium.hu/dokumentacio/kezikonyv/cikk-torzs/kod-definiciok-cikk-torzs/szavatossagi-ido-szamitasi-modja/"><span class="fxc-doc-ic" aria-hidden="true"></span><span class="fxc-doc-t">Szavatossági idő számítási módja</span></a></li>
+<li><a class="fxc-doc" href="https://flexium.hu/dokumentacio/kezikonyv/cikk-torzs/kod-definiciok-cikk-torzs/garancia-lejarat-szamitasi-modja/"><span class="fxc-doc-ic" aria-hidden="true"></span><span class="fxc-doc-t">Garancia lejárat számítási módja</span></a></li>
+</ul>
+<div class="fxc-subs">
+<section class="fxc-sub" id="sarzsszamok" data-slot="subcategory" aria-labelledby="sarzsszamok-h">
+<div class="fxc-sub-head"><h3 class="fxc-h3"><button class="fxc-tg" type="button" id="sarzsszamok-h" aria-expanded="true" aria-controls="sarzsszamok-b"><span class="fxc-tg-t">Sarzsszámok</span><span class="fxc-chev" aria-hidden="true"></span></button></h3><span class="fxc-pill">3</span></div>
+<div class="fxc-sub-body" id="sarzsszamok-b">
+<ul class="fxc-docs fxc-docs--one" data-slot="doc-list">
+<li><a class="fxc-doc" href="https://flexium.hu/dokumentacio/kezikonyv/cikk-torzs/kod-definiciok-cikk-torzs/sarzsszamok/sarzszam-tulajdonsagok/"><span class="fxc-doc-ic" aria-hidden="true"></span><span class="fxc-doc-t">Sarzszám tulajdonságok</span></a></li>
+<li><a class="fxc-doc" href="https://flexium.hu/dokumentacio/kezikonyv/cikk-torzs/kod-definiciok-cikk-torzs/sarzsszamok/sarzsszam-statuszok/"><span class="fxc-doc-ic" aria-hidden="true"></span><span class="fxc-doc-t">Sarzsszám-státuszok</span></a></li>
+<li><a class="fxc-doc" href="https://flexium.hu/dokumentacio/kezikonyv/cikk-torzs/kod-definiciok-cikk-torzs/sarzsszamok/sarzsszam-dokumentum-tipus/"><span class="fxc-doc-ic" aria-hidden="true"></span><span class="fxc-doc-t">Sarzsszám dokumentum típus</span></a></li>
+</ul>
+</div>
+</section>
+<section class="fxc-sub" id="sorozatszamok" data-slot="subcategory" aria-labelledby="sorozatszamok-h">
+<div class="fxc-sub-head"><h3 class="fxc-h3"><button class="fxc-tg" type="button" id="sorozatszamok-h" aria-expanded="true" aria-controls="sorozatszamok-b"><span class="fxc-tg-t">Sorozatszámok</span><span class="fxc-chev" aria-hidden="true"></span></button></h3><span class="fxc-pill">3</span></div>
+<div class="fxc-sub-body" id="sorozatszamok-b">
+<ul class="fxc-docs fxc-docs--one" data-slot="doc-list">
+<li><a class="fxc-doc" href="https://flexium.hu/dokumentacio/kezikonyv/cikk-torzs/kod-definiciok-cikk-torzs/sorozatszamok/sorozatszam-tulajdonsagok/"><span class="fxc-doc-ic" aria-hidden="true"></span><span class="fxc-doc-t">Sorozatszám tulajdonságok</span></a></li>
+<li><a class="fxc-doc" href="https://flexium.hu/dokumentacio/kezikonyv/cikk-torzs/kod-definiciok-cikk-torzs/sorozatszamok/sorozatszam-statuszok/"><span class="fxc-doc-ic" aria-hidden="true"></span><span class="fxc-doc-t">Sorozatszám-státuszok</span></a></li>
+<li><a class="fxc-doc" href="https://flexium.hu/dokumentacio/kezikonyv/cikk-torzs/kod-definiciok-cikk-torzs/sorozatszamok/sorozatszam-dokumentum-tipus/"><span class="fxc-doc-ic" aria-hidden="true"></span><span class="fxc-doc-t">Sorozatszám dokumentum típus</span></a></li>
+</ul>
+</div>
+</section>
+</div>
+</div>
+</section>
+<section class="fxc-grp fxc-grp--b" id="oktato-videok" data-slot="subcategory" aria-labelledby="oktato-videok-h">
+<div class="fxc-grp-tab"><span class="fxc-grp-ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg></span><h2 class="fxc-h2"><button class="fxc-tg" type="button" id="oktato-videok-h" aria-expanded="true" aria-controls="oktato-videok-b"><span class="fxc-tg-t">Oktató videók</span><span class="fxc-chev" aria-hidden="true"></span></button></h2><span class="fxc-pill">2</span></div>
+<div class="fxc-grp-body" id="oktato-videok-b">
+<ul class="fxc-docs" data-slot="doc-list">
+<li><a class="fxc-doc fxc-doc--video" href="https://flexium.hu/dokumentacio/kezikonyv/modulokkal-kapcsolatos/epr-modul/"><span class="fxc-doc-ic" aria-hidden="true"></span><span class="fxc-doc-t">Kiterjesztett gyártói felelősségi rendszer (EPR) használata – kezdeti lépések</span></a></li>
+<li><a class="fxc-doc fxc-doc--video" href="https://flexium.hu/dokumentacio/kezikonyv/modulokkal-kapcsolatos/cikk-torzsadatok/"><span class="fxc-doc-ic" aria-hidden="true"></span><span class="fxc-doc-t">Cikk-törzsadatok</span></a></li>
+</ul>
+</div>
+</section>
+</div>
+</div>
+</div>
+<button class="fxc-fab" type="button" aria-label="Kézikönyv" aria-controls="s03-kategoriak" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path></svg></button>
+<div class="fxc-scrim" hidden></div>
+</div>
+<script>
+/* Flexium Kézikönyv kategória-oldal: collapsible subcategory folders, sidebar accordion, current-category tree with scroll-spy
+   and anchor scroll, mobile drawer (focus kept inside, Esc closes), theme header offset, full-bleed measurement.
+   Vanilla JS, one IIFE, works only inside .fx-docs-cat; everything is readable and usable without it. */
+(function(){
+"use strict";
+/* mark the template as scripted right away (the script follows the markup), so the mobile drawer layout applies before first paint */
+[].forEach.call(document.querySelectorAll('.fx-docs-cat'),function(r){if(r.querySelector('.fxc-fab'))r.classList.add('fxc-js')});
+var RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var roots=[];
+function safe(f){try{f()}catch(e){if(window.console)console.warn('[fx-docs-cat]',e)}}
+
+/* theme header offset: fixed / sticky bars at the top of the viewport (WP admin bar, theme header) */
+var TOP=0;
+function hdr(){var els=[].slice.call(document.querySelectorAll('#wpadminbar,header,#masthead,.site-header,.elementor-location-header,[data-elementor-type="header"]'));
+var bars=[];els.forEach(function(el){if(el.closest('.fx-docs-cat'))return;var p=getComputedStyle(el).position;if(p!=='fixed'&&p!=='sticky')return;var r=el.getBoundingClientRect();if(r.height>0&&r.height<240)bars.push(r)});
+bars.sort(function(a,b){return a.top-b.top});var h=0;bars.forEach(function(r){if(r.top<=h+1&&r.bottom>h)h=r.bottom});
+TOP=Math.round(h);roots.forEach(function(r){r.style.setProperty('--fxd-top',TOP+'px')})}
+function sbw(){var w=window.innerWidth-document.documentElement.clientWidth;roots.forEach(function(r){r.style.setProperty('--fx-sbw',(w>0&&w<40?w:0)+'px')})}
+
+/* long names joined by "/" (e.g. Jogosultságok/Biztonság): allow a line break after the slash instead of mid-word */
+function slashBreaks(root,sel){[].forEach.call(root.querySelectorAll(sel),function(el){var w=document.createTreeWalker(el,4,null),n,list=[];while((n=w.nextNode()))if(/\S\/\S/.test(n.nodeValue))list.push(n);
+list.forEach(function(t){var parts=t.nodeValue.split('/'),f=document.createDocumentFragment();parts.forEach(function(p,i){f.appendChild(document.createTextNode(p+(i<parts.length-1?'/':'')));if(i<parts.length-1)f.appendChild(document.createElement('wbr'))});t.parentNode.replaceChild(f,t)})})}
+function init(root){
+if(root.getAttribute('data-fxc-js'))return;root.setAttribute('data-fxc-js','1');if(root.querySelector('.fxc-fab'))root.classList.add('fxc-js');roots.push(root);safe(function(){slashBreaks(root,'h1,h2,h3,a,button,.fxc-pill')});
+var side=root.querySelector('.fxc-side'),fab=root.querySelector('.fxc-fab'),scrim=root.querySelector('.fxc-scrim'),close=root.querySelector('.fxc-close');
+
+/* subcategory folders (H2) and sub-subcategories (H3): the heading button collapses its body */
+function setGroup(btn,open){btn.setAttribute('aria-expanded',open?'true':'false');var b=document.getElementById(btn.getAttribute('aria-controls'));if(b){if(open)b.removeAttribute('hidden');else b.setAttribute('hidden','')}}
+[].forEach.call(root.querySelectorAll('.fxc-tg'),function(btn){btn.addEventListener('click',function(){setGroup(btn,btn.getAttribute('aria-expanded')!=='true')})});
+
+/* sidebar accordion: one category open at a time */
+var catBtns=[].slice.call(root.querySelectorAll('.fxc-cat-tg'));
+catBtns.forEach(function(btn){btn.addEventListener('click',function(){var li=btn.closest('.fxc-cat'),open=!li.classList.contains('is-open');
+catBtns.forEach(function(o){if(o!==btn){o.closest('.fxc-cat').classList.remove('is-open');o.setAttribute('aria-expanded','false')}});
+li.classList.toggle('is-open',open);btn.setAttribute('aria-expanded',open?'true':'false')})});
+
+/* current-category tree: anchor scroll (opens a collapsed folder first) + scroll-spy */
+var spyLinks=[].slice.call(root.querySelectorAll('.fxc-tree a[data-spy]'));
+var spyTargets=spyLinks.map(function(a){return document.getElementById(a.getAttribute('data-spy'))});
+spyLinks.forEach(function(a,i){a.addEventListener('click',function(e){var t=spyTargets[i];if(!t)return;e.preventDefault();
+var g=t.closest('.fxc-grp');if(g){var gb=g.querySelector('.fxc-grp-tab .fxc-tg');if(gb&&gb.getAttribute('aria-expanded')==='false')setGroup(gb,true)}
+var sb=t.classList.contains('fxc-sub')?t.querySelector('.fxc-tg'):null;if(sb&&sb.getAttribute('aria-expanded')==='false')setGroup(sb,true);
+if(side&&side.classList.contains('is-open'))closeDrawer(false);
+forced=i;var y=t.getBoundingClientRect().top+window.pageYOffset-TOP-24;try{window.scrollTo({top:y,behavior:RM?'auto':'smooth'})}catch(err){window.scrollTo(0,y)}
+try{history.replaceState(null,'','#'+t.id)}catch(err){}
+var h=t.querySelector('.fxc-tg');if(h){try{h.focus({preventScroll:true})}catch(err){}}
+if(!RM){t.classList.remove('is-flash');void t.offsetWidth;t.classList.add('is-flash');setTimeout(function(){t.classList.remove('is-flash')},950)}})});
+/* the group being read = the last one whose top has passed the line; side-by-side groups (same top) keep the first,
+   and a group picked in the tree stays active until the reader scrolls on their own */
+var forced=-1;['wheel','touchstart','keydown'].forEach(function(ev){window.addEventListener(ev,function(e){if(ev==='keydown'&&e.key!=='PageDown'&&e.key!=='PageUp'&&e.key!=='ArrowDown'&&e.key!=='ArrowUp'&&e.key!==' '&&e.key!=='End'&&e.key!=='Home')return;forced=-1},{passive:true})});
+function spy(){if(!spyLinks.length)return;var y=TOP+120,cur=-1,best=-1e9;
+spyTargets.forEach(function(t,i){if(!t||t.offsetParent===null)return;var tp=t.getBoundingClientRect().top;if(tp<=y&&tp>best+2){best=tp;cur=i}});
+if(forced>-1){var ft=spyTargets[forced],fr=ft&&ft.getBoundingClientRect();if(fr&&fr.top<=y+8&&fr.bottom>TOP)cur=forced;else if(fr&&fr.top>y+8&&Math.abs(fr.top-(TOP+24))>8)forced=-1}
+spyLinks.forEach(function(a,i){a.classList.toggle('is-active',i===cur)})}
+
+/* mobile drawer */
+var lastFocus=null;
+function focusables(){return [].slice.call(side.querySelectorAll('a[href],button:not([disabled])')).filter(function(el){return el.offsetParent!==null})}
+function openDrawer(){if(!side)return;lastFocus=document.activeElement;side.classList.add('is-open');if(fab)fab.setAttribute('aria-expanded','true');
+if(scrim){scrim.hidden=false;requestAnimationFrame(function(){scrim.classList.add('is-on')})}document.documentElement.style.overflow='hidden';
+safe(revealCurrent);setTimeout(function(){var c=side.querySelector('.fxc-cat.is-current .fxc-cat-a')||close;if(c)c.focus({preventScroll:true})},RM?0:60)}
+function closeDrawer(restore){if(!side||!side.classList.contains('is-open'))return;side.classList.remove('is-open');if(fab)fab.setAttribute('aria-expanded','false');
+if(scrim){scrim.classList.remove('is-on');setTimeout(function(){scrim.hidden=true},RM?0:300)}document.documentElement.style.overflow='';
+if(restore!==false&&lastFocus&&lastFocus.focus)lastFocus.focus()}
+if(fab)fab.addEventListener('click',openDrawer);
+if(close)close.addEventListener('click',function(){closeDrawer()});
+if(scrim)scrim.addEventListener('click',function(){closeDrawer()});
+document.addEventListener('keydown',function(e){if(!side||!side.classList.contains('is-open'))return;
+if(e.key==='Escape'){e.preventDefault();closeDrawer();return}
+if(e.key==='Tab'){var f=focusables();if(!f.length)return;var first=f[0],last=f[f.length-1];
+if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+window.addEventListener('resize',function(){if(window.innerWidth>767)closeDrawer(false)});
+
+/* keep the current category visible inside the sticky sidebar */
+var curRow=root.querySelector('.fxc-cat.is-current'),inner=root.querySelector('.fxc-side-in');
+function revealCurrent(){if(!curRow||!inner)return;var g=curRow.closest('.fxc-ngrp'),t=(g&&g.querySelector('.fxc-ngrp-t'))||curRow;
+var dh=root.querySelector('.fxc-drawer-head'),off=(dh&&dh.offsetParent!==null)?dh.offsetHeight:0;
+/* show the group label of the current category; if the category would still be out of view, start at the category itself */
+var y=t.getBoundingClientRect().top-inner.getBoundingClientRect().top+inner.scrollTop-off-4;
+var cy=curRow.getBoundingClientRect().top-inner.getBoundingClientRect().top+inner.scrollTop;
+if(cy+120-y>inner.clientHeight-off)y=cy-off-8;inner.scrollTop=Math.max(0,y)}
+var userSide=false;if(inner){['wheel','touchstart','keydown'].forEach(function(ev){inner.addEventListener(ev,function(){userSide=true},{passive:true})})}
+safe(revealCurrent);root._reveal=function(){if(!userSide)safe(revealCurrent)};
+
+root._spy=spy;
+}
+
+function all(){safe(sbw);safe(hdr);roots.forEach(function(r){if(r._spy)safe(r._spy)})}
+function boot(){[].forEach.call(document.querySelectorAll('.fx-docs-cat'),function(r){safe(function(){init(r)})});all();
+var tk=false;window.addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;all()})},{passive:true});
+window.addEventListener('resize',all);window.addEventListener('load',function(){all();roots.forEach(function(r){if(r._reveal)r._reveal()})});setTimeout(all,400);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){roots.forEach(function(r){if(r._reveal)r._reveal()})})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+})();
+
+</script>
+<!-- TEMPLATE END -->
+</main>
+</body></html>
