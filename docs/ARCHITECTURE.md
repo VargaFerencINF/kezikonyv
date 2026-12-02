@@ -208,6 +208,15 @@ Changes against the mockups (all small, all documented): the BetterDocs search t
 - **Popular docs:** `View::popular()`: `_fx_docs_views` (phase 11) > "helpful" yes votes > last modified, KB by URL KB, current doc left out; cached an hour (key includes the search index version).
 - `Compat\BetterDocsShortcodes`: the six BetterDocs shortcodes as aliases with attribute mapping (HOOKS.md), only in active mode (BetterDocs never active then), switchable (`betterdocs_shortcodes`), never overriding a tag registered by other code; unknown attributes logged once in debug mode. Discovery found no BetterDocs shortcodes in public content: this is a safety net for drafts, private content and widgets brought by the import.
 
+## SEO (Phase 10)
+
+- `Seo\Context`: page type, object, KB, name, canonical URL, description, title parts, indexability, breadcrumbs, listed items. One source for the head output, the JSON-LD and the SEO plugin integrations.
+- **Indexing (settings):** `index_categories` (default on; the old site had them noindex while listing them in its sitemap), `index_tags` (default off), search results always `noindex, follow`. Robots go through core `wp_robots`, Yoast `wpseo_robots`, Rank Math `rank_math/frontend/robots`.
+- **Own output** (`Seo\Head`, only when no SEO plugin is active and `seo_output` is on): title `{page} | {KB} | {site}` (separator setting `title_separator`), meta description, canonical of the archives (core prints the doc canonical), Open Graph + Twitter card, JSON-LD (`Seo\Schema`): Organization, WebSite, BreadcrumbList on every indexable page; WebPage + TechArticle on docs; CollectionPage with an ItemList of categories / docs on the docs root, KB homes, categories and tags. No graph on noindex pages.
+- **Yoast SEO / Rank Math** (`Seo\Integrations`): they keep titles, descriptions, canonicals (already ours: they read get_permalink / get_term_link), Open Graph and schema. We add: robots, the docs breadcrumb trail (their BreadcrumbList), TechArticle for docs (Yoast article type; Rank Math: added through `rank_math/json_ld` with BreadcrumbList / WebPage / WebSite when Rank Math has none, its default for custom post types), the article image fallback, the search results title, and a title variable `%%fx_docs_kb%%` / `%fx_docs_kb%`. Tested with Yoast SEO 29.0 and Rank Math 1.0.283.
+- **Sitemaps** (`Seo\Sitemaps`): core `wp-sitemap.xml` already lists our URLs; we drop noindexed taxonomies, list categories by subtree (core / Yoast would drop categories whose docs are only in sub-categories), leave out categories without any doc, and add the docs root (`wp-sitemap-fxdocs-1.xml`, `Seo\RootSitemapProvider`). The same exclusions for Yoast and Rank Math sitemaps. The old site's Google XML Sitemaps plugin should not be used on the new site (it would list noindexed URLs again).
+- **Validation:** `tools/schema-validate.py` (offline: schema.org vocabulary + Google's rules for Article, BreadcrumbList, ItemList).
+
 ## Data ownership
 
 - Flexium Docs writes only `fx_docs_*` options/transients, `_fx_docs_*` meta and `{prefix}fx_docs_*` tables (plus the demo objects it creates on request).

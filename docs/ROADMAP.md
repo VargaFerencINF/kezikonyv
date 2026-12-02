@@ -14,9 +14,9 @@ Phase plan from `docs/PROJECT-BRIEF.md`, with the changes decided since (reasons
 | 7 | Search | done | LIKE (substring) matching instead of FULLTEXT, because of Hungarian compounds; results page `/dokumentacio/{kb}/?fx_docs_s=`. |
 | 8 | Shortcodes, blocks, BetterDocs compatibility | done (blocks open) | Native shortcodes + BetterDocs aliases (safety net, switchable). Gutenberg blocks: waiting for a decision. |
 | 9 | Design integration | done | The mockups' CSS/JS are in; phase 9 = side-by-side comparison and fixes, new mockup versions. |
-| **10** | **SEO and structured data** | **next** | Decide category indexing first (DISCOVERY.md risk 5). |
-| 11 | Admin experience and analytics | planned | |
-| **11b** | **BetterDocs import** | planned | New. Import a BetterDocs export (`.zip` or plain export files) through an admin screen and WP-CLI; dry-run, idempotent, maps BetterDocs meta 1:1; handles the old URLs (301 map old → new structure, built from `docs/url-inventory.csv`-style data of the export). Can be pulled earlier if needed. |
+| 10 | SEO and structured data | done | Category / tag indexing are settings (decided 2026-12-02: switchable; default categories indexed, tags not). |
+| **11** | **Admin experience and analytics** | **next** | Includes 2 Gutenberg blocks (search, category grid; switchable), decided 2026-12-02. |
+| 11b | BetterDocs import | planned | New. Import a BetterDocs export (`.zip` or plain export files) through an admin screen and WP-CLI; dry-run, idempotent, maps BetterDocs meta 1:1; handles the old URLs (301 map old → new structure, built from `docs/url-inventory.csv`-style data of the export). Can be pulled earlier if needed. |
 | 12 | Cutover runbook and QA | planned | Cutover = launching the new site; rollback = pointing the domain back. |
 
 ## Open decisions
@@ -24,7 +24,7 @@ Phase plan from `docs/PROJECT-BRIEF.md`, with the changes decided since (reasons
 Decided for Phase 4 (2026-11-30): sub-categories use their own slug only; docs without category use the `egyeb` segment; categories without KB inherit the parent's KB (default KB as last resort).
 
 Later:
-1. Category archives indexable (recommended) or `noindex` (phase 10).
+1. ~~Category archives indexable or `noindex`~~: decided 2026-12-02, a setting (default indexable).
 2. Front-end strings in Hungarian (recommended; the old site showed some in English) (phase 5/6).
 
 No longer relevant with the own URL structure (import module decides): `non-knowledgebase` URLs, the old KB pagination pages.

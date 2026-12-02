@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Flexium Docs 0.5.0\n"
+"Project-Id-Version: Flexium Docs 0.5.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/flexium-docs\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T09:16:59+00:00\n"
+"POT-Creation-Date: 2026-12-02T21:24:12+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: flexium-docs\n"
@@ -168,6 +168,7 @@ msgstr ""
 #: src/Admin/TermFields.php:118
 #: src/Admin/TermFields.php:144
 #: src/Admin/TermFields.php:213
+#: src/Seo/Integrations.php:317
 msgid "Knowledge base"
 msgstr ""
 
@@ -532,6 +533,7 @@ msgid "Home"
 msgstr ""
 
 #: src/Front/View.php:186
+#: src/Seo/Context.php:221
 #: templates/parts/group-nav.php:15
 #: templates/parts/search.php:19
 #: templates/search.php:26
@@ -610,6 +612,21 @@ msgstr ""
 
 #: src/Rest/SearchController.php:190
 msgid "Unknown knowledge base."
+msgstr ""
+
+#. translators: %s: search query.
+#: src/Seo/Context.php:220
+#, php-format
+msgid "Search: %s"
+msgstr ""
+
+#: src/Seo/Integrations.php:213
+#: src/Seo/Integrations.php:318
+msgid "Knowledge base of the docs page (Flexium Docs)."
+msgstr ""
+
+#: src/Seo/Integrations.php:320
+msgid "Manual"
 msgstr ""
 
 #: src/Support/Visitor.php:67

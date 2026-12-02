@@ -1105,6 +1105,40 @@ switch ( $scenario ) {
 		$check( 'compat: a tag owned by other code is left alone', 'other plugin' === do_shortcode( '[betterdocs_category_grid]' ) );
 		break;
 
+	case 'seo':
+		$settings = fx_docs()->settings();
+		$check( 'SEO settings: categories indexed, tags not, own output on, "|" separator', true === $settings->get( 'index_categories' ) && false === $settings->get( 'index_tags' ) && true === $settings->get( 'seo_output' ) && '|' === $settings->get( 'title_separator' ) );
+		$lead = Flexium\Docs\Seo\Context::lead( '<h2>Cím</h2><p>Első bekezdés.</p><ul><li>pont</li></ul><p>Második &amp; bekezdés.</p>' );
+		$check( 'description: paragraphs only, no headings or lists', 'Első bekezdés. Második & bekezdés.' === $lead, $lead );
+		$sitemaps = fx_docs()->service( 'seo_sitemaps' );
+		$check( 'sitemaps: tags excluded by default, categories kept', array( 'doc_tag' ) === $sitemaps->excluded_taxonomies() );
+		$settings->update( array( 'index_categories' => false ) );
+		$check(
+			'sitemaps: categories excluded when not indexed',
+			in_array( 'doc_category', $sitemaps->excluded_taxonomies(), true ) && ! isset(
+				$sitemaps->core_taxonomies(
+					array(
+						'doc_category'   => 1,
+						'knowledge_base' => 1,
+					)
+				)['doc_category']
+			)
+		);
+		$settings->update( array( 'index_categories' => true ) );
+		$args = $sitemaps->core_term_args( array( 'hide_empty' => true ), 'doc_category' );
+		$check( 'sitemaps: categories by subtree (no direct docs is fine), empty subtrees excluded', false === $args['hide_empty'] && array() === $args['exclude'] );
+		$empty = wp_insert_term( 'FX smoke üres', 'doc_category' );
+		$check( 'sitemaps: a category without any doc is excluded', in_array( (int) $empty['term_id'], $sitemaps->empty_category_ids(), true ) );
+		wp_delete_term( (int) $empty['term_id'], 'doc_category' );
+		$check( 'SEO plugin detection: none on the test site', '' === Flexium\Docs\Seo\Head::seo_plugin() && fx_docs()->service( 'seo_head' )->enabled() );
+		add_filter( 'fx_docs_seo_output', '__return_false' );
+		$check( 'fx_docs_seo_output filter turns the own output off', false === fx_docs()->service( 'seo_head' )->enabled() );
+		remove_filter( 'fx_docs_seo_output', '__return_false' );
+		$check( 'Yoast / Rank Math filters registered', has_filter( 'wpseo_robots' ) && has_filter( 'wpseo_breadcrumb_links' ) && has_filter( 'wpseo_schema_article_type' ) && has_filter( 'rank_math/frontend/robots' ) && has_filter( 'rank_math/json_ld' ) && has_filter( 'wpseo_sitemap_exclude_taxonomy' ) );
+		$type = fx_docs()->service( 'seo_plugins' )->yoast_article_type( 'None', (object) array( 'object_sub_type' => 'docs' ) );
+		$check( 'Yoast: docs are TechArticle, other types untouched', 'TechArticle' === $type && 'Article' === fx_docs()->service( 'seo_plugins' )->yoast_article_type( 'Article', (object) array( 'object_sub_type' => 'post' ) ) );
+		break;
+
 	case 'standby_betterdocs':
 		$check( 'standby because of BetterDocs', fx_docs_is_standby() && 'betterdocs' === fx_docs()->guard()->reason(), fx_docs()->guard()->reason() );
 		$check( 'no services booted', array() === fx_docs()->service_ids(), $json( fx_docs()->service_ids() ) );

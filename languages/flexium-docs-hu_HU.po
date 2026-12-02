@@ -164,6 +164,7 @@ msgstr "Beállítás ikonként"
 #: src/Admin/TermFields.php:118
 #: src/Admin/TermFields.php:144
 #: src/Admin/TermFields.php:213
+#: src/Seo/Integrations.php:317
 msgid "Knowledge base"
 msgstr "Tudásbázis"
 
@@ -528,6 +529,7 @@ msgid "Home"
 msgstr "Kezdőlap"
 
 #: src/Front/View.php:186
+#: src/Seo/Context.php:221
 #: templates/parts/group-nav.php:15
 #: templates/parts/search.php:19
 #: templates/search.php:26
@@ -607,6 +609,21 @@ msgstr "Ez a funkció ki van kapcsolva."
 #: src/Rest/SearchController.php:190
 msgid "Unknown knowledge base."
 msgstr "Ismeretlen tudásbázis."
+
+#. translators: %s: search query.
+#: src/Seo/Context.php:220
+#, php-format
+msgid "Search: %s"
+msgstr "Keresés: %s"
+
+#: src/Seo/Integrations.php:213
+#: src/Seo/Integrations.php:318
+msgid "Knowledge base of the docs page (Flexium Docs)."
+msgstr "A dokumentációs oldal tudásbázisa (Flexium Docs)."
+
+#: src/Seo/Integrations.php:320
+msgid "Manual"
+msgstr "Kézikönyv"
 
 #: src/Support/Visitor.php:67
 msgid "Too many requests. Please try again a little later."

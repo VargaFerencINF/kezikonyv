@@ -252,6 +252,8 @@ final class Plugin {
 		$toc              = new Toc();
 		$loader           = new Loader( $this->settings );
 		$shortcodes       = new Shortcodes( $this->view, $loader );
+		$seo_context      = new Seo\Context( $loader, $this->view, $this->relations, $this->settings );
+		$seo_schema       = new Seo\Schema( $seo_context );
 		$index            = new Search\Index( $this->relations );
 		$this->search     = new Search\Engine( $index, $this->relations );
 		$this->search_log = new Search\Log();
@@ -272,6 +274,9 @@ final class Plugin {
 			'rest_search'   => new SearchController( $this->search, $this->search_log ),
 			'shortcodes'    => $shortcodes,
 			'compat_bd_sc'  => new BetterDocsShortcodes( $shortcodes, $this->settings ),
+			'seo_head'      => new Seo\Head( $seo_context, $seo_schema, $this->settings ),
+			'seo_sitemaps'  => new Seo\Sitemaps( $this->settings ),
+			'seo_plugins'   => new Seo\Integrations( $seo_context, $seo_schema ),
 		);
 
 		if ( is_admin() ) {

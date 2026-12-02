@@ -131,3 +131,14 @@ All notable changes to Flexium Docs. Phases refer to `docs/PROJECT-BRIEF.md`.
 - Tools: `tools/design-tokens.py` (`--check`), `tools/design-qa/` (compare, bleed audit, side-by-side composer).
 - Smoke test: colour token check, theme override of `single.php` and a template part over HTTP (251 checks).
 - CUTOVER.md: set the site date format to `Y.m.d.` on the new site.
+
+### Phase 10: SEO and structured data (2026-12-02)
+
+- Version 0.6.0.
+
+- Settings: `index_categories` (default on), `index_tags` (default off), `seo_output`, `title_separator` ("|").
+- `Seo\Context`, `Seo\Head` (robots, title "{page} | {KB} | {site}", meta description, archive canonical, Open Graph / Twitter, JSON-LD), `Seo\Schema` (Organization, WebSite, BreadcrumbList, WebPage + TechArticle, CollectionPage + ItemList), `Seo\Sitemaps` + `Seo\RootSitemapProvider`, `Seo\Integrations` (Yoast SEO, Rank Math).
+- Hooks: `fx_docs_seo_title_parts`, `fx_docs_seo_description`, `fx_docs_seo_canonical`, `fx_docs_seo_indexable`, `fx_docs_seo_output`, `fx_docs_seo_open_graph`, `fx_docs_schema_graph`, `fx_docs_schema_organization`, `fx_docs_schema_article_type`, `fx_docs_sitemap_excluded_taxonomies`.
+- `tools/schema-validate.py`: offline JSON-LD validation against the schema.org vocabulary and Google's rules.
+- Verified: smoke test 266 checks (titles, descriptions, canonical, robots per setting, JSON-LD, sitemaps: 23 docs URLs all 200 without redirect, category toggle); JSON-LD 0 errors on doc, category, KB home and docs root with own output, Yoast SEO 29.0 and Rank Math 1.0.283; Yoast sitemap 0 bad URLs; no duplicate output with an SEO plugin.
+- Plan: Gutenberg blocks (search, category grid, switchable) moved to phase 11 (decided 2026-12-02).

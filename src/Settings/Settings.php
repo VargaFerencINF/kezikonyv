@@ -72,6 +72,26 @@ final class Settings {
 				'type'    => 'bool',
 				'default' => true,
 			),
+			// SEO (Phase 10). Category archives in search engines (robots + sitemaps).
+			'index_categories'      => array(
+				'type'    => 'bool',
+				'default' => true,
+			),
+			// Tag archives in search engines (thin lists: off by default).
+			'index_tags'            => array(
+				'type'    => 'bool',
+				'default' => false,
+			),
+			// Own title / meta / canonical / Open Graph / JSON-LD output when no SEO plugin (Yoast, Rank Math) is active.
+			'seo_output'            => array(
+				'type'    => 'bool',
+				'default' => true,
+			),
+			// Separator of the docs page titles: "{doc} | {KB} | {site}".
+			'title_separator'       => array(
+				'type'    => 'string',
+				'default' => '|',
+			),
 			// Render BetterDocs shortcodes left in imported content through ours (Compat\BetterDocsShortcodes).
 			'betterdocs_shortcodes' => array(
 				'type'    => 'bool',

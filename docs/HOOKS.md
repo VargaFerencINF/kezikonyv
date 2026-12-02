@@ -571,6 +571,46 @@ add_filter( 'fx_docs_betterdocs_shortcode_atts', function ( $native, $tag ) {
 }, 10, 2 );
 ```
 
+### `fx_docs_seo_title_parts`, `fx_docs_seo_description`, `fx_docs_seo_canonical`, `fx_docs_seo_indexable`
+SEO data of a docs page (`Seo\Context`), second argument the page type (root, kb, category, tag, single, search):
+title parts (`array{title, kb, site}`, joined with the `title_separator` setting; also the search results title with an SEO plugin), meta description (doc excerpt or its first paragraphs, term description, else "{name}: {listed items}."), canonical URL, whether the page may be indexed (categories / tags per setting, search never; third argument the queried object).
+
+```php
+add_filter( 'fx_docs_seo_title_parts', function ( $parts, $type ) {
+	$parts['site'] = 'Flexium ERP';
+	return $parts;
+}, 10, 2 );
+add_filter( 'fx_docs_seo_indexable', fn( $index, $type, $object ) => 'category' === $type && $object && 0 === $object->count ? false : $index, 10, 3 );
+```
+
+### `fx_docs_seo_output`, `fx_docs_seo_open_graph`
+Whether Flexium Docs prints its own title parts, description, archive canonical, Open Graph and JSON-LD (`bool $enabled` = setting `seo_output` and no SEO plugin, `string $plugin` = yoast / rankmath / ''), and the Open Graph tags (`array $tags` property => content, `string $type`).
+
+```php
+add_filter( 'fx_docs_seo_open_graph', function ( $tags ) {
+	$tags['og:image'] = $tags['og:image'] ?? get_stylesheet_directory_uri() . '/og-docs.png';
+	return $tags;
+} );
+```
+
+### `fx_docs_schema_graph`, `fx_docs_schema_organization`, `fx_docs_schema_article_type`
+JSON-LD of the own output (`array $graph` with `@context` and `@graph`, `string $type`), the Organization used as publisher and author (`array $org`), and the article type given to SEO plugins for docs (default `TechArticle`).
+
+```php
+add_filter( 'fx_docs_schema_organization', function ( $org ) {
+	$org['name']   = 'TTC-Soft Kft.';
+	$org['sameAs'] = array( 'https://www.linkedin.com/company/…' );
+	return $org;
+} );
+```
+
+### `fx_docs_sitemap_excluded_taxonomies`
+Docs taxonomies left out of the XML sitemaps (core, Yoast, Rank Math); default `doc_tag` unless `index_tags`, `doc_category` unless `index_categories`. Categories whose whole subtree has no doc are always left out; categories with docs only in sub-categories stay in.
+
+```php
+add_filter( 'fx_docs_sitemap_excluded_taxonomies', fn( $taxonomies ) => array_merge( $taxonomies, array( 'knowledge_base' ) ) );
+```
+
 ### `fx_docs_settings_schema`
 Global settings definitions: `key => [ 'type' => …, 'default' => … ]`. Types: `slug`, `bool`, `int`, `string`, `array`, `heading_tag`, `int_list`.
 

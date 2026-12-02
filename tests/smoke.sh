@@ -152,6 +152,7 @@ scenario templates
 scenario components
 scenario search
 scenario shortcodes
+scenario seo
 # HTTP checks need a running site: FX_DOCS_SMOKE_URL=http://localhost:8890
 if [ -n "${FX_DOCS_SMOKE_URL:-}" ]; then
 	echo "== HTTP (${FX_DOCS_SMOKE_URL})"
@@ -199,6 +200,27 @@ if [ -n "${FX_DOCS_SMOKE_URL:-}" ]; then
 		ov="$(curl -s "$FX_DOCS_SMOKE_URL/dokumentacio/kezikonyv/beszamolok/altalanos-szuresi-feltetelek/")"
 		if ! grep -qF 'fx-smoke-' <<<"$ov"; then record < <(echo "PASS plugin templates again after removing the override"); else record < <(echo "FAIL override still active"); fi
 	fi
+	# Phase 10: SEO head, robots, JSON-LD, sitemaps.
+	doc_html="$(curl -s "$FX_DOCS_SMOKE_URL/dokumentacio/kezikonyv/beszamolok/altalanos-szuresi-feltetelek/")"
+	if grep -qF '<title>Általános szűrési feltételek | Kézikönyv |' <<<"$doc_html" && grep -qF '"@type":"TechArticle"' <<<"$doc_html" && grep -qF '"@type":"BreadcrumbList"' <<<"$doc_html" && grep -qF '<meta name="description"' <<<"$doc_html"; then record < <(echo "PASS doc: title {doc} | {KB} | {site}, description, TechArticle + BreadcrumbList"); else record < <(echo "FAIL doc SEO head"); fi
+	cat_html="$(curl -s "$FX_DOCS_SMOKE_URL/dokumentacio/kezikonyv/penzugy/")"
+	if grep -qF '<link rel="canonical" href="'"$FX_DOCS_SMOKE_URL"'/dokumentacio/kezikonyv/penzugy/"' <<<"$cat_html" && grep -qF '"@type":"CollectionPage"' <<<"$cat_html" && ! grep -q "noindex" <<<"${cat_html%%</head>*}"; then record < <(echo "PASS category: indexable, canonical, CollectionPage"); else record < <(echo "FAIL category SEO head"); fi
+	tag_head="$(curl -s "$FX_DOCS_SMOKE_URL/dokumentacio/cimke/nyomtatas/")"; tag_head="${tag_head%%</head>*}"
+	if grep -q "noindex, follow" <<<"$tag_head" && ! grep -q "ld+json" <<<"$tag_head"; then record < <(echo "PASS tag archive: noindex, no JSON-LD (index_tags off)"); else record < <(echo "FAIL tag archive robots"); fi
+	w eval 'fx_docs()->settings()->update( array( "index_categories" => false ) );' >/dev/null 2>&1
+	cat_head="$(curl -s "$FX_DOCS_SMOKE_URL/dokumentacio/kezikonyv/penzugy/")"; cat_head="${cat_head%%</head>*}"
+	sm_index="$(curl -s "$FX_DOCS_SMOKE_URL/wp-sitemap.xml")"
+	if grep -q "noindex, follow" <<<"$cat_head" && ! grep -q "doc_category" <<<"$sm_index"; then record < <(echo "PASS index_categories off: category noindex and out of the sitemap"); else record < <(echo "FAIL index_categories off"); fi
+	w eval 'fx_docs()->settings()->update( array( "index_categories" => true ) );' >/dev/null 2>&1
+	sm_bad=0; sm_count=0
+	for sm in $(curl -s "$FX_DOCS_SMOKE_URL/wp-sitemap.xml" | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g'); do
+		for u in $(curl -s "$sm" | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g' | grep '/dokumentacio/'); do
+			sm_count=$((sm_count + 1))
+			st="$(curl -s -o /dev/null -w '%{http_code}' "$u")"
+			[ "$st" = 200 ] || { sm_bad=$((sm_bad + 1)); echo "  sitemap URL $u -> $st"; }
+		done
+	done
+	if [ "$sm_count" -gt 20 ] && [ "$sm_bad" = 0 ]; then record < <(echo "PASS sitemaps: $sm_count docs URLs, all 200 without redirect (root, KBs, categories, docs)"); else record < <(echo "FAIL sitemaps: $sm_bad of $sm_count docs URLs not 200"); fi
 	home_css="$(curl -s "$FX_DOCS_SMOKE_URL/" | grep -c "fx-docs")"
 	if [ "$home_css" = 0 ]; then record < <(echo "PASS no docs assets on the site home page"); else record < <(echo "FAIL docs assets on the home page ($home_css)"); fi
 else

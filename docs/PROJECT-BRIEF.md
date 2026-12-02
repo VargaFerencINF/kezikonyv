@@ -272,7 +272,7 @@ Run on staging with WP-CLI (ask me for SSH/path details if you do not have them;
 
 ---
 
-## PHASE 10: SEO and structured data
+## PHASE 10: SEO and structured data — done
 
 - Title tags: `{doc} | {KB} | Flexium ERP` pattern by default, filterable; defer to Yoast/Rank Math if active (only supply their variables/filters).
 - Canonicals = our KB / category / doc URLs. `noindex,follow` on search results pages. Category archives indexable (to confirm).
