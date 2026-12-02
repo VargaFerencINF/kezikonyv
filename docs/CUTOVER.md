@@ -12,7 +12,7 @@ The new flexium.hu is built as a separate (beta) site that never runs BetterDocs
 
 1. Full backup of the live site (files + DB).
 2. Import the real docs content into the new site (importer, before Phase 12), including the redirect list (old slugs, Redirection rules).
-3. On the new site: Flexium Docs active, demo removed (`wp fx-docs demo reset --yes`), permalinks flushed, `wp fx-docs reindex`, `wp fx-docs parity --csv=<old URLs with expected targets>`: every old URL 301 → new URL, every new URL 200.
+3. On the new site: date format `Y.m.d.` (Settings › General, as on the old site: "2025.12.18."), site language Hungarian. Flexium Docs active, demo removed (`wp fx-docs demo reset --yes`), permalinks flushed, `wp fx-docs reindex`, `wp fx-docs parity --csv=<old URLs with expected targets>`: every old URL 301 → new URL, every new URL 200.
 4. Switch the domain to the new site.
 5. Post-launch checks: sitemaps, Search Console, 404 log.
 6. Rollback: point the domain back to the old site (it is never modified).

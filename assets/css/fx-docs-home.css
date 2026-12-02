@@ -10,11 +10,11 @@
    ===================================================================== */
 /* ---- s01 hero: the original photo, full width (natural colours), with a white folder card on it:
         the same folder shape as the group sections below, tab with the manual icon, H1 and search inside ---- */
-.fx-docs-home .fxd-hero{position:relative;display:flex;align-items:center;min-height:clamp(500px,44vw,640px);margin:0;padding:72px 32px 96px;background:#dfe7ef;border:0;overflow:hidden;isolation:isolate}
+.fx-docs-home .fxd-hero{position:relative;display:flex;align-items:center;min-height:clamp(500px,44vw,640px);margin:0;padding:72px 32px 96px;background:var(--fxd-sky);border:0;overflow:hidden;isolation:isolate}
 .fx-docs-home .fxd-photo{position:absolute;inset:0;z-index:-1;overflow:hidden}
 .fx-docs-home .fxd-photo-img{position:absolute;inset:0;background-position:center 42%;background-size:cover;background-repeat:no-repeat}
 .fx-docs-home .fxd-hero>.fxd-in{position:relative}
-.fx-docs-home .fxd-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:28px;width:min(640px,100%);margin-top:62px;padding:40px 44px 44px;border-radius:0 28px 28px 28px;background:#fff;box-shadow:0 2px 6px rgba(20,30,50,.08),0 34px 80px rgba(20,30,50,.28)}
+.fx-docs-home .fxd-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:28px;width:min(640px,100%);margin-top:62px;padding:40px 44px 44px;border-radius:0 28px 28px 28px;background:#fff;box-shadow:0 2px 6px rgb(var(--fxd-photo-shadow-rgb) / .08),0 34px 80px rgb(var(--fxd-photo-shadow-rgb) / .28)}
 .fx-docs-home .fxd-card-tab{position:absolute;left:0;bottom:100%;display:flex;align-items:center;height:62px;padding:0 26px 0 12px;border-radius:20px 20px 0 0;background:#fff}
 .fx-docs-home .fxd-card-tab::after{content:"";position:absolute;right:-22px;bottom:0;width:22px;height:22px;background:radial-gradient(circle at 100% 0,transparent 21.5px,#fff 22px)}
 .fx-docs-home .fxd-card .fxd-h1{text-align:left}
@@ -22,17 +22,17 @@
 .fx-docs-home .fxd-search .fx-docs-sc{width:100%}
 .fx-docs-home .fxd-search .betterdocs-search-form-widget-wrapper{max-width:none}
 .fx-docs-home .fxd-search .betterdocs-search-layout-1 .search-bar{min-height:66px;background:var(--fxd-tint)!important;border-color:var(--fxd-edge)!important;box-shadow:none!important}
-.fx-docs-home .fxd-search .betterdocs-search-layout-1 .search-bar:hover{background:#fff!important;border-color:var(--fxd-hover-line)!important;box-shadow:0 12px 30px rgba(102,45,145,.12)!important}
-.fx-docs-home .fxd-search.is-pulse .betterdocs-search-layout-1 .search-bar{box-shadow:0 0 0 4px rgba(102,45,145,.18),0 20px 46px rgba(102,45,145,.16)!important}
+.fx-docs-home .fxd-search .betterdocs-search-layout-1 .search-bar:hover{background:#fff!important;border-color:var(--fxd-hover-line)!important;box-shadow:0 12px 30px rgb(var(--fxd-brand-rgb) / .12)!important}
+.fx-docs-home .fxd-search.is-pulse .betterdocs-search-layout-1 .search-bar{box-shadow:0 0 0 4px rgb(var(--fxd-brand-rgb) / .18),0 20px 46px rgb(var(--fxd-brand-rgb) / .16)!important}
 
 /* ---- s02 floating group nav (sticky pill, sliding indicator, reading progress) ---- */
 .fx-docs-home .fxd-nav{position:sticky;top:calc(var(--fxd-top,0px) + 12px);z-index:40;display:flex;justify-content:center;margin:-29px 0 0;padding:0 16px;pointer-events:none}
 .fx-docs-home .fxd-nav-pill{position:relative;max-width:100%;padding:6px;border-radius:999px;pointer-events:auto;overflow:hidden;
-  background:rgba(255,255,255,.94);border:1px solid var(--fxd-edge);box-shadow:0 2px 4px rgba(46,14,70,.04),0 12px 32px rgba(46,14,70,.10);transition:box-shadow .3s ease}
+  background:rgba(255,255,255,.94);border:1px solid var(--fxd-edge);box-shadow:0 2px 4px rgb(var(--fxd-shadow-rgb) / .04),0 12px 32px rgb(var(--fxd-shadow-rgb) / .10);transition:box-shadow .3s ease}
 @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
 .fx-docs-home .fxd-nav-pill{background:rgba(255,255,255,.80);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 }
-.fx-docs-home .fxd-nav.is-stuck .fxd-nav-pill{box-shadow:0 2px 4px rgba(46,14,70,.05),0 16px 40px rgba(46,14,70,.16)}
+.fx-docs-home .fxd-nav.is-stuck .fxd-nav-pill{box-shadow:0 2px 4px rgb(var(--fxd-shadow-rgb) / .05),0 16px 40px rgb(var(--fxd-shadow-rgb) / .16)}
 .fx-docs-home .fxd-nav-pill{display:flex;align-items:center}
 .fx-docs-home .fxd-nav-search{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:0;height:44px;margin:0;padding:0;border:0;border-radius:999px;background:none;color:var(--fxd-brand);cursor:pointer;opacity:0;visibility:hidden;overflow:hidden;
   transition:width .35s cubic-bezier(.2,.8,.2,1),margin .35s cubic-bezier(.2,.8,.2,1),opacity .25s ease,visibility 0s linear .35s,background-color .2s ease;font:inherit;-webkit-appearance:none;appearance:none;box-shadow:none;text-transform:none;min-width:0;min-height:0}
@@ -57,8 +57,8 @@
 .fx-docs-home .fxd-sec{position:relative;margin:0;padding:40px 32px 24px;background:#fff;border:0;scroll-margin-top:calc(var(--fxd-top,0px) + var(--fxd-nav-h,72px) + 16px)}
 .fx-docs-home #s03-rendszer{padding-top:56px}
 .fx-docs-home #s06-videok{padding-bottom:104px}
-.fx-docs-home .fxd-folder{--f:#F5EBF5;--tab-h:84px;--k:0;--reserve:380px;position:relative}
-.fx-docs-home .fxd-folder--b{--f:#FAF6FA}
+.fx-docs-home .fxd-folder{--f:var(--fxd-tint-2);--tab-h:84px;--k:0;--reserve:380px;position:relative}
+.fx-docs-home .fxd-folder--b{--f:var(--fxd-tint)}
 /* staggered tabs, like hanging files in a drawer: every group's tab sits further right, so all four read as one cabinet */
 .fx-docs-home .fxd-folder--t1{--k:.34}
 .fx-docs-home .fxd-folder--t2{--k:.67}
@@ -78,7 +78,7 @@
 @keyframes fxdPhoto{from{transform:scale(1.06)}to{transform:none}}
 @keyframes fxdCard{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 .fx-docs-home .fxd-folder.is-flash .fxd-tab-ic{animation:fxdFlash .9s ease}
-@keyframes fxdFlash{0%{box-shadow:0 0 0 0 rgba(102,45,145,.45)}100%{box-shadow:0 0 0 14px rgba(102,45,145,0)}}
+@keyframes fxdFlash{0%{box-shadow:0 0 0 0 rgb(var(--fxd-brand-rgb) / .45)}100%{box-shadow:0 0 0 14px rgb(var(--fxd-brand-rgb) / 0)}}
 
 /* ---- tablet ---- */
 @media (max-width:1024px){

@@ -260,7 +260,7 @@ Run on staging with WP-CLI (ask me for SSH/path details if you do not have them;
 
 ---
 
-## PHASE 9: Design integration
+## PHASE 9: Design integration — done
 
 - Load `assets/css/fx-docs.css` (shared `.fx-docs` base) + context scopes. When I deliver the Claude Design mockups (KB home, category, single), port their CSS here and adapt **only selectors**, not the visual values, to the plugin markup. Report any mockup element the markup cannot support and propose a markup change.
 - CSS custom properties for all brand tokens at `.fx-docs` level; no hardcoded colours deeper in the file.

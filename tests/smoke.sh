@@ -69,6 +69,9 @@ w option delete fx_docs_settings fx_docs_version fx_docs_flush_rewrite_rules >/d
 echo "== activate alone"
 record < <(assert "activates without BetterDocs" w plugin activate flexium-docs)
 scenario active
+if command -v python3 >/dev/null 2>&1; then
+	record < <(assert "design CSS uses the --fxd-* colour tokens (tools/design-tokens.py --check)" python3 "$HERE/../tools/design-tokens.py" --check)
+fi
 scenario settings
 scenario kb_settings
 
@@ -181,6 +184,20 @@ if [ -n "${FX_DOCS_SMOKE_URL:-}" ]; then
 		if grep -qF "id='fx-docs-css'" <<<"$sc_head" && grep -qF "id='fx-docs-category-css'" <<<"$sc_head"; then record < <(echo "PASS shortcode page: docs CSS in the head"); else record < <(echo "FAIL shortcode page: docs CSS not in the head"); fi
 		if [ "$(grep -o 'fx-docs-embed--' <<<"$sc_html" | wc -l)" = 4 ] && ! grep -q '\[\(fx_docs\|betterdocs\)_' <<<"$sc_html"; then record < <(echo "PASS shortcode page: 4 embeds, no raw shortcodes"); else record < <(echo "FAIL shortcode page embeds"); fi
 		w post delete "$sc_page" --force >/dev/null 2>&1
+	fi
+	# Phase 9: theme overrides over HTTP ({theme}/flexium-docs/single.php and parts/updated.php).
+	theme_dir="$(w eval 'echo get_stylesheet_directory();' 2>/dev/null)"
+	if [ -n "$theme_dir" ] && [ -d "$theme_dir" ]; then
+		own_dir=0; [ -d "$theme_dir/flexium-docs" ] || own_dir=1
+		mkdir -p "$theme_dir/flexium-docs/parts"
+		{ cat "$HERE/../templates/single.php"; printf '\n?>\n<!-- fx-smoke-single-override -->\n'; } > "$theme_dir/flexium-docs/single.php"
+		{ cat "$HERE/../templates/parts/updated.php"; printf '\n<span class="fx-smoke-part-override"></span>\n'; } > "$theme_dir/flexium-docs/parts/updated.php"
+		ov="$(curl -s "$FX_DOCS_SMOKE_URL/dokumentacio/kezikonyv/beszamolok/altalanos-szuresi-feltetelek/")"
+		if grep -qF 'fx-smoke-single-override' <<<"$ov" && [ "$(grep -o 'fx-smoke-part-override' <<<"$ov" | wc -l)" = 2 ] && [ "$(grep -o '<h1' <<<"$ov" | wc -l)" = 1 ]; then record < <(echo "PASS theme override: single.php and parts/updated.php from the theme"); else record < <(echo "FAIL theme override not used"); fi
+		rm -f "$theme_dir/flexium-docs/single.php" "$theme_dir/flexium-docs/parts/updated.php"
+		[ "$own_dir" = 1 ] && rm -rf "$theme_dir/flexium-docs"
+		ov="$(curl -s "$FX_DOCS_SMOKE_URL/dokumentacio/kezikonyv/beszamolok/altalanos-szuresi-feltetelek/")"
+		if ! grep -qF 'fx-smoke-' <<<"$ov"; then record < <(echo "PASS plugin templates again after removing the override"); else record < <(echo "FAIL override still active"); fi
 	fi
 	home_css="$(curl -s "$FX_DOCS_SMOKE_URL/" | grep -c "fx-docs")"
 	if [ "$home_css" = 0 ]; then record < <(echo "PASS no docs assets on the site home page"); else record < <(echo "FAIL docs assets on the home page ($home_css)"); fi

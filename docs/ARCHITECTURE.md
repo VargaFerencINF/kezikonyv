@@ -146,6 +146,8 @@ URL structure (decided 2026-11-30): **knowledge base → category → doc**.
 | `css/fx-docs-single.css` + `js/single.js` | doc mockup | single doc |
 | Inter (Google Fonts) | the mockups' `@import` | when setting `load_font` is on |
 
+**Colour tokens (Phase 9):** after copying, `tools/design-tokens.py` replaces the mockup CSS's brand colour literals with `--fxd-*` custom properties defined once on `.fx-docs` (white / black stay literal); the output is pixel-identical (`--check` in the smoke test). Change the brand in that one rule. Design QA (mockup vs plugin, theme bleed audit): `docs/DESIGN-QA.md`, tools in `tools/design-qa/`.
+
 Changes against the mockups (all small, all documented): the BetterDocs search trigger is a real `<form role="search">` with an `<input>` (home.js focuses it instead of clicking a modal trigger); optional header image (`--nophoto` modifiers); dynamic first/last group spacing instead of `#s03-rendszer` / `#s06-videok`; previous-doc arrow; docs-root KB cards; screen-reader text; empty states.
 
 **Markup contract:** the templates print the **mockups' class names** (`fxd-*`, `fxc-*`, `fxa-*` and the `betterdocs-*` classes the design CSS targets), not the `fx-docs__*` BEM names planned in the brief: that way the design CSS applies unchanged and a new mockup version can be dropped in. JS hooks stay on the mockups' classes / `data-*` attributes as in the design scripts.

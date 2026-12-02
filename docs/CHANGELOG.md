@@ -120,3 +120,14 @@ All notable changes to Flexium Docs. Phases refer to `docs/PROJECT-BRIEF.md`.
 - Hooks: `fx_docs_shortcode_html`, `fx_docs_popular_doc_ids`, `fx_docs_betterdocs_shortcode_atts`, `fx_docs_enqueue_embed_assets`.
 - Gutenberg blocks (optional in the brief) not built: waiting for a decision.
 - Verified: smoke test 248 checks (every shortcode and attribute, aliases and their mapping, setting off, foreign tag left alone, assets in the head of a normal page, no raw shortcode text); browser test of both test pages (live search, grid columns, nested toggle, vote and help dialog on a normal page, mobile), axe WCAG 2.1 AA 0 violations on every embed, no JS errors; earlier browser suites unchanged. Screenshots in `docs/screens/phase8/`.
+
+### Phase 9: Design integration and QA (2026-12-02)
+
+- Version 0.5.1 (CSS changes; asset cache busting).
+
+- Design QA against the three mockups at 1440 / 768 / 390 px: side-by-side screenshots (`docs/screens/phase9/`), computed-style comparison of 57 key elements, theme bleed audit of every element on 10 pages. Result and difference list: `docs/DESIGN-QA.md` (no styling difference on comparable elements; the rest is demo content and site settings).
+- Fixed theme bleed: heading `letter-spacing` from the block theme, 3 px table header border from the core table block.
+- Brand colours as `--fxd-*` tokens on `.fx-docs` (`tools/design-tokens.py`, 21 new tokens, ~200 literals replaced), pixel-identical before / after on 22 screenshots.
+- Tools: `tools/design-tokens.py` (`--check`), `tools/design-qa/` (compare, bleed audit, side-by-side composer).
+- Smoke test: colour token check, theme override of `single.php` and a template part over HTTP (251 checks).
+- CUTOVER.md: set the site date format to `Y.m.d.` on the new site.
