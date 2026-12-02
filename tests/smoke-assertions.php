@@ -1001,6 +1001,110 @@ switch ( $scenario ) {
 		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i', Flexium\Docs\Data\Schema::table( 'search_log' ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		break;
 
+	case 'shortcodes':
+		foreach ( array_keys( Flexium\Docs\Front\Shortcodes::TAGS ) as $tag ) {
+			$check( "shortcode [$tag] registered", shortcode_exists( $tag ) );
+		}
+		$html = do_shortcode( '[fx_docs_search kb="tudasbazis" placeholder="Keress itt"]' );
+		$check( 'search: embed wrapper, KB, placeholder, our input name', str_contains( $html, 'fx-docs-embed--search' ) && str_contains( $html, 'data-kb="tudasbazis"' ) && str_contains( $html, 'placeholder="Keress itt"' ) && str_contains( $html, 'name="fx_docs_s"' ) );
+
+		$grid = do_shortcode( '[fx_docs_category_grid kb="kezikonyv" columns="2"]' );
+		$check( 'grid: every top-level category of the KB, column class', 3 === substr_count( $grid, 'betterdocs-single-category-wrapper' ) && str_contains( $grid, 'fx-docs-cols-2' ) );
+		$grid = do_shortcode( '[fx_docs_category_grid terms="penzugy,panel" show_icon="false" show_count="no" nested="false" limit="1" title_tag="h4"]' );
+		preg_match_all( '/<h4 class="betterdocs-category-title">([^<]+)</', $grid, $m );
+		$check( 'grid: terms in the given order, h4', array( 'Pénzügy', 'Panel általános működése' ) === $m[1], $json( $m[1] ) );
+		$check( 'grid: show_icon / show_count / nested off', ! str_contains( $grid, 'betterdocs-category-icon' ) && ! str_contains( $grid, 'betterdocs-category-items-counts' ) && ! str_contains( $grid, 'betterdocs-nested-category-wrapper' ) );
+		$check( 'grid: limit="1" → one doc + More link', 1 === substr_count( $grid, 'fa-file-alt' ) && 2 === substr_count( $grid, 'betterdocs-category-link-btn' ), (string) substr_count( $grid, 'fa-file-alt' ) );
+		$grid = do_shortcode( '[fx_docs_category_grid kb="kezikonyv" orderby="name" order="desc" show_docs="false"]' );
+		preg_match_all( '/class="betterdocs-category-title">([^<]+)</', $grid, $m );
+		$check( 'grid: orderby name desc, show_docs off', array( 'Pénzügy', 'Panel általános működése', 'Beszámolók' ) === $m[1] && ! str_contains( $grid, 'betterdocs-articles-list' ), $json( $m[1] ) );
+		$check( 'grid: unknown terms / KB give nothing', '' === do_shortcode( '[fx_docs_category_grid terms="nincs-ilyen"]' ) );
+
+		$list = do_shortcode( '[fx_docs_category_list kb="kezikonyv"]' );
+		$check( 'list: top-level categories with counts and nested sub-categories', 3 === substr_count( $list, 'class="fxc-cat"' ) && str_contains( $list, 'fxc-pill' ) && str_contains( $list, '>Bank<' ) && str_contains( $list, 'fx-docs-embed--list' ) );
+		$check( 'list: nested="false" show_count="false"', ! str_contains( do_shortcode( '[fx_docs_category_list kb="kezikonyv" nested="false" show_count="false"]' ), 'fxc-tree' ) && ! str_contains( do_shortcode( '[fx_docs_category_list kb="kezikonyv" show_count="false"]' ), 'fxc-pill' ) );
+
+		$view = fx_docs_view();
+		$kb   = get_term_by( 'slug', 'kezikonyv', 'knowledge_base' );
+		$top  = get_page_by_path( 'penztar', OBJECT, 'docs' );
+		update_post_meta( $top->ID, '_fx_docs_views', 999 );
+		update_option( Flexium\Docs\Search\Index::VERSION_OPTION, (string) ( (int) get_option( Flexium\Docs\Search\Index::VERSION_OPTION ) + 1 ) );
+		$pop = wp_list_pluck( $view->popular( $kb, 3 ), 'ID' );
+		$check( 'popular: most viewed first, KB scoped, limit', 3 === count( $pop ) && $top->ID === $pop[0] && array() === array_diff( $pop, wp_list_pluck( array_filter( array_map( 'get_post', $pop ), static fn( $p ) => 'kezikonyv' === fx_docs()->relations()->doc_url_kb( $p )?->slug ), 'ID' ) ), $json( $pop ) );
+		$check( 'popular: current doc excluded', ! in_array( $top->ID, wp_list_pluck( $view->popular( $kb, 3, $top->ID ), 'ID' ), true ) );
+		$html = do_shortcode( '[fx_docs_popular kb="kezikonyv" limit="2" title="Top"]' );
+		$check( 'popular shortcode: title, 2 items, own box id', str_contains( $html, '<span>Top</span>' ) && 2 === substr_count( $html, '<li>' ) && str_contains( $html, 'data-slot="popular-docs"' ) && ! str_contains( $html, 's09-kapcsolodo' ) );
+		delete_post_meta( $top->ID, '_fx_docs_views' );
+
+		$doc  = get_page_by_path( 'nyomtatas', OBJECT, 'docs' );
+		$html = do_shortcode( '[fx_docs_feedback doc="' . $doc->ID . '"]' );
+		$check( 'feedback: vote + help form for the given doc', str_contains( $html, 'data-fx-docs-helpful data-doc="' . $doc->ID . '"' ) && str_contains( $html, 'betterdocs-feedback-form' ) && str_contains( $html, 'name="doc_id" value="' . $doc->ID . '"' ) );
+		$html = do_shortcode( '[fx_docs_feedback doc="' . $doc->ID . '" vote="false"]' );
+		$check( 'feedback: vote="false"', ! str_contains( $html, 'data-fx-docs-helpful' ) && str_contains( $html, 'betterdocs-feedback-form' ) );
+		$draft = get_page_by_path( 'keszletkezeles-vazlat', OBJECT, 'docs' );
+		$check( 'feedback: draft or missing doc renders nothing', '' === do_shortcode( '[fx_docs_feedback doc="' . $draft->ID . '"]' ) && '' === do_shortcode( '[fx_docs_feedback]' ) );
+
+		// BetterDocs aliases.
+		$compat = fx_docs()->service( 'compat_bd_sc' );
+		foreach ( array_keys( Flexium\Docs\Compat\BetterDocsShortcodes::tags() ) as $tag ) {
+			$check( "BetterDocs alias [$tag] registered", shortcode_exists( $tag ) );
+		}
+		$native = $compat->translate(
+			'betterdocs_category_grid',
+			array(
+				'column'                  => '2',
+				'nested_subcategory'      => 'false',
+				'posts_per_page'          => '-1',
+				'multiple_knowledge_base' => 'true',
+				'kb_slug'                 => 'tudasbazis',
+				'masonry'                 => 'true',
+			)
+		);
+		$check(
+			'compat: grid attributes mapped',
+			array(
+				'columns' => '2',
+				'nested'  => 'false',
+				'limit'   => '',
+				'kb'      => 'tudasbazis',
+			) == $native, // phpcs:ignore Universal.Operators.StrictComparisons.LooseEqual -- order-independent comparison.
+			$json( $native )
+		);
+		$check(
+			'compat: kb_slug ignored without multiple_knowledge_base',
+			! isset(
+				$compat->translate(
+					'betterdocs_category_grid',
+					array(
+						'kb_slug'                 => 'x',
+						'multiple_knowledge_base' => 'false',
+					)
+				)['kb']
+			)
+		);
+		$check(
+			'compat: category box = cards without docs, feedback form = help only',
+			'false' === $compat->translate( 'betterdocs_category_box', array() )['show_docs'] && array(
+				'vote' => 'false',
+				'help' => 'true',
+			) === $compat->translate( 'betterdocs_feedback_form', array() )
+		);
+		$out = do_shortcode( '[betterdocs_search_form placeholder="Keresés"] [betterdocs_category_grid] [betterdocs_category_box] [betterdocs_category_list] [betterdocs_popular_articles post_per_page="2"] [betterdocs_feedback_form]' );
+		$check( 'compat: no raw BetterDocs shortcode text', ! str_contains( $out, '[betterdocs' ) && 5 === substr_count( $out, 'fx-docs-embed--' ), (string) substr_count( $out, 'fx-docs-embed--' ) );
+		$check( 'assets: shortcodes detected in content (aliases too)', array( 'search', 'grid', 'popular' ) === fx_docs()->service( 'shortcodes' )->kinds_in( 'a [fx_docs_search] [betterdocs_category_box] [betterdocs_popular_articles] [other]' ) );
+
+		foreach ( array_keys( Flexium\Docs\Compat\BetterDocsShortcodes::tags() ) as $tag ) {
+			remove_shortcode( $tag );
+		}
+		fx_docs()->settings()->update( array( 'betterdocs_shortcodes' => false ) );
+		$compat->add_shortcodes();
+		$check( 'compat: setting off → aliases not registered', ! shortcode_exists( 'betterdocs_category_grid' ) );
+		fx_docs()->settings()->update( array( 'betterdocs_shortcodes' => true ) );
+		add_shortcode( 'betterdocs_category_grid', static fn() => 'other plugin' );
+		$compat->add_shortcodes();
+		$check( 'compat: a tag owned by other code is left alone', 'other plugin' === do_shortcode( '[betterdocs_category_grid]' ) );
+		break;
+
 	case 'standby_betterdocs':
 		$check( 'standby because of BetterDocs', fx_docs_is_standby() && 'betterdocs' === fx_docs()->guard()->reason(), fx_docs()->guard()->reason() );
 		$check( 'no services booted', array() === fx_docs()->service_ids(), $json( fx_docs()->service_ids() ) );

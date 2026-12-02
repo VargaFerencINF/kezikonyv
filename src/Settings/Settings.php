@@ -72,6 +72,11 @@ final class Settings {
 				'type'    => 'bool',
 				'default' => true,
 			),
+			// Render BetterDocs shortcodes left in imported content through ours (Compat\BetterDocsShortcodes).
+			'betterdocs_shortcodes' => array(
+				'type'    => 'bool',
+				'default' => true,
+			),
 			// Recipient of the doc page help form ('' = the site admin e-mail).
 			'help_email'            => array(
 				'type'    => 'string',

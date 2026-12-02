@@ -442,4 +442,100 @@ final class View {
 
 		return '' !== $url ? $url : Icons::data_uri( 'folder' );
 	}
+
+	/*
+	 * ------------------------------------------------------------------
+	 * Embeds (shortcodes, Phase 8)
+	 * ------------------------------------------------------------------
+	 */
+
+	/**
+	 * Tree nodes for a shortcode: the listed categories (ids or slugs, in
+	 * the given order), or the top-level categories of the KB.
+	 *
+	 * @param WP_Term|null $kb    KB (null: the default KB).
+	 * @param string       $terms Comma-separated term ids or slugs ('' = all top-level).
+	 * @return array<int, array<string, mixed>>
+	 */
+	public function nodes( ?WP_Term $kb, string $terms = '' ): array {
+		$list = array_filter( array_map( 'trim', explode( ',', $terms ) ), 'strlen' );
+		if ( array() === $list ) {
+			$kb = $kb ?? $this->relations->default_kb();
+
+			return null !== $kb ? $this->tree->kb_tree( $kb ) : array();
+		}
+
+		$nodes = array();
+		foreach ( $list as $item ) {
+			$term = ctype_digit( $item ) ? get_term( (int) $item, Taxonomies::CATEGORY ) : get_term_by( 'slug', sanitize_title( $item ), Taxonomies::CATEGORY );
+			$node = $term instanceof WP_Term ? $this->tree->node( $term->term_id ) : null;
+			if ( null !== $node ) {
+				$nodes[] = $node;
+			}
+		}
+
+		return $nodes;
+	}
+
+	/**
+	 * Popular docs: most viewed (`_fx_docs_views`, written by the analytics
+	 * of phase 11), then most "helpful" votes, then most recently updated.
+	 * Cached for an hour and invalidated by any doc change.
+	 *
+	 * @param WP_Term|null $kb      KB (null = every KB).
+	 * @param int          $limit   Max docs.
+	 * @param int          $exclude Doc id to leave out (the current doc).
+	 * @return WP_Post[]
+	 */
+	public function popular( ?WP_Term $kb, int $limit = 5, int $exclude = 0 ): array {
+		$limit = max( 1, min( 50, $limit ) );
+		$key   = 'fx_docs_popular_' . ( null !== $kb ? $kb->term_id : 0 ) . '_' . ( $limit + 1 ) . '_' . get_option( \Flexium\Docs\Search\Index::VERSION_OPTION, '1' );
+		$ids   = get_transient( $key );
+
+		if ( ! is_array( $ids ) ) {
+			$all = get_posts(
+				array(
+					'post_type'        => PostTypes::POST_TYPE,
+					'post_status'      => 'publish',
+					'posts_per_page'   => -1,
+					'fields'           => 'ids',
+					'no_found_rows'    => true,
+					'suppress_filters' => true,
+				)
+			);
+			update_meta_cache( 'post', $all );
+			update_object_term_cache( $all, PostTypes::POST_TYPE );
+
+			$scores = array();
+			foreach ( $all as $id ) {
+				$id = (int) $id;
+				if ( null !== $kb && ( $this->relations->doc_url_kb( $id )?->term_id ?? 0 ) !== $kb->term_id ) {
+					continue;
+				}
+				$scores[ $id ] = array(
+					(int) get_post_meta( $id, '_fx_docs_views', true ),
+					(int) get_post_meta( $id, '_fx_docs_feedback_yes', true ),
+					(string) get_post_field( 'post_modified_gmt', $id ),
+				);
+			}
+			uasort( $scores, static fn( array $a, array $b ): int => $b <=> $a );
+
+			// One extra, so the current doc can be left out.
+			$ids = array_slice( array_keys( $scores ), 0, $limit + 1 );
+			set_transient( $key, $ids, HOUR_IN_SECONDS );
+		}
+
+		$ids = array_values( array_diff( array_map( 'intval', $ids ), array( $exclude ) ) );
+
+		/**
+		 * Filters the popular doc ids.
+		 *
+		 * @param int[]        $ids   Doc ids, most popular first.
+		 * @param WP_Term|null $kb    KB scope.
+		 * @param int          $limit Max docs.
+		 */
+		$ids = array_map( 'intval', (array) apply_filters( 'fx_docs_popular_doc_ids', $ids, $kb, $limit ) );
+
+		return $this->docs( array_slice( $ids, 0, $limit ) );
+	}
 }

@@ -12,8 +12,8 @@ Phase plan from `docs/PROJECT-BRIEF.md`, with the changes decided since (reasons
 | 5 | Template system and page structure | done | **Design file (Claude Design mockups) arrives at the start of this phase.** |
 | 6 | Single doc components | done | Both feedback forms (vote + help e-mail form), each switchable. The mockup's "popular docs" box shows related docs until Phase 11 brings view counts. |
 | 7 | Search | done | LIKE (substring) matching instead of FULLTEXT, because of Hungarian compounds; results page `/dokumentacio/{kb}/?fx_docs_s=`. |
-| **8** | **Shortcodes, blocks, BetterDocs compatibility** | **next** | Compat layer probably unnecessary (0 BetterDocs shortcodes in content). |
-| 9 | Design integration | mostly done in phase 5 | The mockups' CSS/JS are in; phase 9 = side-by-side comparison and fixes, new mockup versions. |
+| 8 | Shortcodes, blocks, BetterDocs compatibility | done (blocks open) | Native shortcodes + BetterDocs aliases (safety net, switchable). Gutenberg blocks: waiting for a decision. |
+| **9** | **Design integration** | **next** (mostly done in phase 5) | The mockups' CSS/JS are in; phase 9 = side-by-side comparison and fixes, new mockup versions. |
 | 10 | SEO and structured data | planned | Decide category indexing first (DISCOVERY.md risk 5). |
 | 11 | Admin experience and analytics | planned | |
 | **11b** | **BetterDocs import** | planned | New. Import a BetterDocs export (`.zip` or plain export files) through an admin screen and WP-CLI; dry-run, idempotent, maps BetterDocs meta 1:1; handles the old URLs (301 map old → new structure, built from `docs/url-inventory.csv`-style data of the export). Can be pulled earlier if needed. |

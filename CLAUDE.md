@@ -34,7 +34,7 @@ WordPress plugin replacing BetterDocs on flexium.hu: multiple independent knowle
 - WordPress Coding Standards (long array syntax, tabs, Yoda conditions). Sanitize input, escape output, nonces on state changes, capability checks, `permission_callback` on every REST route.
 - Never modify or delete BetterDocs data or shared objects (`docs` posts, doc terms). Write only `fx_docs_*` / `_fx_docs_*` / `{prefix}fx_docs_*`.
 - Services implement `Contracts\Service`; constructors add no hooks and run no queries.
-- Vanilla JS (ES2019+), no jQuery, no build step, `defer`, respect `prefers-reduced-motion`; assets only when `fx_docs_is_docs_context()`.
+- Vanilla JS (ES2019+), no jQuery, no build step, `defer`, respect `prefers-reduced-motion`; assets only when `fx_docs_is_docs_context()` or a docs shortcode is on the page (`Loader::enqueue_embed()`).
 - Markup: the templates print the **Claude Design mockups' class names** (`fxd-*`, `fxc-*`, `fxa-*`, `betterdocs-*`) so `designs/*.html` CSS applies 1:1 (decided in Phase 5, replaces the planned `fx-docs__*` BEM). Plugin-own CSS goes into the marked additions block of `assets/css/fx-docs.css`; new JS hooks use `data-fx-docs-*`.
 - English UI source strings, shipped `hu_HU` translation; front-end defaults must read like the current Hungarian site.
 - Cache trees in transients/object cache; invalidate on `save_post_docs`, term edits and reordering.

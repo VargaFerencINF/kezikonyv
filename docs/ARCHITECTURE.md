@@ -198,6 +198,14 @@ Changes against the mockups (all small, all documented): the BetterDocs search t
 - **Results page** (no-JS fallback and "all results"): `/dokumentacio/{kb}/?fx_docs_s=` (that KB) and `/dokumentacio/?fx_docs_s=` (every KB), `templates/search.php` + `parts/search-results.php`, up to 50 results, `noindex, follow`, link to search every KB.
 - **Log** `{prefix}fx_docs_search_log`: one row per day, KB and normalized query with the number of searches and the result count; no IP, user or raw query. Live searches count when a result is opened or the results stay on screen for 2 s (so "zar", "zaro" … are not logged); the results page always counts. `wp fx-docs search-log --zero-results` lists missing content; the admin report comes in Phase 11.
 
+## Shortcodes and BetterDocs compatibility (Phase 8)
+
+- `Front\Shortcodes`: `[fx_docs_search]`, `[fx_docs_category_grid]`, `[fx_docs_category_list]`, `[fx_docs_popular]`, `[fx_docs_feedback]` (attributes in `docs/HOOKS.md` › Shortcodes). Each renders the existing template parts (`search`, `category-grid` → `category-card`, `category-list` → `sidebar-tree`, `related`, `helpful` + `help-form`) in `.fx-docs.fx-docs-embed` (+ `fx-docs-cat` / `fx-docs-doc` where the part's CSS is scoped to those), so the design CSS applies unchanged.
+- **Assets outside docs pages:** `Templates\Loader::enqueue_embed( $kind )`: base CSS (+ category / single CSS), `search.js`, `embed.js` (collapsible sub-categories of cards, ARIA button pattern), `single.js` + `doc-extras.js` for the feedback (no print stylesheet: it hides the theme chrome). Called on `wp_enqueue_scripts` for the shortcodes found in the queried post (head, no unstyled flash) and again while a shortcode renders (footer; widgets, templates). This extends the "assets only in docs context" rule: assets also load where a docs shortcode is used.
+- **Layout:** an embed keeps the theme's content column (`max-width: var(--wp--style--global--content-size)`, auto margins), the base `.fx-docs` full-width rules are undone for embeds; the grid's `columns` is a maximum (cards ≥ 220 px).
+- **Popular docs:** `View::popular()`: `_fx_docs_views` (phase 11) > "helpful" yes votes > last modified, KB by URL KB, current doc left out; cached an hour (key includes the search index version).
+- `Compat\BetterDocsShortcodes`: the six BetterDocs shortcodes as aliases with attribute mapping (HOOKS.md), only in active mode (BetterDocs never active then), switchable (`betterdocs_shortcodes`), never overriding a tag registered by other code; unknown attributes logged once in debug mode. Discovery found no BetterDocs shortcodes in public content: this is a safety net for drafts, private content and widgets brought by the import.
+
 ## Data ownership
 
 - Flexium Docs writes only `fx_docs_*` options/transients, `_fx_docs_*` meta and `{prefix}fx_docs_*` tables (plus the demo objects it creates on request).

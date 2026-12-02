@@ -167,6 +167,15 @@ After a full search index rebuild (`int $count`).
 add_action( 'fx_docs_search_reindexed', fn( $count ) => error_log( "Docs search: $count docs indexed" ) );
 ```
 
+### `fx_docs_enqueue_embed_assets`
+After the assets of an embedded component (shortcode outside the docs templates) were enqueued (`string $kind` = search / grid / list / popular / feedback).
+
+```php
+add_action( 'fx_docs_enqueue_embed_assets', function ( $kind ) {
+	wp_enqueue_style( 'my-docs-embed', get_stylesheet_directory_uri() . '/docs-embed.css', array( 'fx-docs' ) );
+} );
+```
+
 ### `fx_docs_tree_flushed`
 After the cached category tree was invalidated (doc saved/deleted, terms or tree meta changed).
 
@@ -204,6 +213,26 @@ add_action( 'fx_docs_deactivated', function () {
 	delete_transient( 'my_theme_docs_cache' );
 } );
 ```
+
+## Shortcodes
+
+Usable on any page, post or widget; they render through the same template parts as the docs templates (theme overrides apply) inside `<div class="fx-docs fx-docs-embed fx-docs-embed--{kind}">`. Assets are enqueued in the head when the queried post contains the shortcode, otherwise while it renders. Boolean attributes accept `true / 1 / yes / on`.
+
+| Shortcode | Attributes (default) | Part |
+|---|---|---|
+| `[fx_docs_search]` | `kb` (current KB on docs pages, else every KB), `placeholder` ("Keresés") | `search` (live search included) |
+| `[fx_docs_category_grid]` | `kb` (current / default KB), `terms` (ids or slugs, in order; default: top-level categories), `columns` (3; a maximum: cards stay ≥ 220 px), `show_count` (true), `show_icon` (true), `nested` (true), `show_docs` (true), `limit` (KB setting `docs_per_card`), `title_tag` (h3), `orderby` (tree order; `name`, `slug`, `id`, `count`), `order` (asc) | `category-grid` → `category-card` |
+| `[fx_docs_category_list]` | `kb`, `terms`, `show_count` (true), `nested` (true), `orderby`, `order` | `category-list` → `sidebar-tree` |
+| `[fx_docs_popular]` | `kb` (current KB, else every KB), `limit` (5), `title` ("Népszerű dokumentumok") | `related` |
+| `[fx_docs_feedback]` | `doc` (current doc), `vote` (true), `help` (true); empty on the doc's own page and when the KB component is off | `helpful`, `help-form` |
+
+```text
+[fx_docs_search kb="kezikonyv" placeholder="Keresés a kézikönyvben"]
+[fx_docs_category_grid kb="kezikonyv" terms="penzugy,panel" columns="2" limit="5" nested="false"]
+[fx_docs_popular kb="tudasbazis" limit="8"]
+```
+
+**BetterDocs aliases** (`Compat\BetterDocsShortcodes`, setting `betterdocs_shortcodes`, default on; skipped when the tag is taken by other code): `betterdocs_search_form` → search (`placeholder`), `betterdocs_category_grid` → grid (`terms`, `column`, `show_count`, `show_icon`, `nested_subcategory`, `posts_per_page` (-1 = all), `kb_slug` + `multiple_knowledge_base`, `title_tag`, `orderby`, `order`), `betterdocs_category_box` → grid without doc lists, `betterdocs_category_list` → list, `betterdocs_popular_articles` → popular (`post_per_page` / `posts_per_page`, `title`), `betterdocs_feedback_form` → help form only. Layout / styling attributes (`masonry`, `heading`, `disable_customizer_style`, …) are accepted and ignored; any other attribute is logged once per request when `WP_DEBUG` is on.
 
 ## Filters
 
@@ -514,6 +543,34 @@ add_filter( 'fx_docs_doc_script_config', function ( $config ) {
 } );
 ```
 
+### `fx_docs_shortcode_html`
+HTML of a docs shortcode inside its wrapper (`string $html, string $kind` = search / grid / list / popular, `array $args` of the template part).
+
+```php
+add_filter( 'fx_docs_shortcode_html', function ( $html, $kind ) {
+	return 'grid' === $kind ? '<p class="my-intro">Válassz témát:</p>' . $html : $html;
+}, 10, 2 );
+```
+
+### `fx_docs_popular_doc_ids`
+Popular doc ids (`int[] $ids, ?WP_Term $kb, int $limit`). Default order: `_fx_docs_views` (phase 11 analytics), then "helpful" yes votes, then last modified; cached for an hour.
+
+```php
+add_filter( 'fx_docs_popular_doc_ids', fn( $ids ) => array_merge( array( 123 ), array_diff( $ids, array( 123 ) ) ) );
+```
+
+### `fx_docs_betterdocs_shortcode_atts`
+Native attributes a BetterDocs shortcode is rendered with (`array $native, string $tag, array $betterdocs_atts`).
+
+```php
+add_filter( 'fx_docs_betterdocs_shortcode_atts', function ( $native, $tag ) {
+	if ( 'betterdocs_category_grid' === $tag ) {
+		$native['columns'] = '2';
+	}
+	return $native;
+}, 10, 2 );
+```
+
 ### `fx_docs_settings_schema`
 Global settings definitions: `key => [ 'type' => …, 'default' => … ]`. Types: `slug`, `bool`, `int`, `string`, `array`, `heading_tag`, `int_list`.
 
@@ -606,5 +663,6 @@ Written only by Flexium Docs; BetterDocs keys are read as fallback, never writte
 | `_fx_docs_docs_order` | doc_category | int[] | `_docs_order` (CSV) |
 | `_fx_docs_url_category` | docs | doc_category term id | none (rule) |
 | `_fx_docs_kb_settings` | knowledge_base | array | none |
+| `_fx_docs_views` | docs | view count (written by the phase 11 analytics; read by the popular docs) | none (BetterDocs views: import, 11b) |
 | `_fx_docs_feedback_yes`, `_fx_docs_feedback_no` | docs | vote counters (details in `{prefix}fx_docs_feedback`) | none (BetterDocs reactions: import module, 11b) |
 | `_fx_docs_demo` | docs, attachment, doc_category, knowledge_base | marker of demo objects | none |

@@ -110,3 +110,13 @@ All notable changes to Flexium Docs. Phases refer to `docs/PROJECT-BRIEF.md`.
 - Fixed: the landing mockup script put `aria-expanded` on the nested category title `<span>` (axe `aria-allowed-attr`); now only on its toggle link. The hero no longer clips the open results dropdown.
 - Decision: LIKE (substring) matching instead of MySQL FULLTEXT, for Hungarian compounds (ARCHITECTURE.md › Search).
 - Verified: smoke test 213 checks ("zarolas" = "zárolás" = "ZÁROLÁS", KB scope in both KBs, ranking, index sync on edit / tag / trash / password / category KB change, REST, log aggregation without personal data, results page over HTTP); browser test of the live search (keyboard, ARIA, Esc, Enter, click outside, no-results, logging after 2 s, mobile, no-JS form), axe WCAG 2.1 AA 0 violations on the KB home with the dropdown open and on the results page; p95 78 ms uncached with 410 docs. Screenshots in `docs/screens/phase7/`.
+
+### Phase 8: Shortcodes and BetterDocs compatibility (2026-12-02)
+
+- Native shortcodes `[fx_docs_search]`, `[fx_docs_category_grid]`, `[fx_docs_category_list]`, `[fx_docs_popular]`, `[fx_docs_feedback]` (`Front\Shortcodes`), rendered through the template parts; new parts `category-grid`, `category-list`; `category-card` got `show_icon`, `show_count`, `nested`, `show_docs`; `related` got `id` / `slot`.
+- Popular docs (`View::popular()`): views (phase 11) > helpful votes > last modified.
+- BetterDocs shortcode aliases with attribute mapping (`Compat\BetterDocsShortcodes`), setting `betterdocs_shortcodes`.
+- Embedded assets: `Templates\Loader::enqueue_embed()`, head detection for the queried post, `assets/js/embed.js`; embeds respect the block theme content width; grid `columns` is a maximum.
+- Hooks: `fx_docs_shortcode_html`, `fx_docs_popular_doc_ids`, `fx_docs_betterdocs_shortcode_atts`, `fx_docs_enqueue_embed_assets`.
+- Gutenberg blocks (optional in the brief) not built: waiting for a decision.
+- Verified: smoke test 248 checks (every shortcode and attribute, aliases and their mapping, setting off, foreign tag left alone, assets in the head of a normal page, no raw shortcode text); browser test of both test pages (live search, grid columns, nested toggle, vote and help dialog on a normal page, mobile), axe WCAG 2.1 AA 0 violations on every embed, no JS errors; earlier browser suites unchanged. Screenshots in `docs/screens/phase8/`.

@@ -167,13 +167,7 @@ final class Loader implements Service {
 			return;
 		}
 
-		$deps = array();
-		if ( $this->settings->get( 'load_font', true ) ) {
-			wp_enqueue_style( 'fx-docs-font', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google Fonts URL is versioned by its query.
-			$deps[] = 'fx-docs-font';
-		}
-
-		wp_enqueue_style( 'fx-docs', FX_DOCS_URL . 'assets/css/fx-docs.css', $deps, FX_DOCS_VERSION );
+		$this->enqueue_base();
 
 		$map              = array(
 			'root'     => array( 'fx-docs-home', 'home' ),
@@ -214,9 +208,18 @@ final class Loader implements Service {
 	/**
 	 * Print stylesheet and the script of the doc components (print button,
 	 * helpful vote, help form), with its REST config.
+	 *
+	 * @param bool $with_print Also the print stylesheet (it hides the theme
+	 *                         chrome, so doc pages only).
 	 */
-	private function enqueue_single_extras(): void {
-		wp_enqueue_style( 'fx-docs-print', FX_DOCS_URL . 'assets/css/fx-docs-print.css', array( 'fx-docs' ), FX_DOCS_VERSION, 'print' );
+	private function enqueue_single_extras( bool $with_print = true ): void {
+		if ( $with_print ) {
+			wp_enqueue_style( 'fx-docs-print', FX_DOCS_URL . 'assets/css/fx-docs-print.css', array( 'fx-docs' ), FX_DOCS_VERSION, 'print' );
+		}
+		if ( wp_script_is( 'fx-docs-doc-extras' ) ) {
+			return;
+		}
+
 		wp_enqueue_script(
 			'fx-docs-doc-extras',
 			FX_DOCS_URL . 'assets/js/doc-extras.js',
@@ -256,6 +259,10 @@ final class Loader implements Service {
 	 * Live search script (every docs page with a search bar).
 	 */
 	private function enqueue_search(): void {
+		if ( wp_script_is( 'fx-docs-search' ) ) {
+			return;
+		}
+
 		wp_enqueue_script(
 			'fx-docs-search',
 			FX_DOCS_URL . 'assets/js/search.js',
@@ -293,5 +300,63 @@ final class Loader implements Service {
 		$config = (array) apply_filters( 'fx_docs_search_script_config', $config );
 
 		wp_add_inline_script( 'fx-docs-search', 'window.fxDocsSearch=' . wp_json_encode( $config ) . ';', 'before' );
+	}
+
+	/**
+	 * Shared stylesheet (+ the Inter font when `load_font` is on).
+	 */
+	private function enqueue_base(): void {
+		$deps = array();
+		if ( $this->settings->get( 'load_font', true ) ) {
+			wp_enqueue_style( 'fx-docs-font', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap', array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Google Fonts URL is versioned by its query.
+			$deps[] = 'fx-docs-font';
+		}
+
+		wp_enqueue_style( 'fx-docs', FX_DOCS_URL . 'assets/css/fx-docs.css', $deps, FX_DOCS_VERSION );
+	}
+
+	/**
+	 * Assets of a docs component embedded outside the docs templates
+	 * (shortcodes on any page). Safe to call more than once; called on
+	 * `wp_enqueue_scripts` for the shortcodes found in the queried post, and
+	 * again while a shortcode renders (late, footer) as a fallback.
+	 *
+	 * @param string $kind search, grid, list, popular or feedback.
+	 */
+	public function enqueue_embed( string $kind ): void {
+		$this->enqueue_base();
+
+		$css = array(
+			'list'     => 'fx-docs-category',
+			'popular'  => 'fx-docs-single',
+			'feedback' => 'fx-docs-single',
+		);
+		if ( isset( $css[ $kind ] ) ) {
+			wp_enqueue_style( $css[ $kind ], FX_DOCS_URL . 'assets/css/' . $css[ $kind ] . '.css', array( 'fx-docs' ), FX_DOCS_VERSION );
+		}
+
+		$script = array(
+			'in_footer' => true,
+			'strategy'  => 'defer',
+		);
+		switch ( $kind ) {
+			case 'search':
+				$this->enqueue_search();
+				break;
+			case 'grid':
+				wp_enqueue_script( 'fx-docs-embed', FX_DOCS_URL . 'assets/js/embed.js', array(), FX_DOCS_VERSION, $script );
+				break;
+			case 'feedback':
+				wp_enqueue_script( 'fx-docs-single', FX_DOCS_URL . 'assets/js/single.js', array(), FX_DOCS_VERSION, $script );
+				$this->enqueue_single_extras( false );
+				break;
+		}
+
+		/**
+		 * Fires after the assets of an embedded docs component are enqueued.
+		 *
+		 * @param string $kind search, grid, list, popular or feedback.
+		 */
+		do_action( 'fx_docs_enqueue_embed_assets', $kind );
 	}
 }

@@ -12,6 +12,7 @@ namespace Flexium\Docs;
 use Flexium\Docs\Admin\DocsList;
 use Flexium\Docs\Admin\TermFields;
 use Flexium\Docs\Compat\BetterDocsGuard;
+use Flexium\Docs\Compat\BetterDocsShortcodes;
 use Flexium\Docs\Content\CategoryTree;
 use Flexium\Docs\Content\Meta;
 use Flexium\Docs\Content\PostTypes;
@@ -19,6 +20,7 @@ use Flexium\Docs\Content\Relations;
 use Flexium\Docs\Content\Taxonomies;
 use Flexium\Docs\Contracts\Service;
 use Flexium\Docs\Data\Feedback;
+use Flexium\Docs\Front\Shortcodes;
 use Flexium\Docs\Front\SingleComponents;
 use Flexium\Docs\Front\Toc;
 use Flexium\Docs\Front\View;
@@ -248,6 +250,8 @@ final class Plugin {
 		$this->router     = new Router( $this->urls, $this->relations, $this->settings );
 		$this->view       = new View( $this->tree, $this->relations, $this->kb_settings );
 		$toc              = new Toc();
+		$loader           = new Loader( $this->settings );
+		$shortcodes       = new Shortcodes( $this->view, $loader );
 		$index            = new Search\Index( $this->relations );
 		$this->search     = new Search\Engine( $index, $this->relations );
 		$this->search_log = new Search\Log();
@@ -259,13 +263,15 @@ final class Plugin {
 			'category_tree' => $this->tree,
 			'urls'          => $this->urls,
 			'router'        => $this->router,
-			'templates'     => new Loader( $this->settings ),
+			'templates'     => $loader,
 			'toc'           => $toc,
 			'single'        => new SingleComponents( $toc, $this->view, $this->relations, $this->tree ),
 			'rest_feedback' => new FeedbackController( new Feedback(), $this->relations, $this->view, $this->settings ),
 			'search_index'  => $index,
 			'search'        => new Search\Frontend(),
 			'rest_search'   => new SearchController( $this->search, $this->search_log ),
+			'shortcodes'    => $shortcodes,
+			'compat_bd_sc'  => new BetterDocsShortcodes( $shortcodes, $this->settings ),
 		);
 
 		if ( is_admin() ) {

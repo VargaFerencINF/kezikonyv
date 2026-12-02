@@ -248,7 +248,7 @@ Run on staging with WP-CLI (ask me for SSH/path details if you do not have them;
 
 ---
 
-## PHASE 8: Shortcodes, blocks and BetterDocs compatibility
+## PHASE 8: Shortcodes, blocks and BetterDocs compatibility — done (blocks: open)
 
 - Native shortcodes: `[fx_docs_search kb="" placeholder=""]`, `[fx_docs_category_grid kb="" terms="" columns="3" show_count="true" show_icon="true" nested="true" limit="" title_tag="h3"]`, `[fx_docs_category_list kb="" terms=""]`, `[fx_docs_popular kb="" limit=""]`, `[fx_docs_feedback]`. All render through the same template parts as the templates.
 - **Compatibility layer (only if the import brings content that uses them; discovery found none):** register the BetterDocs shortcodes found in Phase 1 (at least `betterdocs_search_form`, `betterdocs_category_grid`, `betterdocs_category_box`, `betterdocs_category_list`, `betterdocs_popular_articles`, `betterdocs_feedback_form`) as aliases mapping their parameters (`terms`, `column`, `show_count`, `show_icon`, `nested_subcategory`, `posts_per_page`, `multiple_knowledge_base`, `kb_slug`, `title_tag`, `orderby`, `order`, `placeholder`) to ours. Only active when BetterDocs is not. Log unknown parameters once in debug mode.

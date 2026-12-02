@@ -148,6 +148,7 @@ w fx-docs demo seed >/dev/null 2>&1
 scenario templates
 scenario components
 scenario search
+scenario shortcodes
 # HTTP checks need a running site: FX_DOCS_SMOKE_URL=http://localhost:8890
 if [ -n "${FX_DOCS_SMOKE_URL:-}" ]; then
 	echo "== HTTP (${FX_DOCS_SMOKE_URL})"
@@ -172,6 +173,15 @@ if [ -n "${FX_DOCS_SMOKE_URL:-}" ]; then
 	done
 	status="$(curl -s -o /dev/null -w '%{http_code}' "$FX_DOCS_SMOKE_URL/wp-json/flexium-docs/v1/search?q=nyomtatas&kb=tudasbazis")"
 	if [ "$status" = 200 ]; then record < <(echo "PASS REST search over HTTP"); else record < <(echo "FAIL REST search over HTTP ($status)"); fi
+	# Phase 8: shortcodes on a normal page (assets in the head, no raw text).
+	sc_page="$(w post create --post_type=page --post_status=publish --post_title='FX smoke shortcodes' --post_content='[fx_docs_search] [fx_docs_category_grid kb="kezikonyv"] [betterdocs_category_list] [betterdocs_popular_articles]' --porcelain 2>/dev/null)"
+	if [ -n "$sc_page" ]; then
+		sc_html="$(curl -s "$(w post url "$sc_page" 2>/dev/null)")"
+		sc_head="${sc_html%%</head>*}"
+		if grep -qF "id='fx-docs-css'" <<<"$sc_head" && grep -qF "id='fx-docs-category-css'" <<<"$sc_head"; then record < <(echo "PASS shortcode page: docs CSS in the head"); else record < <(echo "FAIL shortcode page: docs CSS not in the head"); fi
+		if [ "$(grep -o 'fx-docs-embed--' <<<"$sc_html" | wc -l)" = 4 ] && ! grep -q '\[\(fx_docs\|betterdocs\)_' <<<"$sc_html"; then record < <(echo "PASS shortcode page: 4 embeds, no raw shortcodes"); else record < <(echo "FAIL shortcode page embeds"); fi
+		w post delete "$sc_page" --force >/dev/null 2>&1
+	fi
 	home_css="$(curl -s "$FX_DOCS_SMOKE_URL/" | grep -c "fx-docs")"
 	if [ "$home_css" = 0 ]; then record < <(echo "PASS no docs assets on the site home page"); else record < <(echo "FAIL docs assets on the home page ($home_css)"); fi
 else

@@ -250,3 +250,20 @@
 @media (prefers-reduced-motion:reduce){.fx-docs .fx-docs-result-a{transition:none}}
 /* the hero clips its photo (overflow:hidden) and the sticky group nav overlaps its bottom: lift both while the dropdown is open */
 .fx-docs-home .fxd-hero:has(.fx-docs-ac:not([hidden])){overflow:visible;z-index:45}
+/* ---------- phase 8: shortcodes (.fx-docs-embed) ---------- */
+/* keep the theme's content column: block themes give their layout children a max width and auto margins, the base .fx-docs rule would undo both */
+.fx-docs.fx-docs-embed{max-width:var(--wp--style--global--content-size,100%)!important;margin:1.5em auto!important}
+.fx-docs-embed .fx-docs-sc{width:100%}
+/* grid: columns="1-4" is the maximum; cards stay at least 220px wide, so a narrow content column gets fewer */
+.fx-docs-embed .betterdocs-category-grid-wrapper .betterdocs-category-grid-inner-wrapper[class*="fx-docs-cols-"]{--fx-docs-gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,max(220px,calc((100% - (var(--fx-docs-cols) - 1) * var(--fx-docs-gap)) / var(--fx-docs-cols)))),1fr))!important;gap:var(--fx-docs-gap)!important}
+.fx-docs-embed .fx-docs-cols-1{--fx-docs-cols:1}
+.fx-docs-embed .fx-docs-cols-2{--fx-docs-cols:2}
+.fx-docs-embed .fx-docs-cols-3{--fx-docs-cols:3}
+.fx-docs-embed .fx-docs-cols-4{--fx-docs-cols:4}
+.fx-docs-embed .betterdocs-nested-category-title a[role="button"]:focus-visible{outline:2px solid var(--fxd-brand);outline-offset:2px;border-radius:6px}
+/* category list: the sidebar list in a box */
+.fx-docs-embed--list .fx-docs-catlist{padding:10px;border:1px solid var(--fxd-line);border-radius:20px;background:#fff}
+.fx-docs-embed--list .fx-docs-catlist .fxc-tree{margin:2px 0 6px 12px!important}
+/* popular docs / feedback outside the doc layout */
+.fx-docs-embed.fx-docs-embed--popular .fxa-pop{padding:16px;border:1px solid var(--fxd-line);border-radius:20px;background:#fff}
+.fx-docs-embed--feedback .fxa-after{margin:0!important;max-width:700px}

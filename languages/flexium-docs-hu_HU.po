@@ -408,6 +408,7 @@ msgid "Doc Category"
 msgstr "Kategória"
 
 #: src/Content/Taxonomies.php:82
+#: src/Front/Shortcodes.php:209
 #: src/Front/View.php:259
 #: templates/kb-home.php:48
 #: templates/parts/group-nav.php:19
@@ -508,6 +509,10 @@ msgstr "Nincs címke."
 msgid "&larr; Go to Tags"
 msgstr "&larr; Vissza a címkékhez"
 
+#: src/Front/Shortcodes.php:238
+msgid "Popular docs"
+msgstr "Népszerű dokumentumok"
+
 #: src/Front/SingleComponents.php:201
 msgid "Related docs"
 msgstr "Kapcsolódó dokumentumok"
@@ -535,7 +540,7 @@ msgstr "Ezt a cikket már értékelted."
 
 #: src/Rest/FeedbackController.php:216
 #: src/Rest/FeedbackController.php:250
-#: src/Templates/Loader.php:240
+#: src/Templates/Loader.php:243
 msgid "Something went wrong. Please try again later."
 msgstr "Hiba történt. Kérjük, próbáld újra később."
 
@@ -611,58 +616,58 @@ msgstr "Túl sok kérés. Kérjük, próbáld újra kicsit később."
 msgid "The page has expired. Please reload it and try again."
 msgstr "Az oldal lejárt. Kérjük, töltsd újra, és próbáld meg ismét."
 
-#: src/Templates/Loader.php:235
+#: src/Templates/Loader.php:238
 msgid "Thank you for your feedback!"
 msgstr "Köszönjük a visszajelzést!"
 
-#: src/Templates/Loader.php:236
+#: src/Templates/Loader.php:239
 msgid "Thank you! What could we improve?"
 msgstr "Köszönjük! Min javíthatnánk?"
 
-#: src/Templates/Loader.php:237
+#: src/Templates/Loader.php:240
 msgid "Thank you, we have received your message."
 msgstr "Köszönjük, megkaptuk az üzenetedet."
 
-#: src/Templates/Loader.php:238
+#: src/Templates/Loader.php:241
 msgid "You have already rated this article. Thank you!"
 msgstr "Ezt a cikket már értékelted. Köszönjük!"
 
-#: src/Templates/Loader.php:239
+#: src/Templates/Loader.php:242
 msgid "Sending…"
 msgstr "Küldés…"
 
-#: src/Templates/Loader.php:241
+#: src/Templates/Loader.php:244
 msgid "Please fill in every field correctly."
 msgstr "Kérjük, tölts ki minden mezőt helyesen."
 
-#: src/Templates/Loader.php:276
+#: src/Templates/Loader.php:283
 msgid "Search results"
 msgstr "Keresési találatok"
 
 #. translators: %d: number of results.
-#: src/Templates/Loader.php:278
+#: src/Templates/Loader.php:285
 #, php-format
 msgid "%d results"
 msgstr "%d találat"
 
-#: src/Templates/Loader.php:279
+#: src/Templates/Loader.php:286
 msgid "1 result"
 msgstr "1 találat"
 
-#: src/Templates/Loader.php:280
+#: src/Templates/Loader.php:287
 msgid "No docs match your search."
 msgstr "Nincs a keresésnek megfelelő dokumentum."
 
-#: src/Templates/Loader.php:281
+#: src/Templates/Loader.php:288
 msgid "Searching…"
 msgstr "Keresés…"
 
-#: src/Templates/Loader.php:282
+#: src/Templates/Loader.php:289
 msgid "The search is not available right now."
 msgstr "A keresés most nem érhető el."
 
 #. translators: %d: number of results.
-#: src/Templates/Loader.php:284
+#: src/Templates/Loader.php:291
 #, php-format
 msgid "All results (%d)"
 msgstr "Az összes találat (%d)"
@@ -672,7 +677,8 @@ msgid "Knowledge bases"
 msgstr "Tudásbázisok"
 
 #: templates/archive-docs-root.php:49
-#: templates/parts/category-card.php:29
+#: templates/parts/category-card.php:44
+#: templates/parts/category-list.php:33
 #: templates/parts/header.php:35
 msgid "Docs:"
 msgstr "Dokumentumok:"
@@ -693,7 +699,7 @@ msgstr "Ebben a tudásbázisban még nincs kategória."
 msgid "Breadcrumb"
 msgstr "Morzsamenü"
 
-#: templates/parts/category-card.php:47
+#: templates/parts/category-card.php:65
 msgid "More"
 msgstr "Tovább"
 
