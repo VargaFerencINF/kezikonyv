@@ -285,7 +285,7 @@ Run on staging with WP-CLI (ask me for SSH/path details if you do not have them;
 
 ---
 
-## PHASE 11: Admin experience and analytics
+## PHASE 11: Admin experience and analytics — done
 
 - **Ordering screen** per KB: drag & drop tree for categories and docs (vanilla JS, pointer + keyboard support), saved via REST with nonce; writes our order keys only.
 - **Settings page** (`Docs → Beállítások`): docs base, tag base and fallback category segment (with a warning that changing them changes URLs), primary (URL) category selector on the doc edit screen, per-KB toggles for components, docs per card limit, TOC heading levels, reading speed, landing groups editor.

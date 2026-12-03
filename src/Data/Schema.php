@@ -74,6 +74,22 @@ final class Schema {
 			) {$charset};"
 		);
 
+		$views = self::table( 'views' );
+
+		// Doc views per day (bots and repeated views of the same browser tab
+		// session are not counted; no visitor data).
+		dbDelta(
+			"CREATE TABLE {$views} (
+			post_id bigint(20) unsigned NOT NULL,
+			day date NOT NULL,
+			kb_id bigint(20) unsigned NOT NULL DEFAULT 0,
+			views int(10) unsigned NOT NULL DEFAULT 0,
+			PRIMARY KEY  (post_id, day),
+			KEY day (day),
+			KEY kb_day (kb_id, day)
+			) {$charset};"
+		);
+
 		$log = self::table( 'search_log' );
 
 		// Searches per day, KB and normalized query (no personal data).

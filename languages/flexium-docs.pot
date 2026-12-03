@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Flexium Docs 0.5.1\n"
+"Project-Id-Version: Flexium Docs 0.7.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/flexium-docs\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-02T21:24:12+00:00\n"
+"POT-Creation-Date: 2026-12-03T13:48:53+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: flexium-docs\n"
@@ -157,6 +157,571 @@ msgstr ""
 msgid "Groups of the top-level categories on the knowledge base home page and in the sidebar, in this order. Categories in no group are listed last under \"Categories\"."
 msgstr ""
 
+#: src/Admin/OrderPage.php:82
+#: src/Admin/OrderPage.php:146
+msgid "Order of categories and docs"
+msgstr ""
+
+#: src/Admin/OrderPage.php:83
+#: src/Admin/TermFields.php:123
+#: src/Admin/TermFields.php:163
+#: src/Admin/TermFields.php:214
+#: src/Admin/TermFields.php:277
+#: src/Admin/TermFields.php:292
+#: src/Admin/TermFields.php:326
+msgid "Order"
+msgstr ""
+
+#. translators: 1: item name, 2: position, 3: number of items.
+#: src/Admin/OrderPage.php:119
+#, php-format
+msgid "%1$s moved to position %2$d of %3$d."
+msgstr ""
+
+#: src/Admin/OrderPage.php:120
+msgid "Saving…"
+msgstr ""
+
+#: src/Admin/OrderPage.php:121
+msgid "Order saved."
+msgstr ""
+
+#: src/Admin/OrderPage.php:122
+msgid "The order could not be saved."
+msgstr ""
+
+#: src/Admin/OrderPage.php:123
+msgid "You have unsaved changes."
+msgstr ""
+
+#: src/Admin/OrderPage.php:136
+msgid "Sorry, you are not allowed to reorder docs."
+msgstr ""
+
+#: src/Admin/OrderPage.php:147
+msgid "Drag an item by its handle, or use its up / down buttons (Alt + arrow keys also work on a focused item). Items move inside their own list; the order is used on the landing page, the category pages, the sidebar and the previous / next links. Moving does not change any address."
+msgstr ""
+
+#: src/Admin/OrderPage.php:150
+#: src/Admin/OrderPage.php:151
+#: src/Admin/OrderPage.php:160
+#: templates/archive-docs-root.php:37
+msgid "Knowledge bases"
+msgstr ""
+
+#. translators: %s: knowledge base name.
+#: src/Admin/OrderPage.php:170
+#, php-format
+msgid "Categories and docs of %s"
+msgstr ""
+
+#: src/Admin/OrderPage.php:172
+#: templates/kb-home.php:57
+msgid "This knowledge base has no categories yet."
+msgstr ""
+
+#: src/Admin/OrderPage.php:179
+msgid "Top-level categories"
+msgstr ""
+
+#: src/Admin/OrderPage.php:183
+msgid "The landing page shows the top-level categories in groups: their order inside each group is saved to the group (groups themselves are edited on the knowledge base screen)."
+msgstr ""
+
+#: src/Admin/OrderPage.php:186
+#: src/Content/Taxonomies.php:82
+#: src/Front/Shortcodes.php:209
+#: src/Front/View.php:259
+#: templates/kb-home.php:48
+#: templates/parts/group-nav.php:19
+#: assets/js/blocks.js:71
+msgid "Categories"
+msgstr ""
+
+#: src/Admin/OrderPage.php:203
+msgid "Save order"
+msgstr ""
+
+#. translators: %s: category name.
+#: src/Admin/OrderPage.php:223
+#, php-format
+msgid "Docs of %s"
+msgstr ""
+
+#. translators: %s: category name.
+#: src/Admin/OrderPage.php:236
+#, php-format
+msgid "Sub-categories of %s"
+msgstr ""
+
+#: src/Admin/OrderPage.php:262
+msgid "Drag"
+msgstr ""
+
+#. translators: %s: item name.
+#: src/Admin/OrderPage.php:269
+#, php-format
+msgid "Move %s up"
+msgstr ""
+
+#. translators: %s: item name.
+#: src/Admin/OrderPage.php:270
+#, php-format
+msgid "Move %s down"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:94
+#: src/Admin/SettingsPage.php:211
+msgid "Docs settings"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:95
+msgid "Settings"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:121
+msgid "Docs base"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:121
+msgid "First URL segment of every docs page: /dokumentacio/{kb}/{category}/{doc}/."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:122
+msgid "Tag base"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:122
+msgid "Tag archives: /{docs base}/{tag base}/{tag}/. No knowledge base may use this slug."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:123
+msgid "Segment of docs without category"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:123
+msgid "Category segment of docs that have no category: /{docs base}/{kb}/{segment}/{doc}/."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:124
+msgid "Load the Inter font"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:124
+msgid "Turn off when the theme already loads Inter."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:125
+msgid "Gutenberg blocks"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:125
+msgid "Docs search and category grid blocks in the block editor."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:126
+msgid "BetterDocs shortcodes"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:126
+msgid "Render [betterdocs_…] shortcodes left in imported content with the docs components."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:127
+msgid "Index category pages"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:127
+msgid "Off: category pages get noindex, follow and are left out of the sitemaps."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:128
+msgid "Index tag pages"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:128
+msgid "Tag pages are short lists; off by default."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:131
+msgid "Own SEO tags"
+msgstr ""
+
+#. translators: %s: SEO plugin name.
+#: src/Admin/SettingsPage.php:135
+#, php-format
+msgid "%s is active: it prints titles, descriptions and schema; this setting has no effect."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:136
+msgid "Title, description, canonical, Open Graph and JSON-LD of the docs pages when no SEO plugin is active."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:138
+msgid "Title separator"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:138
+msgid "Between the parts of the page title: Doc | Knowledge base | Site."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:139
+msgid "Help form recipient"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:139
+msgid "E-mail address of the \"Need more help?\" form. Empty: the site admin e-mail."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:140
+msgid "Count doc views"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:140
+msgid "Anonymous daily view counts for the statistics and the popular docs."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:141
+msgid "Count views of editors"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:141
+msgid "Also count logged-in users who can edit docs."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:170
+msgid "Search bar"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:171
+msgid "Breadcrumbs"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:172
+msgid "Category sidebar"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:173
+#: templates/parts/toc.php:17
+msgid "Table of contents"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:174
+msgid "Reading time"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:175
+msgid "Last updated date"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:176
+msgid "Previous / next doc"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:177
+msgid "Print button"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:178
+msgid "\"Was this article helpful?\" vote"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:179
+msgid "\"Need more help?\" form"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:180
+#: src/Admin/SettingsPage.php:302
+#: src/Front/SingleComponents.php:201
+msgid "Related docs"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:199
+#: src/Admin/SettingsPage.php:365
+msgid "Sorry, you are not allowed to manage these settings."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:214
+msgid "Settings saved."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:217
+msgid "Settings sections"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:218
+msgid "General"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:248
+msgid "URLs"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:249
+msgid "Display and content"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:250
+msgid "Search engines"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:251
+msgid "Feedback and statistics"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:258
+msgid "Changing these changes the address of every docs page. Old addresses are not redirected: change them before the site goes live, or add redirects."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:280
+msgid "Landing page groups and the header image are set on the knowledge base screen."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:282
+msgid "Edit landing groups and header image"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:285
+#: src/Admin/SettingsPage.php:287
+msgid "Components"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:294
+msgid "Pages"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:297
+msgid "Docs per category card"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:297
+msgid "0 = all docs of the category (the old site showed all)."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:298
+msgid "Heading of the category cards"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:298
+msgid "Under the H2 of the landing groups: h3."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:299
+msgid "Table of contents levels"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:299
+msgid "Headings that get an anchor and a TOC entry."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:300
+msgid "Minimum headings for a TOC"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:300
+msgid "Shorter docs show no table of contents."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:301
+msgid "Reading speed (words per minute)"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:301
+msgid "For the reading time; 50 to 1000."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:302
+msgid "Number of docs in the related docs box; 0 hides it."
+msgstr ""
+
+#: src/Admin/StatsPage.php:78
+#: src/Admin/StatsPage.php:130
+msgid "Docs statistics"
+msgstr ""
+
+#: src/Admin/StatsPage.php:79
+msgid "Statistics"
+msgstr ""
+
+#: src/Admin/StatsPage.php:120
+msgid "Sorry, you are not allowed to view this page."
+msgstr ""
+
+#: src/Admin/StatsPage.php:135
+msgid "From"
+msgstr ""
+
+#: src/Admin/StatsPage.php:136
+msgid "To"
+msgstr ""
+
+#: src/Admin/StatsPage.php:137
+#: src/Admin/StatsPage.php:221
+#: src/Admin/StatsPage.php:237
+#: src/Admin/TermFields.php:118
+#: src/Admin/TermFields.php:144
+#: src/Admin/TermFields.php:213
+#: src/Seo/Integrations.php:317
+#: assets/js/blocks.js:50
+#: assets/js/blocks.js:72
+msgid "Knowledge base"
+msgstr ""
+
+#: src/Admin/StatsPage.php:139
+#: src/Admin/StatsPage.php:398
+msgid "All"
+msgstr ""
+
+#: src/Admin/StatsPage.php:145
+msgid "Filter"
+msgstr ""
+
+#. translators: %d: number of days.
+#: src/Admin/StatsPage.php:163
+#, php-format
+msgid "Last %d day"
+msgid_plural "Last %d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/StatsPage.php:171
+msgid "Doc views"
+msgstr ""
+
+#. translators: %s: number of votes.
+#: src/Admin/StatsPage.php:175
+#, php-format
+msgid "Found it helpful (%s votes)"
+msgstr ""
+
+#: src/Admin/StatsPage.php:178
+msgid "Searches"
+msgstr ""
+
+#: src/Admin/StatsPage.php:179
+#: src/Admin/StatsPage.php:219
+msgid "Searches without results"
+msgstr ""
+
+#: src/Admin/StatsPage.php:187
+msgid "Most viewed docs"
+msgstr ""
+
+#: src/Admin/StatsPage.php:189
+#: src/Admin/StatsPage.php:204
+#: src/Admin/StatsPage.php:256
+msgid "Doc"
+msgstr ""
+
+#: src/Admin/StatsPage.php:189
+#: src/Admin/StatsPage.php:367
+msgid "Views"
+msgstr ""
+
+#: src/Admin/StatsPage.php:189
+#: src/Admin/StatsPage.php:204
+msgid "Helpful"
+msgstr ""
+
+#: src/Admin/StatsPage.php:202
+msgid "Docs rated \"not helpful\""
+msgstr ""
+
+#: src/Admin/StatsPage.php:204
+#: src/Admin/StatsPage.php:261
+#: templates/parts/helpful.php:24
+msgid "No"
+msgstr ""
+
+#: src/Admin/StatsPage.php:204
+#: src/Admin/StatsPage.php:261
+#: templates/parts/helpful.php:23
+msgid "Yes"
+msgstr ""
+
+#: src/Admin/StatsPage.php:204
+msgid "Messages"
+msgstr ""
+
+#: src/Admin/StatsPage.php:221
+#: src/Admin/StatsPage.php:237
+#: src/Front/View.php:186
+#: src/Seo/Context.php:221
+#: templates/parts/group-nav.php:15
+#: templates/parts/search.php:19
+#: templates/search.php:26
+#: assets/js/blocks.js:49
+msgid "Search"
+msgstr ""
+
+#: src/Admin/StatsPage.php:221
+#: src/Admin/StatsPage.php:237
+msgid "Times"
+msgstr ""
+
+#: src/Admin/StatsPage.php:231
+msgid "Write a doc for these, or add the words to an existing one."
+msgstr ""
+
+#: src/Admin/StatsPage.php:235
+msgid "Top searches"
+msgstr ""
+
+#: src/Admin/StatsPage.php:237
+msgid "Results"
+msgstr ""
+
+#: src/Admin/StatsPage.php:254
+msgid "Messages from \"not helpful\" votes"
+msgstr ""
+
+#: src/Admin/StatsPage.php:256
+#: src/Admin/StatsPage.php:367
+msgid "Date"
+msgstr ""
+
+#: src/Admin/StatsPage.php:256
+msgid "Vote"
+msgstr ""
+
+#: src/Admin/StatsPage.php:256
+msgid "Message"
+msgstr ""
+
+#: src/Admin/StatsPage.php:269
+msgid "Views are counted after the page has loaded, once per browser tab session; bots and logged-in editors are not counted (settings). Votes and searches are stored without visitor data."
+msgstr ""
+
+#: src/Admin/StatsPage.php:303
+msgid "CSV export"
+msgstr ""
+
+#: src/Admin/StatsPage.php:309
+msgid "No data in this period."
+msgstr ""
+
+#: src/Admin/StatsPage.php:345
+msgid "Views per day"
+msgstr ""
+
+#: src/Admin/StatsPage.php:365
+msgid "Data table"
+msgstr ""
+
+#. translators: %s: doc title.
+#: src/Admin/StatsPage.php:388
+#, php-format
+msgid "View %s"
+msgstr ""
+
+#: src/Admin/StatsPage.php:410
+msgid "Sorry, you are not allowed to export these statistics."
+msgstr ""
+
+#: src/Admin/StatsPage.php:416
+msgid "Unknown report."
+msgstr ""
+
 #: src/Admin/TermFields.php:99
 msgid "Choose category icon"
 msgstr ""
@@ -165,25 +730,9 @@ msgstr ""
 msgid "Use as icon"
 msgstr ""
 
-#: src/Admin/TermFields.php:118
-#: src/Admin/TermFields.php:144
-#: src/Admin/TermFields.php:213
-#: src/Seo/Integrations.php:317
-msgid "Knowledge base"
-msgstr ""
-
 #: src/Admin/TermFields.php:120
 #: src/Admin/TermFields.php:151
 msgid "Top-level categories appear in this knowledge base. It also decides the archive URL; without a knowledge base the URL uses the non-knowledgebase segment."
-msgstr ""
-
-#: src/Admin/TermFields.php:123
-#: src/Admin/TermFields.php:163
-#: src/Admin/TermFields.php:214
-#: src/Admin/TermFields.php:277
-#: src/Admin/TermFields.php:292
-#: src/Admin/TermFields.php:326
-msgid "Order"
 msgstr ""
 
 #: src/Admin/TermFields.php:125
@@ -226,6 +775,29 @@ msgstr ""
 
 #: src/Admin/TermFields.php:402
 msgid "SVG or PNG, shown on category cards. Without an icon the default icon is used."
+msgstr ""
+
+#: src/Admin/UrlCategoryBox.php:67
+#: src/Admin/UrlCategoryBox.php:85
+msgid "URL category"
+msgstr ""
+
+#: src/Admin/UrlCategoryBox.php:82
+msgid "The doc has one category or none; it builds the address. With more categories you can choose which one does."
+msgstr ""
+
+#. translators: %s: category name.
+#: src/Admin/UrlCategoryBox.php:90
+#, php-format
+msgid "Automatic (first by name: %s)"
+msgstr ""
+
+#: src/Admin/UrlCategoryBox.php:105
+msgid "Current address:"
+msgstr ""
+
+#: src/Admin/UrlCategoryBox.php:107
+msgid "After a change the old address redirects to the new one."
 msgstr ""
 
 #: src/Compat/BetterDocsGuard.php:178
@@ -412,14 +984,6 @@ msgctxt "taxonomy singular name"
 msgid "Doc Category"
 msgstr ""
 
-#: src/Content/Taxonomies.php:82
-#: src/Front/Shortcodes.php:209
-#: src/Front/View.php:259
-#: templates/kb-home.php:48
-#: templates/parts/group-nav.php:19
-msgid "Categories"
-msgstr ""
-
 #: src/Content/Taxonomies.php:83
 msgid "All Categories"
 msgstr ""
@@ -518,10 +1082,6 @@ msgstr ""
 msgid "Popular docs"
 msgstr ""
 
-#: src/Front/SingleComponents.php:201
-msgid "Related docs"
-msgstr ""
-
 #. translators: %s: heading text.
 #: src/Front/Toc.php:112
 #, php-format
@@ -530,14 +1090,6 @@ msgstr ""
 
 #: src/Front/View.php:151
 msgid "Home"
-msgstr ""
-
-#: src/Front/View.php:186
-#: src/Seo/Context.php:221
-#: templates/parts/group-nav.php:15
-#: templates/parts/search.php:19
-#: templates/search.php:26
-msgid "Search"
 msgstr ""
 
 #: src/Rest/FeedbackController.php:209
@@ -608,6 +1160,11 @@ msgstr ""
 
 #: src/Rest/FeedbackController.php:424
 msgid "This feature is turned off."
+msgstr ""
+
+#: src/Rest/OrderController.php:144
+#: src/Rest/OrderController.php:180
+msgid "You are not allowed to reorder knowledge bases."
 msgstr ""
 
 #: src/Rest/SearchController.php:190
@@ -693,10 +1250,6 @@ msgstr ""
 msgid "All results (%d)"
 msgstr ""
 
-#: templates/archive-docs-root.php:37
-msgid "Knowledge bases"
-msgstr ""
-
 #: templates/archive-docs-root.php:49
 #: templates/parts/category-card.php:44
 #: templates/parts/category-list.php:33
@@ -710,10 +1263,6 @@ msgstr ""
 
 #: templates/category.php:72
 msgid "This category has no docs yet."
-msgstr ""
-
-#: templates/kb-home.php:57
-msgid "This knowledge base has no categories yet."
 msgstr ""
 
 #: templates/parts/breadcrumbs.php:18
@@ -791,14 +1340,6 @@ msgstr ""
 msgid "Was this article helpful?"
 msgstr ""
 
-#: templates/parts/helpful.php:23
-msgid "Yes"
-msgstr ""
-
-#: templates/parts/helpful.php:24
-msgid "No"
-msgstr ""
-
 #: templates/parts/helpful.php:28
 msgid "What was missing or unclear? (optional)"
 msgstr ""
@@ -825,10 +1366,6 @@ msgstr ""
 msgid "Share this doc:"
 msgstr ""
 
-#: templates/parts/toc.php:17
-msgid "Table of contents"
-msgstr ""
-
 #: templates/parts/updated.php:18
 msgid "Updated on"
 msgstr ""
@@ -845,4 +1382,136 @@ msgstr ""
 
 #: templates/tag.php:42
 msgid "No docs with this tag."
+msgstr ""
+
+#: assets/js/blocks.js:24
+msgid "Current knowledge base (or all)"
+msgstr ""
+
+#: assets/js/blocks.js:35
+msgid "Nothing to show"
+msgstr ""
+
+#: assets/js/blocks.js:35
+msgid "Check the knowledge base and the categories of the block."
+msgstr ""
+
+#: assets/js/blocks.js:42
+msgid "Docs search"
+msgstr ""
+
+#: assets/js/blocks.js:43
+msgid "Search bar of the documentation with live results."
+msgstr ""
+
+#: assets/js/blocks.js:51
+msgid "Placeholder"
+msgstr ""
+
+#: assets/js/blocks.js:51
+msgid "Empty: \"Search\"."
+msgstr ""
+
+#: assets/js/blocks.js:61
+msgid "Docs category grid"
+msgstr ""
+
+#: assets/js/blocks.js:62
+msgid "Category cards of a knowledge base, like its landing page."
+msgstr ""
+
+#: assets/js/blocks.js:73
+msgid "Only these categories"
+msgstr ""
+
+#: assets/js/blocks.js:73
+msgid "Slugs or ids separated by commas, in display order. Empty: every top-level category of the knowledge base."
+msgstr ""
+
+#: assets/js/blocks.js:75
+msgid "Cards"
+msgstr ""
+
+#: assets/js/blocks.js:76
+msgid "Columns (at most)"
+msgstr ""
+
+#: assets/js/blocks.js:77
+msgid "Docs per card"
+msgstr ""
+
+#: assets/js/blocks.js:77
+msgid "0: the knowledge base setting."
+msgstr ""
+
+#: assets/js/blocks.js:78
+msgid "Card title heading"
+msgstr ""
+
+#: assets/js/blocks.js:79
+msgid "Show docs"
+msgstr ""
+
+#: assets/js/blocks.js:80
+msgid "Show sub-categories"
+msgstr ""
+
+#: assets/js/blocks.js:81
+msgid "Show doc count"
+msgstr ""
+
+#: assets/js/blocks.js:82
+msgid "Show icon"
+msgstr ""
+
+#: blocks/category-grid/block.json
+msgctxt "block title"
+msgid "Docs category grid"
+msgstr ""
+
+#: blocks/category-grid/block.json
+msgctxt "block description"
+msgid "Category cards of a knowledge base, like its landing page."
+msgstr ""
+
+#: blocks/category-grid/block.json
+#: blocks/search/block.json
+msgctxt "block keyword"
+msgid "docs"
+msgstr ""
+
+#: blocks/category-grid/block.json
+msgctxt "block keyword"
+msgid "categories"
+msgstr ""
+
+#: blocks/category-grid/block.json
+#: blocks/search/block.json
+msgctxt "block keyword"
+msgid "dokumentáció"
+msgstr ""
+
+#: blocks/category-grid/block.json
+msgctxt "block keyword"
+msgid "kategóriák"
+msgstr ""
+
+#: blocks/search/block.json
+msgctxt "block title"
+msgid "Docs search"
+msgstr ""
+
+#: blocks/search/block.json
+msgctxt "block description"
+msgid "Search bar of the documentation with live results."
+msgstr ""
+
+#: blocks/search/block.json
+msgctxt "block keyword"
+msgid "search"
+msgstr ""
+
+#: blocks/search/block.json
+msgctxt "block keyword"
+msgid "keresés"
 msgstr ""

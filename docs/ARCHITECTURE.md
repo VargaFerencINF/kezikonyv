@@ -217,6 +217,20 @@ Changes against the mockups (all small, all documented): the BetterDocs search t
 - **Sitemaps** (`Seo\Sitemaps`): core `wp-sitemap.xml` already lists our URLs; we drop noindexed taxonomies, list categories by subtree (core / Yoast would drop categories whose docs are only in sub-categories), leave out categories without any doc, and add the docs root (`wp-sitemap-fxdocs-1.xml`, `Seo\RootSitemapProvider`). The same exclusions for Yoast and Rank Math sitemaps. The old site's Google XML Sitemaps plugin should not be used on the new site (it would list noindexed URLs again).
 - **Validation:** `tools/schema-validate.py` (offline: schema.org vocabulary + Google's rules for Article, BreadcrumbList, ItemList).
 
+## Admin and analytics (Phase 11)
+
+| Screen | Class | Capability | What |
+|---|---|---|---|
+| Docs → Settings | `Admin\SettingsPage` | `manage_options` | General tab (URL segments with a warning, display, SEO, help form, statistics, blocks, BetterDocs shortcodes) and one tab per KB (components, cards, TOC levels / minimum, reading speed, related docs). Landing groups and header image stay on the KB edit screen (linked). admin-post + nonce. |
+| Docs → Order | `Admin\OrderPage` + `Rest\OrderController` | `manage_doc_terms` (+ `manage_knowledge_base_terms` for KBs and landing groups) | KB order, top-level categories per landing group (saved into the group's order; KBs without groups: category order), sub-categories, docs per category. Pointer drag on a handle, up / down buttons, Alt + arrows; live region; one REST request (`wp_rest` nonce). Items never change parent (no URL changes). Writes `_fx_docs_order`, `_fx_docs_docs_order`, KB `landing_groups`. |
+| Doc edit: "URL category" box | `Admin\UrlCategoryBox` | `edit_post` | For docs in several categories: automatic (first by name) or a chosen category (`_fx_docs_url_category`); old address redirects. Block and classic editor. |
+| Docs → Statistics | `Admin\StatsPage` + `Analytics\Stats` | `edit_others_docs` | Date range (presets 7 / 30 / 90 / 365 days) and KB filter; cards (views, helpful %, searches, zero-result searches), daily views chart (SVG + data table), most viewed docs with helpful %, docs rated "not helpful", zero-result and top searches, vote messages; CSV export per table (`;`, UTF-8 BOM, formula injection neutralized). Every table is one grouped query; docs primed in one go (10 queries for 30 or 365 days). |
+
+- **View counter** (`Analytics\ViewCounter`): doc-extras.js sends one beacon per doc and tab session after the page loaded (`POST /view`, no nonce so cached pages count; rate limit; bot user agents ignored; editors not counted unless `track_editor_views`). Daily rows in `{prefix}fx_docs_views` (doc, day, KB, views) and the total in `_fx_docs_views` (popular docs). No visitor data. Setting `track_views`.
+- **Performance fix found by the dashboard check:** `Relations` read doc terms with `wp_get_object_terms()`, which skips the term cache (2 queries per doc in every list). It now uses the primed term cache and only queries the database order for docs in several categories.
+- **Gutenberg blocks** (`Blocks\Blocks`): see HOOKS.md › Gutenberg blocks. Editor preview = server-side render with the docs CSS as editor style; translations of the editor script in `languages/*.json` (`wp i18n make-json`).
+- Shortcode / block category grids without `terms` follow the landing page order (landing groups one after the other).
+
 ## Data ownership
 
 - Flexium Docs writes only `fx_docs_*` options/transients, `_fx_docs_*` meta and `{prefix}fx_docs_*` tables (plus the demo objects it creates on request).

@@ -276,3 +276,9 @@
 /* core table block: 3px header border; the mockup table has its own header row */
 .fx-docs-doc .fxa-body .wp-block-table thead{border-bottom:0}
 .fx-docs-doc .fxa-body .wp-block-table td,.fx-docs-doc .fxa-body .wp-block-table th{border-left:0;border-right:0}
+/* ---------- phase 11: blocks ---------- */
+/* wide / full aligned docs blocks: the component may use the whole block width */
+.wp-block-flexium-docs-search.alignwide>.fx-docs.fx-docs-embed,.wp-block-flexium-docs-category-grid.alignwide>.fx-docs.fx-docs-embed{max-width:var(--wp--style--global--wide-size,100%)!important}
+.wp-block-flexium-docs-search.alignfull>.fx-docs.fx-docs-embed,.wp-block-flexium-docs-category-grid.alignfull>.fx-docs.fx-docs-embed{max-width:none!important}
+/* editor preview (server-side render): not clickable */
+.fx-docs-block-preview{pointer-events:none}

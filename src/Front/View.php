@@ -451,7 +451,8 @@ final class View {
 
 	/**
 	 * Tree nodes for a shortcode: the listed categories (ids or slugs, in
-	 * the given order), or the top-level categories of the KB.
+	 * the given order), or the top-level categories of the KB in landing
+	 * page order (landing groups one after the other).
 	 *
 	 * @param WP_Term|null $kb    KB (null: the default KB).
 	 * @param string       $terms Comma-separated term ids or slugs ('' = all top-level).
@@ -461,8 +462,17 @@ final class View {
 		$list = array_filter( array_map( 'trim', explode( ',', $terms ) ), 'strlen' );
 		if ( array() === $list ) {
 			$kb = $kb ?? $this->relations->default_kb();
+			if ( null === $kb ) {
+				return array();
+			}
 
-			return null !== $kb ? $this->tree->kb_tree( $kb ) : array();
+			// Same order as the landing page: its groups one after the other.
+			$nodes = array();
+			foreach ( $this->groups( $kb ) as $group ) {
+				$nodes = array_merge( $nodes, (array) $group['nodes'] );
+			}
+
+			return $nodes;
 		}
 
 		$nodes = array();

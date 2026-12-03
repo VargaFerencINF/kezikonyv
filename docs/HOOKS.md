@@ -176,6 +176,15 @@ add_action( 'fx_docs_enqueue_embed_assets', function ( $kind ) {
 } );
 ```
 
+### `fx_docs_view_counted`, `fx_docs_order_saved`
+After a doc view was counted (`int $post_id, int $kb_id`) and after the ordering screen saved (`array{kbs, categories, docs, groups} $saved` counts).
+
+```php
+add_action( 'fx_docs_order_saved', function () {
+	wp_cache_flush_group( 'my-docs-menu' );
+} );
+```
+
 ### `fx_docs_tree_flushed`
 After the cached category tree was invalidated (doc saved/deleted, terms or tree meta changed).
 
@@ -611,6 +620,30 @@ Docs taxonomies left out of the XML sitemaps (core, Yoast, Rank Math); default `
 add_filter( 'fx_docs_sitemap_excluded_taxonomies', fn( $taxonomies ) => array_merge( $taxonomies, array( 'knowledge_base' ) ) );
 ```
 
+### `fx_docs_settings_capability`, `fx_docs_order_capability`, `fx_docs_stats_capability`
+Capabilities of Docs → Settings (default `manage_options`), Docs → Order and its REST route (default `manage_doc_terms`: editors and admins; reordering knowledge bases and landing groups also needs `manage_knowledge_base_terms`), Docs → Statistics and its CSV export (default `edit_others_docs`: editors and admins).
+
+```php
+add_filter( 'fx_docs_stats_capability', fn() => 'manage_options' ); // statistics for admins only
+```
+
+### `fx_docs_settings_fields`
+Fields of the General settings tab (`array $fields` key => `section`, `label`, `type` slug/text/email/bool, `help`). Add a row for a key you added with `fx_docs_settings_schema`.
+
+```php
+add_filter( 'fx_docs_settings_fields', function ( $fields ) {
+	$fields['my_flag'] = array( 'section' => 'display', 'label' => 'My flag', 'type' => 'bool', 'help' => '' );
+	return $fields;
+} );
+```
+
+### `fx_docs_count_view`, `fx_docs_is_bot`
+Whether the views of the current (page) user are counted (`bool $count`, default: not for users who can edit docs unless `track_editor_views`), and whether a user agent is a bot (`bool $bot, string $agent`).
+
+```php
+add_filter( 'fx_docs_is_bot', fn( $bot, $agent ) => $bot || str_contains( $agent, 'MyMonitor' ), 10, 2 );
+```
+
 ### `fx_docs_settings_schema`
 Global settings definitions: `key => [ 'type' => …, 'default' => … ]`. Types: `slug`, `bool`, `int`, `string`, `array`, `heading_tag`, `int_list`.
 
@@ -688,8 +721,18 @@ Namespace `flexium-docs/v1` (`Rest\FeedbackController`). Public routes for anony
 | `POST /feedback` | `doc_id`, `vote` (`yes`/`no`) | 201 `{id, token, counts}`; 409 already voted; 403 nonce/component off; 404 doc; 429 |
 | `POST /feedback/{id}/message` | `token` (from the vote), `message` (≤ 1000) | 200 `{saved}`; 403 wrong token; 409 message already sent |
 | `POST /help` | `doc_id`, `name`, `email`, `message`, `website` (honeypot) | 200 `{sent, message}`; 400 `{data.fields}`; 500 mail failed |
+| `POST /view` | `doc_id` (no nonce: cached pages; rate limited, bots ignored) | 200 `{counted}` |
+| `POST /order` | `kbs[]`, `categories{parent: ids}`, `docs{category: ids}`, `groups{"kb:index": ids}`; cookie auth + `wp_rest` nonce, capability `manage_doc_terms` | 200 `{saved}`; 401 / 403 |
 | `GET /search` | `q` (≤ 100), `kb` (slug or id, empty = every KB), `limit` (1–20, default 8); no nonce (read-only) | 200 `{query, kb, total, results[], more_url}` (`Cache-Control: public, max-age=60`); 400 unknown KB; 429 |
 | `POST /search/log` | `q`, `kb` | 200 `{logged}`; the result count is computed on the server |
+
+## Gutenberg blocks
+
+`flexium-docs/search` (attributes `kb`, `placeholder`) and `flexium-docs/category-grid` (`kb`, `terms`, `columns`, `showCount`, `showIcon`, `nested`, `showDocs`, `limit` (0 = KB setting), `titleTag`): dynamic blocks rendered through the shortcodes (`Blocks\Blocks`, metadata in `blocks/*/block.json`, editor UI in `assets/js/blocks.js`, no build step). Alignment wide / full. Setting `blocks` turns them off.
+
+```html
+<!-- wp:flexium-docs/category-grid {"kb":"kezikonyv","columns":2,"showDocs":false,"align":"wide"} /-->
+```
 
 ## Meta keys
 
@@ -703,6 +746,6 @@ Written only by Flexium Docs; BetterDocs keys are read as fallback, never writte
 | `_fx_docs_docs_order` | doc_category | int[] | `_docs_order` (CSV) |
 | `_fx_docs_url_category` | docs | doc_category term id | none (rule) |
 | `_fx_docs_kb_settings` | knowledge_base | array | none |
-| `_fx_docs_views` | docs | view count (written by the phase 11 analytics; read by the popular docs) | none (BetterDocs views: import, 11b) |
+| `_fx_docs_views` | docs | total view count (`Analytics\ViewCounter`; daily counts in `{prefix}fx_docs_views`); read by the popular docs | none (BetterDocs views: import, 11b) |
 | `_fx_docs_feedback_yes`, `_fx_docs_feedback_no` | docs | vote counters (details in `{prefix}fx_docs_feedback`) | none (BetterDocs reactions: import module, 11b) |
 | `_fx_docs_demo` | docs, attachment, doc_category, knowledge_base | marker of demo objects | none |

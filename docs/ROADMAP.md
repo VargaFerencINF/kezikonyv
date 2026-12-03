@@ -15,8 +15,8 @@ Phase plan from `docs/PROJECT-BRIEF.md`, with the changes decided since (reasons
 | 8 | Shortcodes, blocks, BetterDocs compatibility | done (blocks open) | Native shortcodes + BetterDocs aliases (safety net, switchable). Gutenberg blocks: waiting for a decision. |
 | 9 | Design integration | done | The mockups' CSS/JS are in; phase 9 = side-by-side comparison and fixes, new mockup versions. |
 | 10 | SEO and structured data | done | Category / tag indexing are settings (decided 2026-12-02: switchable; default categories indexed, tags not). |
-| **11** | **Admin experience and analytics** | **next** | Includes 2 Gutenberg blocks (search, category grid; switchable), decided 2026-12-02. |
-| 11b | BetterDocs import | planned | New. Import a BetterDocs export (`.zip` or plain export files) through an admin screen and WP-CLI; dry-run, idempotent, maps BetterDocs meta 1:1; handles the old URLs (301 map old → new structure, built from `docs/url-inventory.csv`-style data of the export). Can be pulled earlier if needed. |
+| 11 | Admin experience and analytics | done | Settings, ordering (incl. landing groups), URL category box, view counter + statistics, 2 Gutenberg blocks (switchable). |
+| **11b** | **BetterDocs import** | **next** | New. Import a BetterDocs export (`.zip` or plain export files) through an admin screen and WP-CLI; dry-run, idempotent, maps BetterDocs meta 1:1; handles the old URLs (301 map old → new structure, built from `docs/url-inventory.csv`-style data of the export). Can be pulled earlier if needed. |
 | 12 | Cutover runbook and QA | planned | Cutover = launching the new site; rollback = pointing the domain back. |
 
 ## Open decisions

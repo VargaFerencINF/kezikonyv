@@ -153,26 +153,12 @@ msgstr "A csoportszerkesztőhöz JavaScript szükséges."
 msgid "Groups of the top-level categories on the knowledge base home page and in the sidebar, in this order. Categories in no group are listed last under \"Categories\"."
 msgstr "A főkategóriák csoportjai a tudásbázis kezdőlapján és az oldalsávban, ebben a sorrendben. A csoportba nem sorolt kategóriák a végén, a \"Kategóriák\" csoportban jelennek meg."
 
-#: src/Admin/TermFields.php:99
-msgid "Choose category icon"
-msgstr "Kategória ikonjának kiválasztása"
+#: src/Admin/OrderPage.php:82
+#: src/Admin/OrderPage.php:146
+msgid "Order of categories and docs"
+msgstr "Kategóriák és dokumentumok sorrendje"
 
-#: src/Admin/TermFields.php:100
-msgid "Use as icon"
-msgstr "Beállítás ikonként"
-
-#: src/Admin/TermFields.php:118
-#: src/Admin/TermFields.php:144
-#: src/Admin/TermFields.php:213
-#: src/Seo/Integrations.php:317
-msgid "Knowledge base"
-msgstr "Tudásbázis"
-
-#: src/Admin/TermFields.php:120
-#: src/Admin/TermFields.php:151
-msgid "Top-level categories appear in this knowledge base. It also decides the archive URL; without a knowledge base the URL uses the non-knowledgebase segment."
-msgstr "A főkategóriák ebben a tudásbázisban jelennek meg. Ez határozza meg az archívum URL-jét is; tudásbázis nélkül az URL a non-knowledgebase szegmenst használja."
-
+#: src/Admin/OrderPage.php:83
 #: src/Admin/TermFields.php:123
 #: src/Admin/TermFields.php:163
 #: src/Admin/TermFields.php:214
@@ -181,6 +167,569 @@ msgstr "A főkategóriák ebben a tudásbázisban jelennek meg. Ez határozza me
 #: src/Admin/TermFields.php:326
 msgid "Order"
 msgstr "Sorrend"
+
+#. translators: 1: item name, 2: position, 3: number of items.
+#: src/Admin/OrderPage.php:119
+#, php-format
+msgid "%1$s moved to position %2$d of %3$d."
+msgstr "%1$s áthelyezve: %2$d. hely a(z) %3$d közül."
+
+#: src/Admin/OrderPage.php:120
+msgid "Saving…"
+msgstr "Mentés…"
+
+#: src/Admin/OrderPage.php:121
+msgid "Order saved."
+msgstr "A sorrend mentve."
+
+#: src/Admin/OrderPage.php:122
+msgid "The order could not be saved."
+msgstr "A sorrendet nem sikerült menteni."
+
+#: src/Admin/OrderPage.php:123
+msgid "You have unsaved changes."
+msgstr "Nem mentett módosításaid vannak."
+
+#: src/Admin/OrderPage.php:136
+msgid "Sorry, you are not allowed to reorder docs."
+msgstr "Nincs jogosultságod a dokumentumok sorrendjének módosításához."
+
+#: src/Admin/OrderPage.php:147
+msgid "Drag an item by its handle, or use its up / down buttons (Alt + arrow keys also work on a focused item). Items move inside their own list; the order is used on the landing page, the category pages, the sidebar and the previous / next links. Moving does not change any address."
+msgstr "Húzd az elemet a fogantyújánál, vagy használd a fel / le gombokat (a kijelölt elemen az Alt + nyilak is működnek). Az elemek a saját listájukon belül mozognak; a sorrend a kezdőlapon, a kategóriaoldalakon, az oldalsávban és az előző / következő linkekben érvényes. Az áthelyezés egyetlen címet sem változtat meg."
+
+#: src/Admin/OrderPage.php:150
+#: src/Admin/OrderPage.php:151
+#: src/Admin/OrderPage.php:160
+#: templates/archive-docs-root.php:37
+msgid "Knowledge bases"
+msgstr "Tudásbázisok"
+
+#. translators: %s: knowledge base name.
+#: src/Admin/OrderPage.php:170
+#, php-format
+msgid "Categories and docs of %s"
+msgstr "%s kategóriái és dokumentumai"
+
+#: src/Admin/OrderPage.php:172
+#: templates/kb-home.php:57
+msgid "This knowledge base has no categories yet."
+msgstr "Ebben a tudásbázisban még nincs kategória."
+
+#: src/Admin/OrderPage.php:179
+msgid "Top-level categories"
+msgstr "Legfelső szintű kategóriák"
+
+#: src/Admin/OrderPage.php:183
+msgid "The landing page shows the top-level categories in groups: their order inside each group is saved to the group (groups themselves are edited on the knowledge base screen)."
+msgstr "A kezdőlap csoportokban mutatja a legfelső szintű kategóriákat: a csoporton belüli sorrend a csoportba mentődik (magukat a csoportokat a tudásbázis szerkesztőoldalán lehet módosítani)."
+
+#: src/Admin/OrderPage.php:186
+#: src/Content/Taxonomies.php:82
+#: src/Front/Shortcodes.php:209
+#: src/Front/View.php:259
+#: templates/kb-home.php:48
+#: templates/parts/group-nav.php:19
+#: assets/js/blocks.js:71
+msgid "Categories"
+msgstr "Kategóriák"
+
+#: src/Admin/OrderPage.php:203
+msgid "Save order"
+msgstr "Sorrend mentése"
+
+#. translators: %s: category name.
+#: src/Admin/OrderPage.php:223
+#, php-format
+msgid "Docs of %s"
+msgstr "%s dokumentumai"
+
+#. translators: %s: category name.
+#: src/Admin/OrderPage.php:236
+#, php-format
+msgid "Sub-categories of %s"
+msgstr "%s alkategóriái"
+
+#: src/Admin/OrderPage.php:262
+msgid "Drag"
+msgstr "Húzás"
+
+#. translators: %s: item name.
+#: src/Admin/OrderPage.php:269
+#, php-format
+msgid "Move %s up"
+msgstr "%s feljebb"
+
+#. translators: %s: item name.
+#: src/Admin/OrderPage.php:270
+#, php-format
+msgid "Move %s down"
+msgstr "%s lejjebb"
+
+#: src/Admin/SettingsPage.php:94
+#: src/Admin/SettingsPage.php:211
+msgid "Docs settings"
+msgstr "Dokumentáció beállításai"
+
+#: src/Admin/SettingsPage.php:95
+msgid "Settings"
+msgstr "Beállítások"
+
+#: src/Admin/SettingsPage.php:121
+msgid "Docs base"
+msgstr "Dokumentáció alapcíme"
+
+#: src/Admin/SettingsPage.php:121
+msgid "First URL segment of every docs page: /dokumentacio/{kb}/{category}/{doc}/."
+msgstr "Minden dokumentációs oldal címének első része: /dokumentacio/{tudásbázis}/{kategória}/{dokumentum}/."
+
+#: src/Admin/SettingsPage.php:122
+msgid "Tag base"
+msgstr "Címkék alapcíme"
+
+#: src/Admin/SettingsPage.php:122
+msgid "Tag archives: /{docs base}/{tag base}/{tag}/. No knowledge base may use this slug."
+msgstr "Címkeoldalak: /{alapcím}/{címke-alapcím}/{címke}/. Tudásbázis nem használhatja ezt a slugot."
+
+#: src/Admin/SettingsPage.php:123
+msgid "Segment of docs without category"
+msgstr "Kategória nélküli dokumentumok szegmense"
+
+#: src/Admin/SettingsPage.php:123
+msgid "Category segment of docs that have no category: /{docs base}/{kb}/{segment}/{doc}/."
+msgstr "A kategória nélküli dokumentumok kategóriaszegmense: /{alapcím}/{tudásbázis}/{szegmens}/{dokumentum}/."
+
+#: src/Admin/SettingsPage.php:124
+msgid "Load the Inter font"
+msgstr "Inter betűtípus betöltése"
+
+#: src/Admin/SettingsPage.php:124
+msgid "Turn off when the theme already loads Inter."
+msgstr "Kapcsold ki, ha a téma már betölti az Inter betűtípust."
+
+#: src/Admin/SettingsPage.php:125
+msgid "Gutenberg blocks"
+msgstr "Gutenberg-blokkok"
+
+#: src/Admin/SettingsPage.php:125
+msgid "Docs search and category grid blocks in the block editor."
+msgstr "Dokumentációs keresés és kategóriarács blokk a blokkszerkesztőben."
+
+#: src/Admin/SettingsPage.php:126
+msgid "BetterDocs shortcodes"
+msgstr "BetterDocs shortcode-ok"
+
+#: src/Admin/SettingsPage.php:126
+msgid "Render [betterdocs_…] shortcodes left in imported content with the docs components."
+msgstr "Az importált tartalomban maradt [betterdocs_…] shortcode-ok megjelenítése a dokumentációs komponensekkel."
+
+#: src/Admin/SettingsPage.php:127
+msgid "Index category pages"
+msgstr "Kategóriaoldalak indexelése"
+
+#: src/Admin/SettingsPage.php:127
+msgid "Off: category pages get noindex, follow and are left out of the sitemaps."
+msgstr "Kikapcsolva: a kategóriaoldalak noindex, follow jelölést kapnak, és kimaradnak az oldaltérképből."
+
+#: src/Admin/SettingsPage.php:128
+msgid "Index tag pages"
+msgstr "Címkeoldalak indexelése"
+
+#: src/Admin/SettingsPage.php:128
+msgid "Tag pages are short lists; off by default."
+msgstr "A címkeoldalak rövid listák; alapból kikapcsolva."
+
+#: src/Admin/SettingsPage.php:131
+msgid "Own SEO tags"
+msgstr "Saját SEO-címkék"
+
+#. translators: %s: SEO plugin name.
+#: src/Admin/SettingsPage.php:135
+#, php-format
+msgid "%s is active: it prints titles, descriptions and schema; this setting has no effect."
+msgstr "A(z) %s aktív: ő írja ki a címeket, leírásokat és a sémát; ennek a beállításnak nincs hatása."
+
+#: src/Admin/SettingsPage.php:136
+msgid "Title, description, canonical, Open Graph and JSON-LD of the docs pages when no SEO plugin is active."
+msgstr "A dokumentációs oldalak címe, leírása, canonicalja, Open Graph és JSON-LD adatai, ha nincs aktív SEO-bővítmény."
+
+#: src/Admin/SettingsPage.php:138
+msgid "Title separator"
+msgstr "Címelválasztó"
+
+#: src/Admin/SettingsPage.php:138
+msgid "Between the parts of the page title: Doc | Knowledge base | Site."
+msgstr "Az oldalcím részei között: Dokumentum | Tudásbázis | Oldal."
+
+#: src/Admin/SettingsPage.php:139
+msgid "Help form recipient"
+msgstr "A segítségkérő űrlap címzettje"
+
+#: src/Admin/SettingsPage.php:139
+msgid "E-mail address of the \"Need more help?\" form. Empty: the site admin e-mail."
+msgstr "A „Szükséged van még segítségre?” űrlap e-mail-címe. Üresen: a webhely adminisztrátori e-mail-címe."
+
+#: src/Admin/SettingsPage.php:140
+msgid "Count doc views"
+msgstr "Megtekintések számlálása"
+
+#: src/Admin/SettingsPage.php:140
+msgid "Anonymous daily view counts for the statistics and the popular docs."
+msgstr "Névtelen napi megtekintésszám a statisztikához és a népszerű dokumentumokhoz."
+
+#: src/Admin/SettingsPage.php:141
+msgid "Count views of editors"
+msgstr "A szerkesztők megtekintéseinek számlálása"
+
+#: src/Admin/SettingsPage.php:141
+msgid "Also count logged-in users who can edit docs."
+msgstr "A dokumentumokat szerkeszteni tudó, bejelentkezett felhasználók megtekintéseit is számolja."
+
+#: src/Admin/SettingsPage.php:170
+msgid "Search bar"
+msgstr "Keresősáv"
+
+#: src/Admin/SettingsPage.php:171
+msgid "Breadcrumbs"
+msgstr "Morzsamenü"
+
+#: src/Admin/SettingsPage.php:172
+msgid "Category sidebar"
+msgstr "Kategória-oldalsáv"
+
+#: src/Admin/SettingsPage.php:173
+#: templates/parts/toc.php:17
+msgid "Table of contents"
+msgstr "Tartalomjegyzék"
+
+#: src/Admin/SettingsPage.php:174
+msgid "Reading time"
+msgstr "Olvasási idő"
+
+#: src/Admin/SettingsPage.php:175
+msgid "Last updated date"
+msgstr "Utolsó frissítés dátuma"
+
+#: src/Admin/SettingsPage.php:176
+msgid "Previous / next doc"
+msgstr "Előző / következő dokumentum"
+
+#: src/Admin/SettingsPage.php:177
+msgid "Print button"
+msgstr "Nyomtatás gomb"
+
+#: src/Admin/SettingsPage.php:178
+msgid "\"Was this article helpful?\" vote"
+msgstr "„Hasznos volt ez a cikk?” szavazás"
+
+#: src/Admin/SettingsPage.php:179
+msgid "\"Need more help?\" form"
+msgstr "„Szükséged van még segítségre?” űrlap"
+
+#: src/Admin/SettingsPage.php:180
+#: src/Admin/SettingsPage.php:302
+#: src/Front/SingleComponents.php:201
+msgid "Related docs"
+msgstr "Kapcsolódó dokumentumok"
+
+#: src/Admin/SettingsPage.php:199
+#: src/Admin/SettingsPage.php:365
+msgid "Sorry, you are not allowed to manage these settings."
+msgstr "Nincs jogosultságod ezeknek a beállításoknak a kezeléséhez."
+
+#: src/Admin/SettingsPage.php:214
+msgid "Settings saved."
+msgstr "A beállítások mentve."
+
+#: src/Admin/SettingsPage.php:217
+msgid "Settings sections"
+msgstr "Beállítási részek"
+
+#: src/Admin/SettingsPage.php:218
+msgid "General"
+msgstr "Általános"
+
+#: src/Admin/SettingsPage.php:248
+msgid "URLs"
+msgstr "Címek (URL-ek)"
+
+#: src/Admin/SettingsPage.php:249
+msgid "Display and content"
+msgstr "Megjelenés és tartalom"
+
+#: src/Admin/SettingsPage.php:250
+msgid "Search engines"
+msgstr "Keresőmotorok"
+
+#: src/Admin/SettingsPage.php:251
+msgid "Feedback and statistics"
+msgstr "Visszajelzés és statisztika"
+
+#: src/Admin/SettingsPage.php:258
+msgid "Changing these changes the address of every docs page. Old addresses are not redirected: change them before the site goes live, or add redirects."
+msgstr "Ezek módosítása minden dokumentációs oldal címét megváltoztatja. A régi címek nem irányítódnak át: az élesítés előtt módosítsd őket, vagy állíts be átirányítást."
+
+#: src/Admin/SettingsPage.php:280
+msgid "Landing page groups and the header image are set on the knowledge base screen."
+msgstr "A kezdőlap csoportjai és a fejléckép a tudásbázis szerkesztőoldalán állíthatók."
+
+#: src/Admin/SettingsPage.php:282
+msgid "Edit landing groups and header image"
+msgstr "Kezdőlap-csoportok és fejléckép szerkesztése"
+
+#: src/Admin/SettingsPage.php:285
+#: src/Admin/SettingsPage.php:287
+msgid "Components"
+msgstr "Komponensek"
+
+#: src/Admin/SettingsPage.php:294
+msgid "Pages"
+msgstr "Oldalak"
+
+#: src/Admin/SettingsPage.php:297
+msgid "Docs per category card"
+msgstr "Dokumentumok száma kategóriakártyánként"
+
+#: src/Admin/SettingsPage.php:297
+msgid "0 = all docs of the category (the old site showed all)."
+msgstr "0 = a kategória összes dokumentuma (a régi oldal mindet mutatta)."
+
+#: src/Admin/SettingsPage.php:298
+msgid "Heading of the category cards"
+msgstr "A kategóriakártyák címsora"
+
+#: src/Admin/SettingsPage.php:298
+msgid "Under the H2 of the landing groups: h3."
+msgstr "A kezdőlap-csoportok H2-je alatt: h3."
+
+#: src/Admin/SettingsPage.php:299
+msgid "Table of contents levels"
+msgstr "Tartalomjegyzék szintjei"
+
+#: src/Admin/SettingsPage.php:299
+msgid "Headings that get an anchor and a TOC entry."
+msgstr "Ezek a címsorok kapnak horgonyt és tartalomjegyzék-bejegyzést."
+
+#: src/Admin/SettingsPage.php:300
+msgid "Minimum headings for a TOC"
+msgstr "Tartalomjegyzékhez szükséges címsorok száma"
+
+#: src/Admin/SettingsPage.php:300
+msgid "Shorter docs show no table of contents."
+msgstr "A rövidebb dokumentumoknál nem jelenik meg tartalomjegyzék."
+
+#: src/Admin/SettingsPage.php:301
+msgid "Reading speed (words per minute)"
+msgstr "Olvasási sebesség (szó/perc)"
+
+#: src/Admin/SettingsPage.php:301
+msgid "For the reading time; 50 to 1000."
+msgstr "Az olvasási időhöz; 50 és 1000 között."
+
+#: src/Admin/SettingsPage.php:302
+msgid "Number of docs in the related docs box; 0 hides it."
+msgstr "A kapcsolódó dokumentumok dobozában megjelenő dokumentumok száma; 0 esetén rejtett."
+
+#: src/Admin/StatsPage.php:78
+#: src/Admin/StatsPage.php:130
+msgid "Docs statistics"
+msgstr "Dokumentáció statisztika"
+
+#: src/Admin/StatsPage.php:79
+msgid "Statistics"
+msgstr "Statisztika"
+
+#: src/Admin/StatsPage.php:120
+msgid "Sorry, you are not allowed to view this page."
+msgstr "Nincs jogosultságod az oldal megtekintéséhez."
+
+#: src/Admin/StatsPage.php:135
+msgid "From"
+msgstr "Ettől"
+
+#: src/Admin/StatsPage.php:136
+msgid "To"
+msgstr "Eddig"
+
+#: src/Admin/StatsPage.php:137
+#: src/Admin/StatsPage.php:221
+#: src/Admin/StatsPage.php:237
+#: src/Admin/TermFields.php:118
+#: src/Admin/TermFields.php:144
+#: src/Admin/TermFields.php:213
+#: src/Seo/Integrations.php:317
+#: assets/js/blocks.js:50
+#: assets/js/blocks.js:72
+msgid "Knowledge base"
+msgstr "Tudásbázis"
+
+#: src/Admin/StatsPage.php:139
+#: src/Admin/StatsPage.php:398
+msgid "All"
+msgstr "Mind"
+
+#: src/Admin/StatsPage.php:145
+msgid "Filter"
+msgstr "Szűrés"
+
+#. translators: %d: number of days.
+#: src/Admin/StatsPage.php:163
+#, php-format
+msgid "Last %d day"
+msgid_plural "Last %d days"
+msgstr[0] "Utolsó %d nap"
+msgstr[1] "Utolsó %d nap"
+
+#: src/Admin/StatsPage.php:171
+msgid "Doc views"
+msgstr "Megtekintés"
+
+#. translators: %s: number of votes.
+#: src/Admin/StatsPage.php:175
+#, php-format
+msgid "Found it helpful (%s votes)"
+msgstr "Hasznosnak találta (%s szavazat)"
+
+#: src/Admin/StatsPage.php:178
+msgid "Searches"
+msgstr "Keresés"
+
+#: src/Admin/StatsPage.php:179
+#: src/Admin/StatsPage.php:219
+msgid "Searches without results"
+msgstr "Találat nélküli keresés"
+
+#: src/Admin/StatsPage.php:187
+msgid "Most viewed docs"
+msgstr "Legtöbbet megtekintett dokumentumok"
+
+#: src/Admin/StatsPage.php:189
+#: src/Admin/StatsPage.php:204
+#: src/Admin/StatsPage.php:256
+msgid "Doc"
+msgstr "Dokumentum"
+
+#: src/Admin/StatsPage.php:189
+#: src/Admin/StatsPage.php:367
+msgid "Views"
+msgstr "Megtekintés"
+
+#: src/Admin/StatsPage.php:189
+#: src/Admin/StatsPage.php:204
+msgid "Helpful"
+msgstr "Hasznos"
+
+#: src/Admin/StatsPage.php:202
+msgid "Docs rated \"not helpful\""
+msgstr "„Nem hasznos” értékelést kapott dokumentumok"
+
+#: src/Admin/StatsPage.php:204
+#: src/Admin/StatsPage.php:261
+#: templates/parts/helpful.php:24
+msgid "No"
+msgstr "Nem"
+
+#: src/Admin/StatsPage.php:204
+#: src/Admin/StatsPage.php:261
+#: templates/parts/helpful.php:23
+msgid "Yes"
+msgstr "Igen"
+
+#: src/Admin/StatsPage.php:204
+msgid "Messages"
+msgstr "Üzenetek"
+
+#: src/Admin/StatsPage.php:221
+#: src/Admin/StatsPage.php:237
+#: src/Front/View.php:186
+#: src/Seo/Context.php:221
+#: templates/parts/group-nav.php:15
+#: templates/parts/search.php:19
+#: templates/search.php:26
+#: assets/js/blocks.js:49
+msgid "Search"
+msgstr "Keresés"
+
+#: src/Admin/StatsPage.php:221
+#: src/Admin/StatsPage.php:237
+msgid "Times"
+msgstr "Alkalom"
+
+#: src/Admin/StatsPage.php:231
+msgid "Write a doc for these, or add the words to an existing one."
+msgstr "Írj ezekre dokumentumot, vagy egészíts ki egy meglévőt ezekkel a szavakkal."
+
+#: src/Admin/StatsPage.php:235
+msgid "Top searches"
+msgstr "Leggyakoribb keresések"
+
+#: src/Admin/StatsPage.php:237
+msgid "Results"
+msgstr "Találat"
+
+#: src/Admin/StatsPage.php:254
+msgid "Messages from \"not helpful\" votes"
+msgstr "Üzenetek a szavazatokhoz"
+
+#: src/Admin/StatsPage.php:256
+#: src/Admin/StatsPage.php:367
+msgid "Date"
+msgstr "Dátum"
+
+#: src/Admin/StatsPage.php:256
+msgid "Vote"
+msgstr "Szavazat"
+
+#: src/Admin/StatsPage.php:256
+msgid "Message"
+msgstr "Üzenet"
+
+#: src/Admin/StatsPage.php:269
+msgid "Views are counted after the page has loaded, once per browser tab session; bots and logged-in editors are not counted (settings). Votes and searches are stored without visitor data."
+msgstr "A megtekintés az oldal betöltése után, böngészőlaponként egyszer számít; a robotokat és a bejelentkezett szerkesztőket nem számolja (beállítás). A szavazatok és a keresések látogatói adat nélkül tárolódnak."
+
+#: src/Admin/StatsPage.php:303
+msgid "CSV export"
+msgstr "CSV-export"
+
+#: src/Admin/StatsPage.php:309
+msgid "No data in this period."
+msgstr "Nincs adat ebben az időszakban."
+
+#: src/Admin/StatsPage.php:345
+msgid "Views per day"
+msgstr "Napi megtekintések"
+
+#: src/Admin/StatsPage.php:365
+msgid "Data table"
+msgstr "Adattáblázat"
+
+#. translators: %s: doc title.
+#: src/Admin/StatsPage.php:388
+#, php-format
+msgid "View %s"
+msgstr "%s megtekintése"
+
+#: src/Admin/StatsPage.php:410
+msgid "Sorry, you are not allowed to export these statistics."
+msgstr "Nincs jogosultságod a statisztika exportálásához."
+
+#: src/Admin/StatsPage.php:416
+msgid "Unknown report."
+msgstr "Ismeretlen kimutatás."
+
+#: src/Admin/TermFields.php:99
+msgid "Choose category icon"
+msgstr "Kategória ikonjának kiválasztása"
+
+#: src/Admin/TermFields.php:100
+msgid "Use as icon"
+msgstr "Beállítás ikonként"
+
+#: src/Admin/TermFields.php:120
+#: src/Admin/TermFields.php:151
+msgid "Top-level categories appear in this knowledge base. It also decides the archive URL; without a knowledge base the URL uses the non-knowledgebase segment."
+msgstr "A főkategóriák ebben a tudásbázisban jelennek meg. Ez határozza meg az archívum URL-jét is; tudásbázis nélkül az URL a non-knowledgebase szegmenst használja."
 
 #: src/Admin/TermFields.php:125
 #: src/Admin/TermFields.php:166
@@ -223,6 +772,29 @@ msgstr "Ikon eltávolítása"
 #: src/Admin/TermFields.php:402
 msgid "SVG or PNG, shown on category cards. Without an icon the default icon is used."
 msgstr "SVG vagy PNG, a kategóriakártyákon jelenik meg. Ikon nélkül az alapértelmezett ikon látszik."
+
+#: src/Admin/UrlCategoryBox.php:67
+#: src/Admin/UrlCategoryBox.php:85
+msgid "URL category"
+msgstr "URL-kategória"
+
+#: src/Admin/UrlCategoryBox.php:82
+msgid "The doc has one category or none; it builds the address. With more categories you can choose which one does."
+msgstr "A dokumentumnak egy vagy nulla kategóriája van; az adja a címét. Több kategória esetén itt választhatod ki, melyik adja."
+
+#. translators: %s: category name.
+#: src/Admin/UrlCategoryBox.php:90
+#, php-format
+msgid "Automatic (first by name: %s)"
+msgstr "Automatikus (név szerint az első: %s)"
+
+#: src/Admin/UrlCategoryBox.php:105
+msgid "Current address:"
+msgstr "Jelenlegi cím:"
+
+#: src/Admin/UrlCategoryBox.php:107
+msgid "After a change the old address redirects to the new one."
+msgstr "Módosítás után a régi cím átirányít az újra."
 
 #: src/Compat/BetterDocsGuard.php:178
 msgid "Flexium Docs is in standby because FX_DOCS_FORCE_STANDBY is set to true (usually in wp-config.php). It does not register the docs post type, taxonomies or URLs."
@@ -408,14 +980,6 @@ msgctxt "taxonomy singular name"
 msgid "Doc Category"
 msgstr "Kategória"
 
-#: src/Content/Taxonomies.php:82
-#: src/Front/Shortcodes.php:209
-#: src/Front/View.php:259
-#: templates/kb-home.php:48
-#: templates/parts/group-nav.php:19
-msgid "Categories"
-msgstr "Kategóriák"
-
 #: src/Content/Taxonomies.php:83
 msgid "All Categories"
 msgstr "Összes kategória"
@@ -514,10 +1078,6 @@ msgstr "&larr; Vissza a címkékhez"
 msgid "Popular docs"
 msgstr "Népszerű dokumentumok"
 
-#: src/Front/SingleComponents.php:201
-msgid "Related docs"
-msgstr "Kapcsolódó dokumentumok"
-
 #. translators: %s: heading text.
 #: src/Front/Toc.php:112
 #, php-format
@@ -527,14 +1087,6 @@ msgstr "Hivatkozás erre a szakaszra: %s"
 #: src/Front/View.php:151
 msgid "Home"
 msgstr "Kezdőlap"
-
-#: src/Front/View.php:186
-#: src/Seo/Context.php:221
-#: templates/parts/group-nav.php:15
-#: templates/parts/search.php:19
-#: templates/search.php:26
-msgid "Search"
-msgstr "Keresés"
 
 #: src/Rest/FeedbackController.php:209
 msgid "You have already rated this article."
@@ -605,6 +1157,11 @@ msgstr "A cikk nem található."
 #: src/Rest/FeedbackController.php:424
 msgid "This feature is turned off."
 msgstr "Ez a funkció ki van kapcsolva."
+
+#: src/Rest/OrderController.php:144
+#: src/Rest/OrderController.php:180
+msgid "You are not allowed to reorder knowledge bases."
+msgstr "Nincs jogosultságod a tudásbázisok sorrendjének módosításához."
 
 #: src/Rest/SearchController.php:190
 msgid "Unknown knowledge base."
@@ -689,10 +1246,6 @@ msgstr "A keresés most nem érhető el."
 msgid "All results (%d)"
 msgstr "Az összes találat (%d)"
 
-#: templates/archive-docs-root.php:37
-msgid "Knowledge bases"
-msgstr "Tudásbázisok"
-
 #: templates/archive-docs-root.php:49
 #: templates/parts/category-card.php:44
 #: templates/parts/category-list.php:33
@@ -707,10 +1260,6 @@ msgstr "Még nincs tudásbázis."
 #: templates/category.php:72
 msgid "This category has no docs yet."
 msgstr "Ebben a kategóriában még nincs dokumentum."
-
-#: templates/kb-home.php:57
-msgid "This knowledge base has no categories yet."
-msgstr "Ebben a tudásbázisban még nincs kategória."
 
 #: templates/parts/breadcrumbs.php:18
 msgid "Breadcrumb"
@@ -787,14 +1336,6 @@ msgstr "Küldés"
 msgid "Was this article helpful?"
 msgstr "Hasznos volt ez a cikk?"
 
-#: templates/parts/helpful.php:23
-msgid "Yes"
-msgstr "Igen"
-
-#: templates/parts/helpful.php:24
-msgid "No"
-msgstr "Nem"
-
 #: templates/parts/helpful.php:28
 msgid "What was missing or unclear? (optional)"
 msgstr "Mi hiányzott, vagy mi nem volt érthető? (nem kötelező)"
@@ -821,10 +1362,6 @@ msgstr "Keresés az összes tudásbázisban"
 msgid "Share this doc:"
 msgstr "Megosztás:"
 
-#: templates/parts/toc.php:17
-msgid "Table of contents"
-msgstr "Tartalomjegyzék"
-
 #: templates/parts/updated.php:18
 msgid "Updated on"
 msgstr "Frissítve"
@@ -842,3 +1379,135 @@ msgstr "Kép"
 #: templates/tag.php:42
 msgid "No docs with this tag."
 msgstr "Ehhez a címkéhez nincs dokumentum."
+
+#: assets/js/blocks.js:24
+msgid "Current knowledge base (or all)"
+msgstr "Az aktuális tudásbázis (vagy mind)"
+
+#: assets/js/blocks.js:35
+msgid "Nothing to show"
+msgstr "Nincs megjeleníthető tartalom"
+
+#: assets/js/blocks.js:35
+msgid "Check the knowledge base and the categories of the block."
+msgstr "Ellenőrizd a blokk tudásbázisát és kategóriáit."
+
+#: assets/js/blocks.js:42
+msgid "Docs search"
+msgstr "Dokumentációs keresés"
+
+#: assets/js/blocks.js:43
+msgid "Search bar of the documentation with live results."
+msgstr "A dokumentáció keresősávja élő találatokkal."
+
+#: assets/js/blocks.js:51
+msgid "Placeholder"
+msgstr "Helykitöltő szöveg"
+
+#: assets/js/blocks.js:51
+msgid "Empty: \"Search\"."
+msgstr "Üresen: „Keresés”."
+
+#: assets/js/blocks.js:61
+msgid "Docs category grid"
+msgstr "Dokumentációs kategóriarács"
+
+#: assets/js/blocks.js:62
+msgid "Category cards of a knowledge base, like its landing page."
+msgstr "Egy tudásbázis kategóriakártyái, mint a kezdőlapján."
+
+#: assets/js/blocks.js:73
+msgid "Only these categories"
+msgstr "Csak ezek a kategóriák"
+
+#: assets/js/blocks.js:73
+msgid "Slugs or ids separated by commas, in display order. Empty: every top-level category of the knowledge base."
+msgstr "Slugok vagy azonosítók vesszővel elválasztva, megjelenítési sorrendben. Üresen: a tudásbázis összes legfelső szintű kategóriája."
+
+#: assets/js/blocks.js:75
+msgid "Cards"
+msgstr "Kártyák"
+
+#: assets/js/blocks.js:76
+msgid "Columns (at most)"
+msgstr "Oszlopok (legfeljebb)"
+
+#: assets/js/blocks.js:77
+msgid "Docs per card"
+msgstr "Dokumentumok kártyánként"
+
+#: assets/js/blocks.js:77
+msgid "0: the knowledge base setting."
+msgstr "0: a tudásbázis beállítása."
+
+#: assets/js/blocks.js:78
+msgid "Card title heading"
+msgstr "Kártyacím címsorszintje"
+
+#: assets/js/blocks.js:79
+msgid "Show docs"
+msgstr "Dokumentumok megjelenítése"
+
+#: assets/js/blocks.js:80
+msgid "Show sub-categories"
+msgstr "Alkategóriák megjelenítése"
+
+#: assets/js/blocks.js:81
+msgid "Show doc count"
+msgstr "Dokumentumszám megjelenítése"
+
+#: assets/js/blocks.js:82
+msgid "Show icon"
+msgstr "Ikon megjelenítése"
+
+#: blocks/category-grid/block.json
+msgctxt "block title"
+msgid "Docs category grid"
+msgstr "Dokumentációs kategóriarács"
+
+#: blocks/category-grid/block.json
+msgctxt "block description"
+msgid "Category cards of a knowledge base, like its landing page."
+msgstr "Egy tudásbázis kategóriakártyái, mint a kezdőlapján."
+
+#: blocks/category-grid/block.json
+#: blocks/search/block.json
+msgctxt "block keyword"
+msgid "docs"
+msgstr "dokumentáció"
+
+#: blocks/category-grid/block.json
+msgctxt "block keyword"
+msgid "categories"
+msgstr "kategóriák"
+
+#: blocks/category-grid/block.json
+#: blocks/search/block.json
+msgctxt "block keyword"
+msgid "dokumentáció"
+msgstr "dokumentáció"
+
+#: blocks/category-grid/block.json
+msgctxt "block keyword"
+msgid "kategóriák"
+msgstr "kategóriák"
+
+#: blocks/search/block.json
+msgctxt "block title"
+msgid "Docs search"
+msgstr "Dokumentációs keresés"
+
+#: blocks/search/block.json
+msgctxt "block description"
+msgid "Search bar of the documentation with live results."
+msgstr "A dokumentáció keresősávja élő találatokkal."
+
+#: blocks/search/block.json
+msgctxt "block keyword"
+msgid "search"
+msgstr "keresés"
+
+#: blocks/search/block.json
+msgctxt "block keyword"
+msgid "keresés"
+msgstr "keresés"

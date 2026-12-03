@@ -1139,6 +1139,129 @@ switch ( $scenario ) {
 		$check( 'Yoast: docs are TechArticle, other types untouched', 'TechArticle' === $type && 'Article' === fx_docs()->service( 'seo_plugins' )->yoast_article_type( 'Article', (object) array( 'object_sub_type' => 'post' ) ) );
 		break;
 
+	case 'admin':
+		global $wpdb;
+		$make_user = static function ( string $role ): int {
+			$login = 'fx_smoke_' . $role;
+			$user  = get_user_by( 'login', $login );
+			return $user ? (int) $user->ID : (int) wp_insert_user(
+				array(
+					'user_login' => $login,
+					'user_pass'  => wp_generate_password(),
+					'user_email' => $login . '@example.com',
+					'role'       => $role,
+				)
+			);
+		};
+		$editor    = $make_user( 'editor' );
+		$author    = $make_user( 'author' );
+		$check( 'capabilities: editor can order and see statistics, not change settings', user_can( $editor, Flexium\Docs\Rest\OrderController::capability() ) && user_can( $editor, Flexium\Docs\Admin\StatsPage::capability() ) && ! user_can( $editor, Flexium\Docs\Admin\SettingsPage::capability() ) );
+		$check( 'capabilities: author can neither order nor see statistics', ! user_can( $author, Flexium\Docs\Rest\OrderController::capability() ) && ! user_can( $author, Flexium\Docs\Admin\StatsPage::capability() ) );
+
+		do_action( 'rest_api_init', rest_get_server() );
+		$order  = static function ( array $body ) {
+			$request = new WP_REST_Request( 'POST', '/flexium-docs/v1/order' );
+			$request->set_header( 'Content-Type', 'application/json' );
+			$request->set_body( wp_json_encode( $body ) );
+			return rest_do_request( $request );
+		};
+		$cat    = static fn( string $slug ) => get_term_by( 'slug', $slug, 'doc_category' );
+		$doc    = static fn( string $slug ) => get_page_by_path( $slug, OBJECT, 'docs' );
+		$kb     = get_term_by( 'slug', 'kezikonyv', 'knowledge_base' );
+		$roots  = static fn() => wp_list_pluck( fx_docs_get_kb_tree( $kb ), 'slug' );
+		$before = $roots();
+
+		wp_set_current_user( $author );
+		$check( 'REST order: author gets 403', 403 === $order( array( 'categories' => array( '0' => array( $cat( 'penzugy' )->term_id ) ) ) )->get_status() );
+		wp_set_current_user( 0 );
+		$check( 'REST order: visitor gets 401', 401 === $order( array( 'categories' => array() ) )->get_status() );
+
+		wp_set_current_user( $editor );
+		$new = array_reverse( $before );
+		$ids = array_map( static fn( $slug ) => $cat( $slug )->term_id, $new );
+		$r   = $order( array( 'categories' => array( '0' => array_merge( $ids, array( $cat( 'bank' )->term_id ) ) ) ) );
+		$check( 'REST order: editor reorders top-level categories; a child sent as top-level is ignored', 200 === $r->get_status() && 3 === $r->get_data()['saved']['categories'] && $new === $roots(), $json( $roots() ) );
+		$beszamolok = $cat( 'beszamolok' );
+		$docs_now   = fx_docs_get_category_node( $beszamolok->term_id )['docs'];
+		$r          = $order( array( 'docs' => array( (string) $beszamolok->term_id => array_merge( array_reverse( $docs_now ), array( $doc( 'crm-altalanosan' )->ID ) ) ) ) );
+		$check( 'REST order: docs reordered; a doc of another category is ignored', 200 === $r->get_status() && array_reverse( $docs_now ) === fx_docs_get_category_node( $beszamolok->term_id )['docs'] && 2 === $r->get_data()['saved']['docs'] );
+		$check( 'REST order: only our meta keys written', '' === get_term_meta( $beszamolok->term_id, '_docs_order', true ) || get_term_meta( $beszamolok->term_id, '_docs_order', true ) !== implode( ',', array_reverse( $docs_now ) ) );
+		$check( 'REST order: editor may reorder knowledge bases (has the KB capability)', 200 === $order( array( 'kbs' => wp_list_pluck( fx_docs_get_knowledge_bases(), 'term_id' ) ) )->get_status() );
+		$groups_before = fx_docs()->kb_settings()->get( $kb )['landing_groups'];
+		$first         = array_map( 'intval', $groups_before[0]['term_ids'] );
+		$r             = $order( array( 'groups' => array( $kb->term_id . ':0' => array_reverse( $first ) ) ) );
+		$check( 'REST order: landing group order saved to the group', 200 === $r->get_status() && array_reverse( $first ) === array_map( 'intval', fx_docs()->kb_settings()->get( $kb )['landing_groups'][0]['term_ids'] ) );
+		$r = $order( array( 'groups' => array( $kb->term_id . ':0' => array( $cat( 'penzugy' )->term_id ) ) ) );
+		$check( 'REST order: a category from another group is refused', 0 === $r->get_data()['saved']['groups'] && array_reverse( $first ) === array_map( 'intval', fx_docs()->kb_settings()->get( $kb )['landing_groups'][0]['term_ids'] ) );
+		$order( array( 'groups' => array( $kb->term_id . ':0' => $first ) ) );
+		$order( array( 'categories' => array( '0' => array_map( static fn( $slug ) => $cat( $slug )->term_id, $before ) ) ) );
+		$order( array( 'docs' => array( (string) $beszamolok->term_id => $docs_now ) ) );
+		wp_set_current_user( 0 );
+
+		// View counter.
+		$counter = fx_docs()->service( 'views' );
+		$table   = Flexium\Docs\Data\Schema::table( 'views' );
+		$nyomtat = $doc( 'nyomtatas' );
+		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE post_id = %d', $table, $nyomtat->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		delete_post_meta( $nyomtat->ID, '_fx_docs_views' );
+		$counter->record( $nyomtat->ID, $kb->term_id );
+		$counter->record( $nyomtat->ID, $kb->term_id );
+		$day = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT views FROM %i WHERE post_id = %d AND day = %s', $table, $nyomtat->ID, gmdate( 'Y-m-d' ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$check( 'views: one row per doc and day, total meta', 2 === $day && 2 === (int) get_post_meta( $nyomtat->ID, '_fx_docs_views', true ) );
+		$check( 'views: bots and empty user agents are not counted', Flexium\Docs\Analytics\ViewCounter::is_bot( 'Mozilla/5.0 (compatible; Googlebot/2.1)' ) && Flexium\Docs\Analytics\ViewCounter::is_bot( '' ) && Flexium\Docs\Analytics\ViewCounter::is_bot( 'Mozilla/5.0 HeadlessChrome/130' ) && ! Flexium\Docs\Analytics\ViewCounter::is_bot( 'Mozilla/5.0 (Windows NT 10.0) Firefox/130.0' ) );
+		$_SERVER['HTTP_USER_AGENT'] = 'Mozilla/5.0 Firefox/130.0';
+		add_filter( 'fx_docs_rate_limit', '__return_zero' );
+		$request = new WP_REST_Request( 'POST', '/flexium-docs/v1/view' );
+		$request->set_param( 'doc_id', $nyomtat->ID );
+		$draft_request = new WP_REST_Request( 'POST', '/flexium-docs/v1/view' );
+		$draft_request->set_param( 'doc_id', $doc( 'keszletkezeles-vazlat' )->ID );
+		$check( 'REST view: counted for a published doc, not for a draft', true === rest_do_request( $request )->get_data()['counted'] && false === rest_do_request( $draft_request )->get_data()['counted'] );
+		remove_filter( 'fx_docs_rate_limit', '__return_zero' );
+		fx_docs()->settings()->update( array( 'track_views' => false ) );
+		$check( 'views: setting off → nothing counted', false === rest_do_request( $request )->get_data()['counted'] );
+		fx_docs()->settings()->update( array( 'track_views' => true ) );
+
+		// Statistics.
+		$stats = new Flexium\Docs\Analytics\Stats( gmdate( 'Y-m-d', time() - DAY_IN_SECONDS ), gmdate( 'Y-m-d' ), $kb->term_id );
+		$top   = $stats->top_docs( 50 );
+		$check( 'stats: today\'s views per doc', in_array( $nyomtat->ID, array_map( static fn( $row ) => $row['post']->ID, $top ), true ) && $stats->summary()['views'] >= 3 );
+		$check( 'stats: invalid dates fall back, reversed range swapped', array( 'from', 'to', 'kb' ) === array_keys( ( new Flexium\Docs\Analytics\Stats( 'x', '2020-13-40' ) )->range() ) && '2024-01-01' === ( new Flexium\Docs\Analytics\Stats( '2024-02-01', '2024-01-01' ) )->range()['from'] );
+		$check( 'CSV: formulas from visitor text neutralized', "'=HYPERLINK(1)" === Flexium\Docs\Admin\StatsPage::csv_cell( '=HYPERLINK(1)' ) && 'Normál' === Flexium\Docs\Admin\StatsPage::csv_cell( 'Normál' ) && 5 === Flexium\Docs\Admin\StatsPage::csv_cell( 5 ) );
+		$rows = ( new Flexium\Docs\Admin\StatsPage( fx_docs()->relations() ) )->csv_rows( $stats, 'docs' );
+		$check( 'CSV: header row + docs', array( 'doc_id', 'title', 'url', 'views', 'votes', 'helpful_percent' ) === $rows[0] && count( $rows ) > 1 );
+
+		// URL category box.
+		$multi = $doc( 'beszamolok-nyomtatasa' );
+		$box   = new Flexium\Docs\Admin\UrlCategoryBox( fx_docs()->meta(), fx_docs()->relations() );
+		wp_set_current_user( $editor );
+		$_POST = array(
+			'fx_docs_url_category_nonce' => wp_create_nonce( 'fx_docs_url_category' ),
+			'fx_docs_url_category'       => (string) $cat( 'panel' )->term_id,
+		);
+		$box->save( $multi->ID, $multi );
+		$check( 'URL category box: editor picks the other category → new address', str_contains( (string) get_permalink( $multi->ID ), '/panel/beszamolok-nyomtatasa/' ), get_permalink( $multi->ID ) );
+		$_POST['fx_docs_url_category'] = (string) $cat( 'bank' )->term_id;
+		$box->save( $multi->ID, $multi );
+		$check( 'URL category box: a category the doc is not in → automatic', 0 === fx_docs()->meta()->doc_url_category_id( $multi->ID ) && str_contains( (string) get_permalink( $multi->ID ), '/beszamolok/beszamolok-nyomtatasa/' ) );
+		$_POST['fx_docs_url_category_nonce'] = 'bad';
+		$_POST['fx_docs_url_category']       = (string) $cat( 'panel' )->term_id;
+		$box->save( $multi->ID, $multi );
+		$check( 'URL category box: bad nonce changes nothing', 0 === fx_docs()->meta()->doc_url_category_id( $multi->ID ) );
+		$_POST = array();
+		wp_set_current_user( 0 );
+
+		// Settings page fields map to real settings; blocks.
+		$page = new Flexium\Docs\Admin\SettingsPage( fx_docs()->settings(), fx_docs()->kb_settings(), fx_docs()->relations() );
+		$check( 'settings page: every field is a setting', array() === array_diff( array_keys( $page->global_fields() ), array_keys( fx_docs()->settings()->schema() ) ) && array() === array_diff( array_keys( Flexium\Docs\Admin\SettingsPage::component_labels() ), Flexium\Docs\Settings\KbSettings::COMPONENTS ) );
+		$check( 'blocks registered and rendered through the shortcodes', WP_Block_Type_Registry::get_instance()->is_registered( 'flexium-docs/search' ) && str_contains( do_blocks( '<!-- wp:flexium-docs/category-grid {"kb":"kezikonyv","columns":2,"align":"wide"} /-->' ), 'class="alignwide wp-block-flexium-docs-category-grid"' ) && str_contains( do_blocks( '<!-- wp:flexium-docs/search {"kb":"tudasbazis"} /-->' ), 'data-kb="tudasbazis"' ) );
+		fx_docs()->settings()->update( array( 'blocks' => false ) );
+		$check( 'blocks: setting off', false === fx_docs()->service( 'blocks' )->enabled() );
+		fx_docs()->settings()->update( array( 'blocks' => true ) );
+
+		wp_delete_user( $editor );
+		wp_delete_user( $author );
+		break;
+
 	case 'standby_betterdocs':
 		$check( 'standby because of BetterDocs', fx_docs_is_standby() && 'betterdocs' === fx_docs()->guard()->reason(), fx_docs()->guard()->reason() );
 		$check( 'no services booted', array() === fx_docs()->service_ids(), $json( fx_docs()->service_ids() ) );

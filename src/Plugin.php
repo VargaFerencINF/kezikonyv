@@ -277,12 +277,19 @@ final class Plugin {
 			'seo_head'      => new Seo\Head( $seo_context, $seo_schema, $this->settings ),
 			'seo_sitemaps'  => new Seo\Sitemaps( $this->settings ),
 			'seo_plugins'   => new Seo\Integrations( $seo_context, $seo_schema ),
+			'views'         => new Analytics\ViewCounter( $this->relations, $this->settings ),
+			'rest_order'    => new Rest\OrderController( $this->meta, $this->tree, $this->kb_settings ),
+			'blocks'        => new Blocks\Blocks( $shortcodes, $this->settings ),
 		);
 
 		if ( is_admin() ) {
-			$services['admin_term_fields'] = new TermFields( $this->meta, $this->relations );
-			$services['admin_docs_list']   = new DocsList();
-			$services['admin_kb_landing']  = new \Flexium\Docs\Admin\KbLanding( $this->kb_settings, $this->tree );
+			$services['admin_term_fields']  = new TermFields( $this->meta, $this->relations );
+			$services['admin_docs_list']    = new DocsList();
+			$services['admin_kb_landing']   = new \Flexium\Docs\Admin\KbLanding( $this->kb_settings, $this->tree );
+			$services['admin_stats']        = new \Flexium\Docs\Admin\StatsPage( $this->relations );
+			$services['admin_settings']     = new \Flexium\Docs\Admin\SettingsPage( $this->settings, $this->kb_settings, $this->relations );
+			$services['admin_url_category'] = new \Flexium\Docs\Admin\UrlCategoryBox( $this->meta, $this->relations );
+			$services['admin_order']        = new \Flexium\Docs\Admin\OrderPage( $this->tree, $this->relations, $this->view );
 		}
 
 		/**

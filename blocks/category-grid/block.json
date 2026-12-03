@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "flexium-docs/category-grid",
+	"title": "Docs category grid",
+	"category": "widgets",
+	"icon": "grid-view",
+	"description": "Category cards of a knowledge base, like its landing page.",
+	"keywords": [ "docs", "categories", "dokumentáció", "kategóriák" ],
+	"textdomain": "flexium-docs",
+	"attributes": {
+		"kb": { "type": "string", "default": "" },
+		"terms": { "type": "string", "default": "" },
+		"columns": { "type": "number", "default": 3 },
+		"showCount": { "type": "boolean", "default": true },
+		"showIcon": { "type": "boolean", "default": true },
+		"nested": { "type": "boolean", "default": true },
+		"showDocs": { "type": "boolean", "default": true },
+		"limit": { "type": "number", "default": 0 },
+		"titleTag": { "type": "string", "default": "h3" }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"editorScript": "fx-docs-blocks-editor",
+	"editorStyle": "fx-docs-blocks-editor"
+}

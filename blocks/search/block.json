@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "flexium-docs/search",
+	"title": "Docs search",
+	"category": "widgets",
+	"icon": "search",
+	"description": "Search bar of the documentation with live results.",
+	"keywords": [ "docs", "search", "dokumentáció", "keresés" ],
+	"textdomain": "flexium-docs",
+	"attributes": {
+		"kb": { "type": "string", "default": "" },
+		"placeholder": { "type": "string", "default": "" }
+	},
+	"supports": { "html": false, "align": [ "wide", "full" ] },
+	"editorScript": "fx-docs-blocks-editor",
+	"editorStyle": "fx-docs-blocks-editor"
+}

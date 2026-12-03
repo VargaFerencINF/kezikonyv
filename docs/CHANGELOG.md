@@ -142,3 +142,15 @@ All notable changes to Flexium Docs. Phases refer to `docs/PROJECT-BRIEF.md`.
 - `tools/schema-validate.py`: offline JSON-LD validation against the schema.org vocabulary and Google's rules.
 - Verified: smoke test 266 checks (titles, descriptions, canonical, robots per setting, JSON-LD, sitemaps: 23 docs URLs all 200 without redirect, category toggle); JSON-LD 0 errors on doc, category, KB home and docs root with own output, Yoast SEO 29.0 and Rank Math 1.0.283; Yoast sitemap 0 bad URLs; no duplicate output with an SEO plugin.
 - Plan: Gutenberg blocks (search, category grid, switchable) moved to phase 11 (decided 2026-12-02).
+
+### Phase 11: Admin experience, analytics, blocks (2026-12-03)
+
+- Version 0.7.0 (new table `{prefix}fx_docs_views`).
+- Docs → Settings (`Admin\SettingsPage`): general tab + one tab per KB. New settings `track_views`, `track_editor_views`, `blocks`.
+- Docs → Order (`Admin\OrderPage`, `assets/js/admin-order.js`, REST `POST /order`): KBs, landing groups, categories, docs; pointer + keyboard; editors allowed.
+- Doc edit screen: URL category box (`Admin\UrlCategoryBox`).
+- Analytics: view counter (`Analytics\ViewCounter`, REST `POST /view`, beacon in doc-extras.js), Docs → Statistics (`Admin\StatsPage`, `Analytics\Stats`) with date range, KB filter, chart, five reports and CSV export.
+- Gutenberg blocks `flexium-docs/search` and `flexium-docs/category-grid` (`Blocks\Blocks`, `blocks/*/block.json`, `assets/js/blocks.js`), switchable.
+- Fixed: `Relations` bypassed the term cache (N+1 in every doc list); shortcode / block grids follow the landing group order.
+- Hooks: `fx_docs_settings_capability`, `fx_docs_order_capability`, `fx_docs_stats_capability`, `fx_docs_settings_fields`, `fx_docs_count_view`, `fx_docs_is_bot`, `fx_docs_view_counted`, `fx_docs_order_saved`.
+- Verified: smoke test 290 checks (capabilities: editor orders and sees statistics, author / visitor refused; foreign ids ignored; landing group order; view counting and bots; statistics, CSV injection; URL category box with nonce; blocks); browser test as editor (drag, buttons, Alt + arrows, save, front end follows; statistics; CSV download; settings refused) and admin (settings and KB tab saved), block editor (URL category box, both blocks inserted with live preview); axe WCAG 2.1 AA 0 violations on the order, statistics and settings screens; queries: statistics 10 for 30 or 365 days with no repeated query, order screen 0 with a cached tree. Query Monitor could not run on the test site (it stops with its own fatal error there), so SAVEQUERIES was used. Screenshots in `docs/screens/phase11/`.

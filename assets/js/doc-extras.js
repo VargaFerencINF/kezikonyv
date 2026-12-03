@@ -3,6 +3,7 @@
  * - print button   [data-fx-docs-print]
  * - helpful vote   [data-fx-docs-helpful] → POST flexium-docs/v1/feedback (+ /{id}/message)
  * - help form      form[data-fx-docs-help] → POST flexium-docs/v1/help
+ * - view counter   cfg.viewDoc → POST flexium-docs/v1/view (once per tab session)
  * Config: window.fxDocsConfig { rest, nonce, i18n } (Templates\Loader).
  * The dialog of the help form itself is handled by single.js (mockup script).
  */
@@ -193,7 +194,27 @@
 		});
 	}
 
+	/* ---------- view counter: one beacon per doc and tab session ---------- */
+	function countView() {
+		if (!cfg.viewDoc || !cfg.rest) { return; }
+		var key = 'fxDocsViewed:' + cfg.viewDoc;
+		try {
+			if (window.sessionStorage.getItem(key)) { return; }
+			window.sessionStorage.setItem(key, '1');
+		} catch (e) { /* storage blocked: count anyway */ }
+		var body = JSON.stringify({ doc_id: cfg.viewDoc });
+		var url = cfg.rest + 'view';
+		var sent = false;
+		if (navigator.sendBeacon && window.Blob) {
+			try { sent = navigator.sendBeacon(url, new Blob([body], { type: 'application/json' })); } catch (e) { sent = false; }
+		}
+		if (!sent && window.fetch) {
+			fetch(url, { method: 'POST', keepalive: true, credentials: 'omit', headers: { 'Content-Type': 'application/json' }, body: body }).catch(function () {});
+		}
+	}
+
 	function init() {
+		countView();
 		if (!cfg.rest || !window.fetch) {
 			printButtons();
 			return;

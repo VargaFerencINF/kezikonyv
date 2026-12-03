@@ -75,6 +75,16 @@ final class Relations {
 	 * @return WP_Term[]
 	 */
 	public function doc_categories( int $doc_id ): array {
+		// Term cache first (primed for lists of docs): no query for the
+		// usual doc with zero or one category.
+		$cached = get_the_terms( $doc_id, Taxonomies::CATEGORY );
+		if ( ! is_array( $cached ) ) {
+			return array();
+		}
+		if ( count( $cached ) < 2 ) {
+			return array_values( $cached );
+		}
+
 		$terms = wp_get_object_terms(
 			$doc_id,
 			Taxonomies::CATEGORY,
@@ -147,7 +157,7 @@ final class Relations {
 	 */
 	public function doc_kb( int|WP_Post $doc ): ?WP_Term {
 		$doc_id = $doc instanceof WP_Post ? $doc->ID : $doc;
-		$kbs    = wp_get_object_terms( $doc_id, Taxonomies::KB );
+		$kbs    = get_the_terms( $doc_id, Taxonomies::KB );
 
 		if ( is_array( $kbs ) && array() !== $kbs ) {
 			usort(

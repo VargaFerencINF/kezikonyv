@@ -92,6 +92,21 @@ final class Settings {
 				'type'    => 'string',
 				'default' => '|',
 			),
+			// Analytics (Phase 11): count doc views (beacon after the page loaded, bots filtered).
+			'track_views'           => array(
+				'type'    => 'bool',
+				'default' => true,
+			),
+			// Count views of logged-in users who can edit docs (editors checking their work).
+			'track_editor_views'    => array(
+				'type'    => 'bool',
+				'default' => false,
+			),
+			// Gutenberg blocks (search, category grid).
+			'blocks'                => array(
+				'type'    => 'bool',
+				'default' => true,
+			),
 			// Render BetterDocs shortcodes left in imported content through ours (Compat\BetterDocsShortcodes).
 			'betterdocs_shortcodes' => array(
 				'type'    => 'bool',

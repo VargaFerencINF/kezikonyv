@@ -177,9 +177,9 @@ final class Schema {
 		if ( $category instanceof WP_Term ) {
 			$article['articleSection'] = $category->name;
 		}
-		$tags = wp_get_object_terms( $doc->ID, 'doc_tag', array( 'fields' => 'names' ) );
+		$tags = get_the_terms( $doc->ID, 'doc_tag' );
 		if ( is_array( $tags ) && array() !== $tags ) {
-			$article['keywords'] = implode( ', ', $tags );
+			$article['keywords'] = implode( ', ', wp_list_pluck( $tags, 'name' ) );
 		}
 
 		$image = $this->doc_image( $doc );
