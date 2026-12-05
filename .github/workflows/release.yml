@@ -1,0 +1,39 @@
+# Publishes a GitHub release when a version tag (v1.2.3) is pushed:
+# builds the installable plugin zip (git archive, dev files are
+# export-ignored) and uses docs/releases/{tag}.md as the release text.
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the plugin version and the release notes
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          grep -Eq "^ \* Version:[[:space:]]+${version}$" flexium-docs.php || { echo "::error::flexium-docs.php is not version ${version}"; exit 1; }
+          grep -q "define( 'FX_DOCS_VERSION', '${version}' );" flexium-docs.php || { echo "::error::FX_DOCS_VERSION is not ${version}"; exit 1; }
+          test -f "docs/releases/${GITHUB_REF_NAME}.md" || { echo "::error::docs/releases/${GITHUB_REF_NAME}.md is missing"; exit 1; }
+
+      - name: Build the plugin zip
+        run: |
+          git archive --format=zip --prefix=flexium-docs/ -o "flexium-docs-${GITHUB_REF_NAME#v}.zip" "$GITHUB_SHA"
+          unzip -l "flexium-docs-${GITHUB_REF_NAME#v}.zip" | tail -1
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "flexium-docs-${GITHUB_REF_NAME#v}.zip" \
+            --title "Flexium Docs ${GITHUB_REF_NAME#v}" \
+            --notes-file "docs/releases/${GITHUB_REF_NAME}.md" \
+            --verify-tag
