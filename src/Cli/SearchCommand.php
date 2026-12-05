@@ -79,7 +79,7 @@ final class SearchCommand {
 	public function __invoke( array $args, array $assoc_args ): void {
 		$kb = null;
 		if ( ! empty( $assoc_args['kb'] ) ) {
-			$kb = get_term_by( 'slug', (string) $assoc_args['kb'], 'knowledge_base' );
+			$kb = get_term_by( 'slug', (string) $assoc_args['kb'], \Flexium\Docs\Content\Taxonomies::KB );
 			if ( ! $kb instanceof WP_Term ) {
 				WP_CLI::error( 'Unknown knowledge base: ' . $assoc_args['kb'] );
 			}

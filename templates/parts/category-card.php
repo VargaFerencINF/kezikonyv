@@ -29,7 +29,7 @@ $fx_docs_flags = array(
 if ( ! $fx_docs_flags['docs'] ) {
 	$fx_docs_ids = array();
 }
-$fx_docs_url  = get_term_link( $fx_docs_node['id'], 'doc_category' );
+$fx_docs_url  = get_term_link( $fx_docs_node['id'], \Flexium\Docs\Content\Taxonomies::CATEGORY );
 $fx_docs_more = ( $fx_docs_limit > 0 && count( $fx_docs_node['docs'] ) > $fx_docs_limit ) || array() !== $fx_docs_node['children'] || ! ( $args['show_docs'] ?? true );
 ?>
 <article class="betterdocs-single-category-wrapper category-grid default" data-id="<?php echo esc_attr( (string) $fx_docs_node['id'] ); ?>">

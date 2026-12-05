@@ -93,7 +93,7 @@ function fx_docs_uninstall_site() {
 function fx_docs_uninstall_demo() {
 	$fx_docs_post_ids = get_posts(
 		array(
-			'post_type'        => array( 'docs', 'attachment' ),
+			'post_type'        => array( 'fx_doc', 'attachment' ),
 			'post_status'      => 'any',
 			'numberposts'      => -1,
 			'fields'           => 'ids',
@@ -111,11 +111,11 @@ function fx_docs_uninstall_demo() {
 
 	// The plugin is not loaded during uninstall: register the taxonomies
 	// minimally so the term API accepts them.
-	foreach ( array( 'doc_category', 'knowledge_base', 'doc_tag' ) as $fx_docs_taxonomy ) {
+	foreach ( array( 'fx_doc_category', 'fx_knowledge_base', 'fx_doc_tag' ) as $fx_docs_taxonomy ) {
 		if ( ! taxonomy_exists( $fx_docs_taxonomy ) ) {
 			register_taxonomy(
 				$fx_docs_taxonomy,
-				'docs',
+				'fx_doc',
 				array(
 					'hierarchical' => true,
 					'public'       => false,

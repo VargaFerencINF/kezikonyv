@@ -51,6 +51,11 @@ final class Router implements Service {
 	public const LEGACY_VAR = 'fx_docs_legacy';
 
 	/**
+	 * Option: the base the stored rewrite rules were built for.
+	 */
+	public const RULES_BASE_OPTION = 'fx_docs_rules_base';
+
+	/**
 	 * Resolution of the current request (null when not a docs request).
 	 *
 	 * @var Resolution|null
@@ -137,12 +142,18 @@ final class Router implements Service {
 	 * @return string[]
 	 */
 	public function legacy_bases(): array {
+		// Parallel mode: the old addresses belong to BetterDocs.
+		if ( \Flexium\Docs\Compat\ParallelMode::active( $this->settings ) ) {
+			return array();
+		}
+
 		/**
 		 * Filters the old docs bases that redirect to the current base.
 		 *
-		 * @param string[] $bases Default array( 'docs' ).
+		 * @param string[] $bases Default array( 'docs', {parallel_base} ).
 		 */
-		$bases = (array) apply_filters( 'fx_docs_legacy_bases', array( 'docs' ) );
+		// The test base of the parallel mode redirects too once it is off.
+		$bases = (array) apply_filters( 'fx_docs_legacy_bases', array( 'docs', (string) $this->settings->get( 'parallel_base', 'dokumentacio-teszt' ) ) );
 
 		return array_values( array_diff( array_filter( array_map( static fn( $b ): string => trim( (string) $b, '/' ), $bases ), 'strlen' ), array( $this->urls->base() ) ) );
 	}
@@ -151,10 +162,64 @@ final class Router implements Service {
 	 * Flushes the rules once after activation or a URL setting change.
 	 */
 	public function maybe_flush(): void {
-		if ( get_option( Lifecycle::FLUSH_FLAG ) ) {
+		// The base in use changes with settings, parallel mode and BetterDocs
+		// (de)activation: rebuild the rules whenever it differs from the stored one.
+		$base = $this->urls->base();
+		$old  = get_option( self::RULES_BASE_OPTION );
+		if ( get_option( Lifecycle::FLUSH_FLAG ) || $old !== $base ) {
 			delete_option( Lifecycle::FLUSH_FLAG );
+			update_option( self::RULES_BASE_OPTION, $base, true );
 			flush_rewrite_rules( false );
+			if ( is_string( $old ) && '' !== $old && $old !== $base ) {
+				self::rewrite_content_links( $old, $base );
+			}
 		}
+	}
+
+	/**
+	 * After the base changed (parallel mode turned off, or the docs base
+	 * changed): links between docs in the content of our own docs point to
+	 * the new base, so they do not go through a redirect. Only our post type
+	 * is touched; modification dates stay.
+	 *
+	 * @param string $old    Previous base.
+	 * @param string $target New base.
+	 * @return int Docs updated.
+	 */
+	public static function rewrite_content_links( string $old, string $target ): int {
+		global $wpdb;
+
+		$pairs = array(
+			home_url( '/' . $old . '/' ) => home_url( '/' . $target . '/' ),
+			'href="/' . $old . '/'       => 'href="/' . $target . '/',
+			(string) preg_replace( '#^https?:#', '', home_url( '/' . $old . '/' ) ) => (string) preg_replace( '#^https?:#', '', home_url( '/' . $target . '/' ) ),
+		);
+		$ids   = array();
+		foreach ( $pairs as $from => $to ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off bulk update of our own docs.
+			$found = (array) $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = %s AND post_content LIKE %s", PostTypes::POST_TYPE, '%' . $wpdb->esc_like( $from ) . '%' ) );
+			if ( array() === $found ) {
+				continue;
+			}
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off bulk update of our own docs.
+			$wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->posts} SET post_content = REPLACE(post_content, %s, %s) WHERE post_type = %s AND post_content LIKE %s", $from, $to, PostTypes::POST_TYPE, '%' . $wpdb->esc_like( $from ) . '%' ) );
+			$ids = array_merge( $ids, array_map( 'intval', $found ) );
+		}
+		$ids = array_values( array_unique( $ids ) );
+		foreach ( $ids as $id ) {
+			clean_post_cache( $id );
+		}
+
+		/**
+		 * Fires after the links of the docs content followed a base change.
+		 *
+		 * @param string $old Previous base.
+		 * @param string $new New base.
+		 * @param int[]  $ids Updated docs.
+		 */
+		do_action( 'fx_docs_base_changed', $old, $target, $ids );
+
+		return count( $ids );
 	}
 
 	/**
@@ -166,7 +231,7 @@ final class Router implements Service {
 	public function on_settings_change( $old_value, $value ): void {
 		$old = is_array( $old_value ) ? $old_value : array();
 		$new = is_array( $value ) ? $value : array();
-		foreach ( array( 'docs_base', 'tag_base' ) as $key ) {
+		foreach ( array( 'docs_base', 'tag_base', 'parallel_mode', 'parallel_base' ) as $key ) {
 			if ( ( $old[ $key ] ?? null ) !== ( $new[ $key ] ?? null ) ) {
 				update_option( Lifecycle::FLUSH_FLAG, 1, false );
 				return;

@@ -57,20 +57,17 @@ final class BetterDocsGuard implements Service {
 	public function evaluate(): string {
 		$reason = '';
 
+		// BetterDocs active is no reason for standby any more (own post type and
+		// taxonomies since 1.1.0): Compat\ParallelMode keeps both apart.
 		if ( defined( 'FX_DOCS_FORCE_STANDBY' ) && FX_DOCS_FORCE_STANDBY ) {
 			$reason = self::REASON_FORCED;
-		} elseif ( array() !== self::detect_betterdocs() ) {
-			$reason = self::REASON_BETTERDOCS;
 		}
 
 		/**
 		 * Filters the standby reason. Return an empty string to run in active
 		 * mode, any other string to stay in standby.
 		 *
-		 * Only for tests and special setups: forcing active mode next to an
-		 * active BetterDocs makes both plugins register the same objects.
-		 *
-		 * @param string   $reason   'forced', 'betterdocs' or ''.
+		 * @param string   $reason   'forced' or ''.
 		 * @param string[] $detected Detected BetterDocs components.
 		 */
 		$this->reason    = (string) apply_filters( 'fx_docs_standby_reason', $reason, self::detect_betterdocs() );
@@ -155,8 +152,8 @@ final class BetterDocsGuard implements Service {
 		}
 
 		return in_array( $screen->id, array( 'dashboard', 'plugins' ), true )
-			|| 'docs' === $screen->post_type
-			|| in_array( $screen->taxonomy, array( 'doc_category', 'doc_tag', 'knowledge_base' ), true );
+			|| \Flexium\Docs\Content\PostTypes::POST_TYPE === $screen->post_type
+			|| in_array( $screen->taxonomy, array( \Flexium\Docs\Content\Taxonomies::CATEGORY, \Flexium\Docs\Content\Taxonomies::TAG, \Flexium\Docs\Content\Taxonomies::KB ), true );
 	}
 
 	/**

@@ -18,8 +18,8 @@ src/                      PSR-4, namespace Flexium\Docs (own autoloader, Compose
   Settings/Settings.php   global option fx_docs_settings
   Settings/KbSettings.php per-KB term meta _fx_docs_kb_settings
   Settings/Sanitizer.php  type-based sanitizing
-  Content/PostTypes.php   docs post type (BetterDocs-identical name, REST base, caps, supports)
-  Content/Taxonomies.php  doc_category, doc_tag, knowledge_base (all hierarchical)
+  Content/PostTypes.php   fx_doc post type (own name; caps shared with BetterDocs)
+  Content/Taxonomies.php  fx_doc_category, fx_doc_tag, fx_knowledge_base (all hierarchical)
   Content/Capabilities.php  doc/doc-term/KB-term caps + role defaults (as BetterDocs)
   Content/Meta.php        our _fx_docs_* keys, BetterDocs keys as read fallback
   Content/Relations.php   doc → KB, doc → URL category, category → KB, chains
@@ -74,13 +74,11 @@ Since phase 11b: `src/Import` (BetterDocs import: `WxrReader`, `Source`, `Import
 
 | Mode | When | Registers |
 |---|---|---|
-| active | default | data model (taxonomies, post type, meta, category tree), admin screens in wp-admin, `wp fx-docs tree`, extra services |
-| standby `betterdocs` | BetterDocs free or Pro detected (constants `BETTERDOCS_PLUGIN_FILE` / `BETTERDOCS_VERSION` / `BETTERDOCS_PRO_*`, their main classes, or their basename in the active plugin lists) | notice + CLI status |
+| active | default | data model (own post type and taxonomies, meta, category tree), routing, front end, admin screens, CLI |
+| active, **parallel** | setting `parallel_mode`, or BetterDocs free / Pro detected (constants `BETTERDOCS_PLUGIN_FILE` / `BETTERDOCS_VERSION` / `BETTERDOCS_PRO_*`, their main classes, or their basename in the active plugin lists) | the same, under the test base (`parallel_base`, `/dokumentacio-teszt/`), noindex, no sitemaps, no old-address redirects (see Parallel mode) |
 | standby `forced` | `define( 'FX_DOCS_FORCE_STANDBY', true );` | notice + CLI status |
 
-The `fx_docs_standby_reason` filter can override the decision (tests only).
-
-The new site will never run BetterDocs. The guard is a safety net for staging copies or accidental activation: BetterDocs and Flexium Docs register the same post type, taxonomies and URLs.
+The `fx_docs_standby_reason` filter can override the standby decision. Up to 1.0.0 an active BetterDocs meant standby (both plugins used the same post type); since 1.1.0 the objects are separate, so both run side by side.
 
 ## Services
 
@@ -101,13 +99,13 @@ Per-KB keys: `landing_groups`, `docs_per_card` (0 = all), `card_title_tag` (`h2`
 
 ## Data model (Phase 3)
 
-- **Objects:** `docs` (capability_type `doc`/`docs`, `map_meta_cap`), `doc_category`, `doc_tag`, `knowledge_base`, all with REST bases equal to their names. Rewrites are off until Phase 4 (query vars work: `?docs=slug`).
-- **Capabilities:** same names and role defaults as BetterDocs (`Content\Capabilities`), granted on activation and on every version change; never removed (shared names).
+- **Objects** (own names since 1.1.0, Phase 13): post type `fx_doc` (capability_type `doc`/`docs`, `map_meta_cap`), taxonomies `fx_doc_category`, `fx_doc_tag`, `fx_knowledge_base` (`Content\PostTypes::POST_TYPE`, `Content\Taxonomies::*`), REST bases equal to their names, rewrites off (the router owns the URLs). BetterDocs keeps `docs`, `doc_category`, `doc_tag`, `knowledge_base`: the two never share an object. Up to 1.0.0 the plugin used the BetterDocs names; content of such a site must be imported again.
+- **Capabilities:** same names and role defaults as BetterDocs (`Content\Capabilities`: `edit_docs`, `manage_doc_terms`, …), granted on activation and on every version change; never removed (shared names: editors keep the same rights in both).
 - **Meta:** written to `_fx_docs_*` only; BetterDocs keys are read when ours do not exist (`metadata_exists`, so an explicit 0 = "none" wins). Table in HOOKS.md.
 - **One KB per category**, explicit. Sub-categories without KB keep `kb = 0` (old-site URLs use `non-knowledgebase`), but are shown inside their parent's KB tree; `inherit = true` resolves the parent's KB for display.
-- **Doc → KB:** own `knowledge_base` term (lowest KB order), else the URL category's inherited KB.
+- **Doc → KB:** own KB term (lowest KB order), else the URL category's inherited KB.
 - **Doc → URL category:** frozen `_fx_docs_url_category` when still assigned, else `wp_get_object_terms( orderby=name )` (DB collation, like BetterDocs), ties by term id. Filter `fx_docs_doc_url_category`.
-- **Tree:** one transient `fx_docs_category_forest` (object cache when present) with every category node; flushed on `save_post_docs`, `clean_post_cache` (docs), `set_object_terms`, `clean_term_cache`, `edited_term_taxonomy` (counts) and term meta changes of tree keys (ours and BetterDocs'). Sibling order: order, name, id. Doc order: saved order, unlisted docs first by id (BetterDocs behaviour). `total` = unique published docs in the subtree (matches all 27 old-site card counts).
+- **Tree:** one transient `fx_docs_category_forest` (object cache when present) with every category node; flushed on `save_post_fx_doc`, `clean_post_cache` (docs), `set_object_terms`, `clean_term_cache`, `edited_term_taxonomy` (counts) and term meta changes of tree keys (ours and BetterDocs'). Sibling order: order, name, id. Doc order: saved order, unlisted docs first by id (BetterDocs behaviour). `total` = unique published docs in the subtree (matches all 27 old-site card counts).
 
 ## Demo database (Phase 3b)
 
@@ -121,10 +119,10 @@ URL structure (decided 2026-11-30): **knowledge base → category → doc**.
 
 | Page | URL | Main query |
 |---|---|---|
-| Docs root | `/dokumentacio/` | post type archive `docs` (`has_archive` = base) |
-| KB home | `/dokumentacio/{kb}/` | `knowledge_base` archive |
-| Category | `/dokumentacio/{kb}/{category}/` | `doc_category` archive, all docs (no pagination) |
-| Doc | `/dokumentacio/{kb}/{category}/{doc}/` | singular `docs` |
+| Docs root | `/dokumentacio/` | post type archive `fx_doc` (`has_archive` = base) |
+| KB home | `/dokumentacio/{kb}/` | `fx_knowledge_base` archive |
+| Category | `/dokumentacio/{kb}/{category}/` | `fx_doc_category` archive, all docs (no pagination) |
+| Doc | `/dokumentacio/{kb}/{category}/{doc}/` | singular `fx_doc` |
 | Tag | `/dokumentacio/cimke/{tag}/` | `doc_tag` archive, all docs |
 
 - **URL building** (`Routing\Urls`): category KB = own → inherited → default (first) KB; doc KB = own KB term → URL category's → default; doc category = frozen `_fx_docs_url_category` → first by name → `egyeb`; sub-categories use their own slug only. Drafts keep core's `?post_type=docs&p=ID` link; the editor sample permalink uses `%postname%`.
@@ -264,11 +262,24 @@ Real content comes from a **BetterDocs export** (WXR 1.2 `.xml`, what BetterDocs
 - **Query count** (`Front\View::prime()`): the first list of docs in a request loads every doc of the current KB with its terms and meta, and every category term of the KB with its meta, in a few queries; later lists and permalinks cost nothing. `Relations::doc_url_category()` returns a frozen URL category straight from the term cache. Real content: 36–40 queries on every docs page (a page of the site without docs: 27–32); before the fix 140–950. Details: `docs/QA-REPORT.md`.
 - **Inline link styles** (`SingleComponents::important_link_styles()`, `the_content` 21 on docs): inline `color` / `text-decoration` of links in the content get `!important`, so button-like links of imported docs keep their colours against the doc CSS of the mockups.
 
+## Parallel mode next to BetterDocs (Phase 13)
+
+The plugin is installed on the live site while BetterDocs still serves the docs. `Compat\ParallelMode`:
+
+- **On** while BetterDocs is active (stored as on, so removing BetterDocs never moves the docs by itself), or by the `parallel_mode` setting (Docs → Settings › URLs; locked while BetterDocs is active). Filter `fx_docs_parallel_mode`.
+- **Base:** `parallel_base` (default `dokumentacio-teszt`) instead of `docs_base`: `/dokumentacio-teszt/{kb}/{category}/{doc}/`. `Router::maybe_flush()` rebuilds the rewrite rules whenever the base in use changes (option `fx_docs_rules_base`).
+- **Hands off BetterDocs:** own objects only; no rules on the BetterDocs bases (`fx_docs_legacy_bases` empty), no `?p={old id}` redirects (`Compat\OldPostIds`), `[link_from_postid]` rewritten only in our docs, BetterDocs shortcodes stay BetterDocs'. Importer lookups (`_fx_docs_import_id`, slugs, old ids) match only our post type and taxonomies, and only our docs are ever updated. Checked on a copy with BetterDocs 4.9.7 active: 59 BetterDocs pages (archive, docs, categories, sitemaps) byte-identical before and after activation and import; no `_fx_docs_*` key on a BetterDocs object.
+- **Not indexed:** `Seo\Context::indexable()` false on every docs page (robots `noindex, follow`, no JSON-LD graph); docs post type, taxonomies and the docs root left out of the core, Yoast and Rank Math sitemaps.
+- **Admin:** menu "Flexium Docs (test)", notice with the test address on the docs screens, dashboard and plugins screen (`Admin\ParallelNotice`); `wp fx-docs preflight` warns (fails with `--launch`).
+- **Switching off** (after BetterDocs is removed): the docs move to `docs_base`; the rules are rebuilt, links between docs in the content follow (`Router::rewrite_content_links()`, our docs only, modification dates kept, action `fx_docs_base_changed`), and the test base redirects (301) to the real one (legacy base).
+- **Import in parallel mode:** the BetterDocs export is read with BetterDocs names and mapped to ours (`Import\WxrReader::NAMES`, including Yoast primary term keys). Category icons (`doc_category_image-id`) and KB header images (`knowledge_base_image-id`) are taken over when the attachment exists on the site (same site: always), unless one was set here since.
+
 ## Data ownership
 
 - Flexium Docs writes only `fx_docs_*` options/transients, `_fx_docs_*` meta and `{prefix}fx_docs_*` tables (plus the demo objects it creates on request).
 - Uninstall removes the demo objects first (they are our data), then our options/meta/tables.
-- It never modifies BetterDocs keys (`betterdocs_*`, `doc_category_*`, `_docs_order`, `kb_order`, …) of existing content. Exception: the BetterDocs import writes them on the objects it imports (on a site without BetterDocs), so the imported data keeps the BetterDocs shape. The `docs` posts and `doc_category` / `doc_tag` / `knowledge_base` terms are shared objects: uninstall never deletes them.
+- It never reads or writes BetterDocs objects (`docs` posts, `doc_category` / `doc_tag` / `knowledge_base` terms) or their keys; it has its own objects since 1.1.0. The importer copies BetterDocs-compatible keys (`kb_order`, `doc_category_order`, `doc_category_knowledge_base`, `_docs_order`) onto the objects it creates, so our data keeps the BetterDocs export shape.
+- Uninstall keeps the imported docs and terms (`fx_doc`, `fx_doc_category`, …): content is never deleted automatically.
 - `FX_DOCS_KEEP_DATA_ON_UNINSTALL` = true keeps even our own data on uninstall.
 
 ## Development and tests

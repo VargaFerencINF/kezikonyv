@@ -49,3 +49,15 @@ A page of the site without docs content costs 27–32 queries with this theme: F
 - Real image files: the copied uploads folder was not available; `--media=local` is covered by the smoke test only. The screenshots in `docs/screens/phase12/` show empty image areas for the same reason (requests to the live site were blocked).
 - Category icons and KB header images: old attachment ids are not imported; they must be set again after the import (`wp fx-docs preflight` lists categories without icon).
 - The old live site was not measured again (fragile server); its numbers come from discovery.
+
+## Addendum: parallel mode next to BetterDocs (Phase 13, 1.1.0)
+
+Copy of the site with BetterDocs 4.9.7 active (archive on `/dokumentacio/`, docs on `/docs/…`), Flexium Docs never installed before (no `_fx_docs_*` data), then:
+
+| Check | Result |
+|---|---|
+| BetterDocs untouched by activation and import | **pass**: 59 BetterDocs URLs (archive, 40 docs, 15 categories, home, sitemaps) byte-identical before / after; 0 `_fx_docs_*` keys on BetterDocs posts and terms; 311 BetterDocs docs unchanged. |
+| Test copy works | **pass**: 410 / 410 pages under `/dokumentacio-teszt/` answer 200, one H1, no raw shortcodes, no jQuery; `noindex, follow`; not in any sitemap. Queries 54–57 per docs page (BetterDocs adds about 7 on every page of the site). |
+| Switch locked while BetterDocs is active | **pass**: unticking and saving keeps it on. |
+| Switch after BetterDocs is removed | **pass**: `/dokumentacio/` serves the docs, indexable; 439 / 439 old addresses as expected; 343 / 343 doc links canonical after the automatic rewrite; `/dokumentacio-teszt/…` 301 to the real address. |
+| Importer never touches BetterDocs objects | **pass** after a fix found in this rehearsal (smoke check with a BetterDocs doc carrying our import id). |

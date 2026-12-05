@@ -20,9 +20,9 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Taxonomies implements Service {
 
-	public const CATEGORY = 'doc_category';
-	public const TAG      = 'doc_tag';
-	public const KB       = 'knowledge_base';
+	public const CATEGORY = 'fx_doc_category';
+	public const TAG      = 'fx_doc_tag';
+	public const KB       = 'fx_knowledge_base';
 
 	/**
 	 * {@inheritDoc}

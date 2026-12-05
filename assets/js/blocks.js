@@ -19,7 +19,7 @@
 
 	function useKbOptions() {
 		var kbs = useSelect(function (select) {
-			return select('core').getEntityRecords('taxonomy', 'knowledge_base', { per_page: 100, hide_empty: false });
+			return select('core').getEntityRecords('taxonomy', (window.fxDocsBlocks || {}).kbTaxonomy || 'fx_knowledge_base', { per_page: 100, hide_empty: false });
 		}, []);
 		var options = [{ label: __('Current knowledge base (or all)', 'flexium-docs'), value: '' }];
 		(kbs || []).forEach(function (kb) { options.push({ label: kb.name, value: kb.slug }); });

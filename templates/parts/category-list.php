@@ -25,7 +25,7 @@ $fx_docs_sidebar = array(
 <nav class="fxc-nav fx-docs-catlist" aria-label="<?php echo esc_attr( (string) ( $args['label'] ?? '' ) ); ?>" data-slot="category-list">
 	<ul class="fxc-cats">
 		<?php foreach ( $fx_docs_nodes as $fx_docs_node ) : ?>
-			<?php $fx_docs_url = get_term_link( (int) $fx_docs_node['id'], 'doc_category' ); ?>
+			<?php $fx_docs_url = get_term_link( (int) $fx_docs_node['id'], \Flexium\Docs\Content\Taxonomies::CATEGORY ); ?>
 			<li class="fxc-cat">
 				<div class="fxc-cat-row">
 					<a class="fxc-cat-a" href="<?php echo esc_url( is_string( $fx_docs_url ) ? $fx_docs_url : '' ); ?>"><?php echo esc_html( $fx_docs_node['name'] ); ?></a>

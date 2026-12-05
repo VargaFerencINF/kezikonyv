@@ -83,7 +83,7 @@ final class Urls implements Service {
 	 * URL base without slashes, e.g. 'dokumentacio'.
 	 */
 	public function base(): string {
-		return (string) $this->settings->get( 'docs_base', 'dokumentacio' );
+		return \Flexium\Docs\Compat\ParallelMode::base( $this->settings );
 	}
 
 	/**

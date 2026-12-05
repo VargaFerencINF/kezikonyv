@@ -73,9 +73,9 @@ function fx_docs_is_docs_context(): bool {
 	$router     = fx_docs()->router();
 	$resolution = null !== $router ? $router->current() : null;
 	$is_docs    = ( null !== $resolution && $resolution->is_page() && ! is_404() )
-		|| is_singular( 'docs' )
-		|| is_post_type_archive( 'docs' )
-		|| is_tax( array( 'doc_category', 'doc_tag', 'knowledge_base' ) );
+		|| is_singular( \Flexium\Docs\Content\PostTypes::POST_TYPE )
+		|| is_post_type_archive( \Flexium\Docs\Content\PostTypes::POST_TYPE )
+		|| is_tax( array( \Flexium\Docs\Content\Taxonomies::CATEGORY, \Flexium\Docs\Content\Taxonomies::TAG, \Flexium\Docs\Content\Taxonomies::KB ) );
 
 	/**
 	 * Filters whether the current request is a docs page.
@@ -271,7 +271,7 @@ function fx_docs_icon( string $name, int $size = 20 ): void {
  * @param WP_Term|null $kb    KB scope.
  */
 function fx_docs_search_url( string $query = '', ?WP_Term $kb = null ): string {
-	$base = $kb instanceof WP_Term ? get_term_link( $kb ) : get_post_type_archive_link( 'docs' );
+	$base = $kb instanceof WP_Term ? get_term_link( $kb ) : get_post_type_archive_link( \Flexium\Docs\Content\PostTypes::POST_TYPE );
 	$base = is_string( $base ) ? $base : home_url( '/' );
 
 	return add_query_arg( Flexium\Docs\Search\Frontend::QUERY_VAR, rawurlencode( $query ), $base );
@@ -288,7 +288,7 @@ function fx_docs_search_url( string $query = '', ?WP_Term $kb = null ): string {
 function fx_docs_search( string $query, int|string|WP_Term|null $kb = null, int $limit = 10 ): array {
 	$engine = fx_docs()->search();
 	if ( null !== $kb && ! $kb instanceof WP_Term ) {
-		$kb = is_int( $kb ) ? get_term( $kb, 'knowledge_base' ) : get_term_by( 'slug', (string) $kb, 'knowledge_base' );
+		$kb = is_int( $kb ) ? get_term( $kb, \Flexium\Docs\Content\Taxonomies::KB ) : get_term_by( 'slug', (string) $kb, \Flexium\Docs\Content\Taxonomies::KB );
 		$kb = $kb instanceof WP_Term ? $kb : null;
 	}
 

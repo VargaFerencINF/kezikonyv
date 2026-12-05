@@ -294,7 +294,10 @@ final class Context {
 		 * @param string               $type   Page type.
 		 * @param WP_Post|WP_Term|null $object Queried object.
 		 */
-		return (bool) apply_filters( 'fx_docs_seo_indexable', $map[ $type ] ?? true, $type, $object );
+		// Parallel (test) mode: a copy of the live docs, never indexed.
+		$default = \Flexium\Docs\Compat\ParallelMode::active( $this->settings ) ? false : ( $map[ $type ] ?? true );
+
+		return (bool) apply_filters( 'fx_docs_seo_indexable', $default, $type, $object );
 	}
 
 	/**
@@ -327,7 +330,7 @@ final class Context {
 			case 'kb':
 				$this->view->prime( array() );
 				foreach ( $this->view->nodes( $object instanceof WP_Term ? $object : null ) as $node ) {
-					$link    = get_term_link( (int) $node['id'], 'doc_category' );
+					$link    = get_term_link( (int) $node['id'], \Flexium\Docs\Content\Taxonomies::CATEGORY );
 					$items[] = array(
 						'name' => (string) $node['name'],
 						'url'  => is_string( $link ) ? $link : '',

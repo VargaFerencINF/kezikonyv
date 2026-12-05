@@ -80,6 +80,7 @@ final class Blocks implements Service {
 			true
 		);
 		wp_set_script_translations( 'fx-docs-blocks-editor', 'flexium-docs', FX_DOCS_DIR . 'languages' );
+		wp_add_inline_script( 'fx-docs-blocks-editor', 'window.fxDocsBlocks=' . wp_json_encode( array( 'kbTaxonomy' => \Flexium\Docs\Content\Taxonomies::KB ) ) . ';', 'before' );
 
 		$deps = array();
 		if ( $this->settings->get( 'load_font', true ) ) {

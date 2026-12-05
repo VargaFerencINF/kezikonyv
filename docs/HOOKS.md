@@ -67,7 +67,7 @@ foreach ( fx_docs_get_kb_tree( 'kezikonyv' ) as $node ) {
 
 ```php
 array(
-	'id'       => 346,                          // doc_category term id
+	'id'       => 346,                          // fx_doc_category term id
 	'slug'     => 'panel',
 	'name'     => 'Panel általános működése',
 	'parent'   => 0,
@@ -96,7 +96,7 @@ add_action( 'fx_docs_loaded', function ( $plugin ) {
 
 ### `fx_docs_standby`
 When the plugin boots in **standby** mode.
-- `string $reason` `'betterdocs'`, `'forced'` or a custom value from `fx_docs_standby_reason`.
+- `string $reason` `'forced'` (`FX_DOCS_FORCE_STANDBY`) or a custom value from `fx_docs_standby_reason`. Since 1.1.0 an active BetterDocs is no reason for standby (parallel mode instead).
 
 ```php
 add_action( 'fx_docs_standby', function ( $reason ) {
@@ -258,8 +258,8 @@ add_filter( 'fx_docs_services', function ( $services ) {
 ```
 
 ### `fx_docs_standby_reason`
-Overrides the standby decision. Return `''` for active mode. **Tests only:** active mode next to BetterDocs makes both plugins register the same objects.
-- `string $reason` `'forced'`, `'betterdocs'` or `''`
+Overrides the standby decision. Return `''` for active mode, any other string for standby.
+- `string $reason` `'forced'` or `''`
 - `string[] $detected` detected components (`betterdocs`, `betterdocs-pro`)
 
 ```php
@@ -275,7 +275,7 @@ add_filter( 'fx_docs_cutover_guide_url', fn() => 'https://intranet.example/fx-do
 ```
 
 ### `fx_docs_post_type_args`
-Arguments of the `docs` post type (same name, REST base and capabilities as BetterDocs).
+Arguments of the `fx_doc` post type (own name since 1.1.0, so it runs next to BetterDocs' `docs`; the capabilities `edit_docs` … are shared with BetterDocs).
 - `array $args`
 
 ```php
@@ -288,11 +288,11 @@ add_filter( 'fx_docs_post_type_args', function ( $args ) {
 ### `fx_docs_taxonomy_args`
 Arguments of one docs taxonomy.
 - `array $args`
-- `string $taxonomy` `doc_category`, `doc_tag` or `knowledge_base`
+- `string $taxonomy` `fx_doc_category`, `fx_doc_tag` or `fx_knowledge_base` (`Content\Taxonomies::CATEGORY`, `TAG`, `KB`)
 
 ```php
 add_filter( 'fx_docs_taxonomy_args', function ( $args, $taxonomy ) {
-	if ( 'doc_tag' === $taxonomy ) {
+	if ( \Flexium\Docs\Content\Taxonomies::TAG === $taxonomy ) {
 		$args['show_admin_column'] = false;
 	}
 	return $args;
@@ -347,7 +347,7 @@ add_filter( 'fx_docs_doc_url', function ( $url, $post ) {
 Link of a knowledge base, category or tag.
 - `string $url` absolute URL (`''` keeps core's link)
 - `WP_Term $term`
-- `string $taxonomy` `knowledge_base`, `doc_category` or `doc_tag`
+- `string $taxonomy` `fx_knowledge_base`, `fx_doc_category` or `fx_doc_tag`
 
 ```php
 add_filter( 'fx_docs_term_url', function ( $url, $term, $taxonomy ) {
@@ -380,9 +380,29 @@ Status code of the router's canonical redirects.
 add_filter( 'fx_docs_redirect_status', fn() => 302 ); // while testing
 ```
 
+### `fx_docs_parallel_mode`
+Whether the docs run in parallel (test) mode (Phase 13): under `parallel_base`, noindex, out of the sitemaps, no old-base or `?p=` redirects. Default: the `parallel_mode` setting, always true while BetterDocs is active.
+- `bool $active`
+
+```php
+add_filter( 'fx_docs_parallel_mode', fn( $active ) => $active || 'staging' === wp_get_environment_type() );
+```
+
+### `fx_docs_base_changed`
+Action after the docs base in use changed (parallel mode turned off, or the docs base setting changed) and the links in the docs content were moved to the new base.
+- `string $old` previous base, e.g. `dokumentacio-teszt`
+- `string $new` new base, e.g. `dokumentacio`
+- `int[] $ids` docs whose content was updated
+
+```php
+add_action( 'fx_docs_base_changed', function ( $old, $new ) {
+	error_log( "Docs moved from /$old/ to /$new/" );
+}, 10, 2 );
+```
+
 ### `fx_docs_legacy_bases`
 Old docs bases whose addresses redirect (301) to the same address under the current base (Phase 12). A published page at the old address keeps it. Flush the rewrite rules after changing it.
-- `string[] $bases` default `array( 'docs' )`
+- `string[] $bases` default `array( 'docs', {parallel_base} )`: the old `/docs/` base and, once parallel mode is off, the test base. Empty in parallel mode (the old addresses belong to BetterDocs).
 
 ```php
 add_filter( 'fx_docs_legacy_bases', fn( $bases ) => array_merge( $bases, array( 'tudastar' ) ) );
@@ -449,7 +469,7 @@ Whether a doc gets the video icon in lists (default: contains a YouTube / Vimeo 
 - `WP_Post $doc`
 
 ```php
-add_filter( 'fx_docs_is_video_doc', fn( $video, $doc ) => $video || has_term( 'video', 'doc_tag', $doc ), 10, 2 );
+add_filter( 'fx_docs_is_video_doc', fn( $video, $doc ) => $video || has_term( 'video', \Flexium\Docs\Content\Taxonomies::TAG, $doc ), 10, 2 );
 ```
 
 ### `fx_docs_icons`
@@ -622,10 +642,10 @@ add_filter( 'fx_docs_schema_organization', function ( $org ) {
 ```
 
 ### `fx_docs_sitemap_excluded_taxonomies`
-Docs taxonomies left out of the XML sitemaps (core, Yoast, Rank Math); default `doc_tag` unless `index_tags`, `doc_category` unless `index_categories`. Categories whose whole subtree has no doc are always left out; categories with docs only in sub-categories stay in.
+Docs taxonomies left out of the XML sitemaps (core, Yoast, Rank Math); default the tag taxonomy unless `index_tags`, the category taxonomy unless `index_categories`; all three in parallel mode. Categories whose whole subtree has no doc are always left out; categories with docs only in sub-categories stay in.
 
 ```php
-add_filter( 'fx_docs_sitemap_excluded_taxonomies', fn( $taxonomies ) => array_merge( $taxonomies, array( 'knowledge_base' ) ) );
+add_filter( 'fx_docs_sitemap_excluded_taxonomies', fn( $taxonomies ) => array_merge( $taxonomies, array( \Flexium\Docs\Content\Taxonomies::KB ) ) );
 ```
 
 ### `fx_docs_settings_capability`, `fx_docs_order_capability`, `fx_docs_stats_capability`
@@ -737,7 +757,7 @@ add_filter( 'fx_docs_is_docs_context', fn( $is ) => $is || is_page( 'tamogatas' 
 
 | Command | Since | Purpose |
 |---|---|---|
-| `wp fx-docs status [--format=json]` | Phase 2 | version, mode, standby reason, detected BetterDocs, booted services |
+| `wp fx-docs status [--format=json]` | Phase 2 | version, mode (standby only with `FX_DOCS_FORCE_STANDBY`), detected BetterDocs, booted services |
 | `wp fx-docs demo seed [--reset]` | Phase 3b | create / update the demo database (2 KBs, 10 categories, 11 docs); refuses when a demo slug is used by real content |
 | `wp fx-docs demo reset [--yes]` | Phase 3b | delete every object marked `_fx_docs_demo` (nothing else) |
 | `wp fx-docs demo urls [--format=table\|csv\|json]` | Phase 3b | the demo's URL checks: canonical 200s, 301s (with target), 404s |
@@ -781,15 +801,15 @@ Written only by Flexium Docs; BetterDocs keys are read as fallback, never writte
 
 | Key | Object | Type | Fallback read |
 |---|---|---|---|
-| `_fx_docs_kb` | doc_category | KB term id (0 = explicitly none) | `doc_category_knowledge_base` |
-| `_fx_docs_order` | doc_category, knowledge_base | int | `doc_category_order`, `kb_order` |
-| `_fx_docs_icon_id` | doc_category | attachment id | `doc_category_image-id` |
-| `_fx_docs_docs_order` | doc_category | int[] | `_docs_order` (CSV) |
-| `_fx_docs_url_category` | docs | doc_category term id | none (rule) |
-| `_fx_docs_kb_settings` | knowledge_base | array | none |
+| `_fx_docs_kb` | fx_doc_category | KB term id (0 = explicitly none) | `doc_category_knowledge_base` |
+| `_fx_docs_order` | fx_doc_category, fx_knowledge_base | int | `doc_category_order`, `kb_order` |
+| `_fx_docs_icon_id` | fx_doc_category | attachment id | `doc_category_image-id` |
+| `_fx_docs_docs_order` | fx_doc_category | int[] | `_docs_order` (CSV) |
+| `_fx_docs_url_category` | fx_doc | fx_doc_category term id | none (rule) |
+| `_fx_docs_kb_settings` | fx_knowledge_base | array | none |
 | `_fx_docs_views` | docs | total view count (`Analytics\ViewCounter`; daily counts in `{prefix}fx_docs_views`); read by the popular docs | none (the import copies `_betterdocs_meta_views`) |
 | `_fx_docs_feedback_yes`, `_fx_docs_feedback_no` | docs | vote counters (details in `{prefix}fx_docs_feedback`) | none (BetterDocs reactions are not in the export) |
-| `_fx_docs_import_id` | docs, doc_category, doc_tag, knowledge_base | `{source host}:{old id}` of an imported object | none |
+| `_fx_docs_import_id` | fx_doc, fx_doc_category, fx_doc_tag, fx_knowledge_base | `{source host}:{old id}` of an imported object | none |
 | `_fx_docs_import_hash` | docs | md5 of the source data at the last import (change detection) | none |
 | `_fx_docs_import_modified` | docs | `post_modified_gmt` right after the import (local edit detection) | none |
-| `_fx_docs_demo` | docs, attachment, doc_category, knowledge_base | marker of demo objects | none |
+| `_fx_docs_demo` | fx_doc, attachment, fx_doc_category, fx_knowledge_base | marker of demo objects | none |

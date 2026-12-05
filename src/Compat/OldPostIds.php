@@ -35,7 +35,7 @@ final class OldPostIds implements Service {
 	 * Redirects 404s with an old doc id.
 	 */
 	public function redirect(): void {
-		if ( ! is_404() ) {
+		if ( ! is_404() || ParallelMode::active( fx_docs()->settings() ) ) {
 			return;
 		}
 		$old_id = (int) get_query_var( 'p' );

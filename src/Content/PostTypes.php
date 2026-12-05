@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class PostTypes implements Service {
 
-	public const POST_TYPE = 'docs';
+	public const POST_TYPE = 'fx_doc';
 
 	/**
 	 * Settings (docs base for has_archive).
@@ -53,7 +53,7 @@ final class PostTypes implements Service {
 		$labels = array(
 			'name'                  => _x( 'Docs', 'post type general name', 'flexium-docs' ),
 			'singular_name'         => _x( 'Doc', 'post type singular name', 'flexium-docs' ),
-			'menu_name'             => _x( 'Docs', 'admin menu', 'flexium-docs' ),
+			'menu_name'             => \Flexium\Docs\Compat\ParallelMode::active( $this->settings ) ? _x( 'Flexium Docs (test)', 'admin menu', 'flexium-docs' ) : _x( 'Docs', 'admin menu', 'flexium-docs' ),
 			'name_admin_bar'        => _x( 'Doc', 'add new on admin bar', 'flexium-docs' ),
 			'add_new'               => __( 'Add New', 'flexium-docs' ),
 			'add_new_item'          => __( 'Add New Doc', 'flexium-docs' ),
@@ -98,7 +98,7 @@ final class PostTypes implements Service {
 			'taxonomies'          => array( Taxonomies::CATEGORY, Taxonomies::TAG, Taxonomies::KB ),
 			// URLs come from Routing\Router (one catch-all rule) and Routing\Urls.
 			// has_archive only marks the docs root as the post type archive.
-			'has_archive'         => (string) $this->settings->get( 'docs_base', 'dokumentacio' ),
+			'has_archive'         => \Flexium\Docs\Compat\ParallelMode::base( $this->settings ),
 			'rewrite'             => false,
 		);
 

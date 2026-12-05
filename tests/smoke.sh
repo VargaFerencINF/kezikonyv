@@ -8,7 +8,7 @@
 # Requirements on the test site:
 #   - the plugin installed as wp-content/plugins/flexium-docs (copy or symlink)
 #   - WP_DEBUG and WP_DEBUG_LOG on (default log: wp-content/debug.log)
-#   - optional: BetterDocs installed (not active) for the standby checks
+#   - optional: BetterDocs installed (not active) for the parallel mode checks
 #
 # The test WRITES to the site (activates/deactivates plugins, settings, a temp
 # term, uninstall). It refuses to run unless the site URL is localhost, *.test,
@@ -103,7 +103,7 @@ scenario dm_verify
 scenario dm_cleanup
 
 # --- demo database (Phase 3b) ------------------------------------------------
-had_demo="$(w post list --post_type=docs --post_status=any --meta_key=_fx_docs_demo --format=count 2>/dev/null)"
+had_demo="$(w post list --post_type=fx_doc --post_status=any --meta_key=_fx_docs_demo --format=count 2>/dev/null)"
 scenario demo
 record < <(assert "wp fx-docs demo seed / urls / reset --yes" bash -c "$WP_BIN --path='$WP_PATH' --allow-root fx-docs demo seed >/dev/null && [ \"\$($WP_BIN --path='$WP_PATH' --allow-root fx-docs demo urls --format=csv | wc -l)\" = 47 ] && $WP_BIN --path='$WP_PATH' --allow-root fx-docs demo reset --yes >/dev/null")
 
@@ -111,19 +111,23 @@ record < <(assert "wp fx-docs demo seed / urls / reset --yes" bash -c "$WP_BIN -
 scenario import
 record < <(assert "wp fx-docs import-betterdocs --dry-run (fixture)" bash -c "$WP_BIN --path='$WP_PATH' --allow-root fx-docs import-betterdocs '$HERE/fixtures/betterdocs-export.xml' --docs-index='$HERE/fixtures/betterdocs-docs-index.csv' --dry-run | grep -q 'create 3, update 0, unchanged 0, conflict 0'")
 
-# --- standby next to BetterDocs ---------------------------------------------
+# --- parallel mode next to BetterDocs (Phase 13) ------------------------------
 if [ "$has_bd" = 1 ]; then
 	echo "== activate next to BetterDocs"
 	record < <(assert "BetterDocs activates next to Flexium Docs" w plugin activate betterdocs)
-	scenario standby_betterdocs
-	record < <(assert "status command reports standby" bash -c "$WP_BIN --path='$WP_PATH' --allow-root fx-docs status --format=json | grep -q '\"mode\":\"standby\"'")
+	w eval 'flush_rewrite_rules( false );' >/dev/null 2>&1
+	scenario parallel_betterdocs
+	record < <(assert "status command reports active" bash -c "$WP_BIN --path='$WP_PATH' --allow-root fx-docs status --format=json | grep -q '\"mode\":\"active\"'")
 	w plugin deactivate betterdocs >/dev/null 2>&1
+	scenario parallel_reset
 	echo "== activate Flexium Docs while BetterDocs is already active"
 	w plugin deactivate flexium-docs >/dev/null 2>&1
 	w plugin activate betterdocs >/dev/null 2>&1
 	record < <(assert "activates cleanly when BetterDocs is active" w plugin activate flexium-docs)
-	scenario standby_betterdocs
+	w eval 'flush_rewrite_rules( false );' >/dev/null 2>&1
+	scenario parallel_betterdocs
 	w plugin deactivate betterdocs >/dev/null 2>&1
+	scenario parallel_reset
 else
 	echo "  SKIP BetterDocs checks (betterdocs not installed)"
 fi
@@ -217,7 +221,7 @@ if [ -n "${FX_DOCS_SMOKE_URL:-}" ]; then
 	w eval 'fx_docs()->settings()->update( array( "index_categories" => false ) );' >/dev/null 2>&1
 	cat_head="$(curl -s "$FX_DOCS_SMOKE_URL/dokumentacio/kezikonyv/penzugy/")"; cat_head="${cat_head%%</head>*}"
 	sm_index="$(curl -s "$FX_DOCS_SMOKE_URL/wp-sitemap.xml")"
-	if grep -q "noindex, follow" <<<"$cat_head" && ! grep -q "doc_category" <<<"$sm_index"; then record < <(echo "PASS index_categories off: category noindex and out of the sitemap"); else record < <(echo "FAIL index_categories off"); fi
+	if grep -q "noindex, follow" <<<"$cat_head" && ! grep -q "fx_doc_category" <<<"$sm_index"; then record < <(echo "PASS index_categories off: category noindex and out of the sitemap"); else record < <(echo "FAIL index_categories off"); fi
 	w eval 'fx_docs()->settings()->update( array( "index_categories" => true ) );' >/dev/null 2>&1
 	sm_bad=0; sm_count=0
 	for sm in $(curl -s "$FX_DOCS_SMOKE_URL/wp-sitemap.xml" | grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g'); do

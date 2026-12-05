@@ -143,6 +143,8 @@ final class ImportPage implements Service {
 			'url_categories'                  => __( 'Docs with URL category', 'flexium-docs' ),
 			'links'                           => __( 'Links rewritten', 'flexium-docs' ),
 			'links_missing'                   => __( 'Links to docs not in the export', 'flexium-docs' ),
+			'icons'                           => __( 'Category icons taken over', 'flexium-docs' ),
+			'kb_images'                       => __( 'Knowledge base header images taken over', 'flexium-docs' ),
 			'media_local'                     => __( 'Image addresses pointed to this site', 'flexium-docs' ),
 			'media_missing'                   => __( 'Image addresses without a local file', 'flexium-docs' ),
 		);
@@ -387,7 +389,9 @@ final class ImportPage implements Service {
 			<?php /* translators: %d: number of links. */ ?>
 			<li><?php echo esc_html( sprintf( __( 'Links between docs to rewrite: %d', 'flexium-docs' ), (int) $plan['links'] ) ); ?></li>
 			<?php /* translators: %d: number of images. */ ?>
-			<li><?php echo esc_html( sprintf( __( 'Images on the old site: %d', 'flexium-docs' ), (int) $plan['images'] ) ); ?></li>
+			<li><?php echo esc_html( sprintf( __( 'Images in the docs: %d', 'flexium-docs' ), (int) $plan['images'] ) ); ?></li>
+			<?php /* translators: %d: number of images. */ ?>
+			<li><?php echo esc_html( sprintf( __( 'Category icons and header images found on this site: %d', 'flexium-docs' ), (int) ( $plan['term_images'] ?? 0 ) ) ); ?></li>
 			<?php if ( 'local' === ( $job['options']['media'] ?? '' ) ) : ?>
 				<?php /* translators: %d: number of image addresses. */ ?>
 				<li><?php echo esc_html( sprintf( __( 'Image addresses found in this site\'s uploads: %d', 'flexium-docs' ), (int) $plan['media'] ) ); ?></li>

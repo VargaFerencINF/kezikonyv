@@ -81,7 +81,8 @@ final class LinkFromPostId implements Service {
 	 */
 	public function filter( $content ): string {
 		$content = (string) $content;
-		if ( false === stripos( $content, '[' . self::TAG ) ) {
+		// Only our own docs (never BetterDocs or other content).
+		if ( false === stripos( $content, '[' . self::TAG ) || \Flexium\Docs\Content\PostTypes::POST_TYPE !== get_post_type() ) {
 			return $content;
 		}
 

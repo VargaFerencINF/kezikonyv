@@ -10,6 +10,7 @@ declare( strict_types = 1 );
 namespace Flexium\Docs\Cli;
 
 use Flexium\Docs\Compat\BetterDocsGuard;
+use Flexium\Docs\Compat\ParallelMode;
 use Flexium\Docs\Content\PostTypes;
 use Flexium\Docs\Content\Taxonomies;
 use Flexium\Docs\Import\Importer;
@@ -93,12 +94,14 @@ final class PreflightCommand {
 
 		// Plugin state.
 		$this->add( 'mode', $this->plugin->is_standby() ? 'fail' : 'pass', $this->plugin->is_standby() ? 'standby: ' . $this->plugin->guard()->reason() . ' (deactivate BetterDocs)' : 'active, version ' . FX_DOCS_VERSION );
-		$bd = BetterDocsGuard::detect_betterdocs();
-		$this->add( 'BetterDocs', array() === $bd ? 'pass' : 'fail', array() === $bd ? 'not active' : 'active: ' . implode( ', ', $bd ) );
+		$bd       = BetterDocsGuard::detect_betterdocs();
+		$parallel = ParallelMode::active( $this->plugin->settings() );
+		$this->add( 'BetterDocs', array() === $bd ? 'pass' : ( $launch ? 'fail' : 'warn' ), array() === $bd ? 'not active' : 'active: ' . implode( ', ', $bd ) . ' (parallel mode until it is removed)' );
+		$this->add( 'parallel mode', $parallel ? ( $launch ? 'fail' : 'warn' ) : 'pass', $parallel ? 'on: docs under /' . $this->plugin->urls()->base() . '/, noindex (turn it off on Docs → Settings after BetterDocs is removed)' : 'off: docs under /' . $this->plugin->urls()->base() . '/' );
 
 		// Content.
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off CLI check.
-		$demo = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->postmeta} WHERE meta_key = %s", '_fx_docs_demo' ) );
+		$demo = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->postmeta} m INNER JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = %s AND p.post_type = %s", '_fx_docs_demo', PostTypes::POST_TYPE ) );
 		$this->add( 'demo content', 0 === $demo ? 'pass' : 'fail', 0 === $demo ? 'none' : $demo . ' demo objects (wp fx-docs demo reset --yes)' );
 		$docs = (int) wp_count_posts( PostTypes::POST_TYPE )->publish;
 		$kbs  = (int) wp_count_terms( array( 'taxonomy' => Taxonomies::KB ) );
@@ -110,7 +113,7 @@ final class PreflightCommand {
 		// URLs.
 		$permalinks = (string) get_option( 'permalink_structure' );
 		$this->add( 'permalinks', '' !== $permalinks ? 'pass' : 'fail', '' !== $permalinks ? $permalinks : 'plain permalinks: docs URLs do not work (Settings › Permalinks)' );
-		$base  = (string) fx_docs_get_setting( 'docs_base' );
+		$base  = fx_docs()->urls()->base();
 		$rules = (array) get_option( 'rewrite_rules', array() );
 		$found = array_filter( array_keys( $rules ), static fn( $rule ): bool => str_starts_with( (string) $rule, '^' . $base ) );
 		$this->add( 'rewrite rules', array() !== $found ? 'pass' : 'fail', array() !== $found ? '/' . $base . '/ registered' : 'missing (wp rewrite flush)' );

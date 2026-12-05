@@ -53,7 +53,7 @@ final class ResolveCommand {
 	 */
 	public function __invoke( array $args ): void {
 		$path = '/' . trim( (string) ( wp_parse_url( $args[0], PHP_URL_PATH ) ?? '' ), '/' ) . '/';
-		$base = '/' . fx_docs_get_setting( 'docs_base' ) . '/';
+		$base = '/' . fx_docs()->urls()->base() . '/';
 
 		if ( ! str_starts_with( $path, $base ) && rtrim( $path, '/' ) . '/' !== $base ) {
 			WP_CLI::error( "Not under the docs base $base" );

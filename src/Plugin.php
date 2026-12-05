@@ -196,6 +196,7 @@ final class Plugin {
 		Lifecycle::maybe_upgrade();
 
 		$this->guard->evaluate();
+		Compat\ParallelMode::persist( $this->settings );
 
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			\WP_CLI::add_command( 'fx-docs status', new Cli\StatusCommand( $this ) );
@@ -298,6 +299,7 @@ final class Plugin {
 			$services['admin_settings']     = new \Flexium\Docs\Admin\SettingsPage( $this->settings, $this->kb_settings, $this->relations );
 			$services['admin_url_category'] = new \Flexium\Docs\Admin\UrlCategoryBox( $this->meta, $this->relations );
 			$services['admin_order']        = new \Flexium\Docs\Admin\OrderPage( $this->tree, $this->relations, $this->view );
+			$services['admin_parallel']     = new \Flexium\Docs\Admin\ParallelNotice( $this->settings );
 			$services['admin_import']       = new \Flexium\Docs\Admin\ImportPage( new Import\Importer( $this->meta, $this->tree, $index ) );
 		}
 

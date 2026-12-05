@@ -62,7 +62,7 @@ foreach ( $fx_docs_node['children'] as $fx_docs_child ) :
 		<?php
 	else :
 		$fx_docs_is_current = $fx_docs_child['id'] === $fx_docs_sidebar['current_category'];
-		$fx_docs_url        = get_term_link( $fx_docs_child['id'], 'doc_category' );
+		$fx_docs_url        = get_term_link( $fx_docs_child['id'], \Flexium\Docs\Content\Taxonomies::CATEGORY );
 		?>
 		<li class="fxc-tree-g"><a class="fxc-tree-grp<?php echo $fx_docs_depth > 0 ? ' fxc-tree-grp--sub' : ''; ?><?php echo $fx_docs_is_current ? ' is-active' : ''; ?>" href="<?php echo esc_url( is_string( $fx_docs_url ) ? $fx_docs_url : '' ); ?>"<?php echo $fx_docs_is_current ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $fx_docs_child['name'] ); ?></a>
 			<?php if ( array() !== $fx_docs_child['children'] ) : ?>

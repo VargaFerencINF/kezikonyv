@@ -11,6 +11,9 @@
 
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals -- test script, runs inside WP-CLI eval-file scope.
 
+use Flexium\Docs\Content\PostTypes;
+use Flexium\Docs\Content\Taxonomies;
+
 defined( 'ABSPATH' ) || exit;
 
 $scenario = $args[0] ?? '';
@@ -87,12 +90,12 @@ switch ( $scenario ) {
 
 	case 'kb_settings':
 		$registered_here = false;
-		if ( ! taxonomy_exists( 'knowledge_base' ) ) {
-			register_taxonomy( 'knowledge_base', array(), array( 'public' => false ) );
+		if ( ! taxonomy_exists( Taxonomies::KB ) ) {
+			register_taxonomy( Taxonomies::KB, array(), array( 'public' => false ) );
 			$registered_here = true;
 		}
 
-		$inserted = wp_insert_term( 'FX Smoke KB', 'knowledge_base', array( 'slug' => 'fx-smoke-kb' ) );
+		$inserted = wp_insert_term( 'FX Smoke KB', Taxonomies::KB, array( 'slug' => 'fx-smoke-kb' ) );
 		$term_id  = is_wp_error( $inserted ) ? (int) ( $inserted->get_error_data() ?? 0 ) : (int) $inserted['term_id'];
 		$kb_store = fx_docs()->kb_settings();
 
@@ -155,9 +158,9 @@ switch ( $scenario ) {
 		$check( 'stored as _fx_docs_kb_settings term meta without unknown keys', is_array( $raw ) && ! isset( $raw['unknown'] ), $json( $raw ) );
 		$check( 'non-KB term is rejected', null === $kb_store->resolve( 1 ) && false === $kb_store->update( 1, array( 'docs_per_card' => 3 ) ) );
 
-		wp_delete_term( $term_id, 'knowledge_base' );
+		wp_delete_term( $term_id, Taxonomies::KB );
 		if ( $registered_here ) {
-			unregister_taxonomy( 'knowledge_base' );
+			unregister_taxonomy( Taxonomies::KB );
 		}
 		break;
 
@@ -184,21 +187,21 @@ switch ( $scenario ) {
 			return (int) $result['term_id'];
 		};
 
-		$kb1 = $term( 'FXS Kézikönyv', 'fxs-kezikonyv', 'knowledge_base' );
-		$kb2 = $term( 'FXS Tudásbázis', 'fxs-tudasbazis', 'knowledge_base' );
+		$kb1 = $term( 'FXS Kézikönyv', 'fxs-kezikonyv', Taxonomies::KB );
+		$kb2 = $term( 'FXS Tudásbázis', 'fxs-tudasbazis', Taxonomies::KB );
 		update_term_meta( $kb1, 'kb_order', 1 );       // BetterDocs key.
 		update_term_meta( $kb2, '_fx_docs_order', 2 ); // Our key.
 
-		$panel = $term( 'Panel általános működése', 'fxs-panel', 'doc_category' );
-		$video = $term( 'Oktató videók', 'fxs-oktato-videok-panel', 'doc_category', $panel );
-		$besz  = $term( 'Beszámolók', 'fxs-beszamolok', 'doc_category' );
-		$penz  = $term( 'Pénzügy', 'fxs-penzugy', 'doc_category' );
-		$bank  = $term( 'Bank', 'fxs-bank', 'doc_category', $penz );
-		$kod_a = $term( 'Kód-definíciók', 'fxs-kod-definiciok-bank', 'doc_category', $bank );
-		$kod_b = $term( 'Kód-definíciók', 'fxs-kod-definiciok-panel', 'doc_category', $panel );
-		$lic   = $term( 'Licenc', 'fxs-licenc', 'doc_category' );
-		$over  = $term( 'Felülírt', 'fxs-felulirt', 'doc_category' );
-		$altal = $term( 'Általános modulok', 'fxs-altalanos-modulok', 'doc_category' );
+		$panel = $term( 'Panel általános működése', 'fxs-panel', Taxonomies::CATEGORY );
+		$video = $term( 'Oktató videók', 'fxs-oktato-videok-panel', Taxonomies::CATEGORY, $panel );
+		$besz  = $term( 'Beszámolók', 'fxs-beszamolok', Taxonomies::CATEGORY );
+		$penz  = $term( 'Pénzügy', 'fxs-penzugy', Taxonomies::CATEGORY );
+		$bank  = $term( 'Bank', 'fxs-bank', Taxonomies::CATEGORY, $penz );
+		$kod_a = $term( 'Kód-definíciók', 'fxs-kod-definiciok-bank', Taxonomies::CATEGORY, $bank );
+		$kod_b = $term( 'Kód-definíciók', 'fxs-kod-definiciok-panel', Taxonomies::CATEGORY, $panel );
+		$lic   = $term( 'Licenc', 'fxs-licenc', Taxonomies::CATEGORY );
+		$over  = $term( 'Felülírt', 'fxs-felulirt', Taxonomies::CATEGORY );
+		$altal = $term( 'Általános modulok', 'fxs-altalanos-modulok', Taxonomies::CATEGORY );
 
 		// BetterDocs-style meta (note the leading empty string, as on the old site).
 		foreach ( array( $panel, $video, $penz ) as $cat_id ) {
@@ -228,15 +231,15 @@ switch ( $scenario ) {
 		$doc = static function ( string $title, array $cats, array $kbs, string $status = 'publish' ) use ( &$ids ): int {
 			$id = wp_insert_post(
 				array(
-					'post_type'    => 'docs',
+					'post_type'    => PostTypes::POST_TYPE,
 					'post_title'   => $title,
 					'post_name'    => 'fxs-' . sanitize_title( $title ),
 					'post_status'  => $status,
 					'post_content' => '<p>Smoke fixture.</p>',
 				)
 			);
-			wp_set_object_terms( $id, $cats, 'doc_category' );
-			wp_set_object_terms( $id, $kbs, 'knowledge_base' );
+			wp_set_object_terms( $id, $cats, Taxonomies::CATEGORY );
+			wp_set_object_terms( $id, $kbs, Taxonomies::KB );
 			$ids['docs'][ $title ] = $id;
 			return $id;
 		};
@@ -267,15 +270,15 @@ switch ( $scenario ) {
 		$names = static fn( array $nodes ): array => array_map( static fn( $n ) => $n['slug'], $nodes );
 
 		// Registration (same as BetterDocs).
-		$pt = get_post_type_object( 'docs' );
-		$check( 'docs post type: rest base, custom caps, block editor', 'docs' === $pt->rest_base && 'edit_docs' === $pt->cap->edit_posts && 'publish_docs' === $pt->cap->publish_posts && use_block_editor_for_post_type( 'docs' ) );
+		$pt = get_post_type_object( PostTypes::POST_TYPE );
+		$check( 'docs post type: rest base, custom caps, block editor', PostTypes::POST_TYPE === $pt->rest_base && 'edit_docs' === $pt->cap->edit_posts && 'publish_docs' === $pt->cap->publish_posts && use_block_editor_for_post_type( PostTypes::POST_TYPE ) );
 		$taxes_ok = true;
-		foreach ( array( 'doc_category', 'doc_tag', 'knowledge_base' ) as $tax ) {
+		foreach ( array( Taxonomies::CATEGORY, Taxonomies::TAG, Taxonomies::KB ) as $tax ) {
 			$o        = get_taxonomy( $tax );
 			$taxes_ok = $taxes_ok && $o && $o->hierarchical && $tax === $o->rest_base && $o->show_admin_column && 'edit_docs' === $o->cap->assign_terms;
 		}
 		$check( 'taxonomies: hierarchical, rest base, admin column, assign cap', $taxes_ok );
-		$check( 'term caps match BetterDocs', 'manage_doc_terms' === get_taxonomy( 'doc_category' )->cap->manage_terms && 'manage_knowledge_base_terms' === get_taxonomy( 'knowledge_base' )->cap->manage_terms );
+		$check( 'term caps match BetterDocs', 'manage_doc_terms' === get_taxonomy( Taxonomies::CATEGORY )->cap->manage_terms && 'manage_knowledge_base_terms' === get_taxonomy( Taxonomies::KB )->cap->manage_terms );
 		$check( 'roles have doc caps (editor full, author publish, contributor edit)', get_role( 'editor' )->has_cap( 'manage_knowledge_base_terms' ) && get_role( 'author' )->has_cap( 'publish_docs' ) && ! get_role( 'author' )->has_cap( 'manage_doc_terms' ) && get_role( 'contributor' )->has_cap( 'edit_docs' ) && ! get_role( 'contributor' )->has_cap( 'publish_docs' ) );
 
 		// Meta with BetterDocs fallback.
@@ -328,10 +331,10 @@ switch ( $scenario ) {
 				'post_status' => 'draft',
 			)
 		);
-		wp_set_object_terms( $d['CRM'], array( $t['fxs-altalanos-modulok'], $t['fxs-licenc'] ), 'doc_category' );
+		wp_set_object_terms( $d['CRM'], array( $t['fxs-altalanos-modulok'], $t['fxs-licenc'] ), Taxonomies::CATEGORY );
 		$check( 'term assignment invalidates the cache', 1 === fx_docs_get_category_node( $t['fxs-licenc'] )['count'] );
-		wp_set_object_terms( $d['CRM'], array( $t['fxs-altalanos-modulok'] ), 'doc_category' );
-		wp_update_term( $t['fxs-licenc'], 'doc_category', array( 'name' => 'Licenc (átnevezve)' ) );
+		wp_set_object_terms( $d['CRM'], array( $t['fxs-altalanos-modulok'] ), Taxonomies::CATEGORY );
+		wp_update_term( $t['fxs-licenc'], Taxonomies::CATEGORY, array( 'name' => 'Licenc (átnevezve)' ) );
 		$check( 'term edit invalidates the cache', 'Licenc (átnevezve)' === fx_docs_get_category_node( $t['fxs-licenc'] )['name'] );
 
 		// Admin save handler: writes our keys only, needs nonce + capability.
@@ -369,17 +372,17 @@ switch ( $scenario ) {
 		set_current_screen( 'edit-docs' );
 		$list = new Flexium\Docs\Admin\DocsList();
 		ob_start();
-		$list->filters( 'docs', 'top' );
+		$list->filters( PostTypes::POST_TYPE, 'top' );
 		$html = (string) ob_get_clean();
-		$check( 'docs list: KB and category dropdowns', 1 === preg_match( '/name=[\'"]knowledge_base[\'"]/', $html ) && str_contains( $html, 'value="fxs-tudasbazis"' ) && 1 === preg_match( '/name=[\'"]doc_category[\'"]/', $html ) );
-		$check( 'docs list: "all" value is dropped from the query', array( 'post_type' => 'docs' ) === $list->drop_empty_filters( array( 'post_type' => 'docs', 'knowledge_base' => '0', 'doc_category' => '0' ) ) ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
+		$check( 'docs list: KB and category dropdowns', 1 === preg_match( '/name=[\'"]' . Taxonomies::KB . '[\'"]/', $html ) && str_contains( $html, 'value="fxs-tudasbazis"' ) && 1 === preg_match( '/name=[\'"]' . Taxonomies::CATEGORY . '[\'"]/', $html ) );
+		$check( 'docs list: "all" value is dropped from the query', array( 'post_type' => PostTypes::POST_TYPE ) === $list->drop_empty_filters( array( 'post_type' => PostTypes::POST_TYPE, Taxonomies::KB => '0', Taxonomies::CATEGORY => '0' ) ) ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
 		$filtered = get_posts(
 			array(
-				'post_type'      => 'docs',
-				'knowledge_base' => 'fxs-kezikonyv',
-				'fields'         => 'ids',
-				'orderby'        => 'ID',
-				'order'          => 'ASC',
+				'post_type'    => PostTypes::POST_TYPE,
+				Taxonomies::KB => 'fxs-kezikonyv',
+				'fields'       => 'ids',
+				'orderby'      => 'ID',
+				'order'        => 'ASC',
 			)
 		);
 		$expected = array( $d['Beszámolók nyomtatása'], $d['Nyomtatás'], $d['Banki kódok'], $d['Visszáru okok'], $d['Fagyasztott'] );
@@ -387,11 +390,11 @@ switch ( $scenario ) {
 		$check( 'filtering by KB query var works', $expected === $filtered, $json( $filtered ) );
 
 		// REST exposes our meta to editors.
-		$request = new WP_REST_Request( 'GET', '/wp/v2/docs/' . $d['Fagyasztott'] );
+		$request = new WP_REST_Request( 'GET', '/wp/v2/' . PostTypes::POST_TYPE . '/' . $d['Fagyasztott'] );
 		$request->set_param( 'context', 'edit' );
 		$response = rest_get_server()->dispatch( $request );
 		$check( 'REST: docs endpoint with _fx_docs_url_category meta', 200 === $response->get_status() && $t['fxs-panel'] === ( $response->get_data()['meta']['_fx_docs_url_category'] ?? null ) );
-		$request = new WP_REST_Request( 'GET', '/wp/v2/doc_category/' . $t['fxs-beszamolok'] );
+		$request = new WP_REST_Request( 'GET', '/wp/v2/' . Taxonomies::CATEGORY . '/' . $t['fxs-beszamolok'] );
 		$request->set_param( 'context', 'edit' );
 		$response = rest_get_server()->dispatch( $request );
 		$check( 'REST: doc_category endpoint with our meta', 200 === $response->get_status() && $kb1 === ( $response->get_data()['meta']['_fx_docs_kb'] ?? null ) );
@@ -406,7 +409,7 @@ switch ( $scenario ) {
 			array_map( 'intval', (array) ( $ids['docs'] ?? array() ) ),
 			get_posts(
 				array(
-					'post_type'   => 'docs',
+					'post_type'   => PostTypes::POST_TYPE,
 					'post_status' => 'any',
 					'numberposts' => -1,
 					'fields'      => 'ids',
@@ -418,7 +421,7 @@ switch ( $scenario ) {
 				wp_delete_post( $doc_id, true );
 			}
 		}
-		foreach ( array( 'doc_category', 'knowledge_base' ) as $taxonomy ) {
+		foreach ( array( Taxonomies::CATEGORY, Taxonomies::KB ) as $taxonomy ) {
 			$terms = get_terms(
 				array(
 					'taxonomy'   => $taxonomy,
@@ -445,7 +448,7 @@ switch ( $scenario ) {
 			wp_delete_attachment( $attachment_id, true );
 		}
 		delete_option( 'fx_smoke_dm' );
-		$check( 'fixture removed', ! get_term_by( 'slug', 'fxs-panel', 'doc_category' ) && ! get_term_by( 'slug', 'fxs-kezikonyv', 'knowledge_base' ) );
+		$check( 'fixture removed', ! get_term_by( 'slug', 'fxs-panel', Taxonomies::CATEGORY ) && ! get_term_by( 'slug', 'fxs-kezikonyv', Taxonomies::KB ) );
 		break;
 
 	/*
@@ -460,7 +463,7 @@ switch ( $scenario ) {
 		// A real (unmarked) object outside the demo must survive everything.
 		$real_doc = wp_insert_post(
 			array(
-				'post_type'   => 'docs',
+				'post_type'   => PostTypes::POST_TYPE,
 				'post_title'  => 'FXS real doc',
 				'post_name'   => 'fxs-real-doc',
 				'post_status' => 'publish',
@@ -491,13 +494,13 @@ switch ( $scenario ) {
 				)
 			)
 		);
-		$check( 'second seed is idempotent (no duplicates)', 11 === $marked( 'docs' ) && 7 === $marked( 'attachment' ) && 10 === count( get_terms( array( 'taxonomy' => 'doc_category', 'hide_empty' => false, 'meta_key' => '_fx_docs_demo' ) ) ) ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound, WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+		$check( 'second seed is idempotent (no duplicates)', 11 === $marked( PostTypes::POST_TYPE ) && 7 === $marked( 'attachment' ) && 10 === count( get_terms( array( 'taxonomy' => Taxonomies::CATEGORY, 'hide_empty' => false, 'meta_key' => '_fx_docs_demo' ) ) ) ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound, WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 
 		// Canonical URLs: get_permalink() / get_term_link() return the expected paths.
 		$path_of  = static fn( string $url ): string => (string) wp_parse_url( $url, PHP_URL_PATH );
 		$mismatch = array();
 		foreach ( Flexium\Docs\Demo\DemoData::categories() as $slug => $def ) {
-			$got = $path_of( (string) get_term_link( get_term_by( 'slug', $slug, 'doc_category' ) ) );
+			$got = $path_of( (string) get_term_link( get_term_by( 'slug', $slug, Taxonomies::CATEGORY ) ) );
 			if ( $got !== $def['expected_path'] ) {
 				$mismatch[] = "$slug: $got";
 			}
@@ -508,14 +511,14 @@ switch ( $scenario ) {
 				continue;
 			}
 			++$published;
-			$got = $path_of( (string) get_permalink( get_page_by_path( $slug, OBJECT, 'docs' ) ) );
+			$got = $path_of( (string) get_permalink( get_page_by_path( $slug, OBJECT, PostTypes::POST_TYPE ) ) );
 			if ( $got !== $def['expected_path'] ) {
 				$mismatch[] = "$slug: $got";
 			}
 		}
 		$check( 'get_permalink / get_term_link give the expected KB / category / doc URLs (20 objects)', array() === $mismatch && 10 === $published, $json( $mismatch ) );
-		$check( 'KB, root and tag links', '/dokumentacio/kezikonyv/' === $path_of( (string) get_term_link( get_term_by( 'slug', 'kezikonyv', 'knowledge_base' ) ) ) && '/dokumentacio/' === $path_of( (string) get_post_type_archive_link( 'docs' ) ) && '/dokumentacio/cimke/nyomtatas/' === $path_of( (string) get_term_link( get_term_by( 'slug', 'nyomtatas', 'doc_tag' ) ) ) );
-		$draft = get_page_by_path( 'keszletkezeles-vazlat', OBJECT, 'docs' );
+		$check( 'KB, root and tag links', '/dokumentacio/kezikonyv/' === $path_of( (string) get_term_link( get_term_by( 'slug', 'kezikonyv', Taxonomies::KB ) ) ) && '/dokumentacio/' === $path_of( (string) get_post_type_archive_link( PostTypes::POST_TYPE ) ) && '/dokumentacio/cimke/nyomtatas/' === $path_of( (string) get_term_link( get_term_by( 'slug', 'nyomtatas', Taxonomies::TAG ) ) ) );
+		$draft = get_page_by_path( 'keszletkezeles-vazlat', OBJECT, PostTypes::POST_TYPE );
 		require_once ABSPATH . 'wp-admin/includes/post.php';
 		$sample = get_sample_permalink( $draft->ID );
 		$check( 'draft keeps the core preview link; editor sample permalink has %postname%', str_contains( (string) get_permalink( $draft ), 'p=' . $draft->ID ) && str_ends_with( (string) $sample[0], '/dokumentacio/kezikonyv/panel/%postname%/' ) && 'keszletkezeles-vazlat' === $sample[1], $json( $sample ) );
@@ -539,23 +542,23 @@ switch ( $scenario ) {
 			}
 		}
 		$check( 'router resolves all 45 path checks (200 / 301 / 404)', array() === $wrong, $json( $wrong ) );
-		$check( 'router query vars: doc → singular docs, category → doc_category', array( 'post_type' => 'docs', 'docs' => 'nyomtatas', 'name' => 'nyomtatas' ) === $router->resolve( 'kezikonyv/panel/nyomtatas' )->query_vars && array( 'doc_category' => 'panel' ) === $router->resolve( 'kezikonyv/panel' )->query_vars ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
+		$check( 'router query vars: doc → singular docs, category → doc_category', array( 'post_type' => PostTypes::POST_TYPE, PostTypes::POST_TYPE => 'nyomtatas', 'name' => 'nyomtatas' ) === $router->resolve( 'kezikonyv/panel/nyomtatas' )->query_vars && array( Taxonomies::CATEGORY => 'panel' ) === $router->resolve( 'kezikonyv/panel' )->query_vars ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
 
 		$kb_ids  = wp_list_pluck( fx_docs_get_knowledge_bases(), 'slug' );
 		$groups  = fx_docs_get_kb_settings( 'kezikonyv' )['landing_groups'];
 		$g_names = array_map( static fn( $g ) => $g['label'] . ':' . implode( ',', array_map( static fn( $id ) => get_term( $id )->slug, $g['term_ids'] ) ), $groups );
 		$check( 'KB order and landing groups', array( 'kezikonyv', 'tudasbazis' ) === array_values( array_intersect( $kb_ids, array( 'kezikonyv', 'tudasbazis' ) ) ) && array( 'Rendszer:panel,beszamolok', 'Modulok:penzugy' ) === $g_names, $json( $g_names ) );
 
-		$panel = get_term_by( 'slug', 'panel', 'doc_category' );
+		$panel = get_term_by( 'slug', 'panel', Taxonomies::CATEGORY );
 		$img   = fx_docs_get_category_icon( $panel );
 		$check( 'category icon: SVG attachment with file and size', str_contains( $img, '.svg' ) && str_contains( $img, 'width="64"' ) && file_exists( get_attached_file( fx_docs_get_category_icon_id( $panel ) ) ), $img );
 		$node = fx_docs_get_category_node( $panel->term_id );
 		$check( 'manual doc order and draft excluded', array( 'beszamolok-nyomtatasa', 'nyomtatas' ) === array_map( static fn( $id ) => get_post_field( 'post_name', $id ), $node['docs'] ) );
-		$check( 'parent without direct docs counts its subtree', 0 === fx_docs_get_category_node( get_term_by( 'slug', 'penzugy', 'doc_category' )->term_id )['count'] && 3 === fx_docs_get_category_node( get_term_by( 'slug', 'penzugy', 'doc_category' )->term_id )['total'] );
+		$check( 'parent without direct docs counts its subtree', 0 === fx_docs_get_category_node( get_term_by( 'slug', 'penzugy', Taxonomies::CATEGORY )->term_id )['count'] && 3 === fx_docs_get_category_node( get_term_by( 'slug', 'penzugy', Taxonomies::CATEGORY )->term_id )['total'] );
 
-		$long = get_page_by_path( 'altalanos-szuresi-feltetelek', OBJECT, 'docs' );
+		$long = get_page_by_path( 'altalanos-szuresi-feltetelek', OBJECT, PostTypes::POST_TYPE );
 		$check( 'long doc: 12 headings (5 h2, 5 h3, 2 h4), duplicate and accented ones', 12 === preg_match_all( '/<h[2-4][ >]/', $long->post_content ) && 2 === substr_count( $long->post_content, '>Példa</h3>' ) && str_contains( $long->post_content, 'Árvíztűrő' ) );
-		$crm = get_page_by_path( 'crm-altalanosan', OBJECT, 'docs' );
+		$crm = get_page_by_path( 'crm-altalanosan', OBJECT, PostTypes::POST_TYPE );
 		$check( 'image doc: image block points to the demo attachment; old slug stored', 1 === preg_match( '/wp-image-(\d+)/', $crm->post_content, $m ) && 'attachment' === get_post_type( (int) $m[1] ) && array( 'crm' ) === get_post_meta( $crm->ID, '_wp_old_slug', false ) );
 		$check( 'block content parses (no freeform blocks)', array() === array_filter( parse_blocks( $long->post_content . $crm->post_content ), static fn( $b ) => null === $b['blockName'] && '' !== trim( $b['innerHTML'] ) ) );
 
@@ -569,22 +572,22 @@ switch ( $scenario ) {
 				'knowledge_bases' => 2,
 				'tags'            => 1,
 				'attachments'     => 7,
-			) === $removed && ! get_term_by( 'slug', 'kezikonyv', 'knowledge_base' ),
+			) === $removed && ! get_term_by( 'slug', 'kezikonyv', Taxonomies::KB ),
 			$json( $removed )
 		);
 		$check( 'reset keeps non-demo content', 'publish' === get_post_status( $real_doc ) );
 
 		// Conflict protection: a real category with a demo slug blocks seeding.
-		$real_cat = wp_insert_term( 'Beszámolók (valódi)', 'doc_category', array( 'slug' => 'beszamolok' ) );
+		$real_cat = wp_insert_term( 'Beszámolók (valódi)', Taxonomies::CATEGORY, array( 'slug' => 'beszamolok' ) );
 		try {
 			$seeder->seed();
 			$threw = false;
 		} catch ( RuntimeException $e ) {
 			$threw = str_contains( $e->getMessage(), 'doc_category: beszamolok' );
 		}
-		$check( 'seed refuses when a demo slug is taken by real content, writes nothing', $threw && ! get_term_by( 'slug', 'kezikonyv', 'knowledge_base' ) && ! get_term_by( 'slug', 'panel', 'doc_category' ) );
+		$check( 'seed refuses when a demo slug is taken by real content, writes nothing', $threw && ! get_term_by( 'slug', 'kezikonyv', Taxonomies::KB ) && ! get_term_by( 'slug', 'panel', Taxonomies::CATEGORY ) );
 
-		wp_delete_term( (int) $real_cat['term_id'], 'doc_category' );
+		wp_delete_term( (int) $real_cat['term_id'], Taxonomies::CATEGORY );
 		wp_delete_post( $real_doc, true );
 		break;
 
@@ -611,17 +614,17 @@ switch ( $scenario ) {
 		}
 
 		$view   = fx_docs_view();
-		$kb     = get_term_by( 'slug', 'kezikonyv', 'knowledge_base' );
+		$kb     = get_term_by( 'slug', 'kezikonyv', Taxonomies::KB );
 		$groups = $view->groups( $kb );
-		$check( 'landing groups with icons; other KB without groups gets one unlabeled group', array( 'Rendszer:monitor-cog', 'Modulok:blocks' ) === array_map( static fn( $g ) => $g['label'] . ':' . $g['icon'], $groups ) && array( '' ) === wp_list_pluck( $view->groups( get_term_by( 'slug', 'tudasbazis', 'knowledge_base' ) ), 'label' ), $json( wp_list_pluck( $groups, 'label' ) ) );
+		$check( 'landing groups with icons; other KB without groups gets one unlabeled group', array( 'Rendszer:monitor-cog', 'Modulok:blocks' ) === array_map( static fn( $g ) => $g['label'] . ':' . $g['icon'], $groups ) && array( '' ) === wp_list_pluck( $view->groups( get_term_by( 'slug', 'tudasbazis', Taxonomies::KB ) ), 'label' ), $json( wp_list_pluck( $groups, 'label' ) ) );
 
-		$doc = get_page_by_path( 'nyomtatas', OBJECT, 'docs' );
+		$doc = get_page_by_path( 'nyomtatas', OBJECT, PostTypes::POST_TYPE );
 		$adj = $view->adjacent( $doc );
 		$check( 'prev / next follow the category doc order', 'beszamolok-nyomtatasa' === $adj['prev']?->post_name && null === $adj['next'] );
-		$bank = get_term_by( 'slug', 'bank', 'doc_category' );
+		$bank = get_term_by( 'slug', 'bank', Taxonomies::CATEGORY );
 		$side = $view->sidebar( $kb, $bank->term_id );
-		$check( 'sidebar marks the top-level ancestor as current', get_term_by( 'slug', 'penzugy', 'doc_category' )->term_id === $side['current_root'] );
-		$check( 'video doc detected', $view->is_video( get_page_by_path( 'panelek-szerkezete', OBJECT, 'docs' ) ) && ! $view->is_video( $doc ) );
+		$check( 'sidebar marks the top-level ancestor as current', get_term_by( 'slug', 'penzugy', Taxonomies::CATEGORY )->term_id === $side['current_root'] );
+		$check( 'video doc detected', $view->is_video( get_page_by_path( 'panelek-szerkezete', OBJECT, PostTypes::POST_TYPE ) ) && ! $view->is_video( $doc ) );
 		$check( 'header image from the KB setting', str_contains( $view->header_image( $kb ), 'fx-docs-demo-hero' ) );
 
 		fx_docs()->kb_settings()->update( $kb, array( 'components' => array( 'sidebar' => false ) ) );
@@ -656,15 +659,15 @@ switch ( $scenario ) {
 		);
 		$check( 'reading time: ceil(words / wpm), at least 1', 3 === $single->reading_time( $long ) && 1 === $single->reading_time( new WP_Post( (object) array( 'post_content' => '' ) ) ) );
 
-		$kb   = get_term_by( 'slug', 'kezikonyv', 'knowledge_base' );
-		$doc  = get_page_by_path( 'nyomtatas', OBJECT, 'docs' );
-		$long = get_page_by_path( 'altalanos-szuresi-feltetelek', OBJECT, 'docs' );
+		$kb   = get_term_by( 'slug', 'kezikonyv', Taxonomies::KB );
+		$doc  = get_page_by_path( 'nyomtatas', OBJECT, PostTypes::POST_TYPE );
+		$long = get_page_by_path( 'altalanos-szuresi-feltetelek', OBJECT, PostTypes::POST_TYPE );
 		$rel  = static fn( WP_Post $d ): array => wp_list_pluck( $single->related( $d, $kb ), 'post_name' );
 		$check( 'related: shared tag first, then the URL category, never itself', array( 'beszamolok-nyomtatasa' ) === $rel( $doc ) && array( 'beszamolok-nyomtatasa' ) === $rel( $long ), $json( $rel( $doc ) ) );
-		$check( 'related: single-doc category gives none', array() === $rel( get_page_by_path( 'banki-kodok', OBJECT, 'docs' ) ) );
-		wp_set_object_terms( $long->ID, 'nyomtatas', 'doc_tag', true );
+		$check( 'related: single-doc category gives none', array() === $rel( get_page_by_path( 'banki-kodok', OBJECT, PostTypes::POST_TYPE ) ) );
+		wp_set_object_terms( $long->ID, 'nyomtatas', Taxonomies::TAG, true );
 		$check( 'related: cache invalidated by a tag change', array( 'beszamolok-nyomtatasa', 'altalanos-szuresi-feltetelek' ) === $rel( $doc ), $json( $rel( $doc ) ) );
-		wp_remove_object_terms( $long->ID, 'nyomtatas', 'doc_tag' );
+		wp_remove_object_terms( $long->ID, 'nyomtatas', Taxonomies::TAG );
 		$check( 'related: tag removal invalidates again', array( 'beszamolok-nyomtatasa' ) === $rel( $doc ), $json( $rel( $doc ) ) );
 		fx_docs()->kb_settings()->update( $kb, array( 'related_limit' => 0 ) );
 		$check( 'related: limit 0 turns it off', array() === $rel( $doc ) );
@@ -779,7 +782,7 @@ switch ( $scenario ) {
 		$r = $rest(
 			'/feedback',
 			array(
-				'doc_id' => get_page_by_path( 'keszletkezeles-vazlat', OBJECT, 'docs' )->ID,
+				'doc_id' => get_page_by_path( 'keszletkezeles-vazlat', OBJECT, PostTypes::POST_TYPE )->ID,
 				'vote'   => 'yes',
 				'nonce'  => $nonce,
 			)
@@ -861,7 +864,7 @@ switch ( $scenario ) {
 
 		$index = fx_docs()->service( 'search_index' );
 		$index->rebuild();
-		$published = (int) wp_count_posts( 'docs' )->publish;
+		$published = (int) wp_count_posts( PostTypes::POST_TYPE )->publish;
 		$check( 'index: every published doc, nothing else', $published === $index->count(), $index->count() . ' / ' . $published );
 
 		$ids = static function ( string $q, $kb = null, int $limit = 10 ): array {
@@ -869,15 +872,15 @@ switch ( $scenario ) {
 		};
 		$z1  = $ids( 'zarolas' );
 		$check( 'search: zarolas = zárolás = ZÁROLÁS', 2 === count( $z1 ) && $z1 === $ids( 'zárolás' ) && $z1 === $ids( 'ZÁROLÁS' ), $json( $z1 ) );
-		$kb1 = get_term_by( 'slug', 'kezikonyv', 'knowledge_base' );
-		$kb2 = get_term_by( 'slug', 'tudasbazis', 'knowledge_base' );
-		$crm = get_page_by_path( 'crm-altalanosan', OBJECT, 'docs' );
-		$bk  = get_page_by_path( 'banki-kodok', OBJECT, 'docs' );
+		$kb1 = get_term_by( 'slug', 'kezikonyv', Taxonomies::KB );
+		$kb2 = get_term_by( 'slug', 'tudasbazis', Taxonomies::KB );
+		$crm = get_page_by_path( 'crm-altalanosan', OBJECT, PostTypes::POST_TYPE );
+		$bk  = get_page_by_path( 'banki-kodok', OBJECT, PostTypes::POST_TYPE );
 		$check( 'search: KB scope (both KBs)', array( $bk->ID ) === $ids( 'zárolás', $kb1 ) && array( $crm->ID ) === $ids( 'zárolás', 'tudasbazis' ) && array() === $ids( 'ügyfélkapcsolat', $kb1 ) && array( $crm->ID ) === $ids( 'ügyfélkapcsolat', $kb2 ) );
 		$names = array_map( static fn( $id ) => get_post_field( 'post_name', $id ), $ids( 'nyomtatás' ) );
 		$check( 'search ranking: exact title > title match > body', array( 'nyomtatas', 'beszamolok-nyomtatasa', 'altalanos-szuresi-feltetelek' ) === $names, $json( $names ) );
-		$check( 'search: infix match in compounds (szamla → Bankszámlák)', in_array( get_page_by_path( 'bankszamlak', OBJECT, 'docs' )->ID, $ids( 'szamla' ), true ) );
-		$check( 'search: headings count (Relatív dátumok)', array( get_page_by_path( 'altalanos-szuresi-feltetelek', OBJECT, 'docs' )->ID ) === $ids( 'relativ datum' ) );
+		$check( 'search: infix match in compounds (szamla → Bankszámlák)', in_array( get_page_by_path( 'bankszamlak', OBJECT, PostTypes::POST_TYPE )->ID, $ids( 'szamla' ), true ) );
+		$check( 'search: headings count (Relatív dátumok)', array( get_page_by_path( 'altalanos-szuresi-feltetelek', OBJECT, PostTypes::POST_TYPE )->ID ) === $ids( 'relativ datum' ) );
 		$check( 'search: shorter than 2 characters gives nothing', array() === $ids( 'a' ) && 0 === fx_docs_search( ' ' )['total'] );
 		$res  = fx_docs_search( 'zárolás', $kb1 );
 		$item = $res['results'][0];
@@ -885,7 +888,7 @@ switch ( $scenario ) {
 		$check( 'search: limit and total', 1 === count( fx_docs_search( 'nyomtatas', null, 1 )['results'] ) && 3 === fx_docs_search( 'nyomtatas', null, 1 )['total'] );
 
 		// Index follows edits.
-		$draft = get_page_by_path( 'keszletkezeles-vazlat', OBJECT, 'docs' );
+		$draft = get_page_by_path( 'keszletkezeles-vazlat', OBJECT, PostTypes::POST_TYPE );
 		$check( 'index: draft not searchable', array() === $ids( 'keszletkezeles vazlat' ) );
 		wp_update_post(
 			array(
@@ -900,9 +903,9 @@ switch ( $scenario ) {
 				'post_title' => 'Banki kódok',
 			)
 		);
-		wp_set_object_terms( $bk->ID, 'nyomtatas', 'doc_tag', true );
+		wp_set_object_terms( $bk->ID, 'nyomtatas', Taxonomies::TAG, true );
 		$check( 'index: tag names searchable', in_array( $bk->ID, $ids( 'nyomtatas' ), true ) );
-		wp_remove_object_terms( $bk->ID, 'nyomtatas', 'doc_tag' );
+		wp_remove_object_terms( $bk->ID, 'nyomtatas', Taxonomies::TAG );
 		$check( 'index: tag removal re-indexes', ! in_array( $bk->ID, $ids( 'nyomtatas' ), true ) );
 		wp_trash_post( $bk->ID );
 		$check( 'index: trashed doc removed', array() === $ids( 'banki kodok' ) );
@@ -925,13 +928,13 @@ switch ( $scenario ) {
 
 		// A doc without own KB inherits it from its category: moving the
 		// category to the other KB moves the doc in the index too.
-		$parent = get_term_by( 'slug', 'penzugy', 'doc_category' );
-		wp_remove_object_terms( $bk->ID, $kb1->term_id, 'knowledge_base' );
+		$parent = get_term_by( 'slug', 'penzugy', Taxonomies::CATEGORY );
+		wp_remove_object_terms( $bk->ID, $kb1->term_id, Taxonomies::KB );
 		$check( 'index: KB inherited from the category', array( $bk->ID ) === $ids( 'banki kodok', $kb1 ) );
 		fx_docs()->meta()->set_category_kb( $parent->term_id, $kb2->term_id );
 		$check( 'index: category KB change re-syncs the KB ids', array( $bk->ID ) === $ids( 'banki kodok', $kb2 ) && array() === $ids( 'banki kodok', $kb1 ) );
 		fx_docs()->meta()->set_category_kb( $parent->term_id, $kb1->term_id );
-		wp_set_object_terms( $bk->ID, $kb1->term_id, 'knowledge_base', true );
+		wp_set_object_terms( $bk->ID, $kb1->term_id, Taxonomies::KB, true );
 		$check( 'index: and back', array( $bk->ID ) === $ids( 'banki kodok', $kb1 ) );
 
 		// REST + log.
@@ -1027,8 +1030,8 @@ switch ( $scenario ) {
 		$check( 'list: nested="false" show_count="false"', ! str_contains( do_shortcode( '[fx_docs_category_list kb="kezikonyv" nested="false" show_count="false"]' ), 'fxc-tree' ) && ! str_contains( do_shortcode( '[fx_docs_category_list kb="kezikonyv" show_count="false"]' ), 'fxc-pill' ) );
 
 		$view = fx_docs_view();
-		$kb   = get_term_by( 'slug', 'kezikonyv', 'knowledge_base' );
-		$top  = get_page_by_path( 'penztar', OBJECT, 'docs' );
+		$kb   = get_term_by( 'slug', 'kezikonyv', Taxonomies::KB );
+		$top  = get_page_by_path( 'penztar', OBJECT, PostTypes::POST_TYPE );
 		update_post_meta( $top->ID, '_fx_docs_views', 999 );
 		update_option( Flexium\Docs\Search\Index::VERSION_OPTION, (string) ( (int) get_option( Flexium\Docs\Search\Index::VERSION_OPTION ) + 1 ) );
 		$pop = wp_list_pluck( $view->popular( $kb, 3 ), 'ID' );
@@ -1038,12 +1041,12 @@ switch ( $scenario ) {
 		$check( 'popular shortcode: title, 2 items, own box id', str_contains( $html, '<span>Top</span>' ) && 2 === substr_count( $html, '<li>' ) && str_contains( $html, 'data-slot="popular-docs"' ) && ! str_contains( $html, 's09-kapcsolodo' ) );
 		delete_post_meta( $top->ID, '_fx_docs_views' );
 
-		$doc  = get_page_by_path( 'nyomtatas', OBJECT, 'docs' );
+		$doc  = get_page_by_path( 'nyomtatas', OBJECT, PostTypes::POST_TYPE );
 		$html = do_shortcode( '[fx_docs_feedback doc="' . $doc->ID . '"]' );
 		$check( 'feedback: vote + help form for the given doc', str_contains( $html, 'data-fx-docs-helpful data-doc="' . $doc->ID . '"' ) && str_contains( $html, 'betterdocs-feedback-form' ) && str_contains( $html, 'name="doc_id" value="' . $doc->ID . '"' ) );
 		$html = do_shortcode( '[fx_docs_feedback doc="' . $doc->ID . '" vote="false"]' );
 		$check( 'feedback: vote="false"', ! str_contains( $html, 'data-fx-docs-helpful' ) && str_contains( $html, 'betterdocs-feedback-form' ) );
-		$draft = get_page_by_path( 'keszletkezeles-vazlat', OBJECT, 'docs' );
+		$draft = get_page_by_path( 'keszletkezeles-vazlat', OBJECT, PostTypes::POST_TYPE );
 		$check( 'feedback: draft or missing doc renders nothing', '' === do_shortcode( '[fx_docs_feedback doc="' . $draft->ID . '"]' ) && '' === do_shortcode( '[fx_docs_feedback]' ) );
 
 		// BetterDocs aliases.
@@ -1113,31 +1116,31 @@ switch ( $scenario ) {
 		$lead = Flexium\Docs\Seo\Context::lead( '<h2>Cím</h2><p>Első bekezdés.</p><ul><li>pont</li></ul><p>Második &amp; bekezdés.</p>' );
 		$check( 'description: paragraphs only, no headings or lists', 'Első bekezdés. Második & bekezdés.' === $lead, $lead );
 		$sitemaps = fx_docs()->service( 'seo_sitemaps' );
-		$check( 'sitemaps: tags excluded by default, categories kept', array( 'doc_tag' ) === $sitemaps->excluded_taxonomies() );
+		$check( 'sitemaps: tags excluded by default, categories kept', array( Taxonomies::TAG ) === $sitemaps->excluded_taxonomies() );
 		$settings->update( array( 'index_categories' => false ) );
 		$check(
 			'sitemaps: categories excluded when not indexed',
-			in_array( 'doc_category', $sitemaps->excluded_taxonomies(), true ) && ! isset(
+			in_array( Taxonomies::CATEGORY, $sitemaps->excluded_taxonomies(), true ) && ! isset(
 				$sitemaps->core_taxonomies(
 					array(
-						'doc_category'   => 1,
-						'knowledge_base' => 1,
+						Taxonomies::CATEGORY => 1,
+						Taxonomies::KB       => 1,
 					)
-				)['doc_category']
+				)[ Taxonomies::CATEGORY ]
 			)
 		);
 		$settings->update( array( 'index_categories' => true ) );
-		$args = $sitemaps->core_term_args( array( 'hide_empty' => true ), 'doc_category' );
+		$args = $sitemaps->core_term_args( array( 'hide_empty' => true ), Taxonomies::CATEGORY );
 		$check( 'sitemaps: categories by subtree (no direct docs is fine), empty subtrees excluded', false === $args['hide_empty'] && array() === $args['exclude'] );
-		$empty = wp_insert_term( 'FX smoke üres', 'doc_category' );
+		$empty = wp_insert_term( 'FX smoke üres', Taxonomies::CATEGORY );
 		$check( 'sitemaps: a category without any doc is excluded', in_array( (int) $empty['term_id'], $sitemaps->empty_category_ids(), true ) );
-		wp_delete_term( (int) $empty['term_id'], 'doc_category' );
+		wp_delete_term( (int) $empty['term_id'], Taxonomies::CATEGORY );
 		$check( 'SEO plugin detection: none on the test site', '' === Flexium\Docs\Seo\Head::seo_plugin() && fx_docs()->service( 'seo_head' )->enabled() );
 		add_filter( 'fx_docs_seo_output', '__return_false' );
 		$check( 'fx_docs_seo_output filter turns the own output off', false === fx_docs()->service( 'seo_head' )->enabled() );
 		remove_filter( 'fx_docs_seo_output', '__return_false' );
 		$check( 'Yoast / Rank Math filters registered', has_filter( 'wpseo_robots' ) && has_filter( 'wpseo_breadcrumb_links' ) && has_filter( 'wpseo_schema_article_type' ) && has_filter( 'rank_math/frontend/robots' ) && has_filter( 'rank_math/json_ld' ) && has_filter( 'wpseo_sitemap_exclude_taxonomy' ) );
-		$type = fx_docs()->service( 'seo_plugins' )->yoast_article_type( 'None', (object) array( 'object_sub_type' => 'docs' ) );
+		$type = fx_docs()->service( 'seo_plugins' )->yoast_article_type( 'None', (object) array( 'object_sub_type' => PostTypes::POST_TYPE ) );
 		$check( 'Yoast: docs are TechArticle, other types untouched', 'TechArticle' === $type && 'Article' === fx_docs()->service( 'seo_plugins' )->yoast_article_type( 'Article', (object) array( 'object_sub_type' => 'post' ) ) );
 		break;
 
@@ -1167,9 +1170,9 @@ switch ( $scenario ) {
 			$request->set_body( wp_json_encode( $body ) );
 			return rest_do_request( $request );
 		};
-		$cat    = static fn( string $slug ) => get_term_by( 'slug', $slug, 'doc_category' );
-		$doc    = static fn( string $slug ) => get_page_by_path( $slug, OBJECT, 'docs' );
-		$kb     = get_term_by( 'slug', 'kezikonyv', 'knowledge_base' );
+		$cat    = static fn( string $slug ) => get_term_by( 'slug', $slug, Taxonomies::CATEGORY );
+		$doc    = static fn( string $slug ) => get_page_by_path( $slug, OBJECT, PostTypes::POST_TYPE );
+		$kb     = get_term_by( 'slug', 'kezikonyv', Taxonomies::KB );
 		$roots  = static fn() => wp_list_pluck( fx_docs_get_kb_tree( $kb ), 'slug' );
 		$before = $roots();
 
@@ -1264,17 +1267,28 @@ switch ( $scenario ) {
 		wp_delete_user( $author );
 		break;
 
-	case 'standby_betterdocs':
-		$check( 'standby because of BetterDocs', fx_docs_is_standby() && 'betterdocs' === fx_docs()->guard()->reason(), fx_docs()->guard()->reason() );
-		$check( 'no services booted', array() === fx_docs()->service_ids(), $json( fx_docs()->service_ids() ) );
-		$check( 'docs context false in standby', false === fx_docs_is_docs_context() );
-		$check( 'data model not registered in standby', null === fx_docs()->tree() && null === fx_docs()->service( 'post_types' ) && array() === fx_docs_get_kb_tree( 'kezikonyv' ) && null === fx_docs_get_doc_kb( 1 ) );
-		$admin = $notices_for( 'plugins', 'administrator' );
-		$check( 'admin sees standby notice on plugins screen', str_contains( $admin, 'fx-docs-standby-notice' ) && str_contains( $admin, 'docs/CUTOVER.md' ), $admin );
-		$check( 'notice not shown on unrelated screens', '' === $notices_for( 'edit-post', 'administrator' ) );
-		$check( 'subscriber does not see the notice', '' === $notices_for( 'dashboard', 'subscriber' ) );
-		$check( 'settings readable in standby', 'dokumentacio' === fx_docs_get_setting( 'docs_base' ) );
+	case 'parallel_betterdocs':
+		// Phase 13: BetterDocs active → Flexium Docs active in parallel mode, own objects.
+		$check( 'active next to BetterDocs (no standby)', ! fx_docs_is_standby() && '' === fx_docs()->guard()->reason(), fx_docs()->guard()->reason() );
+		$check( 'parallel mode forced and stored', Flexium\Docs\Compat\ParallelMode::forced() && Flexium\Docs\Compat\ParallelMode::active( fx_docs()->settings() ) && true === fx_docs_get_setting( 'parallel_mode' ) );
+		$check( 'docs under the test base', 'dokumentacio-teszt' === fx_docs()->urls()->base() && '/dokumentacio-teszt/' === wp_parse_url( (string) get_post_type_archive_link( PostTypes::POST_TYPE ), PHP_URL_PATH ) );
+		$check( 'both data models registered side by side', post_type_exists( 'docs' ) && post_type_exists( PostTypes::POST_TYPE ) && taxonomy_exists( 'doc_category' ) && taxonomy_exists( Taxonomies::CATEGORY ) && taxonomy_exists( Taxonomies::KB ) );
+		$check( 'BetterDocs keeps its own post type', 'docs' !== PostTypes::POST_TYPE && get_post_type_object( 'docs' ) !== get_post_type_object( PostTypes::POST_TYPE ) );
+		$check( 'no old-base rules and no sitemaps in parallel mode', array() === fx_docs()->router()->legacy_bases() && fx_docs()->service( 'seo_sitemaps' )->docs_excluded() && array( Taxonomies::KB, Taxonomies::CATEGORY, Taxonomies::TAG ) === fx_docs()->service( 'seo_sitemaps' )->excluded_taxonomies() );
+		$rules = (array) get_option( 'rewrite_rules', array() );
+		$check( 'no rewrite rule of ours on the BetterDocs base', ! isset( $rules['^dokumentacio(?:/(.*?))?/?$'] ) && ! isset( $rules['^docs(?:/(.*?))?/?$'] ) );
+		( new Flexium\Docs\Admin\ParallelNotice( fx_docs()->settings() ) )->register();
+		$admin = $notices_for( 'edit-' . PostTypes::POST_TYPE, 'administrator' );
+		$check( 'parallel notice on the docs screens', str_contains( $admin, '/dokumentacio-teszt/' ) && str_contains( $admin, 'BetterDocs' ), $admin );
+		$check( 'no parallel notice on unrelated screens', ! str_contains( $notices_for( 'edit-post', 'administrator' ), 'dokumentacio-teszt' ) );
 		$cleanup_users();
+		break;
+
+	case 'parallel_reset':
+		// After BetterDocs is gone the stored switch stays on until turned off.
+		$check( 'switch stays on after BetterDocs is deactivated', ! Flexium\Docs\Compat\ParallelMode::forced() && Flexium\Docs\Compat\ParallelMode::active( fx_docs()->settings() ) );
+		fx_docs()->settings()->update( array( 'parallel_mode' => false ) );
+		$check( 'switch off: docs back on the docs base', 'dokumentacio' === fx_docs()->urls()->base() && array( 'docs', 'dokumentacio-teszt' ) === fx_docs()->router()->legacy_bases() );
 		break;
 
 	case 'standby_forced':
@@ -1334,14 +1348,31 @@ switch ( $scenario ) {
 		$importer = fx_docs()->importer();
 		$meta     = fx_docs()->meta();
 		$host     = 'bd-fixture.example';
-		$source   = Flexium\Docs\Import\Source::open( $fixtures . 'betterdocs-export.xml', get_temp_dir(), $fixtures . 'betterdocs-docs-index.csv' );
-		$index    = $source->index();
-		$options  = array(
+		// Category icon and KB header image: attachments of "the same site".
+		$icon_id  = wp_insert_attachment(
+			array(
+				'post_title'     => 'FX smoke icon',
+				'post_mime_type' => 'image/png',
+				'post_status'    => 'inherit',
+			)
+		);
+		$kbimg_id = wp_insert_attachment(
+			array(
+				'post_title'     => 'FX smoke KB image',
+				'post_mime_type' => 'image/png',
+				'post_status'    => 'inherit',
+			)
+		);
+		$fixture  = get_temp_dir() . 'fx-smoke-export.xml';
+		file_put_contents( $fixture, str_replace( array( '__ICON_ID__', '__KB_IMAGE_ID__' ), array( (string) $icon_id, (string) $kbimg_id ), (string) file_get_contents( $fixtures . 'betterdocs-export.xml' ) ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$source  = Flexium\Docs\Import\Source::open( $fixture, get_temp_dir(), $fixtures . 'betterdocs-docs-index.csv' );
+		$index   = $source->index();
+		$options = array(
 			'modified' => $index['modified'],
 			'links'    => $index['links'],
 			'batch'    => 2,
 		);
-		$run_all  = static function ( $file, array $opts ) use ( $importer ): array {
+		$run_all = static function ( $file, array $opts ) use ( $importer ): array {
 			$reader = new Flexium\Docs\Import\WxrReader( $file );
 			$cursor = 'terms';
 			$total  = array();
@@ -1368,22 +1399,37 @@ switch ( $scenario ) {
 		$check( 'docs index: 2 dates (local → GMT), 2 links', 2 === count( $index['modified'] ) && 2 === count( $index['links'] ) );
 
 		$plan = $importer->plan( $reader, $options );
-		$check( 'dry run: 3 docs to create, KB / categories / tag to create', 3 === $plan['docs']['create'] && 2 === ( $plan['terms']['knowledge_base']['create'] ?? 0 ) && 3 === ( $plan['terms']['doc_category']['create'] ?? 0 ) && 1 === ( $plan['terms']['doc_tag']['create'] ?? 0 ), $json( $plan ) );
+		$check( 'dry run: 3 docs to create, KB / categories / tag to create', 3 === $plan['docs']['create'] && 2 === ( $plan['terms'][ Taxonomies::KB ]['create'] ?? 0 ) && 3 === ( $plan['terms'][ Taxonomies::CATEGORY ]['create'] ?? 0 ) && 1 === ( $plan['terms'][ Taxonomies::TAG ]['create'] ?? 0 ), $json( $plan ) );
 		$check( 'dry run: FAQ category and FAQ post skipped, 1 link, 1 image', 1 === ( $plan['skipped']['betterdocs_faq_category'] ?? 0 ) && 1 === ( $plan['skipped']['betterdocs_faq'] ?? 0 ) && 1 === $plan['links'] && 1 === $plan['images'], $json( $plan ) );
-		$check( 'dry run writes nothing', null === term_exists( 'kb-a', 'knowledge_base' ) && null === get_page_by_path( 'alpha', OBJECT, 'docs' ) );
+		$check( 'dry run writes nothing', null === term_exists( 'kb-a', Taxonomies::KB ) && null === get_page_by_path( 'alpha', OBJECT, PostTypes::POST_TYPE ) );
 
+		// A BetterDocs doc that carries an import id (e.g. from an old version
+		// of this plugin) must never be matched or changed.
+		$foreign = wp_insert_post(
+			array(
+				'post_type'    => 'docs',
+				'post_status'  => 'publish',
+				'post_title'   => 'BetterDocs Alpha',
+				'post_name'    => 'alpha',
+				'post_content' => 'untouched',
+			)
+		);
+		update_post_meta( $foreign, '_fx_docs_import_id', $host . ':101' );
 		$stats = $run_all( $source->xml, $options );
+		$check( 'a BetterDocs doc with the same import id and slug is left alone', 'docs' === get_post_type( $foreign ) && 'BetterDocs Alpha' === get_the_title( $foreign ) && 'untouched' === get_post_field( 'post_content', $foreign ) && 3 === ( $stats['docs_created'] ?? 0 ) );
+		$check( 'old id lookups ignore BetterDocs docs', $foreign !== Flexium\Docs\Import\Importer::post_for_old_id( 101 ) );
+		wp_delete_post( $foreign, true );
 		$check( 'import runs in steps (terms, 2 doc batches, finalize)', 'terms,docs:0,docs:2,finalize' === $stats['steps'], $json( $stats ) );
-		$check( 'import counts', 3 === ( $stats['docs_created'] ?? 0 ) && 2 === ( $stats['knowledge_base_created'] ?? 0 ) && 3 === ( $stats['doc_category_created'] ?? 0 ) && 3 === ( $stats['links'] ?? 0 ) && 0 === ( $stats['links_missing'] ?? 0 ), $json( $stats ) );
+		$check( 'import counts', 3 === ( $stats['docs_created'] ?? 0 ) && 2 === ( $stats[ Taxonomies::KB . '_created' ] ?? 0 ) && 3 === ( $stats[ Taxonomies::CATEGORY . '_created' ] ?? 0 ) && 3 === ( $stats['links'] ?? 0 ) && 0 === ( $stats['links_missing'] ?? 0 ), $json( $stats ) );
 
-		$alpha = get_page_by_path( 'alpha', OBJECT, 'docs' );
-		$beta  = get_page_by_path( 'beta', OBJECT, 'docs' );
-		$gamma = get_page_by_path( 'gamma', OBJECT, 'docs' );
-		$kb_a  = get_term_by( 'slug', 'kb-a', 'knowledge_base' );
-		$kb_b  = get_term_by( 'slug', 'kb-b', 'knowledge_base' );
-		$par   = get_term_by( 'slug', 'cat-parent', 'doc_category' );
-		$child = get_term_by( 'slug', 'cat-child', 'doc_category' );
-		$cat_b = get_term_by( 'slug', 'cat-b', 'doc_category' );
+		$alpha = get_page_by_path( 'alpha', OBJECT, PostTypes::POST_TYPE );
+		$beta  = get_page_by_path( 'beta', OBJECT, PostTypes::POST_TYPE );
+		$gamma = get_page_by_path( 'gamma', OBJECT, PostTypes::POST_TYPE );
+		$kb_a  = get_term_by( 'slug', 'kb-a', Taxonomies::KB );
+		$kb_b  = get_term_by( 'slug', 'kb-b', Taxonomies::KB );
+		$par   = get_term_by( 'slug', 'cat-parent', Taxonomies::CATEGORY );
+		$child = get_term_by( 'slug', 'cat-child', Taxonomies::CATEGORY );
+		$cat_b = get_term_by( 'slug', 'cat-b', Taxonomies::CATEGORY );
 		$check( 'docs and terms exist', $alpha && $beta && $gamma && $kb_a && $kb_b && $par && $child && $cat_b );
 		if ( ! ( $alpha && $beta && $gamma && $kb_a && $kb_b && $par && $child && $cat_b ) ) {
 			break;
@@ -1400,13 +1446,15 @@ switch ( $scenario ) {
 		$check( 'images keep the old address (media=keep)', false !== strpos( $alpha->post_content, 'https://bd-fixture.example/wp-content/uploads/2026/01/fx-fixture-pic.png' ) );
 		$check( 'modification date from the docs index', '2026-02-12 01:40:09' === get_post_field( 'post_modified', $alpha->ID ), (string) get_post_field( 'post_modified', $alpha->ID ) );
 		$check( 'meta: Yoast, old slug and views copied, others not', 'Alpha description from Yoast.' === get_post_meta( $alpha->ID, '_yoast_wpseo_metadesc', true ) && 'alpha-old' === get_post_meta( $alpha->ID, '_wp_old_slug', true ) && 42 === (int) get_post_meta( $alpha->ID, '_fx_docs_views', true ) && '' === get_post_meta( $alpha->ID, '_unrelated_meta', true ) );
-		$check( 'Yoast primary category id remapped', $par->term_id === (int) get_post_meta( $beta->ID, '_yoast_wpseo_primary_doc_category', true ) );
-		$check( 'tag assigned', has_term( 'tag-x', 'doc_tag', $gamma ) );
+		$check( 'Yoast primary category id remapped (key of our taxonomy)', $par->term_id === (int) get_post_meta( $beta->ID, '_yoast_wpseo_primary_' . Taxonomies::CATEGORY, true ) && '' === get_post_meta( $beta->ID, '_yoast_wpseo_primary_doc_category', true ) );
+		$check( 'tag assigned', has_term( 'tag-x', Taxonomies::TAG, $gamma ) );
+		$check( 'category icon and KB header image taken over when the attachment exists', $icon_id === $meta->category_icon_id( $cat_b->term_id ) && $kbimg_id === (int) fx_docs()->kb_settings()->get( $kb_a )['hero_image_id'] && 0 === $meta->category_icon_id( $child->term_id ) && 1 === ( $stats['icons'] ?? 0 ) && 1 === ( $stats['kb_images'] ?? 0 ), $json( $stats ) );
+		$check( 'dry run counted the found images and warned about the missing one', 2 === $plan['term_images'] && (bool) preg_grep( '/^1 /', (array) $plan['warnings'] ), $json( $plan['warnings'] ) );
 		$check( 'unknown author falls back to an administrator', user_can( (int) $alpha->post_author, 'manage_options' ), (string) $alpha->post_author );
 		$check( 'import ids stored', $host . ':101' === get_post_meta( $alpha->ID, '_fx_docs_import_id', true ) && $host . ':23' === get_term_meta( $cat_b->term_id, '_fx_docs_import_id', true ) );
 		$check( 'imported docs are searchable', in_array( $alpha->ID, array_map( 'intval', wp_list_pluck( (array) ( fx_docs_search( 'alpha lead', 'kb-a' )['results'] ?? array() ), 'id' ) ), true ) );
 		$check( 'SEO: Yoast noindex and description honored', Flexium\Docs\Seo\Context::yoast_noindex( $gamma->ID ) && ! Flexium\Docs\Seo\Context::yoast_noindex( $alpha->ID ) && 'Alpha description from Yoast.' === Flexium\Docs\Seo\Context::yoast_description( $alpha ) );
-		$sitemap_args = apply_filters( 'wp_sitemaps_posts_query_args', array(), 'docs' );
+		$sitemap_args = apply_filters( 'wp_sitemaps_posts_query_args', array(), PostTypes::POST_TYPE );
 		$check(
 			'core sitemap leaves out Yoast noindex docs',
 			! in_array(
@@ -1415,7 +1463,7 @@ switch ( $scenario ) {
 					array_merge(
 						$sitemap_args,
 						array(
-							'post_type'      => 'docs',
+							'post_type'      => PostTypes::POST_TYPE,
 							'fields'         => 'ids',
 							'posts_per_page' => -1,
 						)
@@ -1427,19 +1475,36 @@ switch ( $scenario ) {
 
 		// Compat: [link_from_postid] left in content.
 		$compat = fx_docs()->service( 'compat_link' );
+		// The filter only touches our own docs (never BetterDocs or other content).
+		$other_id        = wp_insert_post(
+			array(
+				'post_type'   => 'post',
+				'post_status' => 'draft',
+				'post_title'  => 'FX smoke link_from_postid',
+			)
+		);
+		$GLOBALS['post'] = get_post( $other_id );
+		$raw             = 'x <a href="https://[link_from_postid id=102 withHttp=true]">b</a>';
+		$check( 'compat [link_from_postid] left alone outside our docs', $compat && $raw === $compat->filter( $raw ) );
+		wp_delete_post( $other_id, true );
+		$GLOBALS['post'] = $alpha;
 		$check( 'compat [link_from_postid] filter (old id → permalink, scheme replaced)', $compat && 'x <a href="' . esc_url( get_permalink( $beta ) ) . '">b</a>' === $compat->filter( 'x <a href="https://[link_from_postid id= 102 withHttp=true]">b</a>' ) );
 		$check( 'compat [link_from_postid] unknown id → #', $compat && '#' === $compat->url( 999999 ) );
 		$check( 'old post id → imported doc (?p= redirects)', $beta->ID === Flexium\Docs\Import\Importer::post_for_old_id( 102 ) && 0 === Flexium\Docs\Import\Importer::post_for_old_id( 999999 ) );
 
 		// Re-import: idempotent.
 		$again = $run_all( $source->xml, $options );
-		$check( 're-import: everything unchanged, nothing created', 3 === ( $again['docs_unchanged'] ?? 0 ) && 0 === ( $again['docs_created'] ?? 0 ) && 0 === ( $again['doc_category_created'] ?? 0 ), $json( $again ) );
+		$check( 're-import: everything unchanged, nothing created', 3 === ( $again['docs_unchanged'] ?? 0 ) && 0 === ( $again['docs_created'] ?? 0 ) && 0 === ( $again[ Taxonomies::CATEGORY . '_created' ] ?? 0 ), $json( $again ) );
+		$meta->set_category_icon_id( $cat_b->term_id, $kbimg_id );
+		$run_all( $source->xml, $options );
+		$check( 're-import keeps an icon set here since', $kbimg_id === $meta->category_icon_id( $cat_b->term_id ) );
+		$meta->set_category_icon_id( $cat_b->term_id, $icon_id );
 		$check(
 			're-import keeps one doc per slug',
 			1 === count(
 				get_posts(
 					array(
-						'post_type'   => 'docs',
+						'post_type'   => PostTypes::POST_TYPE,
 						'name'        => 'alpha',
 						'post_status' => 'any',
 						'fields'      => 'ids',
@@ -1501,15 +1566,18 @@ switch ( $scenario ) {
 		foreach ( $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_fx_docs_import_id' AND meta_value LIKE %s", $host . ':%' ) ) as $id ) {
 			wp_delete_post( (int) $id, true );
 		}
-		foreach ( array( 'doc_tag', 'doc_category', 'knowledge_base' ) as $taxonomy ) {
+		foreach ( array( Taxonomies::TAG, Taxonomies::CATEGORY, Taxonomies::KB ) as $taxonomy ) {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- test cleanup.
 			foreach ( $wpdb->get_col( $wpdb->prepare( "SELECT term_id FROM {$wpdb->termmeta} WHERE meta_key = '_fx_docs_import_id' AND meta_value LIKE %s", $host . ':%' ) ) as $id ) {
 				wp_delete_term( (int) $id, $taxonomy );
 			}
 		}
 		delete_option( 'fx_docs_import_last' );
+		wp_delete_attachment( $icon_id, true );
+		wp_delete_attachment( $kbimg_id, true );
+		wp_delete_file( $fixture );
 		fx_docs()->tree()->flush();
-		$check( 'fixture import cleaned up', null === get_page_by_path( 'alpha', OBJECT, 'docs' ) && null === term_exists( 'kb-a', 'knowledge_base' ) && null === term_exists( 'cat-b', 'doc_category' ) );
+		$check( 'fixture import cleaned up', null === get_page_by_path( 'alpha', OBJECT, PostTypes::POST_TYPE ) && null === term_exists( 'kb-a', Taxonomies::KB ) && null === term_exists( 'cat-b', Taxonomies::CATEGORY ) );
 		break;
 
 	case 'import_guard':
@@ -1524,7 +1592,7 @@ switch ( $scenario ) {
 		// Lists of docs: permalinks of a whole KB after View::prime() cost no queries (Phase 12).
 		global $wpdb;
 		wp_cache_flush();
-		$kb                                     = get_term_by( 'slug', 'kezikonyv', 'knowledge_base' );
+		$kb                                     = get_term_by( 'slug', 'kezikonyv', Taxonomies::KB );
 		$GLOBALS['wp_query']->queried_object    = $kb;
 		$GLOBALS['wp_query']->queried_object_id = $kb ? $kb->term_id : 0;
 		$GLOBALS['wp_query']->is_tax            = true;
@@ -1540,7 +1608,7 @@ switch ( $scenario ) {
 		// database for the name order (old-site rule): one query each.
 		$allowed = 0;
 		foreach ( $ids as $id ) {
-			$cats     = get_the_terms( $id, 'doc_category' );
+			$cats     = get_the_terms( $id, Taxonomies::CATEGORY );
 			$allowed += is_array( $cats ) && count( $cats ) > 1 && 0 === fx_docs()->meta()->doc_url_category_id( $id ) ? 1 : 0;
 		}
 		$before = $wpdb->num_queries;
@@ -1549,9 +1617,31 @@ switch ( $scenario ) {
 			get_the_title( $id );
 		}
 		foreach ( fx_docs()->tree()->kb_tree( $kb ) as $node ) {
-			get_term_link( (int) $node['id'], 'doc_category' );
+			get_term_link( (int) $node['id'], Taxonomies::CATEGORY );
 		}
 		$check( 'KB docs and categories: links cost no queries after prime() (' . count( $ids ) . ' docs)', count( $ids ) > 5 && $wpdb->num_queries - $before <= $allowed, ( $wpdb->num_queries - $before ) . ' queries, ' . $allowed . ' allowed' );
+		// Base switch (parallel mode off): links in our docs follow, nothing else changes.
+		$link   = home_url( '/dokumentacio-teszt/kezikonyv/panel/nyomtatas/' );
+		$ours   = wp_insert_post(
+			array(
+				'post_type'    => PostTypes::POST_TYPE,
+				'post_status'  => 'draft',
+				'post_title'   => 'FX smoke base switch',
+				'post_content' => '<a href="' . $link . '">a</a> <a href="/dokumentacio-teszt/kezikonyv/">b</a>',
+			)
+		);
+		$theirs = wp_insert_post(
+			array(
+				'post_type'    => 'post',
+				'post_status'  => 'draft',
+				'post_title'   => 'FX smoke base switch (post)',
+				'post_content' => '<a href="' . $link . '">a</a>',
+			)
+		);
+		$count  = Flexium\Docs\Routing\Router::rewrite_content_links( 'dokumentacio-teszt', 'dokumentacio' );
+		$check( 'base switch rewrites links in our docs only', 1 <= $count && '<a href="' . home_url( '/dokumentacio/kezikonyv/panel/nyomtatas/' ) . '">a</a> <a href="/dokumentacio/kezikonyv/">b</a>' === get_post_field( 'post_content', $ours ) && str_contains( get_post_field( 'post_content', $theirs ), '/dokumentacio-teszt/' ) );
+		wp_delete_post( $ours, true );
+		wp_delete_post( $theirs, true );
 		break;
 
 	default:

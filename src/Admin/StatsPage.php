@@ -397,7 +397,7 @@ final class StatsPage implements Service {
 		if ( 0 === $kb_id ) {
 			return __( 'All', 'flexium-docs' );
 		}
-		$term = get_term( $kb_id, 'knowledge_base' );
+		$term = get_term( $kb_id, \Flexium\Docs\Content\Taxonomies::KB );
 
 		return $term instanceof WP_Term ? $term->name : '#' . $kb_id;
 	}
@@ -461,7 +461,7 @@ final class StatsPage implements Service {
 				}
 				return $rows;
 			default:
-				$rows = array( array( 'search', 'knowledge_base', 'searches', 'results' ) );
+				$rows = array( array( 'search', 'knowledge base', 'searches', 'results' ) );
 				foreach ( $stats->searches( 'zero' === $report, 5000 ) as $row ) {
 					$rows[] = array( $row['query'], $this->kb_name( $row['kb_id'] ), $row['searches'], $row['results'] );
 				}

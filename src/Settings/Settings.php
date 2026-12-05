@@ -57,6 +57,16 @@ final class Settings {
 				'type'    => 'slug',
 				'default' => 'dokumentacio',
 			),
+			// Parallel (test) mode next to BetterDocs: docs under parallel_base, noindex
+			// (Compat\ParallelMode; always on while BetterDocs is active).
+			'parallel_mode'         => array(
+				'type'    => 'bool',
+				'default' => false,
+			),
+			'parallel_base'         => array(
+				'type'    => 'slug',
+				'default' => 'dokumentacio-teszt',
+			),
 			// Category segment of docs without a category: /dokumentacio/{kb}/egyeb/{doc}/.
 			'uncategorized_segment' => array(
 				'type'    => 'slug',

@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Flexium Docs 1.0.0\n"
+"Project-Id-Version: Flexium Docs 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/flexium-docs\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-05T14:41:25+00:00\n"
+"POT-Creation-Date: 2026-12-05T15:18:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: flexium-docs\n"
@@ -71,7 +71,7 @@ msgid "Filter by category"
 msgstr ""
 
 #: src/Admin/ImportPage.php:70
-#: src/Admin/ImportPage.php:239
+#: src/Admin/ImportPage.php:241
 msgid "Import from BetterDocs"
 msgstr ""
 
@@ -178,77 +178,85 @@ msgid "Links to docs not in the export"
 msgstr ""
 
 #: src/Admin/ImportPage.php:146
-msgid "Image addresses pointed to this site"
+msgid "Category icons taken over"
 msgstr ""
 
 #: src/Admin/ImportPage.php:147
+msgid "Knowledge base header images taken over"
+msgstr ""
+
+#: src/Admin/ImportPage.php:148
+msgid "Image addresses pointed to this site"
+msgstr ""
+
+#: src/Admin/ImportPage.php:149
 msgid "Image addresses without a local file"
 msgstr ""
 
-#: src/Admin/ImportPage.php:156
-#: src/Admin/ImportPage.php:191
-#: src/Admin/ImportPage.php:218
+#: src/Admin/ImportPage.php:158
+#: src/Admin/ImportPage.php:193
+#: src/Admin/ImportPage.php:220
 msgid "Sorry, you are not allowed to import docs."
 msgstr ""
 
-#: src/Admin/ImportPage.php:243
+#: src/Admin/ImportPage.php:245
 msgid "Imports the knowledge bases, categories, tags and docs of a BetterDocs export. It can be run again with a newer export: changed docs are updated, nothing is duplicated, and docs edited on this site since their import are kept unless you choose to overwrite them."
 msgstr ""
 
 #. translators: 1: source site, 2: date and time.
-#: src/Admin/ImportPage.php:248
+#: src/Admin/ImportPage.php:250
 #, php-format
 msgid "Last import: %1$s, %2$s"
 msgstr ""
 
-#: src/Admin/ImportPage.php:269
+#: src/Admin/ImportPage.php:271
 msgid "1. Upload the export"
 msgstr ""
 
-#: src/Admin/ImportPage.php:275
+#: src/Admin/ImportPage.php:277
 msgid "Export file"
 msgstr ""
 
 #. translators: %s: maximum upload size.
-#: src/Admin/ImportPage.php:281
+#: src/Admin/ImportPage.php:283
 #, php-format
 msgid "The BetterDocs export (.xml), or a .zip with the .xml and the docs index. Maximum size: %s."
 msgstr ""
 
-#: src/Admin/ImportPage.php:287
+#: src/Admin/ImportPage.php:289
 msgid "Docs index (optional)"
 msgstr ""
 
-#: src/Admin/ImportPage.php:290
+#: src/Admin/ImportPage.php:292
 msgid "CSV with id, modified and link columns. BetterDocs exports have no modification dates; without this file the \"Updated on\" date of every doc becomes its publish date."
 msgstr ""
 
-#: src/Admin/ImportPage.php:294
-#: src/Admin/ImportPage.php:297
+#: src/Admin/ImportPage.php:296
+#: src/Admin/ImportPage.php:299
 msgid "Images"
 msgstr ""
 
-#: src/Admin/ImportPage.php:298
+#: src/Admin/ImportPage.php:300
 msgid "Keep the image addresses of the old site"
 msgstr ""
 
-#: src/Admin/ImportPage.php:299
+#: src/Admin/ImportPage.php:301
 msgid "Point them to this site (the uploads folder of the old site was copied here)"
 msgstr ""
 
-#: src/Admin/ImportPage.php:304
+#: src/Admin/ImportPage.php:306
 msgid "Author of unknown users"
 msgstr ""
 
-#: src/Admin/ImportPage.php:316
+#: src/Admin/ImportPage.php:318
 msgid "Docs keep their author when a user with the same login exists here."
 msgstr ""
 
-#: src/Admin/ImportPage.php:320
+#: src/Admin/ImportPage.php:322
 msgid "Upload and check"
 msgstr ""
 
-#: src/Admin/ImportPage.php:333
+#: src/Admin/ImportPage.php:335
 #: src/Admin/OrderPage.php:150
 #: src/Admin/OrderPage.php:151
 #: src/Admin/OrderPage.php:160
@@ -256,7 +264,7 @@ msgstr ""
 msgid "Knowledge bases"
 msgstr ""
 
-#: src/Admin/ImportPage.php:334
+#: src/Admin/ImportPage.php:336
 #: src/Admin/OrderPage.php:186
 #: src/Content/Taxonomies.php:82
 #: src/Front/Shortcodes.php:209
@@ -267,94 +275,100 @@ msgstr ""
 msgid "Categories"
 msgstr ""
 
-#: src/Admin/ImportPage.php:335
+#: src/Admin/ImportPage.php:337
 #: src/Content/Taxonomies.php:106
 msgid "Tags"
 msgstr ""
 
-#: src/Admin/ImportPage.php:339
+#: src/Admin/ImportPage.php:341
 msgid "2. Check"
 msgstr ""
 
 #. translators: 1: file name, 2: source site.
-#: src/Admin/ImportPage.php:343
+#: src/Admin/ImportPage.php:345
 #, php-format
 msgid "File: %1$s, exported from %2$s."
 msgstr ""
 
-#: src/Admin/ImportPage.php:347
+#: src/Admin/ImportPage.php:349
 msgid "What the import does"
 msgstr ""
 
-#: src/Admin/ImportPage.php:350
+#: src/Admin/ImportPage.php:352
 msgid "Content"
 msgstr ""
 
-#: src/Admin/ImportPage.php:351
+#: src/Admin/ImportPage.php:353
 msgid "New"
 msgstr ""
 
-#: src/Admin/ImportPage.php:352
+#: src/Admin/ImportPage.php:354
 msgid "Updated"
 msgstr ""
 
-#: src/Admin/ImportPage.php:353
+#: src/Admin/ImportPage.php:355
 msgid "Unchanged"
 msgstr ""
 
-#: src/Admin/ImportPage.php:354
+#: src/Admin/ImportPage.php:356
 msgid "Edited here"
 msgstr ""
 
-#: src/Admin/ImportPage.php:374
+#: src/Admin/ImportPage.php:376
 msgid "Docs"
 msgstr ""
 
 #. translators: 1: number, 2: content type.
-#: src/Admin/ImportPage.php:385
+#: src/Admin/ImportPage.php:387
 #, php-format
 msgid "Not imported: %1$d × %2$s"
 msgstr ""
 
 #. translators: %d: number of links.
-#: src/Admin/ImportPage.php:388
+#: src/Admin/ImportPage.php:390
 #, php-format
 msgid "Links between docs to rewrite: %d"
 msgstr ""
 
 #. translators: %d: number of images.
-#: src/Admin/ImportPage.php:390
+#: src/Admin/ImportPage.php:392
 #, php-format
-msgid "Images on the old site: %d"
+msgid "Images in the docs: %d"
+msgstr ""
+
+#. translators: %d: number of images.
+#: src/Admin/ImportPage.php:394
+#, php-format
+msgid "Category icons and header images found on this site: %d"
 msgstr ""
 
 #. translators: %d: number of image addresses.
-#: src/Admin/ImportPage.php:393
+#: src/Admin/ImportPage.php:397
 #, php-format
 msgid "Image addresses found in this site's uploads: %d"
 msgstr ""
 
-#: src/Admin/ImportPage.php:400
+#: src/Admin/ImportPage.php:404
 msgid "3. Import"
 msgstr ""
 
-#: src/Admin/ImportPage.php:403
+#: src/Admin/ImportPage.php:407
 msgid "Also overwrite the docs edited on this site"
 msgstr ""
 
-#: src/Admin/ImportPage.php:406
+#: src/Admin/ImportPage.php:410
 msgid "Start import"
 msgstr ""
 
-#: src/Admin/ImportPage.php:408
+#: src/Admin/ImportPage.php:412
 msgid "Import progress"
 msgstr ""
 
-#: src/Admin/ImportPage.php:411
+#: src/Admin/ImportPage.php:415
 msgid "Import result"
 msgstr ""
 
-#: src/Admin/ImportPage.php:418
+#: src/Admin/ImportPage.php:422
 msgid "Cancel and remove the uploaded file"
 msgstr ""
 
@@ -541,267 +555,299 @@ msgstr ""
 msgid "Move %s down"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:94
-#: src/Admin/SettingsPage.php:211
-msgid "Docs settings"
+#. translators: %s: test address of the docs.
+#: src/Admin/ParallelNotice.php:70
+#, php-format
+msgid "Flexium Docs runs in parallel (test) mode next to BetterDocs: the docs are at %s, not indexed, and BetterDocs keeps its addresses and content. After BetterDocs is removed, turn off parallel mode in Flexium Docs (test) → Settings to move the docs to the real addresses."
+msgstr ""
+
+#. translators: %s: test address of the docs.
+#: src/Admin/ParallelNotice.php:72
+#, php-format
+msgid "Flexium Docs runs in parallel (test) mode: the docs are at %s and not indexed. Turn off parallel mode in Flexium Docs (test) → Settings to move them to the real addresses."
 msgstr ""
 
 #: src/Admin/SettingsPage.php:95
+#: src/Admin/SettingsPage.php:221
+msgid "Docs settings"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:96
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:121
-msgid "Docs base"
-msgstr ""
-
-#: src/Admin/SettingsPage.php:121
-msgid "First URL segment of every docs page: /dokumentacio/{kb}/{category}/{doc}/."
-msgstr ""
-
-#: src/Admin/SettingsPage.php:122
-msgid "Tag base"
-msgstr ""
-
-#: src/Admin/SettingsPage.php:122
-msgid "Tag archives: /{docs base}/{tag base}/{tag}/. No knowledge base may use this slug."
-msgstr ""
-
-#: src/Admin/SettingsPage.php:123
-msgid "Segment of docs without category"
-msgstr ""
-
-#: src/Admin/SettingsPage.php:123
-msgid "Category segment of docs that have no category: /{docs base}/{kb}/{segment}/{doc}/."
-msgstr ""
-
 #: src/Admin/SettingsPage.php:124
-msgid "Load the Inter font"
-msgstr ""
-
-#: src/Admin/SettingsPage.php:124
-msgid "Turn off when the theme already loads Inter."
-msgstr ""
-
-#: src/Admin/SettingsPage.php:125
-msgid "Gutenberg blocks"
-msgstr ""
-
-#: src/Admin/SettingsPage.php:125
-msgid "Docs search and category grid blocks in the block editor."
-msgstr ""
-
-#: src/Admin/SettingsPage.php:126
-msgid "BetterDocs shortcodes"
-msgstr ""
-
-#: src/Admin/SettingsPage.php:126
-msgid "Render [betterdocs_…] shortcodes left in imported content with the docs components."
+msgid "Parallel (test) mode"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:127
-msgid "Index category pages"
-msgstr ""
-
-#: src/Admin/SettingsPage.php:127
-msgid "Off: category pages get noindex, follow and are left out of the sitemaps."
+msgid "BetterDocs is active, so this stays on: the docs run under the test base, are not indexed and do not touch the BetterDocs addresses. Turn it off after BetterDocs is removed."
 msgstr ""
 
 #: src/Admin/SettingsPage.php:128
-msgid "Index tag pages"
+msgid "On: the docs run under the test base, are not indexed and leave the old addresses alone. Off: the docs take over the docs base (use it after BetterDocs is removed)."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:128
-msgid "Tag pages are short lists; off by default."
+#: src/Admin/SettingsPage.php:130
+msgid "Test base"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:130
+msgid "First URL segment in parallel mode: /dokumentacio-teszt/{kb}/{category}/{doc}/."
 msgstr ""
 
 #: src/Admin/SettingsPage.php:131
+msgid "Docs base"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:131
+msgid "First URL segment of every docs page: /dokumentacio/{kb}/{category}/{doc}/."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:132
+msgid "Tag base"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:132
+msgid "Tag archives: /{docs base}/{tag base}/{tag}/. No knowledge base may use this slug."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:133
+msgid "Segment of docs without category"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:133
+msgid "Category segment of docs that have no category: /{docs base}/{kb}/{segment}/{doc}/."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:134
+msgid "Load the Inter font"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:134
+msgid "Turn off when the theme already loads Inter."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:135
+msgid "Gutenberg blocks"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:135
+msgid "Docs search and category grid blocks in the block editor."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:136
+msgid "BetterDocs shortcodes"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:136
+msgid "Render [betterdocs_…] shortcodes left in imported content with the docs components."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:137
+msgid "Index category pages"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:137
+msgid "Off: category pages get noindex, follow and are left out of the sitemaps."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:138
+msgid "Index tag pages"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:138
+msgid "Tag pages are short lists; off by default."
+msgstr ""
+
+#: src/Admin/SettingsPage.php:141
 msgid "Own SEO tags"
 msgstr ""
 
 #. translators: %s: SEO plugin name.
-#: src/Admin/SettingsPage.php:135
+#: src/Admin/SettingsPage.php:145
 #, php-format
 msgid "%s is active: it prints titles, descriptions and schema; this setting has no effect."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:136
+#: src/Admin/SettingsPage.php:146
 msgid "Title, description, canonical, Open Graph and JSON-LD of the docs pages when no SEO plugin is active."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:138
+#: src/Admin/SettingsPage.php:148
 msgid "Title separator"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:138
+#: src/Admin/SettingsPage.php:148
 msgid "Between the parts of the page title: Doc | Knowledge base | Site."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:139
+#: src/Admin/SettingsPage.php:149
 msgid "Help form recipient"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:139
+#: src/Admin/SettingsPage.php:149
 msgid "E-mail address of the \"Need more help?\" form. Empty: the site admin e-mail."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:140
+#: src/Admin/SettingsPage.php:150
 msgid "Count doc views"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:140
+#: src/Admin/SettingsPage.php:150
 msgid "Anonymous daily view counts for the statistics and the popular docs."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:141
+#: src/Admin/SettingsPage.php:151
 msgid "Count views of editors"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:141
+#: src/Admin/SettingsPage.php:151
 msgid "Also count logged-in users who can edit docs."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:170
+#: src/Admin/SettingsPage.php:180
 msgid "Search bar"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:171
+#: src/Admin/SettingsPage.php:181
 msgid "Breadcrumbs"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:172
+#: src/Admin/SettingsPage.php:182
 msgid "Category sidebar"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:173
+#: src/Admin/SettingsPage.php:183
 #: templates/parts/toc.php:17
 msgid "Table of contents"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:174
+#: src/Admin/SettingsPage.php:184
 msgid "Reading time"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:175
+#: src/Admin/SettingsPage.php:185
 msgid "Last updated date"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:176
+#: src/Admin/SettingsPage.php:186
 msgid "Previous / next doc"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:177
+#: src/Admin/SettingsPage.php:187
 msgid "Print button"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:178
+#: src/Admin/SettingsPage.php:188
 msgid "\"Was this article helpful?\" vote"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:179
+#: src/Admin/SettingsPage.php:189
 msgid "\"Need more help?\" form"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:180
-#: src/Admin/SettingsPage.php:302
+#: src/Admin/SettingsPage.php:190
+#: src/Admin/SettingsPage.php:312
 #: src/Front/SingleComponents.php:244
 msgid "Related docs"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:199
-#: src/Admin/SettingsPage.php:365
+#: src/Admin/SettingsPage.php:209
+#: src/Admin/SettingsPage.php:375
 msgid "Sorry, you are not allowed to manage these settings."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:214
+#: src/Admin/SettingsPage.php:224
 msgid "Settings saved."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:217
+#: src/Admin/SettingsPage.php:227
 msgid "Settings sections"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:218
+#: src/Admin/SettingsPage.php:228
 msgid "General"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:248
+#: src/Admin/SettingsPage.php:258
 msgid "URLs"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:249
+#: src/Admin/SettingsPage.php:259
 msgid "Display and content"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:250
+#: src/Admin/SettingsPage.php:260
 msgid "Search engines"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:251
+#: src/Admin/SettingsPage.php:261
 msgid "Feedback and statistics"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:258
+#: src/Admin/SettingsPage.php:268
 msgid "Changing these changes the address of every docs page. Old addresses are not redirected: change them before the site goes live, or add redirects."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:280
+#: src/Admin/SettingsPage.php:290
 msgid "Landing page groups and the header image are set on the knowledge base screen."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:282
+#: src/Admin/SettingsPage.php:292
 msgid "Edit landing groups and header image"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:285
-#: src/Admin/SettingsPage.php:287
+#: src/Admin/SettingsPage.php:295
+#: src/Admin/SettingsPage.php:297
 msgid "Components"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:294
+#: src/Admin/SettingsPage.php:304
 msgid "Pages"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:297
+#: src/Admin/SettingsPage.php:307
 msgid "Docs per category card"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:297
+#: src/Admin/SettingsPage.php:307
 msgid "0 = all docs of the category (the old site showed all)."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:298
+#: src/Admin/SettingsPage.php:308
 msgid "Heading of the category cards"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:298
+#: src/Admin/SettingsPage.php:308
 msgid "Under the H2 of the landing groups: h3."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:299
+#: src/Admin/SettingsPage.php:309
 msgid "Table of contents levels"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:299
+#: src/Admin/SettingsPage.php:309
 msgid "Headings that get an anchor and a TOC entry."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:300
+#: src/Admin/SettingsPage.php:310
 msgid "Minimum headings for a TOC"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:300
+#: src/Admin/SettingsPage.php:310
 msgid "Shorter docs show no table of contents."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:301
+#: src/Admin/SettingsPage.php:311
 msgid "Reading speed (words per minute)"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:301
+#: src/Admin/SettingsPage.php:311
 msgid "For the reading time; 50 to 1000."
 msgstr ""
 
-#: src/Admin/SettingsPage.php:302
+#: src/Admin/SettingsPage.php:312
 msgid "Number of docs in the related docs box; 0 hides it."
 msgstr ""
 
@@ -1071,19 +1117,19 @@ msgstr ""
 msgid "After a change the old address redirects to the new one."
 msgstr ""
 
-#: src/Compat/BetterDocsGuard.php:178
+#: src/Compat/BetterDocsGuard.php:175
 msgid "Flexium Docs is in standby because FX_DOCS_FORCE_STANDBY is set to true (usually in wp-config.php). It does not register the docs post type, taxonomies or URLs."
 msgstr ""
 
-#: src/Compat/BetterDocsGuard.php:180
+#: src/Compat/BetterDocsGuard.php:177
 msgid "Flexium Docs is in standby because BetterDocs is active. To avoid conflicts it does not register the docs post type, taxonomies or URLs. Deactivate BetterDocs and BetterDocs Pro to switch Flexium Docs on."
 msgstr ""
 
-#: src/Compat/BetterDocsGuard.php:182
+#: src/Compat/BetterDocsGuard.php:179
 msgid "Flexium Docs is in standby."
 msgstr ""
 
-#: src/Compat/BetterDocsGuard.php:196
+#: src/Compat/BetterDocsGuard.php:193
 msgid "Read the cutover guide"
 msgstr ""
 
@@ -1095,6 +1141,11 @@ msgstr ""
 #: src/Content/PostTypes.php:55
 msgctxt "post type singular name"
 msgid "Doc"
+msgstr ""
+
+#: src/Content/PostTypes.php:56
+msgctxt "admin menu"
+msgid "Flexium Docs (test)"
 msgstr ""
 
 #: src/Content/PostTypes.php:56
@@ -1359,34 +1410,34 @@ msgstr ""
 msgid "Home"
 msgstr ""
 
-#: src/Import/Importer.php:138
-#: src/Import/Importer.php:222
+#: src/Import/Importer.php:139
+#: src/Import/Importer.php:230
 msgid "The demo content is still on this site: remove it first (wp fx-docs demo reset)."
 msgstr ""
 
-#. translators: %d: number of category icons.
-#: src/Import/Importer.php:171
+#. translators: %d: number of images.
+#: src/Import/Importer.php:179
 #, php-format
-msgid "%d category icons refer to media library items of the old site, which are not in the export: set them again on the category screens."
+msgid "%d category icons or knowledge base header images refer to media library items that are not on this site: set them on the category and knowledge base screens."
 msgstr ""
 
 #. translators: %d: number of image addresses.
-#: src/Import/Importer.php:185
+#: src/Import/Importer.php:193
 #, php-format
 msgid "%d image addresses of the old site have no file in this site's uploads folder: they keep pointing to the old site."
 msgstr ""
 
-#: src/Import/Importer.php:189
+#: src/Import/Importer.php:197
 msgid "The export has no modification dates: the \"Updated on\" date of the docs will be their publish date. Add a docs index CSV (id, modified) to keep the real dates."
 msgstr ""
 
 #. translators: %d: number of docs.
-#: src/Import/Importer.php:193
+#: src/Import/Importer.php:201
 #, php-format
 msgid "%d docs were edited on this site after their import and will be skipped (use force to overwrite them)."
 msgstr ""
 
-#: src/Import/Importer.php:248
+#: src/Import/Importer.php:256
 msgid "Unknown import step."
 msgstr ""
 

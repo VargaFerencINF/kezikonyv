@@ -177,7 +177,7 @@ final class Schema {
 		if ( $category instanceof WP_Term ) {
 			$article['articleSection'] = $category->name;
 		}
-		$tags = get_the_terms( $doc->ID, 'doc_tag' );
+		$tags = get_the_terms( $doc->ID, \Flexium\Docs\Content\Taxonomies::TAG );
 		if ( is_array( $tags ) && array() !== $tags ) {
 			$article['keywords'] = implode( ', ', wp_list_pluck( $tags, 'name' ) );
 		}

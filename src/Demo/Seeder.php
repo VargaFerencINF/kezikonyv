@@ -77,19 +77,19 @@ final class Seeder {
 		foreach ( array_keys( DemoData::knowledge_bases() ) as $slug ) {
 			$term = get_term_by( 'slug', $slug, Taxonomies::KB );
 			if ( $term instanceof WP_Term && ! $this->is_demo_term( $term->term_id ) ) {
-				$conflicts[] = "knowledge_base: $slug";
+				$conflicts[] = Taxonomies::KB . ": $slug";
 			}
 		}
 		foreach ( array_keys( DemoData::categories() ) as $slug ) {
 			$term = get_term_by( 'slug', $slug, Taxonomies::CATEGORY );
 			if ( $term instanceof WP_Term && ! $this->is_demo_term( $term->term_id ) ) {
-				$conflicts[] = "doc_category: $slug";
+				$conflicts[] = Taxonomies::CATEGORY . ": $slug";
 			}
 		}
 		foreach ( array_keys( DemoData::tags() ) as $slug ) {
 			$term = get_term_by( 'slug', $slug, Taxonomies::TAG );
 			if ( $term instanceof WP_Term && ! $this->is_demo_term( $term->term_id ) ) {
-				$conflicts[] = "doc_tag: $slug";
+				$conflicts[] = Taxonomies::TAG . ": $slug";
 			}
 		}
 		foreach ( array_keys( DemoData::docs() ) as $slug ) {

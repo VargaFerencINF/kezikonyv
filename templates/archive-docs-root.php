@@ -25,7 +25,7 @@ fx_docs_header();
 	fx_docs_get_template_part(
 		'hero',
 		array(
-			'title' => (string) get_post_type_object( 'docs' )->labels->name,
+			'title' => (string) get_post_type_object( \Flexium\Docs\Content\PostTypes::POST_TYPE )->labels->name,
 			'kb'    => null,
 			'image' => $fx_docs_image,
 		)

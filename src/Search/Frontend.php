@@ -49,7 +49,7 @@ final class Frontend implements Service {
 	 * Whether the request is a docs search results page.
 	 */
 	public static function is_search_page(): bool {
-		return null !== self::query() && ( is_post_type_archive( 'docs' ) || is_tax( 'knowledge_base' ) );
+		return null !== self::query() && ( is_post_type_archive( \Flexium\Docs\Content\PostTypes::POST_TYPE ) || is_tax( \Flexium\Docs\Content\Taxonomies::KB ) );
 	}
 
 	/**

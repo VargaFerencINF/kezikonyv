@@ -30,7 +30,7 @@ $fx_docs_mode    = (string) ( $args['mode'] ?? 'category' );
 							<?php
 							$fx_docs_is_current = $fx_docs_node['id'] === $fx_docs_sidebar['current_root'];
 							$fx_docs_is_page    = $fx_docs_is_current && 'category' === $fx_docs_mode && $fx_docs_node['id'] === $fx_docs_sidebar['current_category'];
-							$fx_docs_url        = get_term_link( $fx_docs_node['id'], 'doc_category' );
+							$fx_docs_url        = get_term_link( $fx_docs_node['id'], \Flexium\Docs\Content\Taxonomies::CATEGORY );
 							?>
 							<li class="fxc-cat<?php echo $fx_docs_is_current ? ' is-current is-open' : ''; ?>">
 								<div class="fxc-cat-row">

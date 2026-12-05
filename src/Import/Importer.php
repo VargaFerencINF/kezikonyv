@@ -118,20 +118,21 @@ final class Importer {
 		$options = $this->options( $options );
 		$source  = self::source( $reader );
 		$report  = array(
-			'source'     => $source,
-			'terms'      => array(),
-			'docs'       => array(
+			'source'      => $source,
+			'terms'       => array(),
+			'docs'        => array(
 				'create'    => 0,
 				'update'    => 0,
 				'unchanged' => 0,
 				'conflict'  => 0,
 			),
-			'skipped'    => array(),
-			'links'      => 0,
-			'images'     => 0,
-			'media'      => 0,
-			'media_mode' => (string) $options['media'],
-			'warnings'   => array(),
+			'skipped'     => array(),
+			'links'       => 0,
+			'images'      => 0,
+			'media'       => 0,
+			'media_mode'  => (string) $options['media'],
+			'term_images' => 0,
+			'warnings'    => array(),
 		);
 
 		if ( $this->has_demo() ) {
@@ -162,13 +163,20 @@ final class Importer {
 			$report['images'] += preg_match_all( '#<img[^>]+src=["\']https?://' . preg_quote( $host, '#' ) . '/wp-content/uploads/#i', $item['content'] );
 		}
 
-		$icons = 0;
+		$images  = 0;
+		$missing = 0;
 		foreach ( $reader->terms() as $term ) {
-			$icons += ! empty( $term['meta']['doc_category_image-id'] ) ? 1 : 0;
+			foreach ( array( 'doc_category_image-id', 'knowledge_base_image-id' ) as $key ) {
+				if ( ! empty( $term['meta'][ $key ] ) ) {
+					++$images;
+					$missing += 'attachment' === get_post_type( (int) $term['meta'][ $key ] ) ? 0 : 1;
+				}
+			}
 		}
-		if ( $icons > 0 ) {
-			/* translators: %d: number of category icons. */
-			$report['warnings'][] = sprintf( __( '%d category icons refer to media library items of the old site, which are not in the export: set them again on the category screens.', 'flexium-docs' ), $icons );
+		$report['term_images'] = $images - $missing;
+		if ( $missing > 0 ) {
+			/* translators: %d: number of images. */
+			$report['warnings'][] = sprintf( __( '%d category icons or knowledge base header images refer to media library items that are not on this site: set them on the category and knowledge base screens.', 'flexium-docs' ), $missing );
 		}
 		if ( 'local' === $options['media'] ) {
 			$missing = 0;
@@ -367,6 +375,24 @@ final class Importer {
 			$this->meta->set_term_order( $id, (int) $meta['kb_order'] );
 			update_term_meta( $id, 'kb_order', (int) $meta['kb_order'] );
 		}
+		// Icons and KB header images: the export carries attachment ids of the
+		// source site. On the same site (or a full copy) they exist: keep them,
+		// unless an icon was set here since.
+		if ( Taxonomies::CATEGORY === $taxonomy && ! empty( $meta['doc_category_image-id'] ) && 0 === $this->meta->category_icon_id( $id ) ) {
+			$attachment = (int) $meta['doc_category_image-id'];
+			if ( 'attachment' === get_post_type( $attachment ) ) {
+				$this->meta->set_category_icon_id( $id, $attachment );
+				$stats['icons'] = ( $stats['icons'] ?? 0 ) + 1;
+			}
+		}
+		if ( Taxonomies::KB === $taxonomy && ! empty( $meta['knowledge_base_image-id'] ) ) {
+			$attachment = (int) $meta['knowledge_base_image-id'];
+			$kb_values  = fx_docs()->kb_settings()->get( $id );
+			if ( 'attachment' === get_post_type( $attachment ) && empty( $kb_values['hero_image_id'] ) ) {
+				fx_docs()->kb_settings()->update( $id, array( 'hero_image_id' => $attachment ) );
+				$stats['kb_images'] = ( $stats['kb_images'] ?? 0 ) + 1;
+			}
+		}
 		if ( Taxonomies::CATEGORY === $taxonomy && isset( $meta['doc_category_order'] ) ) {
 			$this->meta->set_term_order( $id, (int) $meta['doc_category_order'] );
 			update_term_meta( $id, 'doc_category_order', (int) $meta['doc_category_order'] );
@@ -399,6 +425,9 @@ final class Importer {
 		foreach ( $items as $item ) {
 			$existing = $this->find_doc( $item, $post_map );
 			$hash     = $this->hash( $item, $options );
+			if ( null !== $existing && PostTypes::POST_TYPE !== $existing->post_type ) {
+				$existing = null; // Never touch anything but our own docs.
+			}
 			if ( null !== $existing ) {
 				$state = $this->doc_state( $existing, $hash, (bool) $options['force'] );
 				if ( 'unchanged' === $state || 'conflict' === $state ) {
@@ -820,7 +849,7 @@ final class Importer {
 	private function find_doc( array $item, array $post_map ): ?WP_Post {
 		if ( isset( $post_map[ (int) $item['id'] ] ) ) {
 			$post = get_post( $post_map[ (int) $item['id'] ] );
-			return $post instanceof WP_Post ? $post : null;
+			return $post instanceof WP_Post && PostTypes::POST_TYPE === $post->post_type ? $post : null;
 		}
 		$post = get_page_by_path( sanitize_title( (string) $item['slug'] ), OBJECT, PostTypes::POST_TYPE );
 
@@ -871,9 +900,10 @@ final class Importer {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- rare legacy lookups (old links, ?p=); callers cache per request.
 		return (int) $wpdb->get_var(
 			$wpdb->prepare(
-				"SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value LIKE %s ORDER BY post_id DESC LIMIT 1",
+				"SELECT m.post_id FROM {$wpdb->postmeta} m INNER JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = %s AND m.meta_value LIKE %s AND p.post_type = %s ORDER BY m.post_id DESC LIMIT 1",
 				self::ID_META,
-				'%:' . $wpdb->esc_like( (string) $old_id )
+				'%:' . $wpdb->esc_like( (string) $old_id ),
+				PostTypes::POST_TYPE
 			)
 		);
 	}
@@ -908,12 +938,17 @@ final class Importer {
 	private function map( string $type, string $source ): array {
 		global $wpdb;
 
-		$table  = 'post' === $type ? $wpdb->postmeta : $wpdb->termmeta;
-		$column = 'post' === $type ? 'post_id' : 'term_id';
 		$prefix = self::key( $source, 0 );
 		$prefix = substr( $prefix, 0, -1 );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- core meta tables; values prepared.
-		$rows = (array) $wpdb->get_results( $wpdb->prepare( "SELECT {$column} AS id, meta_value FROM {$table} WHERE meta_key = %s AND meta_value LIKE %s", self::ID_META, $wpdb->esc_like( $prefix ) . '%' ), ARRAY_A );
+		// Only objects of our own post type / taxonomies: BetterDocs objects on
+		// the same site are never matched, whatever meta they carry.
+		if ( 'post' === $type ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- core tables; values prepared.
+			$rows = (array) $wpdb->get_results( $wpdb->prepare( "SELECT m.post_id AS id, m.meta_value FROM {$wpdb->postmeta} m INNER JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = %s AND m.meta_value LIKE %s AND p.post_type = %s", self::ID_META, $wpdb->esc_like( $prefix ) . '%', PostTypes::POST_TYPE ), ARRAY_A );
+		} else {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- core tables; values prepared.
+			$rows = (array) $wpdb->get_results( $wpdb->prepare( "SELECT m.term_id AS id, m.meta_value FROM {$wpdb->termmeta} m INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_id = m.term_id WHERE m.meta_key = %s AND m.meta_value LIKE %s AND tt.taxonomy IN (%s, %s, %s)", self::ID_META, $wpdb->esc_like( $prefix ) . '%', Taxonomies::KB, Taxonomies::CATEGORY, Taxonomies::TAG ), ARRAY_A );
+		}
 
 		$map = array();
 		foreach ( $rows as $row ) {
@@ -953,7 +988,7 @@ final class Importer {
 		global $wpdb;
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one cheap check.
-		return null !== $wpdb->get_var( $wpdb->prepare( "SELECT meta_id FROM {$wpdb->postmeta} WHERE meta_key = %s LIMIT 1", '_fx_docs_demo' ) );
+		return null !== $wpdb->get_var( $wpdb->prepare( "SELECT m.meta_id FROM {$wpdb->postmeta} m INNER JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = %s AND p.post_type = %s LIMIT 1", '_fx_docs_demo', PostTypes::POST_TYPE ) );
 	}
 
 	/**

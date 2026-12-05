@@ -35,6 +35,18 @@ final class WxrReader {
 	private const NS_EXCERPT = 'http://wordpress.org/export/1.2/excerpt/';
 
 	/**
+	 * BetterDocs names in the export => Flexium Docs names (own post type and
+	 * taxonomies since 1.1.0). Applied to item types, term taxonomies, the
+	 * terms of items and Yoast primary term keys.
+	 */
+	public const NAMES = array(
+		'docs'           => \Flexium\Docs\Content\PostTypes::POST_TYPE,
+		'doc_category'   => \Flexium\Docs\Content\Taxonomies::CATEGORY,
+		'doc_tag'        => \Flexium\Docs\Content\Taxonomies::TAG,
+		'knowledge_base' => \Flexium\Docs\Content\Taxonomies::KB,
+	);
+
+	/**
 	 * File path.
 	 *
 	 * @var string
@@ -163,7 +175,36 @@ final class WxrReader {
 			throw new RuntimeException( 'The file is not a valid WordPress export (WXR).' );
 		}
 
-		$this->data = $data;
+		$this->data = self::rename( $data );
+
+		return $this->data;
+	}
+
+	/**
+	 * BetterDocs names → Flexium Docs names (see NAMES).
+	 *
+	 * @param array<string, mixed> $data Parsed data.
+	 * @return array<string, mixed>
+	 */
+	private static function rename( array $data ): array {
+		$map = self::NAMES;
+		foreach ( $data['terms'] as $i => $term ) {
+			$data['terms'][ $i ]['taxonomy'] = $map[ $term['taxonomy'] ] ?? $term['taxonomy'];
+		}
+		foreach ( $data['items'] as $i => $item ) {
+			$data['items'][ $i ]['type'] = $map[ $item['type'] ] ?? $item['type'];
+			$terms                       = array();
+			foreach ( $item['terms'] as $taxonomy => $slugs ) {
+				$terms[ $map[ $taxonomy ] ?? $taxonomy ] = $slugs;
+			}
+			$data['items'][ $i ]['terms'] = $terms;
+			foreach ( $map as $old => $new ) {
+				if ( isset( $item['meta'][ '_yoast_wpseo_primary_' . $old ] ) ) {
+					$data['items'][ $i ]['meta'][ '_yoast_wpseo_primary_' . $new ] = $item['meta'][ '_yoast_wpseo_primary_' . $old ];
+					unset( $data['items'][ $i ]['meta'][ '_yoast_wpseo_primary_' . $old ] );
+				}
+			}
+		}
 
 		return $data;
 	}

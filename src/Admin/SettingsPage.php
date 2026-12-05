@@ -9,6 +9,7 @@ declare( strict_types = 1 );
 
 namespace Flexium\Docs\Admin;
 
+use Flexium\Docs\Compat\ParallelMode;
 use Flexium\Docs\Content\PostTypes;
 use Flexium\Docs\Content\Relations;
 use Flexium\Docs\Contracts\Service;
@@ -118,6 +119,15 @@ final class SettingsPage implements Service {
 	public function global_fields(): array {
 		$plugin = Head::seo_plugin();
 		$fields = array(
+			'parallel_mode'         => array(
+				'urls',
+				__( 'Parallel (test) mode', 'flexium-docs' ),
+				'bool',
+				ParallelMode::forced()
+					? __( 'BetterDocs is active, so this stays on: the docs run under the test base, are not indexed and do not touch the BetterDocs addresses. Turn it off after BetterDocs is removed.', 'flexium-docs' )
+					: __( 'On: the docs run under the test base, are not indexed and leave the old addresses alone. Off: the docs take over the docs base (use it after BetterDocs is removed).', 'flexium-docs' ),
+			),
+			'parallel_base'         => array( 'urls', __( 'Test base', 'flexium-docs' ), 'slug', __( 'First URL segment in parallel mode: /dokumentacio-teszt/{kb}/{category}/{doc}/.', 'flexium-docs' ) ),
 			'docs_base'             => array( 'urls', __( 'Docs base', 'flexium-docs' ), 'slug', __( 'First URL segment of every docs page: /dokumentacio/{kb}/{category}/{doc}/.', 'flexium-docs' ) ),
 			'tag_base'              => array( 'urls', __( 'Tag base', 'flexium-docs' ), 'slug', __( 'Tag archives: /{docs base}/{tag base}/{tag}/. No knowledge base may use this slug.', 'flexium-docs' ) ),
 			'uncategorized_segment' => array( 'urls', __( 'Segment of docs without category', 'flexium-docs' ), 'slug', __( 'Category segment of docs that have no category: /{docs base}/{kb}/{segment}/{doc}/.', 'flexium-docs' ) ),
@@ -380,6 +390,10 @@ final class SettingsPage implements Service {
 			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized by Settings::sanitize().
 			$values = isset( $_POST['settings'] ) && is_array( $_POST['settings'] ) ? wp_unslash( $_POST['settings'] ) : array();
 			$values = array_intersect_key( (array) $values, $this->global_fields() );
+			// While BetterDocs is active the parallel switch cannot be turned off.
+			if ( ParallelMode::forced() ) {
+				$values['parallel_mode'] = true;
+			}
 			if ( isset( $values['help_email'] ) && '' !== trim( (string) $values['help_email'] ) && ! is_email( (string) $values['help_email'] ) ) {
 				unset( $values['help_email'] );
 			}

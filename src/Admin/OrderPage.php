@@ -139,7 +139,7 @@ final class OrderPage implements Service {
 		$kbs = $this->relations->knowledge_bases();
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- KB switch only.
 		$kb_id = isset( $_GET['kb'] ) ? absint( $_GET['kb'] ) : ( array() !== $kbs ? $kbs[0]->term_id : 0 );
-		$kb    = $kb_id ? get_term( $kb_id, 'knowledge_base' ) : null;
+		$kb    = $kb_id ? get_term( $kb_id, \Flexium\Docs\Content\Taxonomies::KB ) : null;
 		$base  = admin_url( 'edit.php?post_type=' . PostTypes::POST_TYPE . '&page=' . self::SLUG );
 		?>
 		<div class="wrap fx-docs-admin fx-docs-order" data-fx-docs-order>

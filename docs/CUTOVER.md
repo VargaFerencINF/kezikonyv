@@ -1,122 +1,86 @@
 # Cutover runbook
 
-Flexium Docs replaces BetterDocs on flexium.hu. The new site is built separately (beta) and never runs BetterDocs; the old site is only read from and never changed, so **rollback = pointing the domain back**.
+Flexium Docs replaces BetterDocs on flexium.hu. It is installed **on the live site, next to BetterDocs**: since 1.1.0 it has its own post type and taxonomies (`fx_doc`, `fx_doc_category`, `fx_doc_tag`, `fx_knowledge_base`), so the two never share or overwrite anything. While BetterDocs is active, Flexium Docs runs in **parallel (test) mode**: every docs page lives under `/dokumentacio-teszt/`, is not indexed and is left out of the sitemaps. When the new docs are approved, BetterDocs is removed and the switch is turned off: the docs take over `/dokumentacio/`.
 
-The two plugins must never be active on the same site: they register the same post type (`docs`), taxonomies (`doc_category`, `doc_tag`, `knowledge_base`) and URLs. While BetterDocs (free or Pro) is active, Flexium Docs stays in **standby** and registers nothing (see the end of this file).
+Rehearsed on a copy of a site with BetterDocs 4.9.7 active and the real export of 2026-11-30 (results in `docs/CHANGELOG.md` › Phase 13). Commands are WP-CLI on the live site; every step also has an admin screen.
 
-Dry run: every step below was run on a fresh copy of the beta site with the real export of 2026-11-30 (results and timings in `docs/CHANGELOG.md` › Phase 12). Commands run with WP-CLI on the **new** site unless marked *old site*.
+## Overview
 
-## Roles and timing
-
-| When | What | Who |
+| Step | What | Visitors see |
 |---|---|---|
-| T−7 days | Rehearsal on the beta site (steps 1–6), visual check, sign-off | developer + content owner |
-| T−1 day | Announce the docs editing freeze on the old site | content owner |
-| T0 | Steps 1–9 (about 30 minutes plus DNS) | developer |
-| T+1 hour, T+1 day, T+7 days | Post-launch checks (step 10) | developer |
+| 1 | Backup | BetterDocs |
+| 2 | Install and activate Flexium Docs | BetterDocs (new docs only under `/dokumentacio-teszt/`, noindex) |
+| 3 | Import the BetterDocs export | BetterDocs |
+| 4 | Test and fine-tune under `/dokumentacio-teszt/` (as long as needed; import again for newer docs) | BetterDocs |
+| 5 | Switch: remove BetterDocs, turn parallel mode off | Flexium Docs on `/dokumentacio/` |
+| 6 | After the switch | Flexium Docs |
 
-Docs keep being written on the old site until the freeze. From the final export on, **docs are edited only on the new site**. If something is written on the old site after the export, import again (step 4): changed docs are updated; docs already edited on the new site are kept and reported as conflicts.
+## 1. Backup
 
-## 1. Backup (old site)
+Full backup of files and database (host panel or `wp db export`). Keep it until T+30 days.
 
-- Full backup of the old site: files and database (host panel or `wp db export`). Keep it until T+30 days.
-- Backup of the new site before the final import (`wp db export before-import.sql`).
+## 2. Install
 
-## 2. Export from the old site (old site, read-only)
+1. Plugins → Add New → Upload Plugin: `flexium-docs.zip` (or copy the folder to `wp-content/plugins/flexium-docs/`), activate.
+2. Flexium Docs sees BetterDocs and switches to parallel mode by itself; the admin menu is called **Flexium Docs (teszt)**, a notice shows the test address. Check: `wp fx-docs status` (mode `active`, betterdocs detected) and `wp fx-docs preflight` (warns: parallel mode).
+3. Nothing changes for visitors: BetterDocs keeps `/dokumentacio/…`, its content and its sitemap entries.
 
-1. **BetterDocs export** (`.xml`, WordPress WXR, the same kind of file as `betterdocs.2026-11-30.xml`). It holds personal data (author e-mails): store it outside any repository and delete it after the cutover.
-2. **Docs index** (modification dates and old addresses: the export has no modification dates). With WP-CLI on the old server, read-only:
+Do not add the Google XML Sitemaps plugin; Yoast SEO may stay (Flexium Docs feeds it and keeps the test pages out of its sitemaps).
+
+## 3. Import
+
+1. Export from BetterDocs (the same `.xml` export as `betterdocs.2026-11-30.xml`). It holds author e-mails: keep it out of shared folders, delete it after the switch.
+2. Modification dates: BetterDocs exports have none. Optional, but recommended (otherwise every "Frissítve" date is the publish date):
 
    ```bash
    wp post list --post_type=docs --post_status=publish --fields=ID,post_modified_gmt,url --format=csv > docs-index.csv
    ```
 
-   Without WP-CLI: `tools/discovery` (public REST, polite pace) writes `docs-index.csv` with the same columns. Never crawl the live site faster than 1 request / 3 s (it returns 503 at ~1 req/s).
-3. **Uploads**: copy `wp-content/uploads/` of the old site (e.g. `rsync -a` or SFTP) to the new site. BetterDocs exports contain no media; 202 docs show images from `/wp-content/uploads/`.
+3. Import:
+   - **Admin:** Flexium Docs (teszt) → Import → upload the `.xml`, or a `.zip` of the `.xml` and `docs-index.csv` (smaller, under the upload limit) → check the report → Start import.
+   - **WP-CLI:** `wp fx-docs import-betterdocs betterdocs.xml --docs-index=docs-index.csv --dry-run`, then without `--dry-run`.
+4. What it takes over: knowledge bases, the category tree with order and KB, tags, docs with dates and authors, doc order per category, Yoast data, view counts; the category icons and the KB header images (same media library: same images); links between docs are rewritten to the new addresses. Images inside the docs keep their addresses (same site). FAQ (`betterdocs_faq`) is not imported.
+5. Real export: 2 KBs, 97 categories, 310 docs in about 17 seconds.
 
-## 3. Prepare the new site
+The import can be repeated at any time with a newer export: changed docs are updated, new ones added; docs edited in Flexium Docs since their import are kept and reported (overwrite only on purpose: the checkbox / `--force`).
 
-```bash
-wp fx-docs preflight              # what is still missing
-wp fx-docs demo reset --yes       # the demo content must go before the import
-wp option update date_format 'Y.m.d.'   # as on the old site: "2025.12.18."
-wp option update WPLANG hu_HU     # if not Hungarian yet
-```
+## 4. Test under `/dokumentacio-teszt/`
 
-Do **not** install or activate BetterDocs or Google XML Sitemaps on the new site. Yoast SEO or Rank Math may be active (Flexium Docs feeds them).
+- Both KBs: `/dokumentacio-teszt/kezikonyv/`, `/dokumentacio-teszt/tudasbazis/`; categories, long docs (table of contents), docs with images and tables, search, "Hasznos volt?", help form; phone, tablet, desktop.
+- The live theme and plugins (header, footer, menus, Polylang) around the docs pages.
+- Settings: Flexium Docs (teszt) → Settings (KB tabs: cards, TOC, related docs), Order, landing groups on the KB screens; icons can be changed on the category screens.
+- `wp fx-docs preflight` lists what is still open.
+- The test pages are `noindex` and not in any sitemap; they can be shared with testers.
 
-## 4. Import
+## 5. Switch
 
-```bash
-wp fx-docs import-betterdocs betterdocs.xml --docs-index=docs-index.csv --dry-run
-wp fx-docs import-betterdocs betterdocs.xml --docs-index=docs-index.csv --media=local
-```
+1. Last import with a fresh export (step 3), if docs were written in BetterDocs since.
+2. Plugins: deactivate **BetterDocs Pro**, then **BetterDocs**, then delete them (their data may stay in the database; Flexium Docs never uses it).
+3. Flexium Docs (teszt) → Settings → URLs: untick **Parallel (test) mode** → Save. (While BetterDocs is active the box cannot be unticked.) Between steps 2 and 3 the docs addresses answer 404: do them one right after the other.
+4. What happens: the docs move to `/dokumentacio/`, the rewrite rules are rebuilt, the links in the docs follow the new base, the pages become indexable and enter the sitemaps, the old BetterDocs addresses (full category chains, `non-knowledgebase`, renamed docs, `/docs/…`, `?p={old id}`, pagination) answer with 301 to the new ones, and `/dokumentacio-teszt/…` redirects too.
+5. Checks:
 
-- Dry run first: it reports what is created / updated / unchanged / edited here, and the warnings.
-- `--media=local` points `https://flexium.hu/wp-content/uploads/…` images to the copied files of the new site (only those that exist; the rest keep the old address and `preflight` counts them). When the new site runs on the same domain, `--media=keep` (default) also works after the switch.
-- Alternative without SSH: Docs → Import, upload a `.zip` of `betterdocs.xml` + `docs-index.csv` (raw `.xml` is usually over the upload limit).
-- Real export: 310 docs, 97 categories, 2 KBs in 15 s.
-- Repeat it as often as needed; `--force` overwrites docs edited on the new site since their last import (only on purpose).
+   ```bash
+   wp fx-docs preflight --launch
+   wp fx-docs import-redirects --inventory=docs/url-inventory.csv --source=https://flexium.hu/ > old-urls.csv
+   wp fx-docs parity --csv=old-urls.csv --failures-only
+   wp fx-docs link-audit
+   ```
 
-After the import:
+   Expected: no failures; `All 439 URLs as expected.`; menus / pages / widgets with links to redirected docs addresses listed by `link-audit` (update them).
 
-- Set the **category icons** again (20 categories had icons) and the **KB header images** (both KBs had one): the old attachment ids do not exist on the new site. Docs → Categories, Docs → Knowledge bases.
-- Check the **landing groups** of both KBs (Docs → Knowledge bases → edit) and the **order** (Docs → Order).
+## 6. After the switch
 
-## 5. Old addresses
-
-```bash
-wp rewrite flush
-wp fx-docs import-redirects --inventory=docs/url-inventory.csv --source=https://flexium.hu/ > old-urls.csv
-wp fx-docs parity --csv=old-urls.csv --failures-only
-```
-
-Expected: `All 439 URLs as expected.` Every old docs address answers 200 (same address) or 301 to its new address: docs (full category chain → own category), categories under `non-knowledgebase`, the 29 KB pagination pages (→ KB home), renamed docs (`_wp_old_slug`), the old `/docs/…` base, `?p={old id}`, `…/feed/`, numeric page suffixes. The router does this; there is no redirect table to maintain.
-
-New docs written after the inventory (2026-11-29) are covered by the same rules; for a full list, regenerate `docs/url-inventory.csv` from the docs index (`tools/discovery`).
-
-## 6. Links on the rest of the site
-
-```bash
-wp fx-docs link-audit --source=flexium.hu
-```
-
-Lists links in pages, posts, menus and widgets that point to docs addresses which redirect or lead nowhere (home page, module pages, footer menu). Update them to the listed target. The importer already rewrote the links inside the docs (`[link_from_postid]`, absolute old addresses).
-
-## 7. Visual check
-
-Both KBs (Kézikönyv, Tudásbázis) at 375, 768 and 1440 px wide: docs root, KB home, a top-level category, a sub-category, a long doc (TOC), a doc with images and a table, search results (`?fx_docs_s=`), a 404. Compare with `docs/screens/phase12/`.
-
-## 8. Launch checklist
-
-```bash
-wp fx-docs preflight --launch
-```
-
-Must end without failures: active mode, no demo, docs and rewrite rules present, search index complete, permalinks, Hungarian, date format, **search engines allowed** (Settings › Reading), **HTTPS**, no Google XML Sitemaps. Warnings left must be understood (e.g. category icons).
-
-## 9. Switch
-
-1. Freeze: no edits on the old site any more.
-2. If docs changed since the import: repeat steps 2.1–2.2, 4 and 5.
-3. Point the domain (DNS or vhost) to the new site; keep the old site reachable under a private host name for comparison.
-4. On the new site: `wp option update home https://flexium.hu` and `siteurl` if the beta ran under another host name, then `wp search-replace 'https://beta-host' 'https://flexium.hu' --skip-columns=guid` (dry run first) and `wp cache flush`.
-5. `wp fx-docs parity --csv=old-urls.csv --base-url=https://flexium.hu --failures-only` against the live domain (new site, 439 requests; the old server is not touched).
-
-## 10. After the launch
-
-- **T+1 hour:** `wp fx-docs preflight --launch`, a few searches in both KBs, a "Hasznos volt?" vote and a help form message (check the mail arrives).
-- **Search Console:** submit the sitemap (`/wp-sitemap.xml`, or Yoast's `/sitemap_index.xml`); watch Coverage and 404s for a week. With Yoast, optionally set the docs title template to `%%title%% %%sep%% %%fx_docs_kb%% %%sep%% %%sitename%%`.
-- **404 log** (Redirection plugin or server log): any docs-like 404 → `wp fx-docs resolve <path>` shows why; report it.
-- **Statistics** (Docs → Statistics): views and searches start counting from the launch; zero-result searches show missing content.
-- After 30 days: delete the export and the docs index (personal data); keep the old site backup as long as the retention policy says.
+- Search Console: submit the sitemap (`/wp-sitemap.xml` or Yoast's `/sitemap_index.xml`), watch coverage and 404s for a week.
+- A few searches, a "Hasznos volt?" vote and a help form message (the e-mail arrives).
+- Docs → Statistics: views and searches count from the switch.
+- After 30 days: delete the export and the docs index CSV.
 
 ## Rollback
 
-The old site is never modified. To roll back: point the domain back to the old site (step 9.3 in reverse). Docs written on the new site in the meantime must be copied back by hand (list them with `wp post list --post_type=docs --orderby=modified --fields=ID,post_title,post_modified`), so decide within the first day.
+- **Before the switch:** deactivate Flexium Docs; BetterDocs was never touched. To remove the imported copy too: delete the plugin (its settings and tables go; the imported `fx_doc` posts and terms stay in the database unless deleted by hand).
+- **After the switch:** reinstall and activate BetterDocs Pro + BetterDocs (their data is still in the database). Flexium Docs goes back to parallel mode by itself (its docs move to `/dokumentacio-teszt/`). Docs written in Flexium Docs in the meantime are not in BetterDocs.
 
-## If you see the standby notice
+## Standby
 
-- **"BetterDocs is active"**: deactivate BetterDocs Pro, then BetterDocs. Flexium Docs switches on by itself on the next page load.
-- **"FX_DOCS_FORCE_STANDBY is set"**: remove `define( 'FX_DOCS_FORCE_STANDBY', true );` from `wp-config.php`.
-- Check the mode with `wp fx-docs status`.
+`define( 'FX_DOCS_FORCE_STANDBY', true );` in `wp-config.php` makes Flexium Docs register nothing (emergency switch). Check the mode with `wp fx-docs status`.

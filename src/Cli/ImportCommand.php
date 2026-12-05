@@ -197,7 +197,7 @@ final class ImportCommand {
 					$new  = is_string( $link ) ? $link : '';
 					break;
 				case 'docs_root':
-					$new = (string) get_post_type_archive_link( 'docs' );
+					$new = (string) get_post_type_archive_link( \Flexium\Docs\Content\PostTypes::POST_TYPE );
 					break;
 				default:
 					continue 2;
@@ -230,7 +230,8 @@ final class ImportCommand {
 		foreach ( (array) $plan['skipped'] as $type => $count ) {
 			WP_CLI::log( sprintf( '  %-18s skipped %d (not imported)', $type, $count ) );
 		}
-		WP_CLI::log( sprintf( '  links to rewrite: %d, images on the old site: %d, dates from the docs index: %d', $plan['links'], $plan['images'], count( (array) $index['modified'] ) ) );
+		WP_CLI::log( sprintf( '  links to rewrite: %d, images in the docs: %d, dates from the docs index: %d', $plan['links'], $plan['images'], count( (array) $index['modified'] ) ) );
+		WP_CLI::log( sprintf( '  category icons and header images found on this site: %d', (int) ( $plan['term_images'] ?? 0 ) ) );
 		if ( 'local' === ( $plan['media_mode'] ?? '' ) ) {
 			WP_CLI::log( sprintf( '  image addresses found in this site\'s uploads: %d', $plan['media'] ) );
 		}

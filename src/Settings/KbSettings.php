@@ -20,7 +20,7 @@ defined( 'ABSPATH' ) || exit;
 final class KbSettings {
 
 	public const META_KEY = '_fx_docs_kb_settings';
-	public const TAXONOMY = 'knowledge_base';
+	public const TAXONOMY = \Flexium\Docs\Content\Taxonomies::KB;
 
 	/**
 	 * Components that can be switched on/off per KB (single doc + archives).

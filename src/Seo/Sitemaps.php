@@ -9,6 +9,7 @@ declare( strict_types = 1 );
 
 namespace Flexium\Docs\Seo;
 
+use Flexium\Docs\Compat\ParallelMode;
 use Flexium\Docs\Content\PostTypes;
 use Flexium\Docs\Content\Taxonomies;
 use Flexium\Docs\Contracts\Service;
@@ -49,6 +50,9 @@ final class Sitemaps implements Service {
 	 */
 	public function register(): void {
 		add_filter( 'wp_sitemaps_taxonomies', array( $this, 'core_taxonomies' ) );
+		add_filter( 'wp_sitemaps_post_types', array( $this, 'core_post_types' ) );
+		add_filter( 'wpseo_sitemap_exclude_post_type', array( $this, 'exclude_post_type' ), 10, 2 );
+		add_filter( 'rank_math/sitemap/exclude_post_type', array( $this, 'exclude_post_type' ), 10, 2 );
 		add_filter( 'wp_sitemaps_taxonomies_query_args', array( $this, 'core_term_args' ), 10, 2 );
 		add_filter( 'wp_sitemaps_posts_query_args', array( $this, 'core_post_args' ), 10, 2 );
 		add_filter( 'wpseo_sitemap_exclude_empty_terms', array( $this, 'yoast_keep_empty' ), 10, 2 );
@@ -64,6 +68,9 @@ final class Sitemaps implements Service {
 	 * @return string[]
 	 */
 	public function excluded_taxonomies(): array {
+		if ( ParallelMode::active( $this->settings ) ) {
+			return array( Taxonomies::KB, Taxonomies::CATEGORY, Taxonomies::TAG );
+		}
 		$excluded = array();
 		if ( ! $this->settings->get( 'index_categories', true ) ) {
 			$excluded[] = Taxonomies::CATEGORY;
@@ -78,6 +85,38 @@ final class Sitemaps implements Service {
 		 * @param string[] $excluded Taxonomy names.
 		 */
 		return (array) apply_filters( 'fx_docs_sitemap_excluded_taxonomies', $excluded );
+	}
+
+	/**
+	 * Whether the docs are left out of every sitemap (parallel mode).
+	 */
+	public function docs_excluded(): bool {
+		return ParallelMode::active( $this->settings );
+	}
+
+	/**
+	 * Core: no docs sitemap in parallel mode.
+	 *
+	 * @param array<string, mixed> $post_types Post type objects.
+	 * @return array<string, mixed>
+	 */
+	public function core_post_types( $post_types ): array {
+		$post_types = (array) $post_types;
+		if ( $this->docs_excluded() ) {
+			unset( $post_types[ PostTypes::POST_TYPE ] );
+		}
+
+		return $post_types;
+	}
+
+	/**
+	 * Yoast / Rank Math: no docs sitemap in parallel mode.
+	 *
+	 * @param bool   $exclude   Excluded.
+	 * @param string $post_type Post type.
+	 */
+	public function exclude_post_type( $exclude, $post_type = '' ): bool {
+		return (bool) $exclude || ( PostTypes::POST_TYPE === (string) $post_type && $this->docs_excluded() );
 	}
 
 	/**
@@ -177,7 +216,7 @@ final class Sitemaps implements Service {
 	 * @param \WP_Sitemaps $sitemaps Sitemaps object.
 	 */
 	public function add_root_provider( $sitemaps ): void {
-		if ( $sitemaps instanceof \WP_Sitemaps ) {
+		if ( $sitemaps instanceof \WP_Sitemaps && ! $this->docs_excluded() ) {
 			$sitemaps->registry->add_provider( RootSitemapProvider::NAME, new RootSitemapProvider() );
 		}
 	}
