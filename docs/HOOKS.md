@@ -472,7 +472,7 @@ add_filter( 'fx_docs_header_image', fn( $url ) => $url ?: get_stylesheet_directo
 ```
 
 ### `fx_docs_view_breadcrumbs`, `fx_docs_view_groups`, `fx_docs_view_adjacent`, `fx_docs_view_share_links`
-Data of the templates (`Front\View`): breadcrumb items (`label`, `url`, `current`), landing groups (`id`, `label`, `icon`, `nodes`; args `$groups, WP_Term $kb`), previous/next doc (`prev`, `next`; args `$result, WP_Post $doc`), share links (`label`, `icon`, `url`; args `$links, string $url`).
+Data of the templates (`Front\View`): breadcrumb items (`label`, `url`, `current`), landing groups (`id`, `label`, `icon`, `nodes`; args `$groups, WP_Term $kb, bool $landing`: on the KB home (`$landing` true) categories without a tab are left out while the KB has tabs; the sidebar gets them in a last group "Categories"), previous/next doc (`prev`, `next`; args `$result, WP_Post $doc`), share links (`label`, `icon`, `url`; args `$links, string $url`).
 
 ```php
 add_filter( 'fx_docs_view_breadcrumbs', function ( $items ) {
@@ -647,6 +647,25 @@ add_filter( 'fx_docs_seo_open_graph', function ( $tags ) {
 	$tags['og:image'] = $tags['og:image'] ?? get_stylesheet_directory_uri() . '/og-docs.png';
 	return $tags;
 } );
+```
+
+### `fx_docs_seo_replace_plugin_title`
+With Yoast SEO or Rank Math active, the KB home, category, tag, docs root and search pages get the docs title ("{page} | {KB} | {site}", KB home "{KB} | {site}") instead of the plugin's archive title ("{term} Archives"). Not when the term has its own SEO title in the plugin.
+- `bool $replace` default true
+- `string $type` root, kb, category, tag or search
+
+```php
+// Keep Yoast's own title template on category pages.
+add_filter( 'fx_docs_seo_replace_plugin_title', function ( $replace, $type ) {
+	return 'category' === $type ? false : $replace;
+}, 10, 2 );
+```
+
+### `fx_docs_update_check`, `fx_docs_update_repository`
+Plugin updates from GitHub releases (`Update\GitHubUpdater`): whether new versions are looked up (`bool`, setting `update_check`, default on) and the repository read (`string` "owner/name", default `VargaFerencINF/kezikonyv`; its latest release must carry a `flexium-docs-{version}.zip` asset).
+
+```php
+add_filter( 'fx_docs_update_check', '__return_false' ); // updates by hand only
 ```
 
 ### `fx_docs_schema_graph`, `fx_docs_schema_organization`, `fx_docs_schema_article_type`

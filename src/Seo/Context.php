@@ -247,10 +247,9 @@ final class Context {
 			$parts['title'] = $this->name();
 		}
 
+		// The KB home is just "{KB} | {site}".
 		if ( null !== $kb && 'kb' !== $type ) {
 			$parts['kb'] = $kb->name;
-		} elseif ( 'kb' === $type || 'root' === $type ) {
-			$parts['kb'] = 'root' === $type ? '' : (string) get_post_type_object( PostTypes::POST_TYPE )->labels->name;
 		}
 		$parts['site'] = wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES );
 

@@ -40,7 +40,9 @@ final class ImportCommand {
 	/**
 	 * Imports a BetterDocs export (.xml, or .zip with the .xml and a docs index CSV).
 	 *
-	 * Re-running it updates changed docs only; docs edited on this site
+	 * Re-running it adds what is new (--mode=merge, default: existing
+	 * categories, their order and the places of existing docs stay as built
+	 * here) and updates the text of changed docs; docs edited on this site
 	 * after their import are skipped unless --force.
 	 *
 	 * ## OPTIONS
@@ -55,6 +57,16 @@ final class ImportCommand {
 	 *
 	 * [--dry-run]
 	 * : Only report what would happen.
+	 *
+	 * [--mode=<mode>]
+	 * : merge: add new terms and docs, keep the structure built here; sync:
+	 * the export also sets names, parents, order and doc categories again.
+	 * ---
+	 * default: merge
+	 * options:
+	 *   - merge
+	 *   - sync
+	 * ---
 	 *
 	 * [--force]
 	 * : Also overwrite docs edited on this site after their import.
@@ -99,6 +111,7 @@ final class ImportCommand {
 		}
 
 		$options = array(
+			'mode'     => 'sync' === ( $assoc_args['mode'] ?? 'merge' ) ? 'sync' : 'merge',
 			'force'    => isset( $assoc_args['force'] ),
 			'media'    => 'local' === ( $assoc_args['media'] ?? 'keep' ) ? 'local' : 'keep',
 			'modified' => $index['modified'],
@@ -222,9 +235,9 @@ final class ImportCommand {
 	 * @param array<string, mixed> $index Docs index.
 	 */
 	private function print_plan( array $plan, array $index ): void {
-		WP_CLI::log( 'Source: ' . $plan['source'] );
+		WP_CLI::log( 'Source: ' . $plan['source'] . ' (mode: ' . ( $plan['mode'] ?? 'merge' ) . ')' );
 		foreach ( (array) $plan['terms'] as $taxonomy => $counts ) {
-			WP_CLI::log( sprintf( '  %-18s create %d, update %d', $taxonomy, $counts['create'] ?? 0, $counts['update'] ?? 0 ) );
+			WP_CLI::log( sprintf( '  %-18s create %d, update %d, keep %d', $taxonomy, $counts['create'] ?? 0, $counts['update'] ?? 0, $counts['keep'] ?? 0 ) );
 		}
 		WP_CLI::log( sprintf( '  %-18s create %d, update %d, unchanged %d, conflict %d', 'docs', $plan['docs']['create'], $plan['docs']['update'], $plan['docs']['unchanged'], $plan['docs']['conflict'] ) );
 		foreach ( (array) $plan['skipped'] as $type => $count ) {

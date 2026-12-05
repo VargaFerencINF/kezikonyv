@@ -66,13 +66,13 @@ final class Integrations implements Service {
 		add_filter( 'wpseo_schema_article_type', array( $this, 'yoast_article_type' ), 20, 2 );
 		add_filter( 'wpseo_schema_article', array( $this, 'yoast_article' ), 20 );
 		add_action( 'wpseo_register_extra_replacements', array( $this, 'yoast_variables' ) );
-		add_filter( 'wpseo_title', array( $this, 'search_title' ), 20 );
+		add_filter( 'wpseo_title', array( $this, 'yoast_title' ), 20 );
 
 		// Rank Math.
 		add_filter( 'rank_math/frontend/robots', array( $this, 'rank_math_robots' ), 20 );
 		add_filter( 'rank_math/frontend/breadcrumb/items', array( $this, 'rank_math_breadcrumbs' ), 20 );
 		add_action( 'rank_math/vars/register_extra_replacements', array( $this, 'rank_math_variables' ) );
-		add_filter( 'rank_math/frontend/title', array( $this, 'search_title' ), 20 );
+		add_filter( 'rank_math/frontend/title', array( $this, 'rank_math_title' ), 20 );
 		add_filter( 'rank_math/json_ld', array( $this, 'rank_math_json_ld' ), 99, 2 );
 	}
 
@@ -167,16 +167,72 @@ final class Integrations implements Service {
 	}
 
 	/**
-	 * Search results page title (the plugins would print the KB archive title).
+	 * Archive-like docs pages whose plugin title is replaced: the plugins
+	 * print "{term} Archives" there (and the KB archive title on the search
+	 * page); ours is "{page} | {KB} | {site}".
+	 *
+	 * @param string $custom_title_key Term meta of the plugin's own title
+	 *                                 ('' = none): a title set there wins.
+	 */
+	private function own_title( string $custom_title_key ): bool {
+		$type = $this->context->type();
+		if ( ! in_array( $type, array( 'root', 'kb', 'category', 'tag', 'search' ), true ) ) {
+			return false;
+		}
+		$term = $this->context->object();
+		if ( 'search' !== $type && $term instanceof \WP_Term && '' !== $custom_title_key ) {
+			$custom = 'yoast' === $custom_title_key ? self::yoast_term_title( $term ) : (string) get_term_meta( $term->term_id, $custom_title_key, true );
+			if ( '' !== trim( $custom ) ) {
+				return false;
+			}
+		}
+
+		/**
+		 * Filters whether the docs title replaces the SEO plugin's title on a
+		 * docs archive page (KB home, category, tag, docs root, search).
+		 *
+		 * @param bool   $replace Default true unless the term has its own SEO title.
+		 * @param string $type    Page type.
+		 */
+		return (bool) apply_filters( 'fx_docs_seo_replace_plugin_title', true, $type );
+	}
+
+	/**
+	 * Docs title as one string.
+	 */
+	private function docs_title(): string {
+		return implode( ' ' . $this->context->separator() . ' ', $this->context->title_parts() );
+	}
+
+	/**
+	 * Own Yoast title of a term ('' when none).
+	 *
+	 * @param \WP_Term $term Term.
+	 */
+	private static function yoast_term_title( \WP_Term $term ): string {
+		if ( ! class_exists( '\\WPSEO_Taxonomy_Meta' ) ) {
+			return '';
+		}
+
+		return (string) \WPSEO_Taxonomy_Meta::get_term_meta( $term, $term->taxonomy, 'title' );
+	}
+
+	/**
+	 * Yoast title of the docs archive pages (default would be "{term} Archives").
 	 *
 	 * @param string $title Title.
 	 */
-	public function search_title( $title ): string {
-		if ( 'search' !== $this->context->type() ) {
-			return (string) $title;
-		}
+	public function yoast_title( $title ): string {
+		return $this->own_title( 'yoast' ) ? $this->docs_title() : (string) $title;
+	}
 
-		return implode( ' ' . $this->context->separator() . ' ', $this->context->title_parts() );
+	/**
+	 * Rank Math title of the docs archive pages.
+	 *
+	 * @param string $title Title.
+	 */
+	public function rank_math_title( $title ): string {
+		return $this->own_title( 'rank_math_title' ) ? $this->docs_title() : (string) $title;
 	}
 
 	/**

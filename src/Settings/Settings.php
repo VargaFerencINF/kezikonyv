@@ -77,6 +77,21 @@ final class Settings {
 				'type'    => 'slug',
 				'default' => 'cimke',
 			),
+			// Max width of the docs content in px (design: 1240; 0 = full width).
+			'content_width'         => array(
+				'type'    => 'int',
+				'default' => 1440,
+			),
+			// Category / doc pages: the header image as a full-width cover (off: the framed photo of the mockups).
+			'header_cover'          => array(
+				'type'    => 'bool',
+				'default' => true,
+			),
+			// Offer new versions from the GitHub releases in Plugins / Dashboard → Updates (Update\GitHubUpdater).
+			'update_check'          => array(
+				'type'    => 'bool',
+				'default' => true,
+			),
 			// Load the Inter font (Google Fonts) on docs pages; off when the theme loads it.
 			'load_font'             => array(
 				'type'    => 'bool',

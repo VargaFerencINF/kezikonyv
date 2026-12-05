@@ -132,6 +132,10 @@ final class ImportPage implements Service {
 			Taxonomies::CATEGORY . '_updated' => __( 'Categories updated', 'flexium-docs' ),
 			Taxonomies::TAG . '_created'      => __( 'Tags created', 'flexium-docs' ),
 			Taxonomies::TAG . '_updated'      => __( 'Tags updated', 'flexium-docs' ),
+			Taxonomies::KB . '_kept'          => __( 'Knowledge bases kept as they are', 'flexium-docs' ),
+			Taxonomies::CATEGORY . '_kept'    => __( 'Categories kept as they are', 'flexium-docs' ),
+			Taxonomies::TAG . '_kept'         => __( 'Tags kept as they are', 'flexium-docs' ),
+			'new_roots'                       => __( 'New top-level categories (put them on a tab: Docs → Landing page)', 'flexium-docs' ),
 			'term_errors'                     => __( 'Terms that failed', 'flexium-docs' ),
 			'missing_parent'                  => __( 'Categories without their parent in the export', 'flexium-docs' ),
 			'docs_created'                    => __( 'Docs created', 'flexium-docs' ),
@@ -170,6 +174,7 @@ final class ImportPage implements Service {
 				$file,
 				$csv,
 				array(
+					'mode'   => isset( $_POST['mode'] ) ? sanitize_key( wp_unslash( $_POST['mode'] ) ) : 'merge',
 					'media'  => isset( $_POST['media'] ) ? sanitize_key( wp_unslash( $_POST['media'] ) ) : 'keep',
 					'author' => isset( $_POST['author'] ) ? absint( $_POST['author'] ) : 0,
 				)
@@ -293,6 +298,18 @@ final class ImportPage implements Service {
 					</td>
 				</tr>
 				<tr>
+					<th scope="row"><?php esc_html_e( 'Existing content', 'flexium-docs' ); ?></th>
+					<td>
+						<fieldset>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Existing content', 'flexium-docs' ); ?></legend>
+							<label><input type="radio" name="mode" value="merge" checked> <strong><?php esc_html_e( 'Extend (recommended)', 'flexium-docs' ); ?></strong></label>
+							<p class="description"><?php esc_html_e( 'New knowledge bases, categories and docs are added. What is already here keeps its structure: categories, tabs, order and the places of the docs do not change; the text of a doc is updated when it changed on the old site and was not edited here.', 'flexium-docs' ); ?></p>
+							<label><input type="radio" name="mode" value="sync"> <?php esc_html_e( 'Full sync', 'flexium-docs' ); ?></label>
+							<p class="description"><?php esc_html_e( 'The old site wins for the structure too: names, parents and order of the categories and the categories of the docs are set again from the export.', 'flexium-docs' ); ?></p>
+						</fieldset>
+					</td>
+				</tr>
+				<tr>
 					<th scope="row"><?php esc_html_e( 'Images', 'flexium-docs' ); ?></th>
 					<td>
 						<fieldset>
@@ -345,6 +362,7 @@ final class ImportPage implements Service {
 			echo esc_html( sprintf( __( 'File: %1$s, exported from %2$s.', 'flexium-docs' ), (string) $job['name'], (string) $plan['source'] ) );
 			?>
 		</p>
+		<p class="fx-docs-import-mode"><strong><?php echo esc_html( 'sync' === ( $plan['mode'] ?? 'merge' ) ? __( 'Mode: full sync (the export also sets the structure again).', 'flexium-docs' ) : __( 'Mode: extend (new content is added, the structure built here stays).', 'flexium-docs' ) ); ?></strong></p>
 		<table class="widefat striped fx-docs-import-plan">
 			<caption class="screen-reader-text"><?php esc_html_e( 'What the import does', 'flexium-docs' ); ?></caption>
 			<thead>
@@ -368,7 +386,7 @@ final class ImportPage implements Service {
 						<th scope="row"><?php echo esc_html( $names[ $taxonomy ] ); ?></th>
 						<td class="num"><?php echo esc_html( number_format_i18n( (int) ( $counts['create'] ?? 0 ) ) ); ?></td>
 						<td class="num"><?php echo esc_html( number_format_i18n( (int) ( $counts['update'] ?? 0 ) ) ); ?></td>
-						<td class="num">–</td>
+						<td class="num"><?php echo esc_html( number_format_i18n( (int) ( $counts['keep'] ?? 0 ) ) ); ?></td>
 						<td class="num">–</td>
 					</tr>
 				<?php endforeach; ?>

@@ -290,6 +290,7 @@ final class Plugin {
 			'rest_landing'  => new Rest\LandingController( $this->kb_settings, $this->tree, $this->meta ),
 			'blocks'        => new Blocks\Blocks( $shortcodes, $this->settings ),
 			'rest_import'   => new Rest\ImportController( new Import\Importer( $this->meta, $this->tree, $index ) ),
+			'updater'       => new Update\GitHubUpdater( $this->settings ),
 		);
 
 		if ( is_admin() ) {

@@ -234,7 +234,7 @@ final class LandingEditor implements Service {
 			'deleteConfirm'  => __( 'Delete the tab "%s"? Its categories stay and move to "Without tab".', 'flexium-docs' ),
 			'emptyTab'       => __( 'No categories yet: the tab stays hidden on the home page until it has one.', 'flexium-docs' ),
 			'unassigned'     => __( 'Without tab', 'flexium-docs' ),
-			'unassignedHelp' => __( 'Shown last on the home page under "Categories".', 'flexium-docs' ),
+			'unassignedHelp' => __( 'Not shown on the home page while the knowledge base has tabs (the sidebar still lists them). Without any tab, every category is shown.', 'flexium-docs' ),
 			'up'             => __( 'Move up', 'flexium-docs' ),
 			'down'           => __( 'Move down', 'flexium-docs' ),
 			'drag'           => __( 'Drag to move', 'flexium-docs' ),

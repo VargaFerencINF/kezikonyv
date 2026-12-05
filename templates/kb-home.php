@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 $fx_docs_view     = fx_docs_view();
 $fx_docs_kb       = get_queried_object();
 $fx_docs_settings = $fx_docs_view->kb_settings( $fx_docs_kb );
-$fx_docs_groups   = $fx_docs_view->groups( $fx_docs_kb );
+$fx_docs_groups   = $fx_docs_view->groups( $fx_docs_kb, true );
 $fx_docs_image    = $fx_docs_view->header_image( $fx_docs_kb );
 
 fx_docs_header();

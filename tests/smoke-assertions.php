@@ -617,6 +617,12 @@ switch ( $scenario ) {
 		$kb     = get_term_by( 'slug', 'kezikonyv', Taxonomies::KB );
 		$groups = $view->groups( $kb );
 		$check( 'landing groups with icons; other KB without groups gets one unlabeled group', array( 'Rendszer:monitor-cog', 'Modulok:blocks' ) === array_map( static fn( $g ) => $g['label'] . ':' . $g['icon'], $groups ) && array( '' ) === wp_list_pluck( $view->groups( get_term_by( 'slug', 'tudasbazis', Taxonomies::KB ) ), 'label' ), $json( wp_list_pluck( $groups, 'label' ) ) );
+		$saved_groups = fx_docs()->kb_settings()->get( $kb )['landing_groups'];
+		fx_docs()->kb_settings()->update( $kb, array( 'landing_groups' => array_slice( $saved_groups, 0, 1 ) ) );
+		$check( 'home page: categories without a tab are left out while the KB has tabs; the sidebar keeps them', array( 'Rendszer' ) === wp_list_pluck( $view->groups( $kb, true ), 'label' ) && array( 'fxd-g-1-rendszer', 'fxd-g-rest' ) === wp_list_pluck( $view->groups( $kb ), 'id' ), $json( wp_list_pluck( $view->groups( $kb, true ), 'label' ) ) );
+		fx_docs()->kb_settings()->update( $kb, array( 'landing_groups' => array() ) );
+		$check( 'home page without tabs shows every category', array( '' ) === wp_list_pluck( $view->groups( $kb, true ), 'label' ) );
+		fx_docs()->kb_settings()->update( $kb, array( 'landing_groups' => $saved_groups ) );
 
 		$doc = get_page_by_path( 'nyomtatas', OBJECT, PostTypes::POST_TYPE );
 		$adj = $view->adjacent( $doc );
@@ -1265,6 +1271,50 @@ switch ( $scenario ) {
 
 		wp_delete_user( $editor );
 		wp_delete_user( $author );
+		// 1.3.0: plugin updates from GitHub releases.
+		$release = array(
+			'tag_name'     => 'v99.0.0',
+			'html_url'     => 'https://github.com/x/y/releases/tag/v99.0.0',
+			'body'         => "## Új\n- **Gyorsabb** `import`\n<script>x</script>",
+			'published_at' => '2026-12-05T10:00:00Z',
+			'assets'       => array(
+				array(
+					'name'                 => 'flexium-docs-99.0.0.zip',
+					'browser_download_url' => 'https://github.com/x/y/releases/download/v99.0.0/flexium-docs-99.0.0.zip',
+				),
+			),
+		);
+		$parsed  = Flexium\Docs\Update\GitHubUpdater::parse( $release );
+		$check( 'updater: release parsed (version, zip asset)', is_array( $parsed ) && '99.0.0' === $parsed['version'] && str_ends_with( $parsed['package'], 'flexium-docs-99.0.0.zip' ), $json( $parsed ) );
+		$check( 'updater: drafts, pre-releases and releases without the zip are ignored', null === Flexium\Docs\Update\GitHubUpdater::parse( array_merge( $release, array( 'draft' => true ) ) ) && null === Flexium\Docs\Update\GitHubUpdater::parse( array_merge( $release, array( 'prerelease' => true ) ) ) && null === Flexium\Docs\Update\GitHubUpdater::parse( array_merge( $release, array( 'assets' => array() ) ) ) );
+		$notes = Flexium\Docs\Update\GitHubUpdater::markdown( (string) $release['body'] );
+		$check( 'updater: release notes as safe HTML', '<h4>Új</h4><ul><li><strong>Gyorsabb</strong> <code>import</code></li></ul><p>&lt;script&gt;x&lt;/script&gt;</p>' === $notes, $notes );
+		$mock = static function ( $pre, $args, $url ) use ( &$release ) {
+			return str_contains( (string) $url, 'api.github.com/repos/' ) ? array(
+				'headers'  => array(),
+				'body'     => (string) wp_json_encode( $release ),
+				'response' => array(
+					'code'    => 200,
+					'message' => 'OK',
+				),
+				'cookies'  => array(),
+			) : $pre;
+		};
+		add_filter( 'pre_http_request', $mock, 10, 3 );
+		$updater = new Flexium\Docs\Update\GitHubUpdater( fx_docs()->settings() );
+		$updater->flush();
+		$base  = plugin_basename( FX_DOCS_FILE );
+		$newer = $updater->inject( (object) array( 'checked' => array( $base => FX_DOCS_VERSION ) ) );
+		$updater->flush();
+		$release['tag_name'] = 'v' . FX_DOCS_VERSION;
+		$same                = $updater->inject( (object) array( 'checked' => array( $base => FX_DOCS_VERSION ) ) );
+		remove_filter( 'pre_http_request', $mock, 10 );
+		$updater->flush();
+		$check( 'updater: a newer release is offered with its zip', isset( $newer->response[ $base ] ) && '99.0.0' === $newer->response[ $base ]->new_version && str_ends_with( (string) $newer->response[ $base ]->package, '.zip' ), $json( $newer ) );
+		$check( 'updater: the installed version is listed as up to date (auto-update toggle)', ! isset( $same->response[ $base ] ) && isset( $same->no_update[ $base ] ), $json( $same ) );
+		$info = $updater->info( false, 'plugin_information', (object) array( 'slug' => 'flexium-docs' ) );
+		$check( 'updater: "View details" answers for our slug only', is_object( $info ) && 'flexium-docs' === $info->slug && false === $updater->info( false, 'plugin_information', (object) array( 'slug' => 'akismet' ) ) );
+		$updater->flush();
 		break;
 
 	case 'parallel_betterdocs':
@@ -1532,6 +1582,42 @@ switch ( $scenario ) {
 		$run_all( $changed, array_merge( $options, array( 'force' => true ) ) );
 		$check( 'force overwrites the local edit', 'Alpha 2' === get_the_title( $alpha->ID ) );
 		wp_delete_file( $changed );
+
+		// Merge (default): the structure built here stays, new content is added.
+		$check( 'merge is the default mode', 'merge' === $importer->plan( $reader, $options )['mode'] );
+		wp_update_term( $cat_b->term_id, Taxonomies::CATEGORY, array( 'name' => 'Ármány (itt)' ) );
+		$meta->set_term_order( $cat_b->term_id, 7 );
+		$meta->set_category_docs_order( $cat_b->term_id, array( $beta->ID, $gamma->ID ) );
+		$meta->set_doc_url_category_id( $beta->ID, $cat_b->term_id );
+		wp_set_object_terms( $gamma->ID, array( $cat_b->term_id, $par->term_id ), Taxonomies::CATEGORY );
+		$grown = get_temp_dir() . 'fx-smoke-export-grown.xml';
+		$xml   = (string) file_get_contents( $source->xml ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$xml   = str_replace( '<![CDATA[103,102]]>', '<![CDATA[103,104,102]]>', $xml );
+		$xml   = str_replace( '<p>Gamma text.</p>', '<p>Gamma text v2.</p>', $xml );
+		$xml   = str_replace( '<wp:term><wp:term_id>31</wp:term_id>', '<wp:term><wp:term_id>24</wp:term_id><wp:term_taxonomy><![CDATA[doc_category]]></wp:term_taxonomy><wp:term_slug><![CDATA[cat-new]]></wp:term_slug><wp:term_parent><![CDATA[]]></wp:term_parent><wp:term_name><![CDATA[Új]]></wp:term_name><wp:termmeta><wp:meta_key><![CDATA[doc_category_order]]></wp:meta_key><wp:meta_value><![CDATA[0]]></wp:meta_value></wp:termmeta><wp:termmeta><wp:meta_key><![CDATA[doc_category_knowledge_base]]></wp:meta_key><wp:meta_value><![CDATA[a:1:{i:0;s:4:"kb-b";}]]></wp:meta_value></wp:termmeta></wp:term>' . "\n" . '<wp:term><wp:term_id>31</wp:term_id>', $xml );
+		$item  = static fn( int $id, string $slug, string $category, string $kb ): string => '<item><title><![CDATA[' . ucfirst( $slug ) . ']]></title><dc:creator><![CDATA[nobody-here]]></dc:creator><content:encoded><![CDATA[<p>' . $slug . ' text.</p>]]></content:encoded><excerpt:encoded><![CDATA[]]></excerpt:encoded><wp:post_id>' . $id . '</wp:post_id><wp:post_date><![CDATA[2025-04-01 10:00:00]]></wp:post_date><wp:post_date_gmt><![CDATA[2025-04-01 10:00:00]]></wp:post_date_gmt><wp:comment_status><![CDATA[closed]]></wp:comment_status><wp:post_name><![CDATA[' . $slug . ']]></wp:post_name><wp:status><![CDATA[publish]]></wp:status><wp:post_parent>0</wp:post_parent><wp:menu_order>0</wp:menu_order><wp:post_type><![CDATA[docs]]></wp:post_type><wp:post_password><![CDATA[]]></wp:post_password><category domain="doc_category" nicename="' . $category . '"><![CDATA[' . $category . ']]></category><category domain="knowledge_base" nicename="' . $kb . '"><![CDATA[' . $kb . ']]></category></item>' . "\n";
+		$xml   = str_replace( '<item><title><![CDATA[FAQ item]]>', $item( 104, 'delta', 'cat-b', 'kb-b' ) . $item( 105, 'epsilon', 'cat-new', 'kb-b' ) . '<item><title><![CDATA[FAQ item]]>', $xml );
+		file_put_contents( $grown, $xml ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$plan3 = $importer->plan( new Flexium\Docs\Import\WxrReader( $grown ), $options );
+		$check( 'merge dry run: 2 new docs, 1 new category, existing terms kept, new top-level category warned', 2 === $plan3['docs']['create'] && 1 === ( $plan3['terms'][ Taxonomies::CATEGORY ]['create'] ?? 0 ) && 3 === ( $plan3['terms'][ Taxonomies::CATEGORY ]['keep'] ?? 0 ) && 0 === ( $plan3['terms'][ Taxonomies::CATEGORY ]['update'] ?? 0 ) && 1 === $plan3['new_roots'] && (bool) preg_grep( '/Landing page|Főoldal/u', (array) $plan3['warnings'] ), $json( $plan3 ) );
+		$merged  = $run_all( $grown, $options );
+		$delta   = get_page_by_path( 'delta', OBJECT, PostTypes::POST_TYPE );
+		$epsilon = get_page_by_path( 'epsilon', OBJECT, PostTypes::POST_TYPE );
+		$cat_new = get_term_by( 'slug', 'cat-new', Taxonomies::CATEGORY );
+		$cat_b   = get_term( $cat_b->term_id, Taxonomies::CATEGORY );
+		$check( 'merge: new docs and category created, counted', $delta && $epsilon && $cat_new && 2 === ( $merged['docs_created'] ?? 0 ) && 1 === ( $merged[ Taxonomies::CATEGORY . '_created' ] ?? 0 ) && 3 === ( $merged[ Taxonomies::CATEGORY . '_kept' ] ?? 0 ) && 1 === ( $merged['new_roots'] ?? 0 ), $json( $merged ) );
+		if ( $delta && $epsilon && $cat_new ) {
+			$check( 'merge keeps the name and order of an existing category', 'Ármány (itt)' === $cat_b->name && 7 === $meta->term_order( $cat_b ) );
+			$check( 'merge: new category gets its KB and goes after its siblings', $kb_b->term_id === ( $meta->category_kb( $cat_new->term_id )->term_id ?? 0 ) && $meta->term_order( $cat_new ) > 7 && has_term( $cat_new->term_id, Taxonomies::CATEGORY, $epsilon ), (string) $meta->term_order( $cat_new ) );
+			$check( 'merge keeps the doc order built here, the new doc follows its source neighbour', array( $beta->ID, $gamma->ID, $delta->ID ) === array_map( 'intval', $meta->category_docs_order( $cat_b->term_id ) ), $json( $meta->category_docs_order( $cat_b->term_id ) ) );
+			$check( 'merge keeps the categories and URL category of existing docs', has_term( $par->term_id, Taxonomies::CATEGORY, $gamma->ID ) && $cat_b->term_id === $meta->doc_url_category_id( $beta->ID ) && $cat_b->term_id === $meta->doc_url_category_id( $delta->ID ) );
+			$check( 'merge updates the text of a doc changed at the source', false !== strpos( (string) get_post_field( 'post_content', $gamma->ID ), 'Gamma text v2.' ) );
+			$check( 'insert_after_neighbours: after the source predecessor, else first', array( 9, 1, 2, 5, 3 ) === Flexium\Docs\Import\Importer::insert_after_neighbours( array( 1, 2, 3 ), array( 9, 1, 2, 5, 3 ), array( 9, 5 ) ) );
+			// Sync: the export sets the structure again.
+			$run_all( $grown, array_merge( $options, array( 'mode' => 'sync' ) ) );
+			$check( 'sync mode restores the source structure', 'Ármány' === get_term( $cat_b->term_id, Taxonomies::CATEGORY )->name && ! has_term( $par->term_id, Taxonomies::CATEGORY, $gamma->ID ) && array( $gamma->ID, $delta->ID, $beta->ID ) === array_map( 'intval', $meta->category_docs_order( $cat_b->term_id ) ), $json( $meta->category_docs_order( $cat_b->term_id ) ) );
+		}
+		wp_delete_file( $grown );
 
 		// media=local: source uploads address → this site when the file exists.
 		$uploads = wp_get_upload_dir();

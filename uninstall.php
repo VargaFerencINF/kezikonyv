@@ -62,6 +62,7 @@ function fx_docs_uninstall_site() {
 	foreach ( $options as $option ) {
 		delete_option( $option );
 	}
+	delete_site_transient( 'fx_docs_update_release' );
 
 	// Meta keys with our prefix, through the meta API so caches are cleared.
 	$meta_tables = array(

@@ -291,3 +291,16 @@
 .fx-docs-home .fx-docs-nav-more--left::before{margin-left:-2px;transform:rotate(135deg)}
 .fx-docs-home .fxd-nav-pill.fx-docs-more-left .fx-docs-nav-more--left,.fx-docs-home .fxd-nav-pill.fx-docs-more-right .fx-docs-nav-more--right{display:block}
 .fx-docs-home .fx-docs-nav-more:hover{border-color:var(--fxd-brand)}
+/* KB home tabs (assets/js/landing-tabs.js): only the chosen tab section is shown */
+.fx-docs-home.fx-docs-tabs .fxd-sec.fx-docs-tab-off{display:none!important}
+/* KB home: lower hero (the mockup's 500-640px took the whole first screen) */
+.fx-docs.fx-docs-home .fxd-hero{min-height:clamp(280px,24vw,380px);padding-top:44px;padding-bottom:72px}
+@media (max-width:767px){.fx-docs.fx-docs-home .fxd-hero{min-height:0;padding-top:32px;padding-bottom:64px}}
+/* category / doc header: the KB header image as a full-width cover (setting header_cover); a tint fades it out under the text */
+.fx-docs .fxc-head.fxc-head--cover{position:relative;isolation:isolate;overflow:hidden}
+.fx-docs .fxc-head--cover .fx-docs-cover{position:absolute;inset:0;z-index:-2;background-color:var(--fxd-sky);background-position:center 42%;background-size:cover;background-repeat:no-repeat}
+.fx-docs .fxc-head--cover::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,color-mix(in srgb,var(--fxd-tint) 97%,transparent) 0%,color-mix(in srgb,var(--fxd-tint) 90%,transparent) 48%,color-mix(in srgb,var(--fxd-tint) 25%,transparent) 100%)}
+@media (max-width:900px){.fx-docs .fxc-head--cover::before{background:color-mix(in srgb,var(--fxd-tint) 88%,transparent)}}
+/* sidebar: link to the category page at the top of a tree opened in place (sidebar-expand.js) */
+.fx-docs .fxc-tree .fxc-tree-grp.fx-docs-tree-page{margin-top:0;color:var(--fxd-brand)!important;font-weight:600}
+.fx-docs .fxc-tree .fxc-tree-grp.fx-docs-tree-page::after{content:" \2192"}

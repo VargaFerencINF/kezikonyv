@@ -180,6 +180,10 @@ if [ -n "${FX_DOCS_SMOKE_URL:-}" ]; then
 	for needle in 'id="s05-tartalomjegyzek"' 'href="#arvizturo-tukorfurogep"' 'id="pelda-2"' 'class="batterdocs-anchor"' 'data-slot="reading-time"' 'data-fx-docs-print' 'data-fx-docs-helpful' 'id="betterdocs-feedback-form"' 'id="s09-kapcsolodo"' "id='fx-docs-print-css'" 'window.fxDocsConfig'; do
 		if grep -qF -- "$needle" <<<"$doc"; then record < <(echo "PASS doc page has $needle"); else record < <(echo "FAIL doc page misses $needle"); fi
 	done
+	# 1.3.0: sidebar categories open in place; KB home title without "Archives" / post type label.
+	cat_page="$(curl -s "$FX_DOCS_SMOKE_URL/dokumentacio/kezikonyv/beszamolok/")"
+	if [ "$(grep -o 'class="fxc-cat-tg"' <<<"$cat_page" | wc -l)" = "$(grep -o 'class="fxc-cat[ "]' <<<"$cat_page" | wc -l)" ] && grep -qF 'fx-docs-tree-page' <<<"$cat_page" && grep -qF 'sidebar-expand.js' <<<"$cat_page"; then record < <(echo "PASS sidebar: every category has a toggle and an in-place tree"); else record < <(echo "FAIL sidebar in-place trees"); fi
+	if grep -qE '<title>Kézikönyv \| [^|<]+</title>' <<<"$(curl -s "$FX_DOCS_SMOKE_URL/dokumentacio/kezikonyv/")"; then record < <(echo "PASS KB home title: {KB} | {site}"); else record < <(echo "FAIL KB home title"); fi
 	short="$(curl -s "$FX_DOCS_SMOKE_URL/dokumentacio/kezikonyv/bank/kod-definiciok-bank/banki-kodok/")"
 	if grep -qF 's05-tartalomjegyzek' <<<"$short"; then record < <(echo "FAIL TOC on a doc with too few headings"); else record < <(echo "PASS no TOC below toc_min_headings"); fi
 	# Phase 7: results page.

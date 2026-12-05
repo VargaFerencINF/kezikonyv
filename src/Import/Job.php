@@ -52,7 +52,7 @@ final class Job {
 	 *
 	 * @param array<string, mixed>      $file    $_FILES entry of the export (.xml / .zip).
 	 * @param array<string, mixed>|null $csv     $_FILES entry of the docs index (.csv) or null.
-	 * @param array<string, mixed>      $options Import options (media, author).
+	 * @param array<string, mixed>      $options Import options (mode, media, author).
 	 * @throws RuntimeException On invalid uploads.
 	 */
 	public static function create( array $file, ?array $csv, array $options ): void {
@@ -99,6 +99,7 @@ final class Job {
 				'created' => time(),
 				'user'    => get_current_user_id(),
 				'options' => array(
+					'mode'   => 'sync' === ( $options['mode'] ?? '' ) ? 'sync' : 'merge',
 					'media'  => 'local' === ( $options['media'] ?? '' ) ? 'local' : 'keep',
 					'author' => absint( $options['author'] ?? 0 ),
 				),
@@ -127,6 +128,7 @@ final class Job {
 			'reader'  => new WxrReader( $source->xml ),
 			'index'   => $index,
 			'options' => array(
+				'mode'     => (string) ( $job['options']['mode'] ?? 'merge' ),
 				'force'    => $force,
 				'media'    => (string) ( $job['options']['media'] ?? 'keep' ),
 				'author'   => (int) ( $job['options']['author'] ?? 0 ),

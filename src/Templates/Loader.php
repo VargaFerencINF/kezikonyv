@@ -180,10 +180,25 @@ final class Loader implements Service {
 		list( $css, $js ) = $map[ $page ];
 
 		wp_enqueue_style( $css, FX_DOCS_URL . 'assets/css/' . $css . '.css', array( 'fx-docs' ), FX_DOCS_VERSION );
+		// KB home: tab switching (plugin addition) must run before the design script.
+		$deps = array();
+		if ( 'kb' === $page ) {
+			wp_register_script(
+				'fx-docs-landing-tabs',
+				FX_DOCS_URL . 'assets/js/landing-tabs.js',
+				array(),
+				FX_DOCS_VERSION,
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
+			);
+			$deps[] = 'fx-docs-landing-tabs';
+		}
 		wp_enqueue_script(
 			'fx-docs-' . $js,
 			FX_DOCS_URL . 'assets/js/' . $js . '.js',
-			array(),
+			$deps,
 			FX_DOCS_VERSION,
 			array(
 				'in_footer' => true,
@@ -198,6 +213,20 @@ final class Loader implements Service {
 			wp_enqueue_script(
 				'fx-docs-nav-overflow',
 				FX_DOCS_URL . 'assets/js/nav-overflow.js',
+				array(),
+				FX_DOCS_VERSION,
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
+			);
+		}
+
+		// Sidebar: category names open their tree in place (plugin addition).
+		if ( 'category' === $page || 'single' === $page ) {
+			wp_enqueue_script(
+				'fx-docs-sidebar-expand',
+				FX_DOCS_URL . 'assets/js/sidebar-expand.js',
 				array(),
 				FX_DOCS_VERSION,
 				array(
@@ -327,6 +356,10 @@ final class Loader implements Service {
 		}
 
 		wp_enqueue_style( 'fx-docs', FX_DOCS_URL . 'assets/css/fx-docs.css', $deps, FX_DOCS_VERSION );
+
+		// Content width (setting; the mockups use 1240px).
+		$width = max( 0, (int) $this->settings->get( 'content_width', 1440 ) );
+		wp_add_inline_style( 'fx-docs', 0 === $width ? '.fx-docs .fxd-in{max-width:none}' : sprintf( '.fx-docs .fxd-in{max-width:%dpx}', min( 3000, max( 720, $width ) ) ) );
 	}
 
 	/**

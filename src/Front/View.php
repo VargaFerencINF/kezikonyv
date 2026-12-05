@@ -228,12 +228,14 @@ final class View {
 	/**
 	 * Top-level categories of a KB in landing groups. Categories that are in
 	 * no group form a last group with the label "Categories" (or the only
-	 * group, without a label, when the KB has no groups at all).
+	 * group, without a label, when the KB has no groups at all). On the home
+	 * page ($landing) of a KB with groups, categories in no group are left out.
 	 *
-	 * @param WP_Term $kb KB term.
+	 * @param WP_Term $kb      KB term.
+	 * @param bool    $landing For the KB home page.
 	 * @return array<int, array{id: string, label: string, icon: string, nodes: array<int, array<string, mixed>>}>
 	 */
-	public function groups( WP_Term $kb ): array {
+	public function groups( WP_Term $kb, bool $landing = false ): array {
 		$roots = array();
 		foreach ( $this->tree->kb_tree( $kb ) as $node ) {
 			$roots[ $node['id'] ] = $node;
@@ -260,6 +262,11 @@ final class View {
 		}
 
 		$rest = array_values( array_diff_key( $roots, $used ) );
+		// Home page with tabs: categories without a tab are not shown there
+		// (the sidebar keeps them, so every doc stays reachable).
+		if ( $landing && array() !== $groups ) {
+			$rest = array();
+		}
 		if ( array() !== $rest ) {
 			$groups[] = array(
 				'id'    => 'fxd-g-rest',
@@ -272,10 +279,11 @@ final class View {
 		/**
 		 * Filters the landing groups of a KB (also used by the sidebar).
 		 *
-		 * @param array<int, array<string, mixed>> $groups Groups.
-		 * @param WP_Term                          $kb     KB term.
+		 * @param array<int, array<string, mixed>> $groups  Groups.
+		 * @param WP_Term                          $kb      KB term.
+		 * @param bool                             $landing For the KB home page.
 		 */
-		return (array) apply_filters( 'fx_docs_view_groups', $groups, $kb );
+		return (array) apply_filters( 'fx_docs_view_groups', $groups, $kb, $landing );
 	}
 
 	/**

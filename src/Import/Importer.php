@@ -30,6 +30,14 @@ defined( 'ABSPATH' ) || exit;
  *   duplicates. Objects without an import id are adopted by slug.
  * - Local edits win: a doc changed on this site after its import is
  *   skipped (conflict) unless `force` is set.
+ * - Modes. `merge` (default, for repeated imports while the old site is
+ *   still edited): new KBs, categories and docs are added, the structure
+ *   built here is kept: existing terms keep name, slug, parent, order, KB
+ *   and icon; existing docs get the new title / content of the source but
+ *   keep their categories, tags, slug, status, order and URL category; new
+ *   docs go to the end of their categories' doc order. `sync`: the source
+ *   wins for the structure too (terms, doc terms and order are set again).
+ *   Nothing is ever deleted.
  * - BetterDocs data is mapped 1:1: KB / category order, category KB,
  *   per-category doc order (old post ids remapped), `_wp_old_slug`,
  *   `_betterdocs_*`, Yoast SEO meta (primary term ids remapped), and our
@@ -117,8 +125,10 @@ final class Importer {
 	public function plan( WxrReader $reader, array $options = array() ): array {
 		$options = $this->options( $options );
 		$source  = self::source( $reader );
+		$merge   = 'merge' === $options['mode'];
 		$report  = array(
 			'source'      => $source,
+			'mode'        => (string) $options['mode'],
 			'terms'       => array(),
 			'docs'        => array(
 				'create'    => 0,
@@ -132,6 +142,7 @@ final class Importer {
 			'media'       => 0,
 			'media_mode'  => (string) $options['media'],
 			'term_images' => 0,
+			'new_roots'   => 0,
 			'warnings'    => array(),
 		);
 
@@ -145,8 +156,12 @@ final class Importer {
 				$report['skipped'][ $term['taxonomy'] ] = ( $report['skipped'][ $term['taxonomy'] ] ?? 0 ) + 1;
 				continue;
 			}
-			$action = isset( $term_map[ $term['id'] ] ) || term_exists( $term['slug'], $term['taxonomy'] ) ? 'update' : 'create';
+			$exists = isset( $term_map[ $term['id'] ] ) || term_exists( $term['slug'], $term['taxonomy'] );
+			$action = $exists ? ( $merge ? 'keep' : 'update' ) : 'create';
 			$report['terms'][ $term['taxonomy'] ][ $action ] = ( $report['terms'][ $term['taxonomy'] ][ $action ] ?? 0 ) + 1;
+			if ( ! $exists && Taxonomies::CATEGORY === $term['taxonomy'] && '' === $term['parent'] ) {
+				++$report['new_roots'];
+			}
 		}
 
 		$post_map = $this->post_map( $source );
@@ -196,6 +211,10 @@ final class Importer {
 		if ( array() === $options['modified'] ) {
 			$report['warnings'][] = __( 'The export has no modification dates: the "Updated on" date of the docs will be their publish date. Add a docs index CSV (id, modified) to keep the real dates.', 'flexium-docs' );
 		}
+		if ( $report['new_roots'] > 0 ) {
+			/* translators: %d: number of categories. */
+			$report['warnings'][] = sprintf( __( '%d new top-level categories: while a knowledge base has tabs, they only show up in the sidebar until you put them on a tab (Docs → Landing page).', 'flexium-docs' ), $report['new_roots'] );
+		}
 		if ( $report['docs']['conflict'] > 0 ) {
 			/* translators: %d: number of docs. */
 			$report['warnings'][] = sprintf( __( '%d docs were edited on this site after their import and will be skipped (use force to overwrite them).', 'flexium-docs' ), $report['docs']['conflict'] );
@@ -233,13 +252,13 @@ final class Importer {
 		$this->begin();
 		try {
 			if ( 'terms' === $cursor ) {
-				$stats = $this->import_terms( $reader, $source );
+				$stats = $this->import_terms( $reader, $source, 'merge' === $options['mode'] );
 				$next  = 'docs:0';
 			} elseif ( str_starts_with( $cursor, 'docs:' ) ) {
 				$offset = (int) substr( $cursor, 5 );
 				$docs   = array_values( array_filter( $reader->items(), static fn( array $item ): bool => PostTypes::POST_TYPE === $item['type'] ) );
 				$batch  = array_slice( $docs, $offset, (int) $options['batch'] );
-				$stats  = $this->import_docs( $batch, $source, $options );
+				$stats  = $this->import_docs( $batch, $source, $options, $this->term_ids( $reader, $source ) );
 				$next   = $offset + count( $batch ) < count( $docs ) ? 'docs:' . ( $offset + count( $batch ) ) : 'finalize';
 			} elseif ( 'finalize' === $cursor ) {
 				$stats = $this->finalize( $reader, $source, $options );
@@ -280,12 +299,14 @@ final class Importer {
 	 *
 	 * @param WxrReader $reader Export.
 	 * @param string    $source Source URL.
+	 * @param bool      $merge  Keep existing terms as they are.
 	 * @return array<string, int>
 	 */
-	private function import_terms( WxrReader $reader, string $source ): array {
-		$stats = array();
-		$map   = $this->term_map( $source );
-		$terms = array_values( array_filter( $reader->terms(), static fn( array $t ): bool => in_array( $t['taxonomy'], self::TAXONOMIES, true ) ) );
+	private function import_terms( WxrReader $reader, string $source, bool $merge ): array {
+		$stats   = array();
+		$created = array();
+		$map     = $this->term_map( $source );
+		$terms   = array_values( array_filter( $reader->terms(), static fn( array $t ): bool => in_array( $t['taxonomy'], self::TAXONOMIES, true ) ) );
 
 		// KBs first (categories refer to them), then categories parents first.
 		usort( $terms, static fn( array $a, array $b ): int => ( Taxonomies::KB === $a['taxonomy'] ? 0 : 1 ) <=> ( Taxonomies::KB === $b['taxonomy'] ? 0 : 1 ) );
@@ -302,7 +323,7 @@ final class Importer {
 					}
 					$parent_id = $slugs[ $term['taxonomy'] ][ $term['parent'] ];
 				}
-				$id = $this->import_term( $term, $parent_id, $map, $source, $stats );
+				$id = $this->import_term( $term, $parent_id, $map, $source, $stats, $merge, $created );
 				if ( $id > 0 ) {
 					$slugs[ $term['taxonomy'] ][ $term['slug'] ] = $id;
 				}
@@ -311,7 +332,7 @@ final class Importer {
 		}
 		foreach ( $pending as $term ) {
 			// Parent missing from the export: import as top level.
-			$id = $this->import_term( $term, 0, $map, $source, $stats );
+			$id = $this->import_term( $term, 0, $map, $source, $stats, $merge, $created );
 			if ( $id > 0 ) {
 				$slugs[ $term['taxonomy'] ][ $term['slug'] ] = $id;
 			}
@@ -321,6 +342,10 @@ final class Importer {
 		// Category → KB (needs the KBs imported above).
 		foreach ( $terms as $term ) {
 			if ( Taxonomies::CATEGORY !== $term['taxonomy'] || ! isset( $slugs[ Taxonomies::CATEGORY ][ $term['slug'] ] ) ) {
+				continue;
+			}
+			// Merge: the KB of an existing category stays as set here.
+			if ( $merge && ! isset( $created[ (int) $slugs[ Taxonomies::CATEGORY ][ $term['slug'] ] ] ) ) {
 				continue;
 			}
 			$raw = self::unserialize( (string) ( $term['meta']['doc_category_knowledge_base'] ?? '' ) );
@@ -344,8 +369,10 @@ final class Importer {
 	 * @param array<int, int>      $map       Old id => new id.
 	 * @param string               $source    Source URL.
 	 * @param array<string, int>   $stats     Counts (by reference).
+	 * @param bool                 $merge     Keep an existing term as it is.
+	 * @param array<int, bool>     $created   Ids of the terms created (by reference).
 	 */
-	private function import_term( array $term, int $parent_id, array $map, string $source, array &$stats ): int {
+	private function import_term( array $term, int $parent_id, array $map, string $source, array &$stats, bool $merge = false, array &$created = array() ): int {
 		$taxonomy = (string) $term['taxonomy'];
 		$args     = array(
 			'slug'        => sanitize_title( (string) $term['slug'] ),
@@ -354,6 +381,15 @@ final class Importer {
 		);
 
 		$existing = isset( $map[ $term['id'] ] ) ? get_term( $map[ $term['id'] ], $taxonomy ) : get_term_by( 'slug', $args['slug'], $taxonomy );
+		if ( $merge && $existing instanceof WP_Term ) {
+			// Structure built here wins: only remember where the term came from.
+			if ( '' === (string) get_term_meta( $existing->term_id, self::ID_META, true ) ) {
+				update_term_meta( $existing->term_id, self::ID_META, self::key( $source, (int) $term['id'] ) );
+			}
+			$stats[ $taxonomy . '_kept' ] = ( $stats[ $taxonomy . '_kept' ] ?? 0 ) + 1;
+
+			return (int) $existing->term_id;
+		}
 		if ( $existing instanceof WP_Term ) {
 			$result = wp_update_term( $existing->term_id, $taxonomy, array_merge( $args, array( 'name' => (string) $term['name'] ) ) );
 			$key    = $taxonomy . '_updated';
@@ -367,6 +403,13 @@ final class Importer {
 		}
 		$id            = (int) $result['term_id'];
 		$stats[ $key ] = ( $stats[ $key ] ?? 0 ) + 1;
+		if ( ! $existing instanceof WP_Term ) {
+			$created[ $id ] = true;
+			if ( Taxonomies::CATEGORY === $taxonomy && 0 === $parent_id ) {
+				$stats['new_roots'] = ( $stats['new_roots'] ?? 0 ) + 1;
+			}
+		}
+		$new_in_merge = $merge && ! $existing instanceof WP_Term;
 
 		update_term_meta( $id, self::ID_META, self::key( $source, (int) $term['id'] ) );
 
@@ -393,7 +436,10 @@ final class Importer {
 				$stats['kb_images'] = ( $stats['kb_images'] ?? 0 ) + 1;
 			}
 		}
-		if ( Taxonomies::CATEGORY === $taxonomy && isset( $meta['doc_category_order'] ) ) {
+		if ( Taxonomies::CATEGORY === $taxonomy && $new_in_merge ) {
+			// Merge: a new category goes after its siblings built here.
+			$this->meta->set_term_order( $id, $this->next_order( $taxonomy, $parent_id, $id ) );
+		} elseif ( Taxonomies::CATEGORY === $taxonomy && isset( $meta['doc_category_order'] ) ) {
 			$this->meta->set_term_order( $id, (int) $meta['doc_category_order'] );
 			update_term_meta( $id, 'doc_category_order', (int) $meta['doc_category_order'] );
 		}
@@ -402,14 +448,117 @@ final class Importer {
 	}
 
 	/**
+	 * Merges new docs into an order built here: each goes right after the
+	 * doc it follows in the source order (first when nothing precedes it).
+	 * Public for tests.
+	 *
+	 * @param int[] $current Order of this site.
+	 * @param int[] $source  Order of the source (new ids).
+	 * @param int[] $added   Docs to add (in $source, not in $current).
+	 * @return int[]
+	 */
+	public static function insert_after_neighbours( array $current, array $source, array $added ): array {
+		$order = array_values( $current );
+		foreach ( $source as $position => $doc ) {
+			if ( ! in_array( $doc, $added, true ) || in_array( $doc, $order, true ) ) {
+				continue;
+			}
+			$at = 0;
+			for ( $i = $position - 1; $i >= 0; $i-- ) {
+				$found = array_search( $source[ $i ], $order, true );
+				if ( false !== $found ) {
+					$at = (int) $found + 1;
+					break;
+				}
+			}
+			array_splice( $order, $at, 0, array( $doc ) );
+		}
+
+		return $order;
+	}
+
+	/**
+	 * Sets the KB, categories and tags of a doc from its source doc (tags
+	 * missing here are created).
+	 *
+	 * @param int                               $id       Doc id.
+	 * @param array<string, mixed>              $item     Source doc.
+	 * @param array<string, array<string, int>> $term_ids Terms by export taxonomy and slug.
+	 */
+	private function assign_terms( int $id, array $item, array $term_ids ): void {
+		foreach ( self::TAXONOMIES as $taxonomy ) {
+			$ids = array();
+			foreach ( (array) ( $item['terms'][ $taxonomy ] ?? array() ) as $slug ) {
+				$term = isset( $term_ids[ $taxonomy ][ (string) $slug ] ) ? get_term( $term_ids[ $taxonomy ][ (string) $slug ], $taxonomy ) : null;
+				$term = $term instanceof WP_Term ? $term : get_term_by( 'slug', sanitize_title( (string) $slug ), $taxonomy );
+				if ( ! $term instanceof WP_Term && Taxonomies::TAG === $taxonomy ) {
+					$new  = wp_insert_term( (string) $slug, $taxonomy );
+					$term = is_array( $new ) ? get_term( (int) $new['term_id'], $taxonomy ) : null;
+				}
+				if ( $term instanceof WP_Term ) {
+					$ids[] = (int) $term->term_id;
+				}
+			}
+			wp_set_object_terms( $id, $ids, $taxonomy );
+		}
+	}
+
+	/**
+	 * Order value after the last sibling of a term.
+	 *
+	 * @param string $taxonomy  Taxonomy.
+	 * @param int    $parent_id Parent id.
+	 * @param int    $exclude   The term itself.
+	 */
+	private function next_order( string $taxonomy, int $parent_id, int $exclude ): int {
+		$max      = 0;
+		$siblings = get_terms(
+			array(
+				'taxonomy'   => $taxonomy,
+				'parent'     => $parent_id,
+				'hide_empty' => false,
+				'exclude'    => array( $exclude ),
+			)
+		);
+		foreach ( is_array( $siblings ) ? $siblings : array() as $sibling ) {
+			if ( $sibling instanceof WP_Term ) {
+				$max = max( $max, $this->meta->term_order( $sibling ) );
+			}
+		}
+
+		return $max + 1;
+	}
+
+	/**
+	 * Terms of this site by export taxonomy and slug: through the import id
+	 * (a term renamed here is still found), else by slug.
+	 *
+	 * @param WxrReader $reader Export.
+	 * @param string    $source Source URL.
+	 * @return array<string, array<string, int>>
+	 */
+	private function term_ids( WxrReader $reader, string $source ): array {
+		$map = $this->term_map( $source );
+		$ids = array();
+		foreach ( $reader->terms() as $term ) {
+			if ( isset( $map[ (int) $term['id'] ] ) ) {
+				$ids[ (string) $term['taxonomy'] ][ (string) $term['slug'] ] = $map[ (int) $term['id'] ];
+			}
+		}
+
+		return $ids;
+	}
+
+	/**
 	 * One batch of docs.
 	 *
-	 * @param array<int, array<string, mixed>> $items   Source docs.
-	 * @param string                           $source  Source URL.
-	 * @param array<string, mixed>             $options Options.
+	 * @param array<int, array<string, mixed>>  $items   Source docs.
+	 * @param string                            $source  Source URL.
+	 * @param array<string, mixed>              $options Options.
+	 * @param array<string, array<string, int>> $term_ids Terms by export taxonomy and slug (term_ids()).
 	 * @return array<string, int>
 	 */
-	private function import_docs( array $items, string $source, array $options ): array {
+	private function import_docs( array $items, string $source, array $options, array $term_ids = array() ): array {
 		global $wpdb;
 
 		$stats    = array(
@@ -421,6 +570,7 @@ final class Importer {
 		);
 		$post_map = $this->post_map( $source );
 		$term_map = $this->term_map( $source );
+		$merge    = 'merge' === $options['mode'];
 
 		foreach ( $items as $item ) {
 			$existing = $this->find_doc( $item, $post_map );
@@ -431,6 +581,10 @@ final class Importer {
 			if ( null !== $existing ) {
 				$state = $this->doc_state( $existing, $hash, (bool) $options['force'] );
 				if ( 'unchanged' === $state || 'conflict' === $state ) {
+					// Sync: the source sets the place of an unchanged doc again.
+					if ( 'unchanged' === $state && ! $merge ) {
+						$this->assign_terms( $existing->ID, $item, $term_ids );
+					}
 					++$stats[ 'docs_' . $state ];
 					continue;
 				}
@@ -452,7 +606,16 @@ final class Importer {
 				'post_password'  => (string) $item['password'],
 				'post_author'    => $this->author( (string) $item['author'], (int) $options['author'] ),
 			);
-			if ( null !== $existing ) {
+			if ( null !== $existing && $merge ) {
+				// Merge: new text from the source; place, slug, status, order and author stay.
+				$post   = array(
+					'ID'           => $existing->ID,
+					'post_title'   => $post['post_title'],
+					'post_content' => $post['post_content'],
+					'post_excerpt' => $post['post_excerpt'],
+				);
+				$result = wp_update_post( wp_slash( $post ), true );
+			} elseif ( null !== $existing ) {
 				$post['ID'] = $existing->ID;
 				$result     = wp_update_post( wp_slash( $post ), true );
 			} else {
@@ -465,20 +628,9 @@ final class Importer {
 			$id = (int) $result;
 			++$stats[ null !== $existing ? 'docs_updated' : 'docs_created' ];
 
-			// Terms.
-			foreach ( self::TAXONOMIES as $taxonomy ) {
-				$ids = array();
-				foreach ( (array) ( $item['terms'][ $taxonomy ] ?? array() ) as $slug ) {
-					$term = get_term_by( 'slug', sanitize_title( (string) $slug ), $taxonomy );
-					if ( ! $term instanceof WP_Term && Taxonomies::TAG === $taxonomy ) {
-						$new  = wp_insert_term( (string) $slug, $taxonomy );
-						$term = is_array( $new ) ? get_term( (int) $new['term_id'], $taxonomy ) : null;
-					}
-					if ( $term instanceof WP_Term ) {
-						$ids[] = (int) $term->term_id;
-					}
-				}
-				wp_set_object_terms( $id, $ids, $taxonomy );
+			// Terms (merge: only for new docs; existing ones keep their place).
+			if ( ! $merge || null === $existing ) {
+				$this->assign_terms( $id, $item, $term_ids );
 			}
 
 			// Meta.
@@ -531,8 +683,11 @@ final class Importer {
 		);
 		$post_map = $this->post_map( $source );
 		$term_map = $this->term_map( $source );
+		$merge    = 'merge' === $options['mode'];
 
-		// Doc order per category (old post ids → new).
+		// Doc order per category (old post ids → new). Merge: an order built
+		// here stays; docs missing from it are put after the doc they follow
+		// in the source order.
 		foreach ( $reader->terms() as $term ) {
 			if ( Taxonomies::CATEGORY !== $term['taxonomy'] || ! isset( $term_map[ $term['id'] ], $term['meta']['_docs_order'] ) ) {
 				continue;
@@ -542,6 +697,15 @@ final class Importer {
 				if ( isset( $post_map[ (int) $old ] ) ) {
 					$ids[] = $post_map[ (int) $old ];
 				}
+			}
+			$current = $merge ? $this->meta->category_docs_order( $term_map[ $term['id'] ] ) : array();
+			if ( array() !== $current ) {
+				$category = $term_map[ $term['id'] ];
+				$added    = array_values( array_filter( array_diff( $ids, $current ), static fn( int $doc ): bool => has_term( $category, Taxonomies::CATEGORY, $doc ) ) );
+				if ( array() === $added ) {
+					continue;
+				}
+				$ids = self::insert_after_neighbours( $current, $ids, $added );
 			}
 			$this->meta->set_category_docs_order( $term_map[ $term['id'] ], $ids );
 			update_term_meta( $term_map[ $term['id'] ], '_docs_order', implode( ',', $ids ) );
@@ -564,6 +728,10 @@ final class Importer {
 			$slug_map[ $item['slug'] ] = $new_id;
 			$categories                = array_values( array_filter( array_map( static fn( string $slug ) => $terms_by_slug[ $slug ] ?? null, (array) ( $item['terms'][ Taxonomies::CATEGORY ] ?? array() ) ) ) );
 			$chosen                    = self::url_category( $categories, (string) ( $options['links'][ (int) $item['id'] ] ?? '' ) );
+			// Merge: a URL category set before (import or by hand) stays.
+			if ( $merge && $this->meta->doc_url_category_id( $new_id ) > 0 ) {
+				continue;
+			}
 			if ( null !== $chosen && isset( $term_map[ $chosen['id'] ] ) ) {
 				$this->meta->set_doc_url_category_id( $new_id, $term_map[ $chosen['id'] ] );
 				++$stats['url_categories'];
@@ -998,8 +1166,9 @@ final class Importer {
 	 * @return array<string, mixed>
 	 */
 	private function options( array $options ): array {
-		return array_merge(
+		$options = array_merge(
 			array(
+				'mode'     => 'merge',
 				'force'    => false,
 				'media'    => 'keep',
 				'modified' => array(),
@@ -1009,6 +1178,10 @@ final class Importer {
 			),
 			$options
 		);
+
+		$options['mode'] = 'sync' === $options['mode'] ? 'sync' : 'merge';
+
+		return $options;
 	}
 
 	/**
