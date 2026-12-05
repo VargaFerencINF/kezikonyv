@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
  * Discovery found none in the public content of the old site; this is the
  * safety net for drafts, private posts and widgets.
  *
- * Active only in active mode (BetterDocs is never active then), when the
+ * Active only outside parallel mode (never next to BetterDocs), when the
  * `betterdocs_shortcodes` setting is on and the tag is not taken by other
  * code. Unknown attributes are logged once per request when WP_DEBUG is on.
  */
@@ -160,7 +160,9 @@ final class BetterDocsShortcodes implements Service {
 	 * Registers the aliases (on `init`, after other plugins registered theirs).
 	 */
 	public function add_shortcodes(): void {
-		if ( ! $this->settings->get( 'betterdocs_shortcodes', true ) ) {
+		// Parallel mode: the BetterDocs shortcodes belong to BetterDocs, even
+		// the ones it does not register (e.g. Pro-only tags without Pro).
+		if ( ! $this->settings->get( 'betterdocs_shortcodes', true ) || ParallelMode::active( $this->settings ) ) {
 			return;
 		}
 

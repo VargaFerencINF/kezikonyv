@@ -1275,6 +1275,9 @@ switch ( $scenario ) {
 		$check( 'both data models registered side by side', post_type_exists( 'docs' ) && post_type_exists( PostTypes::POST_TYPE ) && taxonomy_exists( 'doc_category' ) && taxonomy_exists( Taxonomies::CATEGORY ) && taxonomy_exists( Taxonomies::KB ) );
 		$check( 'BetterDocs keeps its own post type', 'docs' !== PostTypes::POST_TYPE && get_post_type_object( 'docs' ) !== get_post_type_object( PostTypes::POST_TYPE ) );
 		$check( 'no old-base rules and no sitemaps in parallel mode', array() === fx_docs()->router()->legacy_bases() && fx_docs()->service( 'seo_sitemaps' )->docs_excluded() && array( Taxonomies::KB, Taxonomies::CATEGORY, Taxonomies::TAG ) === fx_docs()->service( 'seo_sitemaps' )->excluded_taxonomies() );
+		global $shortcode_tags;
+		$ours = array_filter( array_keys( Flexium\Docs\Compat\BetterDocsShortcodes::tags() ), static fn( string $tag ): bool => isset( $shortcode_tags[ $tag ] ) && is_array( $shortcode_tags[ $tag ] ) && $shortcode_tags[ $tag ][0] instanceof Flexium\Docs\Compat\BetterDocsShortcodes );
+		$check( 'no BetterDocs shortcode taken over in parallel mode', array() === $ours, $json( array_values( $ours ) ) );
 		$rules = (array) get_option( 'rewrite_rules', array() );
 		$check( 'no rewrite rule of ours on the BetterDocs base', ! isset( $rules['^dokumentacio(?:/(.*?))?/?$'] ) && ! isset( $rules['^docs(?:/(.*?))?/?$'] ) );
 		( new Flexium\Docs\Admin\ParallelNotice( fx_docs()->settings() ) )->register();
