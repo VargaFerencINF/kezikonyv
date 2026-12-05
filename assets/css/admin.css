@@ -111,3 +111,39 @@
 .fx-docs-import-progress{display:block;width:100%;max-width:760px;height:16px}
 .fx-docs-import [hidden]{display:none!important}
 .fx-docs-import-cancel{margin-top:20px}
+
+/* ---------- Docs → Landing page (phase 14) ---------- */
+.fx-docs-landing .fxl-panel{max-width:980px;margin:16px 0;padding:16px 18px;border:1px solid #dcdcde;border-radius:10px;background:#fff}
+.fx-docs-landing .fxl-panel h2{margin-top:0}
+.fx-docs-landing .fxl-hero-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.fx-docs-landing .fxl-hero-preview{display:flex;align-items:center;justify-content:center;width:240px;max-width:100%;aspect-ratio:16/9;border:1px dashed #c3c4c7;border-radius:8px;background:#f6f7f7;overflow:hidden}
+.fx-docs-landing .fxl-hero-preview img{width:100%;height:100%;object-fit:cover}
+.fx-docs-landing .fxl-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.fx-docs-landing .fxl-tabs{margin:12px 0;padding:0;list-style:none}
+.fx-docs-landing .fxl-tab{margin:0 0 14px;padding:10px 12px 12px;border:1px solid #c3c4c7;border-radius:10px;background:#f6f7f7}
+.fx-docs-landing .fxl-tab.is-dragging{border-color:#2271b1;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.fx-docs-landing .fxl-tab-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
+.fx-docs-landing .fxl-tab-head .fxl-label{flex:1 1 180px;min-width:0;font-weight:600}
+.fx-docs-landing .fxl-tab-ic,.fx-docs-landing .fxl-card-ic{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:32px;height:32px;border-radius:8px;background:#f0e8f6;color:#662d91}
+.fx-docs-landing .fxl-card-ic img{width:22px;height:22px;object-fit:contain}
+.fx-docs-landing .fxl-cards{min-height:44px;margin:0;padding:6px;list-style:none;border:1px dashed #c3c4c7;border-radius:8px;background:#fff}
+.fx-docs-landing .fxl-card{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0;padding:6px 8px;border:1px solid #dcdcde;border-radius:8px;background:#fff}
+.fx-docs-landing .fxl-card.is-dragging{border-color:#2271b1;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.fx-docs-landing .fxl-card-name{display:flex;flex-direction:column;flex:1 1 160px;min-width:0}
+.fx-docs-landing .fxl-card-title{font-weight:600;overflow-wrap:anywhere}
+.fx-docs-landing .fxl-card-count{color:#646970;font-size:12px}
+.fx-docs-landing .fxl-move{max-width:180px}
+.fx-docs-landing .fxl-btn{display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:32px;padding:0 4px}
+.fx-docs-landing .fxl-btn .dashicons{font-size:16px;width:16px;height:16px}
+.fx-docs-landing .fxl-handle{cursor:grab;touch-action:none}
+.fx-docs-landing .is-dragging .fxl-handle{cursor:grabbing}
+.fx-docs-landing .fxl-empty{margin:6px 0 0}
+.fx-docs-landing .fxl-empty[hidden]{display:none}
+.fx-docs-landing .fxl-new{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fx-docs-landing .fxl-new input{flex:1 1 200px;min-width:0}
+.fx-docs-landing .fxl-add-tab{margin-bottom:16px}
+.fx-docs-landing .fxl-unassigned{margin:8px 0 0;background:#fbfbfc}
+.fx-docs-landing .fxl-bar{position:sticky;bottom:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:10px;max-width:980px;padding:12px 0;background:#f0f0f1}
+.fx-docs-landing .fxl-status{margin:0}
+@media (max-width:600px){.fx-docs-landing .fxl-panel{padding:12px}.fx-docs-landing .fxl-move{max-width:100%;flex:1 1 100%}}
+@media (prefers-reduced-motion:no-preference){.fx-docs-landing .fxl-card,.fx-docs-landing .fxl-tab{transition:box-shadow .15s ease,border-color .15s ease}}

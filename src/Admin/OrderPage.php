@@ -180,7 +180,7 @@ final class OrderPage implements Service {
 							<?php $this->categories( $nodes ); ?>
 						</ol>
 					<?php else : ?>
-						<p class="description"><?php esc_html_e( 'The landing page shows the top-level categories in groups: their order inside each group is saved to the group (groups themselves are edited on the knowledge base screen).', 'flexium-docs' ); ?></p>
+						<p class="description"><?php esc_html_e( 'The landing page shows the top-level categories in groups: their order inside each group is saved to the group (the tabs themselves are edited on Docs → Landing page).', 'flexium-docs' ); ?></p>
 						<?php foreach ( $groups as $group ) : ?>
 							<?php
 							$label = '' !== $group['label'] ? $group['label'] : __( 'Categories', 'flexium-docs' );

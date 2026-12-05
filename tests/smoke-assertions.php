@@ -1644,6 +1644,96 @@ switch ( $scenario ) {
 		wp_delete_post( $theirs, true );
 		break;
 
+	case 'landing':
+		// Phase 14: landing page editor (REST): tabs, categories, header image.
+		$kb     = get_term_by( 'slug', 'kezikonyv', Taxonomies::KB );
+		$other  = get_term_by( 'slug', 'tudasbazis', Taxonomies::KB );
+		$before = fx_docs()->kb_settings()->get( $kb );
+		$roots  = array_map( 'intval', wp_list_pluck( fx_docs()->tree()->kb_tree( $kb ), 'id' ) );
+		$alien  = (int) ( wp_list_pluck( fx_docs()->tree()->kb_tree( $other ), 'id' )[0] ?? 0 );
+		$users  = array();
+		foreach ( array( 'editor', 'author' ) as $role ) {
+			$users[ $role ] = wp_insert_user(
+				array(
+					'user_login' => 'fx_smoke_landing_' . $role,
+					'user_pass'  => wp_generate_password(),
+					'role'       => $role,
+				)
+			);
+		}
+		$call   = static function ( string $route, array $body, int $user ) {
+			wp_set_current_user( $user );
+			$request = new WP_REST_Request( 'POST', '/flexium-docs/v1/landing/' . $route );
+			$request->set_header( 'content-type', 'application/json' );
+			$request->set_body( (string) wp_json_encode( $body ) );
+			return rest_do_request( $request );
+		};
+		$groups = array(
+			array(
+				'label'    => 'Első fül',
+				'icon'     => 'blocks',
+				'term_ids' => array( $roots[1] ?? 0, $alien, 999999 ),
+			),
+			array(
+				'label'    => '',
+				'icon'     => '',
+				'term_ids' => array( $roots[0] ?? 0 ),
+			),
+			array(
+				'label'    => '<b>Második</b>',
+				'icon'     => 'nincs-ilyen',
+				'term_ids' => array( $roots[0] ?? 0 ),
+			),
+		);
+		$check( 'landing save refused for visitors and authors', in_array( $call( (string) $kb->term_id, array( 'groups' => $groups ), 0 )->get_status(), array( 401, 403 ), true ) && 403 === $call( (string) $kb->term_id, array( 'groups' => $groups ), $users['author'] )->get_status() );
+		$r     = $call( (string) $kb->term_id, array( 'groups' => $groups ), $users['editor'] );
+		$saved = fx_docs()->kb_settings()->get( $kb )['landing_groups'];
+		$check(
+			'editor saves tabs: other KB / unknown ids dropped, unnamed tab dropped, tags stripped, unknown icon cleared',
+			200 === $r->get_status() && 2 === count( $saved ) && array( $roots[1] ) === array_map( 'intval', $saved[0]['term_ids'] ) && 'Második' === $saved[1]['label'] && '' === $saved[1]['icon'] && array( $roots[0] ) === array_map( 'intval', $saved[1]['term_ids'] ),
+			$json( $saved )
+		);
+		$check( 'home page follows the saved tabs', array( 'Első fül', 'Második' ) === array_slice( wp_list_pluck( fx_docs_view()->groups( $kb ), 'label' ), 0, 2 ) );
+		$check(
+			'header image: only attachments',
+			200 === $call(
+				(string) $kb->term_id,
+				array(
+					'groups'        => $groups,
+					'hero_image_id' => $roots[0],
+				),
+				$users['editor']
+			)->get_status() && 0 === (int) fx_docs()->kb_settings()->get( $kb )['hero_image_id']
+		);
+		$check( 'unknown knowledge base → 404', 404 === $call( '999999', array( 'groups' => array() ), $users['editor'] )->get_status() );
+
+		// New category straight from the editor.
+		$created = $call( $kb->term_id . '/category', array( 'name' => 'FX smoke új kategória' ), $users['editor'] );
+		$new_id  = (int) ( $created->get_data()['id'] ?? 0 );
+		$check( 'editor creates a top-level category in the KB', 201 === $created->get_status() && $new_id > 0 && $kb->term_id === ( fx_docs()->meta()->category_kb( $new_id )->term_id ?? 0 ) && in_array( $new_id, array_map( 'intval', wp_list_pluck( fx_docs()->tree()->kb_tree( $kb ), 'id' ) ), true ), $json( $created->get_data() ) );
+		$check( 'category creation refused for authors, empty name rejected', 403 === $call( $kb->term_id . '/category', array( 'name' => 'x' ), $users['author'] )->get_status() && 400 === $call( $kb->term_id . '/category', array( 'name' => '   ' ), $users['editor'] )->get_status() );
+		$home_groups = fx_docs_view()->groups( $kb );
+		$last_group  = end( $home_groups );
+		$check( 'new category without tab is listed under "Categories" on the home page', in_array( $new_id, array_map( 'intval', wp_list_pluck( $last_group['nodes'], 'id' ) ), true ) );
+
+		// Restore.
+		wp_set_current_user( 0 );
+		wp_delete_term( $new_id, Taxonomies::CATEGORY );
+		fx_docs()->kb_settings()->update(
+			$kb,
+			array(
+				'landing_groups' => $before['landing_groups'],
+				'hero_image_id'  => $before['hero_image_id'],
+			)
+		);
+		fx_docs()->tree()->flush();
+		require_once ABSPATH . 'wp-admin/includes/user.php';
+		foreach ( $users as $user_id ) {
+			wp_delete_user( (int) $user_id );
+		}
+		$check( 'landing settings restored', $before['landing_groups'] === fx_docs()->kb_settings()->get( $kb )['landing_groups'] );
+		break;
+
 	default:
 		WP_CLI::error( "Unknown scenario: $scenario" );
 }

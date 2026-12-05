@@ -380,6 +380,25 @@ Status code of the router's canonical redirects.
 add_filter( 'fx_docs_redirect_status', fn() => 302 ); // while testing
 ```
 
+### `fx_docs_landing_capability`
+Capability of the landing page editor (Docs → Landing page) and its REST routes (Phase 14). Creating a category also needs the category taxonomy's `edit_terms` capability.
+- `string $capability` default `manage_knowledge_base_terms` (editors and admins)
+
+```php
+add_filter( 'fx_docs_landing_capability', fn() => 'manage_options' ); // admins only
+```
+
+### `fx_docs_landing_saved`
+Action after the landing page editor saved a KB home (tabs and header image).
+- `WP_Term $kb`
+- `array $values` `landing_groups`, `hero_image_id`
+
+```php
+add_action( 'fx_docs_landing_saved', function ( $kb ) {
+	wp_cache_delete( 'my_menu_' . $kb->term_id );
+} );
+```
+
 ### `fx_docs_parallel_mode`
 Whether the docs run in parallel (test) mode (Phase 13): under `parallel_base`, noindex, out of the sitemaps, no old-base or `?p=` redirects. Default: the `parallel_mode` setting, always true while BetterDocs is active.
 - `bool $active`
@@ -785,6 +804,8 @@ Namespace `flexium-docs/v1` (`Rest\FeedbackController`). Public routes for anony
 | `POST /order` | `kbs[]`, `categories{parent: ids}`, `docs{category: ids}`, `groups{"kb:index": ids}`; cookie auth + `wp_rest` nonce, capability `manage_doc_terms` | 200 `{saved}`; 401 / 403 |
 | `GET /search` | `q` (≤ 100), `kb` (slug or id, empty = every KB), `limit` (1–20, default 8); no nonce (read-only) | 200 `{query, kb, total, results[], more_url}` (`Cache-Control: public, max-age=60`); 400 unknown KB; 429 |
 | `POST /search/log` | `q`, `kb` | 200 `{logged}`; the result count is computed on the server |
+| `POST /landing/{kb}` | `groups[]` (`label`, `icon`, `term_ids[]`), `hero_image_id`; cookie auth + `wp_rest` nonce, capability `fx_docs_landing_capability` | 200 `{groups, hero_image_id}` (only the KB's own top-level categories kept, unnamed tabs dropped); 404 unknown KB |
+| `POST /landing/{kb}/category` | `name`, `description`; also needs the category `edit_terms` capability | 201 `{id, name, count, icon, edit}` (top-level category of the KB); 400 empty name |
 | `POST /import/step` | `cursor` (`terms`, `docs:N`, `finalize`), `force`; cookie auth + `wp_rest` nonce, `manage_options`; needs an upload on Docs → Import | 200 `{cursor, stats, done, total}` (cursor `done`: files removed); 404 no upload; 409 another step running; 400 import error |
 
 ## Gutenberg blocks

@@ -193,6 +193,20 @@ final class Loader implements Service {
 
 		$this->enqueue_search();
 
+		// Tab bar overflow hint (plugin addition) on the pages with tabs.
+		if ( 'kb' === $page || 'root' === $page ) {
+			wp_enqueue_script(
+				'fx-docs-nav-overflow',
+				FX_DOCS_URL . 'assets/js/nav-overflow.js',
+				array(),
+				FX_DOCS_VERSION,
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
+			);
+		}
+
 		if ( 'single' === $page ) {
 			$this->enqueue_single_extras();
 		}

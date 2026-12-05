@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Flexium Docs 1.1.0\n"
+"Project-Id-Version: Flexium Docs 1.2.0\n"
 "Language: hu_HU\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -253,6 +253,7 @@ msgid "Upload and check"
 msgstr "Feltöltés és ellenőrzés"
 
 #: src/Admin/ImportPage.php:335
+#: src/Admin/LandingEditor.php:276
 #: src/Admin/OrderPage.php:150
 #: src/Admin/OrderPage.php:151
 #: src/Admin/OrderPage.php:160
@@ -368,92 +369,207 @@ msgstr "Importálás eredménye"
 msgid "Cancel and remove the uploaded file"
 msgstr "Mégse, a feltöltött fájl törlése"
 
-#: src/Admin/KbLanding.php:87
+#: src/Admin/KbLanding.php:82
+#: src/Admin/LandingEditor.php:223
 msgid "Choose header image"
 msgstr "Fejléckép kiválasztása"
 
-#: src/Admin/KbLanding.php:88
+#: src/Admin/KbLanding.php:83
+#: src/Admin/LandingEditor.php:224
 msgid "Use as header image"
 msgstr "Beállítás fejlécképként"
 
+#: src/Admin/KbLanding.php:100
+#: src/Admin/LandingEditor.php:219
+msgid "Header image"
+msgstr "Fejléckép"
+
+#: src/Admin/KbLanding.php:110
+#: src/Admin/LandingEditor.php:221
+msgid "Choose image"
+msgstr "Kép kiválasztása"
+
+#: src/Admin/KbLanding.php:111
+#: src/Admin/LandingEditor.php:222
+msgid "Remove image"
+msgstr "Kép eltávolítása"
+
+#: src/Admin/KbLanding.php:112
+msgid "Photo of the landing page hero and of the category / doc page headers. Without an image a soft colour band is shown."
+msgstr "A tudásbázis kezdőlapjának és a kategória- és dokumentumoldalak fejlécének fotója. Kép nélkül egy halvány színsáv jelenik meg."
+
 #: src/Admin/KbLanding.php:117
-msgid "Group"
-msgstr "Csoport"
+msgid "Tabs of the home page"
+msgstr "A főoldal fülei"
 
-#: src/Admin/KbLanding.php:118
-msgid "Group name"
-msgstr "Csoport neve"
+#: src/Admin/KbLanding.php:121
+msgid "No tabs yet: every category is listed under \"Categories\"."
+msgstr "Még nincs fül: minden kategória a „Kategóriák” alatt jelenik meg."
 
-#: src/Admin/KbLanding.php:119
+#: src/Admin/KbLanding.php:123
+msgid "Edit tabs and categories"
+msgstr "Fülek és kategóriák szerkesztése"
+
+#: src/Admin/LandingEditor.php:87
+#: src/Admin/LandingEditor.php:88
+#: src/Admin/LandingEditor.php:274
+msgid "Landing page"
+msgstr "Főoldal"
+
+#: src/Admin/LandingEditor.php:220
+msgid "Photo next to the title and the search box of the knowledge base home (also on the category and doc pages). Without an image a soft colour band is shown."
+msgstr "A tudásbázis főoldalán a cím és a kereső melletti kép (a kategória- és dokumentumoldalak fejlécében is). Kép nélkül egy lágy színsáv jelenik meg."
+
+#: src/Admin/LandingEditor.php:225
+msgid "Tabs and categories"
+msgstr "Fülek és kategóriák"
+
+#: src/Admin/LandingEditor.php:226
+msgid "The tabs are the buttons under the header of the home page; each tab shows its categories as cards, in this order. Drag a card or a tab by its handle, or use the buttons."
+msgstr "A fülek a főoldal fejléce alatti gombok; minden fül a saját kategóriáit mutatja kártyákon, ebben a sorrendben. Egy kártyát vagy fület a fogantyújánál fogva húzhatsz, vagy használd a gombokat."
+
+#: src/Admin/LandingEditor.php:227
+msgid "Tab"
+msgstr "Fül"
+
+#: src/Admin/LandingEditor.php:228
+msgid "Tab name"
+msgstr "Fül neve"
+
+#: src/Admin/LandingEditor.php:229
 #: src/Admin/TermFields.php:128
 #: src/Admin/TermFields.php:170
 #: src/Admin/TermFields.php:209
 msgid "Icon"
 msgstr "Ikon"
 
-#: src/Admin/KbLanding.php:120
-msgid "— Default (folder) —"
-msgstr "— Alapértelmezett (mappa) —"
+#: src/Admin/LandingEditor.php:230
+msgid "Add tab"
+msgstr "Új fül"
 
-#: src/Admin/KbLanding.php:121
-msgid "Add category…"
-msgstr "Kategória hozzáadása…"
+#: src/Admin/LandingEditor.php:231
+msgid "New tab"
+msgstr "Új fül"
 
-#: src/Admin/KbLanding.php:122
-msgid "Add group"
-msgstr "Csoport hozzáadása"
+#: src/Admin/LandingEditor.php:232
+msgid "Delete tab"
+msgstr "Fül törlése"
 
-#: src/Admin/KbLanding.php:123
+#. translators: %s: tab name.
+#: src/Admin/LandingEditor.php:234
+#, php-format
+msgid "Delete the tab \"%s\"? Its categories stay and move to \"Without tab\"."
+msgstr "Törlöd a(z) „%s” fület? A kategóriái megmaradnak, és a „Fül nélkül” részbe kerülnek."
+
+#: src/Admin/LandingEditor.php:235
+msgid "No categories yet: the tab stays hidden on the home page until it has one."
+msgstr "Még nincs benne kategória: a fül addig nem jelenik meg a főoldalon."
+
+#: src/Admin/LandingEditor.php:236
+msgid "Without tab"
+msgstr "Fül nélkül"
+
+#: src/Admin/LandingEditor.php:237
+msgid "Shown last on the home page under \"Categories\"."
+msgstr "A főoldalon utolsóként, a „Kategóriák” alatt jelennek meg."
+
+#: src/Admin/LandingEditor.php:238
 msgid "Move up"
 msgstr "Feljebb"
 
-#: src/Admin/KbLanding.php:124
+#: src/Admin/LandingEditor.php:239
 msgid "Move down"
 msgstr "Lejjebb"
 
-#: src/Admin/KbLanding.php:125
-msgid "Remove"
-msgstr "Eltávolítás"
+#: src/Admin/LandingEditor.php:240
+msgid "Drag to move"
+msgstr "Húzd az áthelyezéshez"
 
-#: src/Admin/KbLanding.php:126
-msgid "Remove group"
-msgstr "Csoport törlése"
+#: src/Admin/LandingEditor.php:241
+msgid "Tab of the category"
+msgstr "A kategória füle"
 
-#: src/Admin/KbLanding.php:127
-msgid "No categories in this group yet."
-msgstr "Ebben a csoportban még nincs kategória."
+#: src/Admin/LandingEditor.php:242
+msgid "docs"
+msgstr "dokumentum"
 
-#: src/Admin/KbLanding.php:128
-msgid "Moved."
-msgstr "Áthelyezve."
+#: src/Admin/LandingEditor.php:243
+msgid "Edit category"
+msgstr "Kategória szerkesztése"
 
-#: src/Admin/KbLanding.php:133
-msgid "Header image"
-msgstr "Fejléckép"
+#: src/Admin/LandingEditor.php:244
+msgid "New category name"
+msgstr "Új kategória neve"
 
-#: src/Admin/KbLanding.php:143
-msgid "Choose image"
-msgstr "Kép kiválasztása"
+#: src/Admin/LandingEditor.php:245
+msgid "Add category"
+msgstr "Kategória hozzáadása"
 
-#: src/Admin/KbLanding.php:144
-msgid "Remove image"
-msgstr "Kép eltávolítása"
+#: src/Admin/LandingEditor.php:246
+msgid "Creating the category…"
+msgstr "Kategória létrehozása…"
 
-#: src/Admin/KbLanding.php:145
-msgid "Photo of the landing page hero and of the category / doc page headers. Without an image a soft colour band is shown."
-msgstr "A tudásbázis kezdőlapjának és a kategória- és dokumentumoldalak fejlécének fotója. Kép nélkül egy halvány színsáv jelenik meg."
+#. translators: %s: category name.
+#: src/Admin/LandingEditor.php:248
+#, php-format
+msgid "Category \"%s\" created. Save to keep its place."
+msgstr "A(z) „%s” kategória létrejött. Mentsd el, hogy a helye is megmaradjon."
 
-#: src/Admin/KbLanding.php:150
-msgid "Landing groups"
-msgstr "Kezdőlapi csoportok"
+#: src/Admin/LandingEditor.php:249
+msgid "The category could not be created:"
+msgstr "A kategória nem hozható létre:"
 
-#: src/Admin/KbLanding.php:155
-msgid "The landing groups editor needs JavaScript."
-msgstr "A csoportszerkesztőhöz JavaScript szükséges."
+#. translators: 1: item name, 2: position, 3: number of items, 4: list name.
+#: src/Admin/LandingEditor.php:251
+#, php-format
+msgid "%1$s: position %2$d of %3$d in %4$s."
+msgstr "%1$s: %2$d. hely a(z) %3$d közül itt: %4$s."
 
-#: src/Admin/KbLanding.php:156
-msgid "Groups of the top-level categories on the knowledge base home page and in the sidebar, in this order. Categories in no group are listed last under \"Categories\"."
-msgstr "A főkategóriák csoportjai a tudásbázis kezdőlapján és az oldalsávban, ebben a sorrendben. A csoportba nem sorolt kategóriák a végén, a \"Kategóriák\" csoportban jelennek meg."
+#: src/Admin/LandingEditor.php:252
+msgid "Save"
+msgstr "Mentés"
+
+#: src/Admin/LandingEditor.php:253
+#: src/Admin/OrderPage.php:120
+msgid "Saving…"
+msgstr "Mentés…"
+
+#: src/Admin/LandingEditor.php:254
+msgid "Saved. The home page shows the new layout."
+msgstr "Mentve. A főoldal már az új elrendezést mutatja."
+
+#: src/Admin/LandingEditor.php:255
+msgid "Could not save:"
+msgstr "A mentés nem sikerült:"
+
+#: src/Admin/LandingEditor.php:256
+msgid "Every tab needs a name."
+msgstr "Minden fülnek kell név."
+
+#: src/Admin/LandingEditor.php:257
+#: src/Admin/OrderPage.php:123
+msgid "You have unsaved changes."
+msgstr "Nem mentett módosításaid vannak."
+
+#: src/Admin/LandingEditor.php:258
+msgid "View the home page"
+msgstr "Főoldal megtekintése"
+
+#: src/Admin/LandingEditor.php:259
+msgid "folder (default)"
+msgstr "mappa (alapértelmezett)"
+
+#: src/Admin/LandingEditor.php:268
+msgid "Sorry, you are not allowed to edit the landing page."
+msgstr "Nincs jogosultságod a főoldal szerkesztéséhez."
+
+#: src/Admin/LandingEditor.php:284
+msgid "Create a knowledge base first."
+msgstr "Előbb hozz létre egy tudásbázist."
+
+#: src/Admin/LandingEditor.php:287
+msgid "The landing page editor needs JavaScript."
+msgstr "A főoldal-szerkesztőhöz JavaScript szükséges."
 
 #: src/Admin/OrderPage.php:82
 #: src/Admin/OrderPage.php:146
@@ -476,10 +592,6 @@ msgstr "Sorrend"
 msgid "%1$s moved to position %2$d of %3$d."
 msgstr "%1$s áthelyezve: %2$d. hely a(z) %3$d közül."
 
-#: src/Admin/OrderPage.php:120
-msgid "Saving…"
-msgstr "Mentés…"
-
 #: src/Admin/OrderPage.php:121
 msgid "Order saved."
 msgstr "A sorrend mentve."
@@ -487,10 +599,6 @@ msgstr "A sorrend mentve."
 #: src/Admin/OrderPage.php:122
 msgid "The order could not be saved."
 msgstr "A sorrendet nem sikerült menteni."
-
-#: src/Admin/OrderPage.php:123
-msgid "You have unsaved changes."
-msgstr "Nem mentett módosításaid vannak."
 
 #: src/Admin/OrderPage.php:136
 msgid "Sorry, you are not allowed to reorder docs."
@@ -516,8 +624,8 @@ msgid "Top-level categories"
 msgstr "Legfelső szintű kategóriák"
 
 #: src/Admin/OrderPage.php:183
-msgid "The landing page shows the top-level categories in groups: their order inside each group is saved to the group (groups themselves are edited on the knowledge base screen)."
-msgstr "A kezdőlap csoportokban mutatja a legfelső szintű kategóriákat: a csoporton belüli sorrend a csoportba mentődik (magukat a csoportokat a tudásbázis szerkesztőoldalán lehet módosítani)."
+msgid "The landing page shows the top-level categories in groups: their order inside each group is saved to the group (the tabs themselves are edited on Docs → Landing page)."
+msgstr "A főoldal csoportokban (fülekben) mutatja a legfelső szintű kategóriákat: a fülön belüli sorrend a fülbe mentődik (magukat a füleket a Főoldal menüpontban lehet szerkeszteni)."
 
 #: src/Admin/OrderPage.php:203
 msgid "Save order"
@@ -1466,7 +1574,7 @@ msgstr "Ezt a cikket már értékelted."
 
 #: src/Rest/FeedbackController.php:216
 #: src/Rest/FeedbackController.php:250
-#: src/Templates/Loader.php:243
+#: src/Templates/Loader.php:257
 msgid "Something went wrong. Please try again later."
 msgstr "Hiba történt. Kérjük, próbáld újra később."
 
@@ -1538,14 +1646,20 @@ msgstr "Egy másik importálási lépés fut. Várj egy percet, és próbáld ú
 msgid "There is no uploaded import. Upload the export again."
 msgstr "Nincs feltöltött import. Töltsd fel újra az exportot."
 
+#: src/Rest/LandingController.php:154
+#: src/Rest/LandingController.php:202
+#: src/Rest/SearchController.php:190
+msgid "Unknown knowledge base."
+msgstr "Ismeretlen tudásbázis."
+
+#: src/Rest/LandingController.php:206
+msgid "The category needs a name."
+msgstr "A kategóriának kell név."
+
 #: src/Rest/OrderController.php:144
 #: src/Rest/OrderController.php:180
 msgid "You are not allowed to reorder knowledge bases."
 msgstr "Nincs jogosultságod a tudásbázisok sorrendjének módosításához."
-
-#: src/Rest/SearchController.php:190
-msgid "Unknown knowledge base."
-msgstr "Ismeretlen tudásbázis."
 
 #. translators: %s: search query.
 #: src/Seo/Context.php:244
@@ -1570,58 +1684,58 @@ msgstr "Túl sok kérés. Kérjük, próbáld újra kicsit később."
 msgid "The page has expired. Please reload it and try again."
 msgstr "Az oldal lejárt. Kérjük, töltsd újra, és próbáld meg ismét."
 
-#: src/Templates/Loader.php:238
+#: src/Templates/Loader.php:252
 msgid "Thank you for your feedback!"
 msgstr "Köszönjük a visszajelzést!"
 
-#: src/Templates/Loader.php:239
+#: src/Templates/Loader.php:253
 msgid "Thank you! What could we improve?"
 msgstr "Köszönjük! Min javíthatnánk?"
 
-#: src/Templates/Loader.php:240
+#: src/Templates/Loader.php:254
 msgid "Thank you, we have received your message."
 msgstr "Köszönjük, megkaptuk az üzenetedet."
 
-#: src/Templates/Loader.php:241
+#: src/Templates/Loader.php:255
 msgid "You have already rated this article. Thank you!"
 msgstr "Ezt a cikket már értékelted. Köszönjük!"
 
-#: src/Templates/Loader.php:242
+#: src/Templates/Loader.php:256
 msgid "Sending…"
 msgstr "Küldés…"
 
-#: src/Templates/Loader.php:244
+#: src/Templates/Loader.php:258
 msgid "Please fill in every field correctly."
 msgstr "Kérjük, tölts ki minden mezőt helyesen."
 
-#: src/Templates/Loader.php:283
+#: src/Templates/Loader.php:297
 msgid "Search results"
 msgstr "Keresési találatok"
 
 #. translators: %d: number of results.
-#: src/Templates/Loader.php:285
+#: src/Templates/Loader.php:299
 #, php-format
 msgid "%d results"
 msgstr "%d találat"
 
-#: src/Templates/Loader.php:286
+#: src/Templates/Loader.php:300
 msgid "1 result"
 msgstr "1 találat"
 
-#: src/Templates/Loader.php:287
+#: src/Templates/Loader.php:301
 msgid "No docs match your search."
 msgstr "Nincs a keresésnek megfelelő dokumentum."
 
-#: src/Templates/Loader.php:288
+#: src/Templates/Loader.php:302
 msgid "Searching…"
 msgstr "Keresés…"
 
-#: src/Templates/Loader.php:289
+#: src/Templates/Loader.php:303
 msgid "The search is not available right now."
 msgstr "A keresés most nem érhető el."
 
 #. translators: %d: number of results.
-#: src/Templates/Loader.php:291
+#: src/Templates/Loader.php:305
 #, php-format
 msgid "All results (%d)"
 msgstr "Az összes találat (%d)"
@@ -1854,7 +1968,7 @@ msgstr "Egy tudásbázis kategóriakártyái, mint a kezdőlapján."
 #: blocks/search/block.json
 msgctxt "block keyword"
 msgid "docs"
-msgstr "dokumentáció"
+msgstr "dokumentum"
 
 #: blocks/category-grid/block.json
 msgctxt "block keyword"

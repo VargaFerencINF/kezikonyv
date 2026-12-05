@@ -164,6 +164,7 @@ scenario seo
 scenario admin
 scenario import_guard
 scenario performance
+scenario landing
 # HTTP checks need a running site: FX_DOCS_SMOKE_URL=http://localhost:8890
 if [ -n "${FX_DOCS_SMOKE_URL:-}" ]; then
 	echo "== HTTP (${FX_DOCS_SMOKE_URL})"
