@@ -53,3 +53,5 @@ WP_PATH=/path/to/test-wp tests/smoke.sh   # WP-CLI smoke test (local test sites 
 wp fx-docs demo seed && wp fx-docs parity --demo   # demo data + HTTP URL checks
 git archive --format=zip --prefix=flexium-docs/ -o flexium-docs.zip HEAD   # release zip
 ```
+
+GitHub release: bump the version (plugin header + `FX_DOCS_VERSION`), write `docs/releases/v{version}.md` (Hungarian release text), push; the user starts Actions → Release → Run workflow (`.github/workflows/release.yml` creates the tag, the zip and the release). This session cannot push tags or create releases (GitHub 403).
