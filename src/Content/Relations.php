@@ -123,18 +123,23 @@ final class Relations {
 	 * @param int|WP_Post $doc Doc post or id.
 	 */
 	public function doc_url_category( int|WP_Post $doc ): ?WP_Term {
-		$doc_id     = $doc instanceof WP_Post ? $doc->ID : $doc;
+		$doc_id = $doc instanceof WP_Post ? $doc->ID : $doc;
+		$frozen = $this->meta->doc_url_category_id( $doc_id );
+
+		// Frozen URL category (every imported doc): no name ordering needed.
+		$cached = get_the_terms( $doc_id, Taxonomies::CATEGORY );
+		if ( $frozen > 0 && is_array( $cached ) ) {
+			foreach ( $cached as $category ) {
+				if ( $category->term_id === $frozen ) {
+					return $category;
+				}
+			}
+		}
+
 		$categories = $this->doc_categories( $doc_id );
 
 		if ( array() === $categories ) {
 			return null;
-		}
-
-		$frozen = $this->meta->doc_url_category_id( $doc_id );
-		foreach ( $categories as $category ) {
-			if ( $category->term_id === $frozen ) {
-				return $category;
-			}
 		}
 
 		/**

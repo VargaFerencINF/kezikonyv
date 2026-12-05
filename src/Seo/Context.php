@@ -325,6 +325,7 @@ final class Context {
 				}
 				break;
 			case 'kb':
+				$this->view->prime( array() );
 				foreach ( $this->view->nodes( $object instanceof WP_Term ? $object : null ) as $node ) {
 					$link    = get_term_link( (int) $node['id'], 'doc_category' );
 					$items[] = array(

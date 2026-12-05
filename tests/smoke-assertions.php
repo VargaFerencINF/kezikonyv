@@ -519,7 +519,7 @@ switch ( $scenario ) {
 		require_once ABSPATH . 'wp-admin/includes/post.php';
 		$sample = get_sample_permalink( $draft->ID );
 		$check( 'draft keeps the core preview link; editor sample permalink has %postname%', str_contains( (string) get_permalink( $draft ), 'p=' . $draft->ID ) && str_ends_with( (string) $sample[0], '/dokumentacio/kezikonyv/panel/%postname%/' ) && 'keszletkezeles-vazlat' === $sample[1], $json( $sample ) );
-		$check( 'URL check list: 3 pages + 10 categories + 10 docs + 1 tag + 9 redirects + 7 not found', 40 === count( Flexium\Docs\Demo\Seeder::expected_urls() ) );
+		$check( 'URL check list: 3 pages + 10 categories + 10 docs + 1 tag + 15 redirects + 7 not found', 46 === count( Flexium\Docs\Demo\Seeder::expected_urls() ) );
 
 		// Router: every check resolves as expected (HTTP-only checks excluded).
 		$router = fx_docs()->router();
@@ -528,7 +528,7 @@ switch ( $scenario ) {
 			if ( ! str_ends_with( $row['path'], '/' ) ) {
 				continue; // Trailing slash redirect is WordPress' job (HTTP check).
 			}
-			$r  = $router->resolve( (string) substr( $row['path'], strlen( '/dokumentacio/' ) ) );
+			$r  = $router->resolve_path( $row['path'] );
 			$ok = match ( $row['status'] ) {
 				200     => $r->is_page() && ( '' === $row['slug'] || ( $r->target instanceof WP_Post ? $r->target->post_name : $r->target->slug ) === $row['slug'] ),
 				301     => Flexium\Docs\Routing\Resolution::REDIRECT === $r->type && $path_of( $r->redirect ) === $row['target'],
@@ -538,7 +538,7 @@ switch ( $scenario ) {
 				$wrong[] = $row['path'] . ' → ' . $r->type . ' ' . $r->redirect . ' (' . $r->reason . ')';
 			}
 		}
-		$check( 'router resolves all 39 path checks (200 / 301 / 404)', array() === $wrong, $json( $wrong ) );
+		$check( 'router resolves all 45 path checks (200 / 301 / 404)', array() === $wrong, $json( $wrong ) );
 		$check( 'router query vars: doc → singular docs, category → doc_category', array( 'post_type' => 'docs', 'docs' => 'nyomtatas', 'name' => 'nyomtatas' ) === $router->resolve( 'kezikonyv/panel/nyomtatas' )->query_vars && array( 'doc_category' => 'panel' ) === $router->resolve( 'kezikonyv/panel' )->query_vars ); // phpcs:ignore WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound
 
 		$kb_ids  = wp_list_pluck( fx_docs_get_knowledge_bases(), 'slug' );
@@ -634,6 +634,8 @@ switch ( $scenario ) {
 		break;
 
 	case 'components':
+		$styled = Flexium\Docs\Front\SingleComponents::important_link_styles( '<a style="color: #fff; text-decoration: none; background-color: #6b2d90" href="#">x</a><a style="color:#000 !important">y</a>' );
+		$check( 'inline link colours of the content win over the doc CSS (!important added once)', '<a style="color: #fff !important; text-decoration: none !important; background-color: #6b2d90" href="#">x</a><a style="color:#000 !important">y</a>' === $styled, $styled );
 		$toc = new Flexium\Docs\Front\Toc();
 		$check( 'TOC id: Hungarian accents folded', 'arvizturo-tukorfurogep' === $toc::slugify( 'Árvíztűrő  tükörfúrógép!' ) && 'szakasz' === $toc::slugify( '???' ) );
 		$html = '<h2>Példa</h2><p id="pelda-2">x</p><h3 class="a">Példa</h3><h4 id="sajat">Saját id</h4><h5>Kimarad</h5><h2> </h2><h2>Kód &amp; <em>minta</em></h2>';
@@ -1328,7 +1330,7 @@ switch ( $scenario ) {
 
 	case 'import':
 		// BetterDocs export import (Phase 11b) on a site without demo content.
-		$fixtures = dirname( __FILE__ ) . '/fixtures/';
+		$fixtures = __DIR__ . '/fixtures/';
 		$importer = fx_docs()->importer();
 		$meta     = fx_docs()->meta();
 		$host     = 'bd-fixture.example';
@@ -1344,7 +1346,8 @@ switch ( $scenario ) {
 			$cursor = 'terms';
 			$total  = array();
 			$steps  = array();
-			while ( 'done' !== $cursor && count( $steps ) < 20 ) {
+			$guard  = 0;
+			while ( 'done' !== $cursor && $guard++ < 20 ) {
 				$step = $importer->run( $reader, $opts, $cursor );
 				if ( is_wp_error( $step ) ) {
 					$total['error'] = $step->get_error_message();
@@ -1404,20 +1407,54 @@ switch ( $scenario ) {
 		$check( 'imported docs are searchable', in_array( $alpha->ID, array_map( 'intval', wp_list_pluck( (array) ( fx_docs_search( 'alpha lead', 'kb-a' )['results'] ?? array() ), 'id' ) ), true ) );
 		$check( 'SEO: Yoast noindex and description honored', Flexium\Docs\Seo\Context::yoast_noindex( $gamma->ID ) && ! Flexium\Docs\Seo\Context::yoast_noindex( $alpha->ID ) && 'Alpha description from Yoast.' === Flexium\Docs\Seo\Context::yoast_description( $alpha ) );
 		$sitemap_args = apply_filters( 'wp_sitemaps_posts_query_args', array(), 'docs' );
-		$check( 'core sitemap leaves out Yoast noindex docs', ! in_array( $gamma->ID, get_posts( array_merge( $sitemap_args, array( 'post_type' => 'docs', 'fields' => 'ids', 'posts_per_page' => -1 ) ) ), true ) );
+		$check(
+			'core sitemap leaves out Yoast noindex docs',
+			! in_array(
+				$gamma->ID,
+				get_posts(
+					array_merge(
+						$sitemap_args,
+						array(
+							'post_type'      => 'docs',
+							'fields'         => 'ids',
+							'posts_per_page' => -1,
+						)
+					)
+				),
+				true
+			)
+		);
 
 		// Compat: [link_from_postid] left in content.
 		$compat = fx_docs()->service( 'compat_link' );
 		$check( 'compat [link_from_postid] filter (old id → permalink, scheme replaced)', $compat && 'x <a href="' . esc_url( get_permalink( $beta ) ) . '">b</a>' === $compat->filter( 'x <a href="https://[link_from_postid id= 102 withHttp=true]">b</a>' ) );
 		$check( 'compat [link_from_postid] unknown id → #', $compat && '#' === $compat->url( 999999 ) );
+		$check( 'old post id → imported doc (?p= redirects)', $beta->ID === Flexium\Docs\Import\Importer::post_for_old_id( 102 ) && 0 === Flexium\Docs\Import\Importer::post_for_old_id( 999999 ) );
 
 		// Re-import: idempotent.
 		$again = $run_all( $source->xml, $options );
 		$check( 're-import: everything unchanged, nothing created', 3 === ( $again['docs_unchanged'] ?? 0 ) && 0 === ( $again['docs_created'] ?? 0 ) && 0 === ( $again['doc_category_created'] ?? 0 ), $json( $again ) );
-		$check( 're-import keeps one doc per slug', 1 === count( get_posts( array( 'post_type' => 'docs', 'name' => 'alpha', 'post_status' => 'any', 'fields' => 'ids' ) ) ) );
+		$check(
+			're-import keeps one doc per slug',
+			1 === count(
+				get_posts(
+					array(
+						'post_type'   => 'docs',
+						'name'        => 'alpha',
+						'post_status' => 'any',
+						'fields'      => 'ids',
+					)
+				)
+			)
+		);
 
 		// Changed source + local edit → conflict; force overwrites.
-		wp_update_post( array( 'ID' => $alpha->ID, 'post_title' => 'Alpha (edited here)' ) );
+		wp_update_post(
+			array(
+				'ID'         => $alpha->ID,
+				'post_title' => 'Alpha (edited here)',
+			)
+		);
 		$changed = get_temp_dir() . 'fx-smoke-export-changed.xml';
 		file_put_contents( $changed, str_replace( array( '<title><![CDATA[Alpha]]>', '<title><![CDATA[Beta]]>' ), array( '<title><![CDATA[Alpha 2]]>', '<title><![CDATA[Beta 2]]>' ), (string) file_get_contents( $source->xml ) ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 		$plan2 = $importer->plan( new Flexium\Docs\Import\WxrReader( $changed ), $options );
@@ -1443,7 +1480,13 @@ switch ( $scenario ) {
 		$anon_req->set_param( 'cursor', 'terms' );
 		$anon = rest_do_request( $anon_req );
 		$check( 'REST import step refuses visitors', in_array( $anon->get_status(), array( 401, 403 ), true ), (string) $anon->get_status() );
-		$admin_id = (int) ( get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID' ) )[0] ?? 0 );
+		$admin_id = (int) ( get_users(
+			array(
+				'role'   => 'administrator',
+				'number' => 1,
+				'fields' => 'ID',
+			)
+		)[0] ?? 0 );
 		wp_set_current_user( $admin_id );
 		$req = new WP_REST_Request( 'POST', '/flexium-docs/v1/import/step' );
 		$req->set_param( 'cursor', 'terms' );
@@ -1471,10 +1514,44 @@ switch ( $scenario ) {
 
 	case 'import_guard':
 		// With the demo content on the site the import refuses to run.
-		$reader = new Flexium\Docs\Import\WxrReader( dirname( __FILE__ ) . '/fixtures/betterdocs-export.xml' );
+		$reader = new Flexium\Docs\Import\WxrReader( __DIR__ . '/fixtures/betterdocs-export.xml' );
 		$check( 'import refuses while demo content is present', is_wp_error( fx_docs()->importer()->run( $reader, array(), 'terms' ) ) );
 		$plan = fx_docs()->importer()->plan( $reader );
 		$check( 'dry run warns about the demo content', (bool) preg_grep( '/demo/i', (array) $plan['warnings'] ) );
+		break;
+
+	case 'performance':
+		// Lists of docs: permalinks of a whole KB after View::prime() cost no queries (Phase 12).
+		global $wpdb;
+		wp_cache_flush();
+		$kb                                     = get_term_by( 'slug', 'kezikonyv', 'knowledge_base' );
+		$GLOBALS['wp_query']->queried_object    = $kb;
+		$GLOBALS['wp_query']->queried_object_id = $kb ? $kb->term_id : 0;
+		$GLOBALS['wp_query']->is_tax            = true;
+		$view                                   = fx_docs_view();
+		$ref                                    = new ReflectionProperty( $view, 'primed_kb' );
+		$ref->setValue( $view, false );
+		$ids = array();
+		foreach ( fx_docs()->tree()->kb_tree( $kb ) as $node ) {
+			$ids = array_merge( $ids, $view->subtree_doc_ids( $node ) );
+		}
+		$view->prime( array() );
+		// Docs in several categories without a frozen URL category ask the
+		// database for the name order (old-site rule): one query each.
+		$allowed = 0;
+		foreach ( $ids as $id ) {
+			$cats     = get_the_terms( $id, 'doc_category' );
+			$allowed += is_array( $cats ) && count( $cats ) > 1 && 0 === fx_docs()->meta()->doc_url_category_id( $id ) ? 1 : 0;
+		}
+		$before = $wpdb->num_queries;
+		foreach ( $ids as $id ) {
+			get_permalink( $id );
+			get_the_title( $id );
+		}
+		foreach ( fx_docs()->tree()->kb_tree( $kb ) as $node ) {
+			get_term_link( (int) $node['id'], 'doc_category' );
+		}
+		$check( 'KB docs and categories: links cost no queries after prime() (' . count( $ids ) . ' docs)', count( $ids ) > 5 && $wpdb->num_queries - $before <= $allowed, ( $wpdb->num_queries - $before ) . ' queries, ' . $allowed . ' allowed' );
 		break;
 
 	default:

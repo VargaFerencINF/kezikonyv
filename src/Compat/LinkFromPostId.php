@@ -116,15 +116,7 @@ final class LinkFromPostId implements Service {
 			return $this->cache[ $old_id ];
 		}
 
-		global $wpdb;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- per-request cache above; rare legacy content.
-		$post_id = (int) $wpdb->get_var(
-			$wpdb->prepare(
-				"SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value LIKE %s ORDER BY post_id DESC LIMIT 1",
-				Importer::ID_META,
-				'%:' . $wpdb->esc_like( (string) $old_id )
-			)
-		);
+		$post_id = Importer::post_for_old_id( $old_id );
 		if ( 0 === $post_id && '' === (string) get_post_meta( $old_id, Importer::ID_META, true ) && 'publish' === get_post_status( $old_id ) ) {
 			$post_id = $old_id;
 		}

@@ -17,9 +17,10 @@ defined( 'ABSPATH' ) || exit;
  * Accepts:
  * - a .xml WXR export (BetterDocs → Export, or Tools → Export of the docs);
  * - a .zip with one .xml export and optionally one .csv docs index
- *   (columns id, modified or modified_gmt, link: tools/discovery output
- *   or the docs REST API), which brings the modification dates and old
- *   addresses the export lacks.
+ *   (columns id, modified or modified_gmt, link: tools/discovery output,
+ *   or `wp post list --post_type=docs --fields=ID,post_modified_gmt,url
+ *   --format=csv` on the old site), which brings the modification dates
+ *   and old addresses the export lacks.
  * ZIP entries are extracted under names chosen here (no paths from the
  * archive), only .xml and .csv, at most 64 MB each.
  */
@@ -136,6 +137,14 @@ final class Source {
 			return $out;
 		}
 		$header = array_map( static fn( $h ) => strtolower( trim( (string) preg_replace( '/^\xEF\xBB\xBF/', '', (string) $h ) ) ), $header );
+		// `wp post list --fields=ID,post_modified_gmt,url --format=csv` on the old site works as is.
+		$aliases = array(
+			'post_modified_gmt' => 'modified_gmt',
+			'post_modified'     => 'modified',
+			'url'               => 'link',
+			'permalink'         => 'link',
+		);
+		$header  = array_map( static fn( string $h ): string => in_array( $aliases[ $h ] ?? '', $header, true ) ? $h : ( $aliases[ $h ] ?? $h ), $header );
 		while ( ( $row = fgetcsv( $handle ) ) !== false ) { // phpcs:ignore Generic.CodeAnalysis.AssignmentInCondition.FoundInWhileCondition
 			$data = array_combine( $header, array_pad( array_slice( $row, 0, count( $header ) ), count( $header ), '' ) );
 			$id   = (int) ( $data['id'] ?? 0 );

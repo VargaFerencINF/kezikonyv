@@ -12,5 +12,6 @@
 /docs/discovery-data export-ignore
 /docs/url-inventory.csv export-ignore
 /docs/ROADMAP.md     export-ignore
+/docs/QA-REPORT.md   export-ignore
 /designs             export-ignore
 /docs/screens        export-ignore

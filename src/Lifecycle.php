@@ -71,6 +71,9 @@ final class Lifecycle {
 		// Own tables (dbDelta: creates or updates, never drops).
 		Data\Schema::install();
 
+		// Rewrite rules may have changed (e.g. old docs bases): rebuild them.
+		update_option( self::FLUSH_FLAG, 1, false );
+
 		// The index format may have changed: rebuild it (Search\Index::maybe_rebuild()).
 		update_option( Search\Index::REBUILD_FLAG, 1, false );
 

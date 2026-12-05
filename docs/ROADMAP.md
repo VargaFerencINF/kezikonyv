@@ -17,7 +17,7 @@ Phase plan from `docs/PROJECT-BRIEF.md`, with the changes decided since (reasons
 | 10 | SEO and structured data | done | Category / tag indexing are settings (decided 2026-12-02: switchable; default categories indexed, tags not). |
 | 11 | Admin experience and analytics | done | Settings, ordering (incl. landing groups), URL category box, view counter + statistics, 2 Gutenberg blocks (switchable). |
 | 11b | BetterDocs import | done | Docs → Import + `wp fx-docs import-betterdocs` (`.xml` / `.zip`, dry run, repeatable with conflict detection). No redirect table: the router fallback answers every old address (410 / 410 checked); `wp fx-docs import-redirects` builds the checks. The export has no media, dates, reactions: dates from a docs index CSV, images stay on / are pointed to the copied uploads. |
-| **12** | **Cutover runbook and QA** | **next** | Cutover = launching the new site; rollback = pointing the domain back. |
+| 12 | Cutover runbook and QA | done | Cutover = launching the new site; rollback = pointing the domain back. Runbook dry-run on a beta copy with the real export; `wp fx-docs preflight` and `link-audit`; QA checklist and before / after numbers in `docs/QA-REPORT.md`. Fixed on the way: old-address gaps (`/docs/…`, `?p=`, pagination, feeds) and query counts that grew with the KB size. Next: the launch itself (final export, `docs/CUTOVER.md`). |
 
 ## Open decisions
 

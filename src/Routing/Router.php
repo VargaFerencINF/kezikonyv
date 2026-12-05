@@ -46,6 +46,11 @@ final class Router implements Service {
 	public const QUERY_VAR = 'fx_docs_path';
 
 	/**
+	 * Query var of addresses under an old docs base (see legacy_bases()).
+	 */
+	public const LEGACY_VAR = 'fx_docs_legacy';
+
+	/**
 	 * Resolution of the current request (null when not a docs request).
 	 *
 	 * @var Resolution|null
@@ -119,6 +124,27 @@ final class Router implements Service {
 	public function add_rules(): void {
 		$base = preg_quote( $this->urls->base(), '#' );
 		add_rewrite_rule( '^' . $base . '(?:/(.*?))?/?$', 'index.php?' . self::QUERY_VAR . '=$matches[1]', 'top' );
+
+		foreach ( $this->legacy_bases() as $legacy ) {
+			add_rewrite_rule( '^' . preg_quote( $legacy, '#' ) . '(?:/(.*?))?/?$', 'index.php?' . self::LEGACY_VAR . '=' . rawurlencode( $legacy ) . '&' . self::QUERY_VAR . '=$matches[1]', 'top' );
+		}
+	}
+
+	/**
+	 * Old bases of the docs whose addresses redirect to the current base
+	 * (the old site answered `/docs/…` with a 301 to `/dokumentacio/…`).
+	 *
+	 * @return string[]
+	 */
+	public function legacy_bases(): array {
+		/**
+		 * Filters the old docs bases that redirect to the current base.
+		 *
+		 * @param string[] $bases Default array( 'docs' ).
+		 */
+		$bases = (array) apply_filters( 'fx_docs_legacy_bases', array( 'docs' ) );
+
+		return array_values( array_diff( array_filter( array_map( static fn( $b ): string => trim( (string) $b, '/' ), $bases ), 'strlen' ), array( $this->urls->base() ) ) );
 	}
 
 	/**
@@ -156,6 +182,7 @@ final class Router implements Service {
 	 */
 	public function query_vars( array $vars ): array {
 		$vars[] = self::QUERY_VAR;
+		$vars[] = self::LEGACY_VAR;
 
 		return $vars;
 	}
@@ -171,7 +198,18 @@ final class Router implements Service {
 			return $query_vars;
 		}
 
-		$this->current = $this->resolve( (string) $query_vars[ self::QUERY_VAR ] );
+		$path = (string) $query_vars[ self::QUERY_VAR ];
+		if ( isset( $query_vars[ self::LEGACY_VAR ] ) ) {
+			$legacy = trim( (string) $query_vars[ self::LEGACY_VAR ], '/' ) . ( '' !== trim( $path, '/' ) ? '/' . trim( $path, '/' ) : '' );
+			// A real page at the old address keeps it.
+			$page = get_page_by_path( $legacy );
+			if ( $page instanceof WP_Post && 'publish' === $page->post_status ) {
+				return array( 'pagename' => $legacy );
+			}
+			$this->current = $this->legacy( $path );
+		} else {
+			$this->current = $this->resolve( $path );
+		}
 
 		return $this->current->query_vars;
 	}
@@ -266,6 +304,9 @@ final class Router implements Service {
 		}
 
 		$resolution ??= $this->fallback( $segments );
+		if ( Resolution::NOT_FOUND === $resolution->type ) {
+			$resolution = $this->old_variant( $segments ) ?? $resolution;
+		}
 
 		/**
 		 * Filters the resolution of a docs path.
@@ -352,16 +393,105 @@ final class Router implements Service {
 			return $this->redirect( $this->urls->doc_path( $doc ), $doc, 'doc slug found under another path' );
 		}
 
-		if ( $category instanceof WP_Term ) {
-			return $this->redirect( $this->urls->category_path( $category ), $category, 'category slug found under another path' );
-		}
-
+		// Longer old addresses are doc addresses: a renamed doc wins over a
+		// category with the doc's old slug.
 		$renamed = $this->find_doc_by_old_slug( $last );
 		if ( null !== $renamed ) {
 			return $this->redirect( $this->urls->doc_path( $renamed ), $renamed, 'old doc slug' );
 		}
 
+		if ( $category instanceof WP_Term ) {
+			return $this->redirect( $this->urls->category_path( $category ), $category, 'category slug found under another path' );
+		}
+
 		return $this->not_found( 'nothing matches' );
+	}
+
+	/**
+	 * Old-site address variants that have no page of their own here:
+	 * `…/page/N` (the old KB and category archives were paginated),
+	 * `…/{doc}/N` (numeric page suffix), `…/feed/…`, BetterDocs author
+	 * archives (`authors/…`, sent to the home page like the old site did).
+	 * The rest of the address is resolved and redirected to.
+	 *
+	 * @param string[] $segments Segments of a path that did not resolve.
+	 */
+	private function old_variant( array $segments ): ?Resolution {
+		if ( array() === $segments ) {
+			return null;
+		}
+		if ( 'authors' === $segments[0] ) {
+			return new Resolution( Resolution::REDIRECT, array( 'error' => '404' ), home_url( '/' ), null, 'old author archive' );
+		}
+
+		$rest  = $segments;
+		$count = count( $rest );
+		$feed  = array_search( 'feed', $rest, true );
+		if ( false !== $feed ) {
+			$rest = array_slice( $rest, 0, (int) $feed );
+		} elseif ( $count >= 2 && 'page' === $rest[ $count - 2 ] && ctype_digit( $rest[ $count - 1 ] ) ) {
+			$rest = array_slice( $rest, 0, -2 );
+		} elseif ( $count >= 2 && ctype_digit( $rest[ $count - 1 ] ) ) {
+			$rest = array_slice( $rest, 0, -1 );
+		} else {
+			return null;
+		}
+
+		$resolution = $this->resolve( implode( '/', $rest ) );
+		if ( Resolution::REDIRECT === $resolution->type ) {
+			return new Resolution( Resolution::REDIRECT, array( 'error' => '404' ), $resolution->redirect, $resolution->target, 'old address variant: ' . $resolution->reason );
+		}
+		if ( $resolution->is_page() ) {
+			return new Resolution( Resolution::REDIRECT, array( 'error' => '404' ), $this->urls->url( $this->urls->root_path() . ( array() !== $rest ? implode( '/', $rest ) . '/' : '' ) ), $resolution->target, 'old address variant' );
+		}
+
+		return null;
+	}
+
+	/**
+	 * Resolves a full site path (`/dokumentacio/…`, or an old base such as
+	 * `/docs/…`); null when the path is not a docs address. For the CLI.
+	 *
+	 * @param string $path Path from the site root (home path included).
+	 */
+	public function resolve_path( string $path ): ?Resolution {
+		$home = trim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
+		$path = trim( $path, '/' );
+		if ( '' !== $home ) {
+			if ( ! str_starts_with( $path . '/', $home . '/' ) ) {
+				return null;
+			}
+			$path = trim( substr( $path, strlen( $home ) ), '/' );
+		}
+		$segments = explode( '/', $path );
+		$first    = strtolower( (string) array_shift( $segments ) );
+		if ( $first === $this->urls->base() ) {
+			return $this->resolve( implode( '/', $segments ) );
+		}
+		if ( in_array( $first, $this->legacy_bases(), true ) ) {
+			return $this->legacy( implode( '/', $segments ) );
+		}
+
+		return null;
+	}
+
+	/**
+	 * An address under an old base: redirect to the same address under the
+	 * current base (or to where that one redirects); 404 when it has none.
+	 *
+	 * @param string $path Path after the old base.
+	 */
+	private function legacy( string $path ): Resolution {
+		$resolution = $this->resolve( $path );
+		if ( Resolution::REDIRECT === $resolution->type ) {
+			return new Resolution( Resolution::REDIRECT, array( 'error' => '404' ), $resolution->redirect, $resolution->target, 'old docs base: ' . $resolution->reason );
+		}
+		if ( $resolution->is_page() ) {
+			$path = trim( $path, '/' );
+			return new Resolution( Resolution::REDIRECT, array( 'error' => '404' ), $this->urls->url( $this->urls->root_path() . ( '' !== $path ? strtolower( $path ) . '/' : '' ) ), $resolution->target, 'old docs base' );
+		}
+
+		return $resolution;
 	}
 
 	/**

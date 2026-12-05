@@ -380,6 +380,14 @@ Status code of the router's canonical redirects.
 add_filter( 'fx_docs_redirect_status', fn() => 302 ); // while testing
 ```
 
+### `fx_docs_legacy_bases`
+Old docs bases whose addresses redirect (301) to the same address under the current base (Phase 12). A published page at the old address keeps it. Flush the rewrite rules after changing it.
+- `string[] $bases` default `array( 'docs' )`
+
+```php
+add_filter( 'fx_docs_legacy_bases', fn( $bases ) => array_merge( $bases, array( 'tudastar' ) ) );
+```
+
 ### `fx_docs_template_path`
 Path of a template or part (after the theme lookup).
 - `string $path` absolute path (`''` = not found)
@@ -740,7 +748,9 @@ add_filter( 'fx_docs_is_docs_context', fn( $is ) => $is || is_page( 'tamogatas' 
 | `wp fx-docs search-log [--days=30] [--zero-results] [--limit=20] [--format=…]` | Phase 7 | most frequent searches; `--zero-results` lists missing content |
 | `wp fx-docs tree [--kb=<slug>] [--docs] [--hide-ids] [--format=md\|json] [--fresh]` | Phase 3 | cached category tree; markdown matches `docs/discovery-data/category-tree.md` for diffing |
 | `wp fx-docs import-betterdocs <file> [--docs-index=<csv>] [--dry-run] [--force] [--media=keep\|local] [--author=<login>] [--batch=25]` | Phase 11b | import a BetterDocs export (`.xml`, or `.zip` with the `.xml` and the docs index); repeatable; `--force` overwrites docs edited here since their import |
-| `wp fx-docs import-redirects --inventory=<csv> --source=<url>` | Phase 11b | old → new URL checks of an imported export (`path,status,target`) for `wp fx-docs parity --csv` |
+| `wp fx-docs import-redirects --inventory=<csv> --source=<url>` | Phase 11b | old → new URL checks of an imported export (`path,status,target`, KB pagination included) for `wp fx-docs parity --csv` |
+| `wp fx-docs preflight [--launch] [--format=table\|json\|csv]` | Phase 12 | launch checklist (pass / warn / fail with the fixing command); exit code 1 on failures; `--launch` also fails on "search engines discouraged" and HTTP |
+| `wp fx-docs link-audit [--source=<hosts>] [--all] [--format=table\|csv\|json\|count]` | Phase 12 | links to docs addresses in posts, menus and widgets that redirect or lead nowhere |
 
 ## REST API
 

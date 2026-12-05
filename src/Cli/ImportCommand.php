@@ -192,6 +192,7 @@ final class ImportCommand {
 					break;
 				case 'category':
 				case 'kb_home':
+				case 'kb_home_paged':
 					$link = isset( $term_map[ $id ] ) ? get_term_link( $term_map[ $id ] ) : '';
 					$new  = is_string( $link ) ? $link : '';
 					break;
@@ -199,7 +200,7 @@ final class ImportCommand {
 					$new = (string) get_post_type_archive_link( 'docs' );
 					break;
 				default:
-					continue 2; // KB pagination: not part of the new site.
+					continue 2;
 			}
 			if ( '' === $new ) {
 				++$missing;

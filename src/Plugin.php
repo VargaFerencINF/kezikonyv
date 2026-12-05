@@ -230,6 +230,8 @@ final class Plugin {
 			$import_command = new Cli\ImportCommand( $this->importer() );
 			\WP_CLI::add_command( 'fx-docs import-betterdocs', array( $import_command, 'import' ) );
 			\WP_CLI::add_command( 'fx-docs import-redirects', array( $import_command, 'redirects' ) );
+			\WP_CLI::add_command( 'fx-docs preflight', new Cli\PreflightCommand( $this, $this->services['search_index'] ) );
+			\WP_CLI::add_command( 'fx-docs link-audit', new Cli\LinkAuditCommand( $this->router ) );
 		}
 
 		/**
@@ -278,6 +280,7 @@ final class Plugin {
 			'shortcodes'    => $shortcodes,
 			'compat_bd_sc'  => new BetterDocsShortcodes( $shortcodes, $this->settings ),
 			'compat_link'   => new Compat\LinkFromPostId( $this->settings ),
+			'compat_old_id' => new Compat\OldPostIds(),
 			'seo_head'      => new Seo\Head( $seo_context, $seo_schema, $this->settings ),
 			'seo_sitemaps'  => new Seo\Sitemaps( $this->settings ),
 			'seo_plugins'   => new Seo\Integrations( $seo_context, $seo_schema ),

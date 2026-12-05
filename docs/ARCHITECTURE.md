@@ -128,9 +128,10 @@ URL structure (decided 2026-11-30): **knowledge base → category → doc**.
 | Tag | `/dokumentacio/cimke/{tag}/` | `doc_tag` archive, all docs |
 
 - **URL building** (`Routing\Urls`): category KB = own → inherited → default (first) KB; doc KB = own KB term → URL category's → default; doc category = frozen `_fx_docs_url_category` → first by name → `egyeb`; sub-categories use their own slug only. Drafts keep core's `?post_type=docs&p=ID` link; the editor sample permalink uses `%postname%`.
-- **Resolution** (`Routing\Router`): one rule `^{base}(?:/(.*?))?/?$ → fx_docs_path`; the `request` filter replaces it with the resolved query vars. Wrong KB/category, missing segments and old BetterDocs-style paths → 301 to the canonical URL (the last segment is looked up as doc, then category, then old doc slug); otherwise 404. The trailing-slash redirect is WordPress' `redirect_canonical`.
+- **Resolution** (`Routing\Router`): one rule `^{base}(?:/(.*?))?/?$ → fx_docs_path`; the `request` filter replaces it with the resolved query vars. Wrong KB/category, missing segments and old BetterDocs-style paths → 301 to the canonical URL (the last segment is looked up as: for 2 segments category, then doc; for longer paths doc, then old doc slug, then category); otherwise 404. The trailing-slash redirect is WordPress' `redirect_canonical`.
+- **Old-site variants** (Phase 12): a path that does not resolve is retried without `…/page/N`, a trailing number or `…/feed/…` and redirected to the result (old KB / category pagination, `{doc}/2/`, feeds); `authors/…` → home page. Old docs bases (`fx_docs_legacy_bases`, default `docs`) have their own rule (`fx_docs_legacy` var): `/docs/{path}` → the same path under the current base, or wherever that redirects (a published page at the old address wins). `Compat\OldPostIds`: a 404 with `?p={id}` whose id is an imported doc's old id (`_fx_docs_import_id`) → 301 to the doc. `Router::resolve_path()` resolves a full site path (CLI).
 - **Reserved slugs:** no KB may use the tag base (`cimke`); a category may use `egyeb` (the doc URL then still resolves, the `egyeb` archive becomes that category).
-- No feeds and no archive pagination; feed links are hidden on docs pages.
+- No feeds and no archive pagination (their old addresses redirect, see above); feed links are hidden on docs pages.
 - Debug: with `WP_DEBUG`, responses carry `X-FX-Docs-Route: <type>`; `wp fx-docs resolve <path>`; `wp fx-docs parity --demo` checks all demo URLs over HTTP.
 - Rewrite rules are flushed once after activation and after a base/tag-base change (`fx_docs_flush_rewrite_rules` flag); deactivation deletes the stored rules.
 
@@ -254,6 +255,14 @@ Real content comes from a **BetterDocs export** (WXR 1.2 `.xml`, what BetterDocs
 - **SEO meta of the old site:** the own head output honours `_yoast_wpseo_meta-robots-noindex` = 1 (doc noindex, left out of the core sitemap) and `_yoast_wpseo_metadesc` (without Yoast variables) as the doc description. With Yoast active, Yoast reads them itself.
 - **Safety:** refuses while demo content is on the site; only runs in active mode (never next to BetterDocs); kses and revisions off during the import like the WordPress importer (administrators only).
 - **Real export (2026-11-30, 310 docs) on a test clone:** 22 s; 2 KBs, 97 categories, 310 docs, 480 links, 0 missing; category tree identical to `docs/discovery-data/category-tree.md`; all 410 old addresses of `docs/url-inventory.csv` (220 × 200, 190 × 301) as expected; re-import 310 unchanged in 2.7 s.
+
+## Cutover tooling and performance (Phase 12)
+
+- `wp fx-docs preflight [--launch]` (`Cli\PreflightCommand`): read-only launch checklist (mode, BetterDocs, demo, content, last import, permalinks, rewrite rules, docs base, search index, language, date format, search engines, HTTPS, debug output, sitemaps plugin, old shortcodes, images on the old host, missing local images, category icons) with the fixing command; exit code 1 on failures.
+- `wp fx-docs link-audit [--source=<hosts>] [--all]` (`Cli\LinkAuditCommand`): links to docs addresses in public posts, custom menu links and text / HTML / block widgets, resolved by the router without HTTP: canonical, redirect (with target) or nowhere.
+- Docs index CSV (`Import\Source`): also accepts the columns of `wp post list --fields=ID,post_modified_gmt,url --format=csv` run on the old site.
+- **Query count** (`Front\View::prime()`): the first list of docs in a request loads every doc of the current KB with its terms and meta, and every category term of the KB with its meta, in a few queries; later lists and permalinks cost nothing. `Relations::doc_url_category()` returns a frozen URL category straight from the term cache. Real content: 36–40 queries on every docs page (a page of the site without docs: 27–32); before the fix 140–950. Details: `docs/QA-REPORT.md`.
+- **Inline link styles** (`SingleComponents::important_link_styles()`, `the_content` 21 on docs): inline `color` / `text-decoration` of links in the content get `!important`, so button-like links of imported docs keep their colours against the doc CSS of the mockups.
 
 ## Data ownership
 

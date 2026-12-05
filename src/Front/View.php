@@ -49,6 +49,13 @@ final class View {
 	private KbSettings $kb_settings;
 
 	/**
+	 * Whether the docs of the current KB are loaded (prime()).
+	 *
+	 * @var bool
+	 */
+	private bool $primed_kb = false;
+
+	/**
 	 * Constructor.
 	 *
 	 * @param CategoryTree $tree        Category tree.
@@ -281,6 +288,7 @@ final class View {
 	 * @return array{groups: array<int, array<string, mixed>>, current_root: int, current_category: int, current_doc: int}
 	 */
 	public function sidebar( WP_Term $kb, int $category_id = 0, int $doc_id = 0 ): array {
+		$this->prime( array() );
 		$root_id = 0;
 		if ( $category_id ) {
 			$chain   = $this->relations->category_chain( $category_id );
@@ -312,7 +320,7 @@ final class View {
 			return array();
 		}
 
-		_prime_post_caches( $ids, false, false );
+		$this->prime( $ids );
 
 		return array_values(
 			array_filter(
@@ -320,6 +328,47 @@ final class View {
 				static fn( $post ): bool => $post instanceof WP_Post && 'publish' === $post->post_status
 			)
 		);
+	}
+
+	/**
+	 * Loads docs with their terms (KB, categories) and meta (URL category)
+	 * in three queries: every permalink of a list needs them. The first
+	 * call of a request loads every doc of the current KB at once (cards,
+	 * sidebar tree and lists then cost no queries); later calls only what
+	 * is still missing.
+	 *
+	 * @param int[] $ids Doc ids.
+	 */
+	public function prime( array $ids ): void {
+		if ( ! $this->primed_kb ) {
+			$this->primed_kb = true;
+			$kb              = $this->current_kb();
+			if ( null !== $kb ) {
+				$terms = array();
+				$walk  = static function ( array $nodes ) use ( &$walk, &$terms ): void {
+					foreach ( $nodes as $node ) {
+						$terms[] = (int) $node['id'];
+						$walk( $node['children'] );
+					}
+				};
+				$walk( $this->tree->kb_tree( $kb ) );
+				foreach ( $this->tree->kb_tree( $kb ) as $node ) {
+					$ids = array_merge( $ids, $this->subtree_doc_ids( $node ) );
+				}
+				$ids = array_values( array_unique( array_map( 'intval', $ids ) ) );
+				// Category terms with their meta (links, icons, KB).
+				$terms[] = $kb->term_id;
+				_prime_term_caches( $terms, false );
+				update_termmeta_cache( $terms );
+			}
+		}
+		if ( array() === $ids ) {
+			return;
+		}
+
+		_prime_post_caches( $ids, false, false );
+		update_object_term_cache( $ids, PostTypes::POST_TYPE );
+		update_postmeta_cache( $ids );
 	}
 
 	/**

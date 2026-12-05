@@ -98,9 +98,52 @@ final class SingleComponents implements Service {
 		add_action( 'fx_docs_after_single_content', array( $this, 'render_helpful' ), 10 );
 		add_action( 'fx_docs_after_single_content', array( $this, 'render_help_form' ), 20 );
 
+		add_filter( 'the_content', array( $this, 'keep_inline_link_styles' ), 21 );
+
 		add_action( 'fx_docs_tree_flushed', array( $this, 'bump_cache_version' ) );
 		add_action( 'set_object_terms', array( $this, 'on_set_object_terms' ), 10, 4 );
 		add_action( 'clean_term_cache', array( $this, 'on_clean_term_cache' ), 10, 2 );
+	}
+
+	/**
+	 * Links styled in the content itself (button-like links with an inline
+	 * colour, imported from the old site) keep that style: the doc CSS of
+	 * the mockups sets the link colour and underline with !important, which
+	 * beats inline styles (white text on a purple button became invisible).
+	 * The inline color / text-decoration declarations of <a> get !important.
+	 *
+	 * @param string $content Rendered content.
+	 */
+	public function keep_inline_link_styles( $content ): string {
+		$content = (string) $content;
+		if ( ! is_singular( PostTypes::POST_TYPE ) || false === stripos( $content, 'style=' ) ) {
+			return $content;
+		}
+
+		return self::important_link_styles( $content );
+	}
+
+	/**
+	 * Adds !important to color / text-decoration in inline styles of links.
+	 * Public for tests.
+	 *
+	 * @param string $html HTML.
+	 */
+	public static function important_link_styles( string $html ): string {
+		return (string) preg_replace_callback(
+			'#<a\b[^>]*>#i',
+			static function ( array $tag ): string {
+				return (string) preg_replace_callback(
+					'#(\bstyle\s*=\s*)(["\'])(.*?)\2#is',
+					static function ( array $attr ): string {
+						$css = (string) preg_replace( '#(?<![-\w])(color|text-decoration)\s*:\s*([^;!]+?)\s*(;|$)#i', '$1: $2 !important$3', $attr[3] );
+						return $attr[1] . $attr[2] . $css . $attr[2];
+					},
+					$tag[0]
+				);
+			},
+			$html
+		);
 	}
 
 	/*

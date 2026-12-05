@@ -411,6 +411,12 @@ final class DemoData {
 			array( '/dokumentacio/panel/', '/dokumentacio/kezikonyv/panel/', 'category without its knowledge base' ),
 			array( '/dokumentacio/tudasbazis/altalanos-modulok/crm/', '/dokumentacio/tudasbazis/altalanos-modulok/crm-altalanosan/', 'renamed doc (old slug)' ),
 			array( '/dokumentacio/kezikonyv/panel/nyomtatas', '/dokumentacio/kezikonyv/panel/nyomtatas/', 'missing trailing slash (WordPress canonical redirect)' ),
+			array( '/dokumentacio/kezikonyv/page/2/', '/dokumentacio/kezikonyv/', 'old KB home pagination' ),
+			array( '/dokumentacio/kezikonyv/panel/page/2/', '/dokumentacio/kezikonyv/panel/', 'old category pagination (archives list every doc)' ),
+			array( '/dokumentacio/kezikonyv/panel/nyomtatas/2/', '/dokumentacio/kezikonyv/panel/nyomtatas/', 'numeric page suffix of a doc' ),
+			array( '/dokumentacio/feed/', '/dokumentacio/', 'old docs feed' ),
+			array( '/docs/kezikonyv/panel/nyomtatas/', '/dokumentacio/kezikonyv/panel/nyomtatas/', 'old /docs/ base' ),
+			array( '/docs/nyomtatas/', '/dokumentacio/kezikonyv/panel/nyomtatas/', 'old /docs/ base, doc slug only' ),
 		);
 		foreach ( $redirects as $r ) {
 			$add( 'redirect', '', $r[0], 301, $r[1], $r[2] );
@@ -423,7 +429,7 @@ final class DemoData {
 			array( '/dokumentacio/kezikonyv/panel/keszletkezeles-vazlat/', 'draft doc is not public' ),
 			array( '/dokumentacio/kezikonyv/egyeb/', 'the fallback category segment has no archive' ),
 			array( '/dokumentacio/cimke/', 'tag base without a tag' ),
-			array( '/dokumentacio/kezikonyv/panel/page/2/', 'no pagination on archives' ),
+			array( '/docs/nincs-ilyen/', 'old /docs/ base, unknown address' ),
 		);
 		foreach ( $missing as $m ) {
 			$add( 'not_found', '', $m[0], 404, '', $m[1] );

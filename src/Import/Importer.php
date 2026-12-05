@@ -118,17 +118,17 @@ final class Importer {
 		$options = $this->options( $options );
 		$source  = self::source( $reader );
 		$report  = array(
-			'source'   => $source,
-			'terms'    => array(),
-			'docs'     => array(
+			'source'     => $source,
+			'terms'      => array(),
+			'docs'       => array(
 				'create'    => 0,
 				'update'    => 0,
 				'unchanged' => 0,
 				'conflict'  => 0,
 			),
-			'skipped'  => array(),
-			'links'    => 0,
-			'images'   => 0,
+			'skipped'    => array(),
+			'links'      => 0,
+			'images'     => 0,
 			'media'      => 0,
 			'media_mode' => (string) $options['media'],
 			'warnings'   => array(),
@@ -855,6 +855,27 @@ final class Importer {
 		);
 
 		return array() !== $admins ? (int) $admins[0] : 0;
+	}
+
+	/**
+	 * Imported post of an old post id, from any source (newest first; 0 = none).
+	 *
+	 * @param int $old_id Post id on the old site.
+	 */
+	public static function post_for_old_id( int $old_id ): int {
+		global $wpdb;
+		if ( $old_id <= 0 ) {
+			return 0;
+		}
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- rare legacy lookups (old links, ?p=); callers cache per request.
+		return (int) $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value LIKE %s ORDER BY post_id DESC LIMIT 1",
+				self::ID_META,
+				'%:' . $wpdb->esc_like( (string) $old_id )
+			)
+		);
 	}
 
 	/**

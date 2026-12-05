@@ -105,7 +105,7 @@ scenario dm_cleanup
 # --- demo database (Phase 3b) ------------------------------------------------
 had_demo="$(w post list --post_type=docs --post_status=any --meta_key=_fx_docs_demo --format=count 2>/dev/null)"
 scenario demo
-record < <(assert "wp fx-docs demo seed / urls / reset --yes" bash -c "$WP_BIN --path='$WP_PATH' --allow-root fx-docs demo seed >/dev/null && [ \"\$($WP_BIN --path='$WP_PATH' --allow-root fx-docs demo urls --format=csv | wc -l)\" = 41 ] && $WP_BIN --path='$WP_PATH' --allow-root fx-docs demo reset --yes >/dev/null")
+record < <(assert "wp fx-docs demo seed / urls / reset --yes" bash -c "$WP_BIN --path='$WP_PATH' --allow-root fx-docs demo seed >/dev/null && [ \"\$($WP_BIN --path='$WP_PATH' --allow-root fx-docs demo urls --format=csv | wc -l)\" = 47 ] && $WP_BIN --path='$WP_PATH' --allow-root fx-docs demo reset --yes >/dev/null")
 
 # --- BetterDocs import (Phase 11b): synthetic export, demo content removed ---
 scenario import
@@ -159,6 +159,7 @@ scenario shortcodes
 scenario seo
 scenario admin
 scenario import_guard
+scenario performance
 # HTTP checks need a running site: FX_DOCS_SMOKE_URL=http://localhost:8890
 if [ -n "${FX_DOCS_SMOKE_URL:-}" ]; then
 	echo "== HTTP (${FX_DOCS_SMOKE_URL})"
