@@ -23,6 +23,19 @@ while ( have_posts() ) :
 	?>
 	<div class="fx-docs fx-docs-doc fx-docs--bleed" id="fx-docs-doc">
 		<?php
+		// Print only (assets/css/fx-docs-print.css): site logo / name and the KB above the title.
+		$fx_docs_logo = (int) get_theme_mod( 'custom_logo' );
+		$fx_docs_logo = $fx_docs_logo ? (string) wp_get_attachment_image_url( $fx_docs_logo, 'medium' ) : '';
+		?>
+		<div class="fx-docs-print-brand" aria-hidden="true">
+			<?php if ( '' !== $fx_docs_logo ) : ?>
+				<img class="fx-docs-print-logo" src="<?php echo esc_url( $fx_docs_logo ); ?>" alt="">
+			<?php else : ?>
+				<span class="fx-docs-print-site"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></span>
+			<?php endif; ?>
+			<span class="fx-docs-print-kb"><?php echo esc_html( null !== $fx_docs_kb ? $fx_docs_kb->name : '' ); ?></span>
+		</div>
+		<?php
 		fx_docs_get_template_part(
 			'header',
 			array(
@@ -86,6 +99,12 @@ while ( have_posts() ) :
 			<button class="fxc-fab" type="button" aria-label="<?php echo esc_attr( $fx_docs_kb->name ); ?>" aria-controls="s03-kategoriak" aria-expanded="false"><?php fx_docs_icon( 'sidebar', 22 ); ?></button>
 			<div class="fxc-scrim" hidden></div>
 		<?php endif; ?>
+		<div class="fx-docs-print-foot" aria-hidden="true">
+			<?php
+			/* translators: 1: page address, 2: date. */
+			echo esc_html( sprintf( __( 'Source: %1$s · Printed: %2$s', 'flexium-docs' ), (string) get_permalink(), wp_date( (string) get_option( 'date_format' ) ) ) );
+			?>
+		</div>
 		<dialog class="fxa-lb" aria-label="<?php esc_attr_e( 'Image', 'flexium-docs' ); ?>"><button class="fxc-close" type="button" aria-label="<?php esc_attr_e( 'Close', 'flexium-docs' ); ?>"><?php fx_docs_icon( 'close', 20 ); ?></button><img src="data:," alt=""></dialog>
 	</div>
 	<?php

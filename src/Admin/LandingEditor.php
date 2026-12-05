@@ -201,6 +201,7 @@ final class LandingEditor implements Service {
 				'id'  => $image,
 				'url' => $image ? (string) wp_get_attachment_image_url( $image, 'medium' ) : '',
 			),
+			'layout'     => (string) $settings['layout'],
 			'groups'     => $groups,
 			'unassigned' => array_values( array_diff( $roots, $used ) ),
 			'categories' => (object) $categories,
@@ -216,8 +217,13 @@ final class LandingEditor implements Service {
 	 */
 	private static function strings(): array {
 		return array(
+			'design'         => __( 'Design of the home page', 'flexium-docs' ),
+			'designManual'   => __( 'Manual', 'flexium-docs' ),
+			'designManualD'  => __( 'Tabs; each category is a card that lists its docs (like the Kézikönyv).', 'flexium-docs' ),
+			'designHub'      => __( 'Knowledge base', 'flexium-docs' ),
+			'designHubD'     => __( 'A list of large category rows that lead to the category pages, with the popular docs next to them (like the Tudásbázis). Tabs become headings above the rows.', 'flexium-docs' ),
 			'hero'           => __( 'Header image', 'flexium-docs' ),
-			'heroHelp'       => __( 'Photo next to the title and the search box of the knowledge base home (also on the category and doc pages). Without an image a soft colour band is shown.', 'flexium-docs' ),
+			'heroHelp'       => __( 'Photo behind the search box of the knowledge base home (also in the header of the category and doc pages). Without an image a soft colour band is shown.', 'flexium-docs' ),
 			'choose'         => __( 'Choose image', 'flexium-docs' ),
 			'remove'         => __( 'Remove image', 'flexium-docs' ),
 			'mediaTitle'     => __( 'Choose header image', 'flexium-docs' ),

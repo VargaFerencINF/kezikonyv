@@ -21,6 +21,7 @@
 	var dirty = false;
 	var uid = 0;
 	var hero = { id: (cfg.hero || {}).id || 0, url: (cfg.hero || {}).url || '' };
+	var layout = cfg.layout === 'hub' ? 'hub' : 'manual';
 
 	/* ---------- helpers ---------- */
 	function el(tag, attrs, children) {
@@ -58,6 +59,27 @@
 		dirty = true;
 		if (saveBtn) { saveBtn.disabled = false; }
 		status.textContent = t.unsaved || '';
+	}
+
+	/* ---------- design of the home page ---------- */
+	function designSection() {
+		function option(value, label, help) {
+			var id = 'fxl-design-' + value;
+			var input = el('input', { type: 'radio', name: 'fxl-design', id: id, value: value, checked: layout === value, 'aria-describedby': id + '-d' });
+			input.addEventListener('change', function () { if (input.checked) { layout = value; changed(); } });
+			return el('div', { 'class': 'fxl-design-opt' }, [
+				input,
+				el('label', { 'for': id }, [el('strong', { text: label }), el('span', { id: id + '-d', 'class': 'description', text: help })])
+			]);
+		}
+		return el('section', { 'class': 'fxl-panel fxl-design', 'aria-labelledby': 'fxl-design-h' }, [
+			el('h2', { id: 'fxl-design-h', text: t.design }),
+			el('fieldset', {}, [
+				el('legend', { 'class': 'screen-reader-text', text: t.design }),
+				option('manual', t.designManual, t.designManualD),
+				option('hub', t.designHub, t.designHubD)
+			])
+		]);
 	}
 
 	/* ---------- header image ---------- */
@@ -226,6 +248,7 @@
 	saveBtn = el('button', { type: 'button', 'class': 'button button-primary', text: t.save, disabled: true });
 	var preview = cfg.kb.view ? el('a', { 'class': 'button', href: cfg.kb.view, target: '_blank', rel: 'noopener', text: t.preview }) : null;
 
+	root.appendChild(designSection());
 	root.appendChild(heroSection());
 	root.appendChild(el('section', { 'class': 'fxl-panel fxl-board', 'aria-labelledby': 'fxl-tabs-h' }, [
 		el('h2', { id: 'fxl-tabs-h', text: t.tabs }),
@@ -377,7 +400,7 @@
 		fetch(cfg.rest.save, {
 			method: 'POST', credentials: 'same-origin',
 			headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': cfg.nonce },
-			body: JSON.stringify({ groups: groups, hero_image_id: hero.id })
+			body: JSON.stringify({ groups: groups, hero_image_id: hero.id, layout: layout })
 		}).then(function (res) {
 			return res.json().then(function (data) { if (!res.ok) { throw new Error(data.message || String(res.status)); } return data; });
 		}).then(function () {

@@ -95,7 +95,7 @@ Both stores are **schema-driven**: `key => [type, default]`, filterable (`fx_doc
 
 Global keys: `docs_base` (`dokumentacio`), `uncategorized_segment` (`egyeb`, category segment of docs without a category), `tag_base` (`cimke`). Changing `docs_base` or `tag_base` flushes the rewrite rules on the next request.
 
-Per-KB keys: `landing_groups`, `docs_per_card` (0 = all), `card_title_tag` (`h2`), `toc_levels` (`[2,3,4]`), `toc_min_headings` (2), `reading_wpm` (200), `components` (search, breadcrumbs, sidebar, toc, reading_time, last_updated, prev_next, print, feedback, related; all on).
+Per-KB keys: `layout` (`manual` / `hub`, design of the KB home), `popular_limit` (8, hub design), `landing_groups`, `docs_per_card` (0 = all), `card_title_tag` (`h2`), `toc_levels` (`[2,3,4]`), `toc_min_headings` (2), `reading_wpm` (200), `components` (search, breadcrumbs, sidebar, toc, reading_time, last_updated, prev_next, print, feedback, related; all on).
 
 ## Data model (Phase 3)
 
@@ -156,7 +156,7 @@ Changes against the mockups (all small, all documented): the BetterDocs search t
 | Page | Template | Main parts |
 |---|---|---|
 | Docs root | `archive-docs-root.php` | hero, KB cards |
-| KB home | `kb-home.php` | hero, group-nav, group-folder → category-card → card-items |
+| KB home | `kb-home.php` (design `manual`) or `kb-hub.php` (design `hub`) | hero, group-nav, group-folder → category-card → card-items; hub: hero, category rows, popular docs |
 | Category | `category.php` | header (breadcrumbs, search, image), sidebar → sidebar-tree, doc-list, subcategory (recursive) |
 | Tag | `tag.php` | header, doc-list |
 | Single doc | `single.php` | header, sidebar, content, updated, share, doc-nav, rail (`fx_docs_single_rail`) |
@@ -167,6 +167,10 @@ Changes against the mockups (all small, all documented): the BetterDocs search t
 - Per-KB settings used: `landing_groups` (label, icon, ordered top-level categories), `hero_image_id`, `docs_per_card`, `card_title_tag`, `components` (search, sidebar, prev_next, last_updated, …).
 - Sidebar: top-level categories in landing groups; the one holding the page is open: on its own page with in-page links to the sub-category sections (scroll-spy), on a doc page with collapsible sub-categories and the current doc marked, on a sub-category page with links. Since 1.3.0 every other top-level category carries its tree too (closed, its docs + links to its sub-categories, first item "open the category page"): the toggle and, with `assets/js/sidebar-expand.js`, a click on the name open it in place (one at a time, the mockups' accordion) instead of loading the category page; modified clicks and no-JS keep the link.
 - KB home (1.3.0): while the KB has tabs, categories without a tab are not shown there (`View::groups( $kb, true )`); the sidebar keeps them. `assets/js/landing-tabs.js` turns the tab chips into real tabs: only the chosen tab's section is visible (`#tab-…` hash kept, no jump). The hero is lower than in the mockup (plugin CSS).
+- KB home designs (1.4.0, per-KB setting `layout`, chosen on Docs → Landing page or Settings › KB tab): `manual` (Kézikönyv: tabs with category cards that list their docs) and `hub` (Tudásbázis: `templates/kb-hub.php`, large category rows leading to the category pages, grouped under the tab names as headings, and the popular docs (`popular_limit`) in a sticky card; styles in the additions block of `fx-docs.css`). `Templates\Loader::template_include()` picks the file; category and doc pages are the same for both. A new design = a value in `KbSettings::LAYOUTS`, a template and the select options.
+- Hero of the KB home and the docs root (1.4.0, fixek2): the header photo as it is (no card, zoom or fade) with a clean centered search box; the H1 is visually hidden. The tab bar is a plain white pill (no backdrop blur).
+- Doc page width (1.4.0): the article fills its grid column; from 1600 px the three-column grid grows beyond `content_width` (up to 92vw / 1880 px; inline CSS variable `--fx-docs-content-w`) and the side columns scale (`clamp`). Sidebar and right rail are cards with a soft shadow and label-style group titles.
+- Print (1.4.0, `assets/css/fx-docs-print.css`): A4, brand line with the site logo (theme custom logo) or name and the KB, title with updated date and reading time, print typography for headings, tables, field lists, notes and code, images kept whole, a source line with the address and the print date (`.fx-docs-print-brand` / `.fx-docs-print-foot` in `single.php`, hidden on screen), page numbers via `@page` margin boxes where supported.
 - Layout settings (1.3.0): `content_width` (max width of `.fxd-in`, default 1440, 0 = full width, inline CSS) and `header_cover` (category / doc header: the KB header image as a full-width cover with a tint under the text instead of the framed photo).
 - Page titles (1.3.0): with Yoast / Rank Math the archive-like docs pages (KB home, category, tag, root, search) get the docs title instead of "{term} Archives", unless the term has its own SEO title (`Seo\Integrations`, filter `fx_docs_seo_replace_plugin_title`); the KB home title is "{KB} | {site}".
 - Card "Tovább" link: when the card hides docs (limit) or has sub-categories (nested lists open with JS only, as in the mockup).

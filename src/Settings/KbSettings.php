@@ -40,6 +40,13 @@ final class KbSettings {
 	);
 
 	/**
+	 * Designs of the KB home: `manual` = tabs with category cards listing
+	 * their docs (Kézikönyv), `hub` = a list of categories linking to their
+	 * pages and the popular docs (Tudásbázis).
+	 */
+	public const LAYOUTS = array( 'manual', 'hub' );
+
+	/**
 	 * Setting definitions: key => [type, default]. Consumers: Phase 5 (landing,
 	 * cards), Phase 6 (single doc components).
 	 *
@@ -47,6 +54,16 @@ final class KbSettings {
 	 */
 	public function schema(): array {
 		$schema = array(
+			// Design of the KB home (self::LAYOUTS).
+			'layout'           => array(
+				'type'    => 'layout',
+				'default' => 'manual',
+			),
+			// Hub design: number of popular docs next to the category list (0 hides the box).
+			'popular_limit'    => array(
+				'type'    => 'int',
+				'default' => 8,
+			),
 			// Ordered landing groups, each with a label and ordered top-level category ids.
 			'landing_groups'   => array(
 				'type'    => 'landing_groups',
@@ -204,6 +221,7 @@ final class KbSettings {
 			$clean[ $key ] = match ( $type ) {
 				'landing_groups' => $this->sanitize_landing_groups( $values[ $key ] ),
 				'components'     => $this->sanitize_components( $values[ $key ] ),
+				'layout'         => in_array( $values[ $key ], self::LAYOUTS, true ) ? (string) $values[ $key ] : 'manual',
 				default          => Sanitizer::by_type( $type, $values[ $key ] ),
 			};
 		}
@@ -216,6 +234,10 @@ final class KbSettings {
 			if ( isset( $clean[ $non_negative ] ) ) {
 				$clean[ $non_negative ] = max( 0, $clean[ $non_negative ] );
 			}
+		}
+
+		if ( isset( $clean['popular_limit'] ) ) {
+			$clean['popular_limit'] = min( 30, max( 0, $clean['popular_limit'] ) );
 		}
 
 		if ( isset( $clean['related_limit'] ) ) {

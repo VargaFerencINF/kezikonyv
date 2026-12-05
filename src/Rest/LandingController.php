@@ -24,8 +24,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * POST /flexium-docs/v1/landing/{kb}: tabs (landing groups: label, icon,
- * ordered top-level categories) and header image of a KB home, in one
- * request. Capability: managing KB terms (editors and admins by default).
+ * ordered top-level categories), header image and design (`layout`) of a
+ * KB home, in one request. Capability: managing KB terms (editors and admins by default).
  *
  * POST /flexium-docs/v1/landing/{kb}/category: creates a top-level category
  * in the KB (name, optional description). Capability: editing doc terms.
@@ -116,6 +116,10 @@ final class LandingController implements Service {
 						'type'    => 'integer',
 						'minimum' => 0,
 					),
+					'layout'        => array(
+						'type' => 'string',
+						'enum' => KbSettings::LAYOUTS,
+					),
 				),
 			)
 		);
@@ -170,6 +174,9 @@ final class LandingController implements Service {
 			$image                   = (int) $request['hero_image_id'];
 			$values['hero_image_id'] = ( $image > 0 && 'attachment' === get_post_type( $image ) ) ? $image : 0;
 		}
+		if ( null !== $request['layout'] ) {
+			$values['layout'] = (string) $request['layout'];
+		}
 		$this->kb_settings->update( $kb, $values );
 
 		/**
@@ -186,6 +193,7 @@ final class LandingController implements Service {
 			array(
 				'groups'        => $saved['landing_groups'],
 				'hero_image_id' => (int) $saved['hero_image_id'],
+				'layout'        => (string) $saved['layout'],
 			)
 		);
 	}

@@ -1,28 +1,77 @@
 /*
- * Flexium Docs: print stylesheet of the doc page (media="print").
- * Prints the title, updated date and the article only: no theme chrome,
- * sidebar, rail, search, share, navigation or feedback. Link targets are
- * printed after external links; the page URL is printed under the title.
+ * Flexium Docs: print stylesheet of the doc page (media="print"), also used
+ * for "Save as PDF". Prints a branded page: site logo (or name) and knowledge
+ * base, the title with its updated date and reading time, the article in
+ * print typography (headings, tables, field lists, notes, images kept whole)
+ * and a source line with the address and the print date. No theme chrome,
+ * sidebar, rail, search, share, navigation or feedback. Page numbers where
+ * the browser supports @page margin boxes (Chrome / Edge 131+).
  */
-@page{margin:16mm 14mm}
-body{background:#fff!important}
-/* theme chrome (classic + block themes) */
+@page{size:A4;margin:16mm 15mm 18mm}
+@page{@bottom-right{content:counter(page) " / " counter(pages);font:8pt Inter,"Segoe UI",Arial,sans-serif;color:#8a8496}}
+html,body{background:#fff!important}
+body{margin:0!important;padding:0!important}
+
+/* theme chrome (classic + block themes) and the interactive parts of the doc page */
 header:not(.fxc-head),footer,.wp-site-blocks>header,.wp-site-blocks>footer,#wpadminbar,.skip-link{display:none!important}
-.fx-docs-doc .fxc-bc,.fx-docs-doc .fxc-search,.fx-docs-doc .fxc-photo,.fx-docs-doc .fxc-title-ic,
+.fx-docs-doc .fxc-bc,.fx-docs-doc .fxc-search,.fx-docs-doc .fxc-photo,.fx-docs-doc .fxc-title-ic,.fx-docs-doc .fx-docs-cover,
 .fx-docs-doc .fxc-side,.fx-docs-doc #s03-kategoriak,.fx-docs-doc .fxa-rail,.fx-docs-doc .fxc-fab,.fx-docs-doc .fxc-scrim,.fx-docs-doc .fxa-lb,
 .fx-docs-doc .fxa-print,.fx-docs-doc .betterdocs-social-share,.fx-docs-doc .docs-navigation,.fx-docs-doc .feedback-form,.fx-docs-doc .fxa-helpful,
-.fx-docs-doc .batterdocs-anchor,.fx-docs-doc .fxa-zoom-ic,.fx-docs-doc .fxa-yt-btn{display:none!important}
+.fx-docs-doc .batterdocs-anchor,.fx-docs-doc .fxa-zoom-ic,.fx-docs-doc .fxa-yt-btn,.fx-docs-doc .fxa-after{display:none!important}
 .fx-docs-doc,.fx-docs-doc *{box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
-.fx-docs-doc .fxc-head{padding:0 0 8mm!important;border:0!important;background:none!important}
+.fx-docs-doc{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:Inter,"Segoe UI",Arial,sans-serif;color:#1d1726}
+.fx-docs-doc .fxd-in{max-width:none!important;padding:0!important}
+
+/* brand line: logo or site name left, knowledge base right */
+.fx-docs-doc .fx-docs-print-brand{display:flex!important;align-items:center;justify-content:space-between;gap:8mm;margin:0 0 7mm;padding:0 0 3.5mm;border-bottom:.6mm solid var(--fxd-brand,#6b2d90)}
+.fx-docs-doc .fx-docs-print-logo{display:block;max-height:10mm;max-width:55mm;width:auto;height:auto}
+.fx-docs-doc .fx-docs-print-site{font-size:13pt;font-weight:800;letter-spacing:-.01em;color:var(--fxd-brand-dark,#4b1d68)}
+.fx-docs-doc .fx-docs-print-kb{font-size:9pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fxd-brand,#6b2d90)}
+
+/* title block */
+.fx-docs-doc .fxc-head{position:static!important;min-height:0!important;margin:0!important;padding:0 0 6mm!important;border:0!important;background:none!important;overflow:visible!important}
+.fx-docs-doc .fxc-head::before,.fx-docs-doc .fxc-head::after{content:none!important;display:none!important}
 .fx-docs-doc .fxc-head-in{display:block!important}
-.fx-docs-doc .fxc-h1{font-size:22pt!important;color:#000!important}
-.fx-docs-doc .fxc-head-main::after{content:attr(data-fx-docs-url);display:block;margin-top:2mm;font-size:9pt;color:#555;word-break:break-all}
+.fx-docs-doc .fxc-title{display:block!important;margin:0!important}
+.fx-docs-doc .fxc-h1{margin:0!important;font-size:23pt!important;line-height:1.15!important;letter-spacing:-.02em;color:#140a22!important}
+.fx-docs-doc .fxc-head-main>*:not(.fxc-title){margin-top:2.5mm!important}
+.fx-docs-doc .fxc-head .fxa-meta{display:inline-flex!important;align-items:center;gap:1.5mm;margin:0 6mm 0 0!important;font-size:9pt!important;color:#5b5368!important}
+.fx-docs-doc .fxc-head .fxa-meta-ic svg{width:10pt;height:10pt}
+.fx-docs-doc .fxc-head .fxa-tools{display:inline-flex!important;margin:0!important}
+
+/* article */
 .fx-docs-doc .fxa-layout{padding:0!important;background:none!important}
 .fx-docs-doc .fxa-grid{display:block!important}
-.fx-docs-doc .fxa-main{max-width:none!important}
-.fx-docs-doc .fxa-body{font-size:11pt;line-height:1.5;color:#000}
-.fx-docs-doc .fxa-body h2,.fx-docs-doc .fxa-body h3,.fx-docs-doc .fxa-body h4{break-after:avoid;page-break-after:avoid}
-.fx-docs-doc .fxa-body img,.fx-docs-doc .fxa-body figure,.fx-docs-doc .fxa-body table,.fx-docs-doc .fxa-body pre{break-inside:avoid;page-break-inside:avoid;max-width:100%!important}
-.fx-docs-doc .fxa-body a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;color:#555;word-break:break-all}
-.fx-docs-doc .fxa-after{margin-top:6mm!important}
-.fx-docs-doc .fxa-foot{border:0!important;padding:0!important}
+.fx-docs-doc .fxa-main,.fx-docs-doc .fxa-article{max-width:none!important;margin:0!important}
+.fx-docs-doc .fxa-body{font-size:10.5pt!important;line-height:1.55!important;color:#1d1726!important;orphans:3;widows:3}
+.fx-docs-doc .fxa-body p,.fx-docs-doc .fxa-body ul,.fx-docs-doc .fxa-body ol{margin:0 0 3mm!important}
+.fx-docs-doc .fxa-body li{margin:0 0 1mm!important}
+.fx-docs-doc .fxa-body h2,.fx-docs-doc .fxa-body h3,.fx-docs-doc .fxa-body h4{break-after:avoid;page-break-after:avoid;color:var(--fxd-brand-dark,#4b1d68)!important;line-height:1.25!important}
+.fx-docs-doc .fxa-body h2{margin:7mm 0 3mm!important;padding:0 0 1.5mm!important;border-bottom:.3mm solid #e4dcec;font-size:15pt!important}
+.fx-docs-doc .fxa-body h3{margin:5mm 0 2mm!important;font-size:12.5pt!important}
+.fx-docs-doc .fxa-body h4{margin:4mm 0 1.5mm!important;font-size:11pt!important}
+.fx-docs-doc .fxa-body a{color:var(--fxd-brand-dark,#4b1d68)!important;text-decoration:underline!important;text-decoration-thickness:.2mm!important}
+.fx-docs-doc .fxa-body a[href^="http"]:not(:has(img))::after{content:" (" attr(href) ")";font-size:8pt;color:#6f677c;word-break:break-all;text-decoration:none}
+.fx-docs-doc .fxa-body img{display:block;max-width:100%!important;max-height:120mm!important;width:auto!important;height:auto!important;margin:2mm 0!important;border:.3mm solid #e4dcec!important;border-radius:2mm!important}
+.fx-docs-doc .fxa-body img,.fx-docs-doc .fxa-body figure,.fx-docs-doc .fxa-body pre,.fx-docs-doc .fxa-body blockquote,.fx-docs-doc .fxa-body tr,.fx-docs-doc .fxa-body .fxa-frow{break-inside:avoid;page-break-inside:avoid}
+.fx-docs-doc .fxa-body .fxa-zoom{display:block!important;width:auto!important;border:0!important;background:none!important}
+.fx-docs-doc .fxa-body figcaption{margin-top:1mm!important;font-size:8.5pt!important;color:#6f677c!important}
+
+/* tables, field lists, notes, code */
+.fx-docs-doc .fxa-body .fxa-tbl{overflow:visible!important}
+.fx-docs-doc .fxa-body table{width:100%!important;border-collapse:collapse!important;margin:2mm 0 4mm!important;font-size:9.5pt!important}
+.fx-docs-doc .fxa-body th,.fx-docs-doc .fxa-body td{padding:1.6mm 2.4mm!important;border:.25mm solid #ddd3e6!important;vertical-align:top;text-align:left}
+.fx-docs-doc .fxa-body th,.fx-docs-doc .fxa-body thead td{background:#f4eef8!important;font-weight:700;color:#2a1838!important}
+.fx-docs-doc .fxa-body thead{display:table-header-group}
+.fx-docs-doc .fxa-body .fxa-fields{margin:2mm 0 4mm!important;border:.25mm solid #ddd3e6!important;border-radius:2mm!important;background:none!important;overflow:hidden}
+.fx-docs-doc .fxa-body .fxa-fields>.fxa-frow{padding:2mm 3mm!important;border-top:.25mm solid #ece5f2!important}
+.fx-docs-doc .fxa-body .fxa-fields>.fxa-frow:not(.fxa-frow--text){grid-template-columns:42mm minmax(0,1fr)!important}
+.fx-docs-doc .fxa-body .fxa-fields,.fx-docs-doc .fxa-body .fxa-fields *{font-size:10pt!important;line-height:1.5!important}
+.fx-docs-doc .fxa-body .fxa-fields>.fxa-frow:first-child{border-top:0!important}
+.fx-docs-doc .fxa-body blockquote,.fx-docs-doc .fxa-body .wp-block-quote{margin:3mm 0!important;padding:2mm 4mm!important;border:0!important;border-left:.8mm solid var(--fxd-brand,#6b2d90)!important;background:#f8f4fb!important}
+.fx-docs-doc .fxa-body pre,.fx-docs-doc .fxa-body code{font-family:"Cascadia Mono",Consolas,monospace!important;font-size:9pt!important;background:#f6f3f8!important}
+.fx-docs-doc .fxa-body pre{padding:3mm!important;border:.25mm solid #e4dcec!important;border-radius:2mm!important;white-space:pre-wrap!important}
+.fx-docs-doc .fxa-body iframe,.fx-docs-doc .fxa-body video{display:none!important}
+
+/* source line */
+.fx-docs-doc .fx-docs-print-foot{display:block!important;margin:8mm 0 0;padding:2.5mm 0 0;border-top:.3mm solid #e4dcec;font-size:8pt;line-height:1.4;color:#6f677c;word-break:break-all}

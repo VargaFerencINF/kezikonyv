@@ -1796,6 +1796,41 @@ switch ( $scenario ) {
 		);
 		$check( 'unknown knowledge base → 404', 404 === $call( '999999', array( 'groups' => array() ), $users['editor'] )->get_status() );
 
+		// 1.4.0: design of the home page (layout).
+		$r_hub = $call(
+			(string) $kb->term_id,
+			array(
+				'groups' => $groups,
+				'layout' => 'hub',
+			),
+			$users['editor']
+		);
+		$check( 'editor switches the KB home design to hub', 200 === $r_hub->get_status() && 'hub' === fx_docs()->kb_settings()->get( $kb )['layout'] && 'hub' === ( $r_hub->get_data()['layout'] ?? '' ) );
+		$check(
+			'unknown design refused',
+			400 === $call(
+				(string) $kb->term_id,
+				array(
+					'groups' => $groups,
+					'layout' => 'magazine',
+				),
+				$users['editor']
+			)->get_status()
+		);
+		$check(
+			'layout sanitizing: unknown → manual, popular limit 0-30',
+			array(
+				'layout'        => 'manual',
+				'popular_limit' => 30,
+			) === fx_docs()->kb_settings()->sanitize(
+				array(
+					'layout'        => 'x',
+					'popular_limit' => 99,
+				)
+			)
+		);
+		fx_docs()->kb_settings()->update( $kb, array( 'layout' => 'manual' ) );
+
 		// New category straight from the editor.
 		$created = $call( $kb->term_id . '/category', array( 'name' => 'FX smoke új kategória' ), $users['editor'] );
 		$new_id  = (int) ( $created->get_data()['id'] ?? 0 );

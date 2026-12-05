@@ -147,3 +147,10 @@
 .fx-docs-landing .fxl-status{margin:0}
 @media (max-width:600px){.fx-docs-landing .fxl-panel{padding:12px}.fx-docs-landing .fxl-move{max-width:100%;flex:1 1 100%}}
 @media (prefers-reduced-motion:no-preference){.fx-docs-landing .fxl-card,.fx-docs-landing .fxl-tab{transition:box-shadow .15s ease,border-color .15s ease}}
+/* Landing page editor: design of the home page (manual / hub) */
+.fx-docs-landing .fxl-design fieldset{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:0;padding:0;border:0}
+.fx-docs-landing .fxl-design-opt{position:relative;display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid #dcdcde;border-radius:8px;background:#fff}
+.fx-docs-landing .fxl-design-opt:has(input:checked){border-color:#6b2d90;box-shadow:0 0 0 1px #6b2d90;background:#faf6fc}
+.fx-docs-landing .fxl-design-opt input{margin:3px 0 0}
+.fx-docs-landing .fxl-design-opt label{display:flex;flex-direction:column;gap:4px;cursor:pointer}
+.fx-docs-landing .fxl-design-opt .description{font-style:normal}

@@ -27,7 +27,7 @@ defined( 'ABSPATH' ) || exit;
  * | Page          | File                     |
  * |---------------|--------------------------|
  * | docs root     | archive-docs-root.php    |
- * | KB home       | kb-home.php              |
+ * | KB home       | kb-home.php (design `hub`: kb-hub.php) |
  * | category      | category.php             |
  * | tag           | tag.php                  |
  * | single doc    | single.php               |
@@ -115,6 +115,11 @@ final class Loader implements Service {
 
 		if ( '' === $this->page ) {
 			return (string) $template;
+		}
+
+		// KB home: the design chosen for the KB (per-KB setting `layout`).
+		if ( 'kb' === $this->page && 'hub' === ( fx_docs_view()->kb_settings( fx_docs_view()->current_kb() )['layout'] ?? '' ) ) {
+			$files['kb'] = 'kb-hub.php';
 		}
 
 		$located = self::locate( $files[ $this->page ] );
@@ -359,7 +364,8 @@ final class Loader implements Service {
 
 		// Content width (setting; the mockups use 1240px).
 		$width = max( 0, (int) $this->settings->get( 'content_width', 1440 ) );
-		wp_add_inline_style( 'fx-docs', 0 === $width ? '.fx-docs .fxd-in{max-width:none}' : sprintf( '.fx-docs .fxd-in{max-width:%dpx}', min( 3000, max( 720, $width ) ) ) );
+		// --fx-docs-content-w: the doc page widens beyond it on wide screens (plugin CSS).
+		wp_add_inline_style( 'fx-docs', 0 === $width ? '.fx-docs{--fx-docs-content-w:100vw}.fx-docs .fxd-in{max-width:none}' : sprintf( '.fx-docs{--fx-docs-content-w:%1$dpx}.fx-docs .fxd-in{max-width:%1$dpx}', min( 3000, max( 720, $width ) ) ) );
 	}
 
 	/**

@@ -307,6 +307,8 @@ final class SettingsPage implements Service {
 		<h2><?php esc_html_e( 'Pages', 'flexium-docs' ); ?></h2>
 		<table class="form-table" role="presentation"><tbody>
 			<?php
+			$this->field_row( 'kb', 'layout', __( 'Design of the home page', 'flexium-docs' ), 'layout', $values['layout'], __( 'Manual: tabs with category cards that list their docs. Knowledge base: category rows that lead to the category pages, with the popular docs. Also on Docs → Landing page.', 'flexium-docs' ) );
+			$this->field_row( 'kb', 'popular_limit', __( 'Popular docs on the home page', 'flexium-docs' ), 'number', $values['popular_limit'], __( 'Knowledge base design: number of popular docs next to the categories; 0 hides the box.', 'flexium-docs' ) );
 			$this->field_row( 'kb', 'docs_per_card', __( 'Docs per category card', 'flexium-docs' ), 'number', $values['docs_per_card'], __( '0 = all docs of the category (the old site showed all).', 'flexium-docs' ) );
 			$this->field_row( 'kb', 'card_title_tag', __( 'Heading of the category cards', 'flexium-docs' ), 'heading', $values['card_title_tag'], __( 'Under the H2 of the landing groups: h3.', 'flexium-docs' ) );
 			$this->field_row( 'kb', 'toc_levels', __( 'Table of contents levels', 'flexium-docs' ), 'levels', $values['toc_levels'], __( 'Headings that get an anchor and a TOC entry.', 'flexium-docs' ) );
@@ -324,7 +326,7 @@ final class SettingsPage implements Service {
 	 * @param string $group Input name group: settings or kb.
 	 * @param string $key   Setting key.
 	 * @param string $label Label.
-	 * @param string $type  slug, text, email, bool, number, heading, levels.
+	 * @param string $type  slug, text, email, bool, number, heading, levels, layout.
 	 * @param mixed  $value Current value.
 	 * @param string $help  Description.
 	 */
@@ -346,6 +348,16 @@ final class SettingsPage implements Service {
 				break;
 			case 'number':
 				echo '<input type="number" class="small-text" min="0" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( (string) (int) $value ) . '" aria-describedby="' . esc_attr( $desc ) . '">';
+				break;
+			case 'layout':
+				echo '<select id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" aria-describedby="' . esc_attr( $desc ) . '">';
+				foreach ( array(
+					'manual' => __( 'Manual', 'flexium-docs' ),
+					'hub'    => __( 'Knowledge base', 'flexium-docs' ),
+				) as $layout => $layout_label ) {
+					echo '<option value="' . esc_attr( $layout ) . '"' . selected( $value, $layout, false ) . '>' . esc_html( $layout_label ) . '</option>';
+				}
+				echo '</select>';
 				break;
 			case 'heading':
 				echo '<select id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" aria-describedby="' . esc_attr( $desc ) . '">';
@@ -387,7 +399,7 @@ final class SettingsPage implements Service {
 			if ( isset( $values['toc_levels'] ) ) {
 				$values['toc_levels'] = array_values( array_filter( (array) $values['toc_levels'], 'strlen' ) );
 			}
-			$allowed = array_flip( array( 'components', 'docs_per_card', 'card_title_tag', 'toc_levels', 'toc_min_headings', 'reading_wpm', 'related_limit' ) );
+			$allowed = array_flip( array( 'layout', 'popular_limit', 'components', 'docs_per_card', 'card_title_tag', 'toc_levels', 'toc_min_headings', 'reading_wpm', 'related_limit' ) );
 			$this->kb_settings->update( (int) $tab, array_intersect_key( (array) $values, $allowed ) );
 		} else {
 			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized by Settings::sanitize().
