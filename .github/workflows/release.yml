@@ -1,9 +1,16 @@
-# Publishes a GitHub release when a version tag (v1.2.3) is pushed:
-# builds the installable plugin zip (git archive, dev files are
-# export-ignored) and uses docs/releases/{tag}.md as the release text.
+# Publishes a GitHub release of the plugin.
+#
+# - Actions → Release → Run workflow (on the branch to release): the version
+#   comes from the plugin header of that branch; the tag v{version} and the
+#   release are created on its latest commit.
+# - Or push a tag v{version} yourself.
+#
+# Builds the installable zip (git archive, dev files are export-ignored) and
+# uses docs/releases/v{version}.md as the release text.
 name: Release
 
 on:
+  workflow_dispatch:
   push:
     tags:
       - 'v*'
@@ -17,23 +24,34 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check the plugin version and the release notes
+      - name: Version, release notes and tag
+        id: meta
         run: |
-          version="${GITHUB_REF_NAME#v}"
-          grep -Eq "^ \* Version:[[:space:]]+${version}$" flexium-docs.php || { echo "::error::flexium-docs.php is not version ${version}"; exit 1; }
+          version="$(sed -nE 's/^ \* Version:[[:space:]]+([0-9][^[:space:]]*)$/\1/p' flexium-docs.php)"
+          test -n "$version" || { echo "::error::No version in flexium-docs.php"; exit 1; }
           grep -q "define( 'FX_DOCS_VERSION', '${version}' );" flexium-docs.php || { echo "::error::FX_DOCS_VERSION is not ${version}"; exit 1; }
-          test -f "docs/releases/${GITHUB_REF_NAME}.md" || { echo "::error::docs/releases/${GITHUB_REF_NAME}.md is missing"; exit 1; }
+          tag="v${version}"
+          if [ "$GITHUB_REF_TYPE" = "tag" ] && [ "$GITHUB_REF_NAME" != "$tag" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match the plugin version $version"; exit 1
+          fi
+          test -f "docs/releases/${tag}.md" || { echo "::error::docs/releases/${tag}.md is missing"; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
       - name: Build the plugin zip
         run: |
-          git archive --format=zip --prefix=flexium-docs/ -o "flexium-docs-${GITHUB_REF_NAME#v}.zip" "$GITHUB_SHA"
-          unzip -l "flexium-docs-${GITHUB_REF_NAME#v}.zip" | tail -1
+          git archive --format=zip --prefix=flexium-docs/ -o "flexium-docs-${{ steps.meta.outputs.version }}.zip" "$GITHUB_SHA"
+          unzip -l "flexium-docs-${{ steps.meta.outputs.version }}.zip" | tail -1
 
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" "flexium-docs-${GITHUB_REF_NAME#v}.zip" \
-            --title "Flexium Docs ${GITHUB_REF_NAME#v}" \
-            --notes-file "docs/releases/${GITHUB_REF_NAME}.md" \
-            --verify-tag
+          tag="${{ steps.meta.outputs.tag }}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "::error::Release $tag already exists"; exit 1
+          fi
+          gh release create "$tag" "flexium-docs-${{ steps.meta.outputs.version }}.zip" \
+            --target "$GITHUB_SHA" \
+            --title "Flexium Docs ${{ steps.meta.outputs.version }}" \
+            --notes-file "docs/releases/${tag}.md"
