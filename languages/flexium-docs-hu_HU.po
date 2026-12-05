@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Flexium Docs 0.4.0\n"
+"Project-Id-Version: Flexium Docs 0.8.0\n"
 "Language: hu_HU\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -65,6 +65,294 @@ msgstr "Összes kategória"
 #: src/Admin/DocsList.php:66
 msgid "Filter by category"
 msgstr "Szűrés kategóriára"
+
+#: src/Admin/ImportPage.php:70
+#: src/Admin/ImportPage.php:239
+msgid "Import from BetterDocs"
+msgstr "Importálás BetterDocsból"
+
+#: src/Admin/ImportPage.php:71
+msgid "Import"
+msgstr "Importálás"
+
+#: src/Admin/ImportPage.php:107
+msgid "Importing knowledge bases, categories and tags…"
+msgstr "Tudásbázisok, kategóriák és címkék importálása…"
+
+#. translators: 1: docs done, 2: all docs.
+#: src/Admin/ImportPage.php:109
+#, php-format
+msgid "Importing docs: %1$d of %2$d…"
+msgstr "Dokumentumok importálása: %1$d / %2$d…"
+
+#: src/Admin/ImportPage.php:110
+msgid "Finishing: doc order, addresses, links, search index…"
+msgstr "Befejezés: sorrend, címek, hivatkozások, keresési index…"
+
+#: src/Admin/ImportPage.php:111
+msgid "Import finished. The uploaded files were removed."
+msgstr "Az importálás kész. A feltöltött fájlok törölve."
+
+#: src/Admin/ImportPage.php:112
+msgid "The import stopped:"
+msgstr "Az importálás megállt:"
+
+#: src/Admin/ImportPage.php:113
+msgid "Continue"
+msgstr "Folytatás"
+
+#: src/Admin/ImportPage.php:114
+msgid "The import is running. Leaving the page stops it (it can be continued)."
+msgstr "Az importálás fut. Az oldal elhagyása megállítja (később folytatható)."
+
+#: src/Admin/ImportPage.php:129
+msgid "Knowledge bases created"
+msgstr "Létrehozott tudásbázisok"
+
+#: src/Admin/ImportPage.php:130
+msgid "Knowledge bases updated"
+msgstr "Frissített tudásbázisok"
+
+#: src/Admin/ImportPage.php:131
+msgid "Categories created"
+msgstr "Létrehozott kategóriák"
+
+#: src/Admin/ImportPage.php:132
+msgid "Categories updated"
+msgstr "Frissített kategóriák"
+
+#: src/Admin/ImportPage.php:133
+msgid "Tags created"
+msgstr "Létrehozott címkék"
+
+#: src/Admin/ImportPage.php:134
+msgid "Tags updated"
+msgstr "Frissített címkék"
+
+#: src/Admin/ImportPage.php:135
+msgid "Terms that failed"
+msgstr "Sikertelen kategóriák/címkék"
+
+#: src/Admin/ImportPage.php:136
+msgid "Categories without their parent in the export"
+msgstr "Szülő nélküli kategóriák az exportban"
+
+#: src/Admin/ImportPage.php:137
+msgid "Docs created"
+msgstr "Létrehozott dokumentumok"
+
+#: src/Admin/ImportPage.php:138
+msgid "Docs updated"
+msgstr "Frissített dokumentumok"
+
+#: src/Admin/ImportPage.php:139
+msgid "Docs unchanged"
+msgstr "Változatlan dokumentumok"
+
+#: src/Admin/ImportPage.php:140
+msgid "Docs skipped (edited here)"
+msgstr "Kihagyott dokumentumok (itt szerkesztve)"
+
+#: src/Admin/ImportPage.php:141
+msgid "Docs that failed"
+msgstr "Sikertelen dokumentumok"
+
+#: src/Admin/ImportPage.php:142
+msgid "Categories with doc order"
+msgstr "Kategóriák dokumentumsorrenddel"
+
+#: src/Admin/ImportPage.php:143
+msgid "Docs with URL category"
+msgstr "Dokumentumok URL-kategóriával"
+
+#: src/Admin/ImportPage.php:144
+msgid "Links rewritten"
+msgstr "Átírt hivatkozások"
+
+#: src/Admin/ImportPage.php:145
+msgid "Links to docs not in the export"
+msgstr "Exportban nem szereplő dokumentumokra mutató hivatkozások"
+
+#: src/Admin/ImportPage.php:146
+msgid "Image addresses pointed to this site"
+msgstr "Erre az oldalra irányított képcímek"
+
+#: src/Admin/ImportPage.php:147
+msgid "Image addresses without a local file"
+msgstr "Helyi fájl nélküli képcímek"
+
+#: src/Admin/ImportPage.php:156
+#: src/Admin/ImportPage.php:191
+#: src/Admin/ImportPage.php:218
+msgid "Sorry, you are not allowed to import docs."
+msgstr "Nincs jogosultságod dokumentumokat importálni."
+
+#: src/Admin/ImportPage.php:243
+msgid "Imports the knowledge bases, categories, tags and docs of a BetterDocs export. It can be run again with a newer export: changed docs are updated, nothing is duplicated, and docs edited on this site since their import are kept unless you choose to overwrite them."
+msgstr "Egy BetterDocs export tudásbázisait, kategóriáit, címkéit és dokumentumait importálja. Újabb exporttal újra futtatható: a megváltozott dokumentumok frissülnek, semmi nem duplikálódik, az importálás óta itt szerkesztett dokumentumok pedig megmaradnak, hacsak nem kéred a felülírásukat."
+
+#. translators: 1: source site, 2: date and time.
+#: src/Admin/ImportPage.php:248
+#, php-format
+msgid "Last import: %1$s, %2$s"
+msgstr "Utolsó importálás: %1$s, %2$s"
+
+#: src/Admin/ImportPage.php:269
+msgid "1. Upload the export"
+msgstr "1. Az export feltöltése"
+
+#: src/Admin/ImportPage.php:275
+msgid "Export file"
+msgstr "Exportfájl"
+
+#. translators: %s: maximum upload size.
+#: src/Admin/ImportPage.php:281
+#, php-format
+msgid "The BetterDocs export (.xml), or a .zip with the .xml and the docs index. Maximum size: %s."
+msgstr "A BetterDocs export (.xml), vagy egy .zip az .xml-lel és a dokumentumindexszel. Legnagyobb méret: %s."
+
+#: src/Admin/ImportPage.php:287
+msgid "Docs index (optional)"
+msgstr "Dokumentumindex (nem kötelező)"
+
+#: src/Admin/ImportPage.php:290
+msgid "CSV with id, modified and link columns. BetterDocs exports have no modification dates; without this file the \"Updated on\" date of every doc becomes its publish date."
+msgstr "CSV id, modified és link oszlopokkal. A BetterDocs exportban nincs módosítási dátum; e fájl nélkül minden dokumentum „Frissítve” dátuma a közzététel dátuma lesz."
+
+#: src/Admin/ImportPage.php:294
+#: src/Admin/ImportPage.php:297
+msgid "Images"
+msgstr "Képek"
+
+#: src/Admin/ImportPage.php:298
+msgid "Keep the image addresses of the old site"
+msgstr "A régi oldal képcímei maradnak"
+
+#: src/Admin/ImportPage.php:299
+msgid "Point them to this site (the uploads folder of the old site was copied here)"
+msgstr "Erre az oldalra mutassanak (a régi oldal uploads mappája ide át lett másolva)"
+
+#: src/Admin/ImportPage.php:304
+msgid "Author of unknown users"
+msgstr "Ismeretlen felhasználók helyett szerző"
+
+#: src/Admin/ImportPage.php:316
+msgid "Docs keep their author when a user with the same login exists here."
+msgstr "A dokumentum megtartja a szerzőjét, ha itt van azonos felhasználónevű felhasználó."
+
+#: src/Admin/ImportPage.php:320
+msgid "Upload and check"
+msgstr "Feltöltés és ellenőrzés"
+
+#: src/Admin/ImportPage.php:333
+#: src/Admin/OrderPage.php:150
+#: src/Admin/OrderPage.php:151
+#: src/Admin/OrderPage.php:160
+#: templates/archive-docs-root.php:37
+msgid "Knowledge bases"
+msgstr "Tudásbázisok"
+
+#: src/Admin/ImportPage.php:334
+#: src/Admin/OrderPage.php:186
+#: src/Content/Taxonomies.php:82
+#: src/Front/Shortcodes.php:209
+#: src/Front/View.php:259
+#: templates/kb-home.php:48
+#: templates/parts/group-nav.php:19
+#: assets/js/blocks.js:71
+msgid "Categories"
+msgstr "Kategóriák"
+
+#: src/Admin/ImportPage.php:335
+#: src/Content/Taxonomies.php:106
+msgid "Tags"
+msgstr "Címkék"
+
+#: src/Admin/ImportPage.php:339
+msgid "2. Check"
+msgstr "2. Ellenőrzés"
+
+#. translators: 1: file name, 2: source site.
+#: src/Admin/ImportPage.php:343
+#, php-format
+msgid "File: %1$s, exported from %2$s."
+msgstr "Fájl: %1$s, exportálva innen: %2$s."
+
+#: src/Admin/ImportPage.php:347
+msgid "What the import does"
+msgstr "Mit csinál az importálás"
+
+#: src/Admin/ImportPage.php:350
+msgid "Content"
+msgstr "Tartalom"
+
+#: src/Admin/ImportPage.php:351
+msgid "New"
+msgstr "Új"
+
+#: src/Admin/ImportPage.php:352
+msgid "Updated"
+msgstr "Frissül"
+
+#: src/Admin/ImportPage.php:353
+msgid "Unchanged"
+msgstr "Változatlan"
+
+#: src/Admin/ImportPage.php:354
+msgid "Edited here"
+msgstr "Itt szerkesztve"
+
+#: src/Admin/ImportPage.php:374
+msgid "Docs"
+msgstr "Dokumentumok"
+
+#. translators: 1: number, 2: content type.
+#: src/Admin/ImportPage.php:385
+#, php-format
+msgid "Not imported: %1$d × %2$s"
+msgstr "Nem importálódik: %1$d × %2$s"
+
+#. translators: %d: number of links.
+#: src/Admin/ImportPage.php:388
+#, php-format
+msgid "Links between docs to rewrite: %d"
+msgstr "Átírandó dokumentumközi hivatkozások: %d"
+
+#. translators: %d: number of images.
+#: src/Admin/ImportPage.php:390
+#, php-format
+msgid "Images on the old site: %d"
+msgstr "Képek a régi oldalon: %d"
+
+#. translators: %d: number of image addresses.
+#: src/Admin/ImportPage.php:393
+#, php-format
+msgid "Image addresses found in this site's uploads: %d"
+msgstr "Az oldal uploads mappájában megtalált képcímek: %d"
+
+#: src/Admin/ImportPage.php:400
+msgid "3. Import"
+msgstr "3. Importálás"
+
+#: src/Admin/ImportPage.php:403
+msgid "Also overwrite the docs edited on this site"
+msgstr "Az itt szerkesztett dokumentumok felülírása is"
+
+#: src/Admin/ImportPage.php:406
+msgid "Start import"
+msgstr "Importálás indítása"
+
+#: src/Admin/ImportPage.php:408
+msgid "Import progress"
+msgstr "Importálás állapota"
+
+#: src/Admin/ImportPage.php:411
+msgid "Import result"
+msgstr "Importálás eredménye"
+
+#: src/Admin/ImportPage.php:418
+msgid "Cancel and remove the uploaded file"
+msgstr "Mégse, a feltöltött fájl törlése"
 
 #: src/Admin/KbLanding.php:87
 msgid "Choose header image"
@@ -198,13 +486,6 @@ msgstr "Nincs jogosultságod a dokumentumok sorrendjének módosításához."
 msgid "Drag an item by its handle, or use its up / down buttons (Alt + arrow keys also work on a focused item). Items move inside their own list; the order is used on the landing page, the category pages, the sidebar and the previous / next links. Moving does not change any address."
 msgstr "Húzd az elemet a fogantyújánál, vagy használd a fel / le gombokat (a kijelölt elemen az Alt + nyilak is működnek). Az elemek a saját listájukon belül mozognak; a sorrend a kezdőlapon, a kategóriaoldalakon, az oldalsávban és az előző / következő linkekben érvényes. Az áthelyezés egyetlen címet sem változtat meg."
 
-#: src/Admin/OrderPage.php:150
-#: src/Admin/OrderPage.php:151
-#: src/Admin/OrderPage.php:160
-#: templates/archive-docs-root.php:37
-msgid "Knowledge bases"
-msgstr "Tudásbázisok"
-
 #. translators: %s: knowledge base name.
 #: src/Admin/OrderPage.php:170
 #, php-format
@@ -223,16 +504,6 @@ msgstr "Legfelső szintű kategóriák"
 #: src/Admin/OrderPage.php:183
 msgid "The landing page shows the top-level categories in groups: their order inside each group is saved to the group (groups themselves are edited on the knowledge base screen)."
 msgstr "A kezdőlap csoportokban mutatja a legfelső szintű kategóriákat: a csoporton belüli sorrend a csoportba mentődik (magukat a csoportokat a tudásbázis szerkesztőoldalán lehet módosítani)."
-
-#: src/Admin/OrderPage.php:186
-#: src/Content/Taxonomies.php:82
-#: src/Front/Shortcodes.php:209
-#: src/Front/View.php:259
-#: templates/kb-home.php:48
-#: templates/parts/group-nav.php:19
-#: assets/js/blocks.js:71
-msgid "Categories"
-msgstr "Kategóriák"
 
 #: src/Admin/OrderPage.php:203
 msgid "Save order"
@@ -642,7 +913,7 @@ msgstr "Üzenetek"
 #: src/Admin/StatsPage.php:221
 #: src/Admin/StatsPage.php:237
 #: src/Front/View.php:186
-#: src/Seo/Context.php:221
+#: src/Seo/Context.php:245
 #: templates/parts/group-nav.php:15
 #: templates/parts/search.php:19
 #: templates/search.php:26
@@ -815,7 +1086,7 @@ msgstr "Átállási útmutató"
 #: src/Content/PostTypes.php:54
 msgctxt "post type general name"
 msgid "Docs"
-msgstr "Dokumentáció"
+msgstr "Dokumentumok"
 
 #: src/Content/PostTypes.php:55
 msgctxt "post type singular name"
@@ -825,7 +1096,7 @@ msgstr "Dokumentum"
 #: src/Content/PostTypes.php:56
 msgctxt "admin menu"
 msgid "Docs"
-msgstr "Dokumentáció"
+msgstr "Dokumentumok"
 
 #: src/Content/PostTypes.php:57
 msgctxt "add new on admin bar"
@@ -1034,10 +1305,6 @@ msgctxt "taxonomy singular name"
 msgid "Doc Tag"
 msgstr "Címke"
 
-#: src/Content/Taxonomies.php:106
-msgid "Tags"
-msgstr "Címkék"
-
 #: src/Content/Taxonomies.php:107
 msgid "All Tags"
 msgstr "Összes címke"
@@ -1087,6 +1354,60 @@ msgstr "Hivatkozás erre a szakaszra: %s"
 #: src/Front/View.php:151
 msgid "Home"
 msgstr "Kezdőlap"
+
+#: src/Import/Importer.php:138
+#: src/Import/Importer.php:222
+msgid "The demo content is still on this site: remove it first (wp fx-docs demo reset)."
+msgstr "A demo tartalom még az oldalon van: előbb töröld (wp fx-docs demo reset)."
+
+#. translators: %d: number of category icons.
+#: src/Import/Importer.php:171
+#, php-format
+msgid "%d category icons refer to media library items of the old site, which are not in the export: set them again on the category screens."
+msgstr "%d kategóriaikon a régi oldal médiatárára hivatkozik, ami nincs az exportban: állítsd be őket újra a kategóriák oldalán."
+
+#. translators: %d: number of image addresses.
+#: src/Import/Importer.php:185
+#, php-format
+msgid "%d image addresses of the old site have no file in this site's uploads folder: they keep pointing to the old site."
+msgstr "%d régi képcímhez nincs fájl az oldal uploads mappájában: ezek továbbra is a régi oldalra mutatnak."
+
+#: src/Import/Importer.php:189
+msgid "The export has no modification dates: the \"Updated on\" date of the docs will be their publish date. Add a docs index CSV (id, modified) to keep the real dates."
+msgstr "Az exportban nincs módosítási dátum: a dokumentumok „Frissítve” dátuma a közzététel dátuma lesz. A valódi dátumokhoz adj meg dokumentumindex CSV-t (id, modified)."
+
+#. translators: %d: number of docs.
+#: src/Import/Importer.php:193
+#, php-format
+msgid "%d docs were edited on this site after their import and will be skipped (use force to overwrite them)."
+msgstr "%d dokumentumot az importálás után itt szerkesztettek, ezek kimaradnak (felülírásukhoz kérd a felülírást)."
+
+#: src/Import/Importer.php:248
+msgid "Unknown import step."
+msgstr "Ismeretlen importálási lépés."
+
+#: src/Import/Job.php:67
+msgid "The upload folder cannot be written."
+msgstr "A feltöltési mappa nem írható."
+
+#: src/Import/Job.php:73
+#: src/Import/Job.php:80
+msgid "The uploaded file cannot be saved."
+msgstr "A feltöltött fájl nem menthető."
+
+#: src/Import/Job.php:182
+msgid "The file is larger than the upload limit of the server: put it in a .zip, or use the WP-CLI command."
+msgstr "A fájl nagyobb a szerver feltöltési korlátjánál. Tömörítsd .zip-be, vagy használd a WP-CLI parancsot."
+
+#: src/Import/Job.php:185
+msgid "No file was uploaded."
+msgstr "Nem lett fájl feltöltve."
+
+#. translators: %s: allowed extensions.
+#: src/Import/Job.php:190
+#, php-format
+msgid "Allowed file types: %s."
+msgstr "Engedélyezett fájltípusok: %s."
 
 #: src/Rest/FeedbackController.php:209
 msgid "You have already rated this article."
@@ -1158,6 +1479,14 @@ msgstr "A cikk nem található."
 msgid "This feature is turned off."
 msgstr "Ez a funkció ki van kapcsolva."
 
+#: src/Rest/ImportController.php:91
+msgid "Another import step is running. Wait a minute and try again."
+msgstr "Egy másik importálási lépés fut. Várj egy percet, és próbáld újra."
+
+#: src/Rest/ImportController.php:99
+msgid "There is no uploaded import. Upload the export again."
+msgstr "Nincs feltöltött import. Töltsd fel újra az exportot."
+
 #: src/Rest/OrderController.php:144
 #: src/Rest/OrderController.php:180
 msgid "You are not allowed to reorder knowledge bases."
@@ -1168,7 +1497,7 @@ msgid "Unknown knowledge base."
 msgstr "Ismeretlen tudásbázis."
 
 #. translators: %s: search query.
-#: src/Seo/Context.php:220
+#: src/Seo/Context.php:244
 #, php-format
 msgid "Search: %s"
 msgstr "Keresés: %s"

@@ -337,14 +337,21 @@ final class Router implements Service {
 	 * @param string[] $segments Segments.
 	 */
 	private function fallback( array $segments ): Resolution {
-		$last = (string) end( $segments );
+		$last     = (string) end( $segments );
+		$category = get_term_by( 'slug', $last, Taxonomies::CATEGORY );
+
+		// "{kb or non-knowledgebase}/{slug}" is a category address on the old
+		// site (category archives are flat, doc addresses carry a category),
+		// so a category wins over a doc with the same slug there.
+		if ( 2 === count( $segments ) && $category instanceof WP_Term ) {
+			return $this->redirect( $this->urls->category_path( $category ), $category, 'category slug found under another path' );
+		}
 
 		$doc = $this->find_doc( $last );
 		if ( null !== $doc ) {
 			return $this->redirect( $this->urls->doc_path( $doc ), $doc, 'doc slug found under another path' );
 		}
 
-		$category = get_term_by( 'slug', $last, Taxonomies::CATEGORY );
 		if ( $category instanceof WP_Term ) {
 			return $this->redirect( $this->urls->category_path( $category ), $category, 'category slug found under another path' );
 		}

@@ -56,7 +56,7 @@ tools/discovery/          Phase 1 scripts (dev only)
 composer.json, phpcs.xml.dist   dev tooling (PHPCS, WPCS, PHPCompatibility)
 ```
 
-Planned (later phases): `src/Templates`, `src/Front`, `src/Search`, `src/Shortcodes`, `src/Seo`, `src/Admin` (settings page, ordering, analytics), `src/Search`, `src/Import` (BetterDocs import, phase 11b), `templates/`, `assets/`.
+Since phase 11b: `src/Import` (BetterDocs import: `WxrReader`, `Source`, `Importer`, `Job`), `tests/fixtures/` (synthetic BetterDocs export for the smoke test).
 
 ## Boot sequence
 
@@ -231,11 +231,35 @@ Changes against the mockups (all small, all documented): the BetterDocs search t
 - **Gutenberg blocks** (`Blocks\Blocks`): see HOOKS.md › Gutenberg blocks. Editor preview = server-side render with the docs CSS as editor style; translations of the editor script in `languages/*.json` (`wp i18n make-json`).
 - Shortcode / block category grids without `terms` follow the landing page order (landing groups one after the other).
 
+## BetterDocs import (Phase 11b)
+
+Real content comes from a **BetterDocs export** (WXR 1.2 `.xml`, what BetterDocs exports; or a `.zip` with the `.xml` and a docs index `.csv`). The import is repeatable: the final import runs later with a fresh export, and running it again in between only updates what changed.
+
+| Part | What |
+|---|---|
+| `Import\WxrReader` | Streaming XMLReader (no network, no entity expansion, `LIBXML_NONET`); site, terms (with term meta), items (with post meta and terms). 3.4 MB / 310 docs in 0.1 s. |
+| `Import\Source` | Opens `.xml` or `.zip` (only `.xml` / `.csv` entries, fixed names, 64 MB cap); the docs index CSV (`id`, `modified` or `modified_gmt`, `link`; `docs/discovery-data/docs-index.csv` has this shape) brings what the export lacks: modification dates and old addresses. |
+| `Import\Importer` | `plan()` = dry run; `run()` = one step, cursor `terms` → `docs:{offset}` (25 docs) → `finalize` → `done`. |
+| `Import\Job` | The upload of Docs → Import between steps: `uploads/fx-docs-import/{token}/` (random names, deny rules), option `fx_docs_import_job`, removed at the end, on cancel, after a day and on uninstall. |
+| `Admin\ImportPage`, `Rest\ImportController`, `assets/js/admin-import.js` | Docs → Import (`manage_options`): upload → dry-run report → stepwise run with progress (REST `POST /import/step`, one step at a time, lock). |
+| `Cli\ImportCommand` | `wp fx-docs import-betterdocs`, `wp fx-docs import-redirects`. |
+| `Compat\LinkFromPostId` | Safety net for `[link_from_postid id=N]` links left in content (see below). |
+
+- **Identity and idempotency:** every imported term and doc stores `_fx_docs_import_id` = `{source host}:{old id}`; a doc also stores a hash of its source data (`_fx_docs_import_hash`, line endings normalized) and its modification date after the import (`_fx_docs_import_modified`). Re-import: same hash → unchanged; changed source → updated; changed source **and** edited here since the import → skipped as conflict (`--force` / the checkbox overwrites). Objects without an import id are adopted by slug (no duplicates).
+- **Mapping:** KBs (`kb_order`), categories (parents first, `doc_category_order`, KB from `doc_category_knowledge_base`: an empty list inherits the parent's KB), tags; docs with status, dates, author (by login, else the chosen user, else the first administrator), terms; meta `_betterdocs_*`, `_yoast_wpseo_*` (primary term ids remapped), `flexium_*`, `_wp_old_slug`, `_wp_old_date`, `footnotes` (filter `fx_docs_import_copy_meta`); BetterDocs views → `_fx_docs_views`. Finalize: per-category doc order (`_docs_order` old ids → new), frozen URL category (the category of the old URL when known, else the old rule: first by name, accent folded, then id), links, tree cache, search index. BetterDocs-compatible keys (`kb_order`, `doc_category_order`, `doc_category_knowledge_base`, `_docs_order`) are written next to ours on the imported objects, so the data stays readable by BetterDocs exports.
+- **Links:** `href="https://[link_from_postid id=N withHttp=true]"` (474 in the real export, also with `id= N`) and absolute links to old doc / category / KB addresses of the source host are rewritten to the new permalinks. `Compat\LinkFromPostId` does the same on `the_content` for content that still has them (old id → `_fx_docs_import_id`; unknown → `#`).
+- **Old addresses:** no redirect table. The router's fallback already answers every old shape (category chain, `non-knowledgebase`, old slugs) with a 301 to the new address; for 2-segment paths a category with that slug wins over a doc with the same slug (4 such old URLs). `wp fx-docs import-redirects --inventory=docs/url-inventory.csv --source=https://flexium.hu/` writes the expected old → new rows, `wp fx-docs parity --csv=…` checks them over HTTP.
+- **Media:** BetterDocs exports have no attachments. `media=keep` (default) leaves the image addresses of the old site; `media=local` points `https://{source}/wp-content/uploads/…` to this site's uploads when the file exists here (copy the uploads folder first). Nothing is downloaded from the old site (fragile at ~1 req/s). Category icons refer to old attachment ids and are not imported (warning in the report).
+- **Not in the export:** reactions (BetterDocs "feelings"), search log, FAQ (`betterdocs_faq*`: skipped and reported), modification dates (docs index CSV).
+- **SEO meta of the old site:** the own head output honours `_yoast_wpseo_meta-robots-noindex` = 1 (doc noindex, left out of the core sitemap) and `_yoast_wpseo_metadesc` (without Yoast variables) as the doc description. With Yoast active, Yoast reads them itself.
+- **Safety:** refuses while demo content is on the site; only runs in active mode (never next to BetterDocs); kses and revisions off during the import like the WordPress importer (administrators only).
+- **Real export (2026-11-30, 310 docs) on a test clone:** 22 s; 2 KBs, 97 categories, 310 docs, 480 links, 0 missing; category tree identical to `docs/discovery-data/category-tree.md`; all 410 old addresses of `docs/url-inventory.csv` (220 × 200, 190 × 301) as expected; re-import 310 unchanged in 2.7 s.
+
 ## Data ownership
 
 - Flexium Docs writes only `fx_docs_*` options/transients, `_fx_docs_*` meta and `{prefix}fx_docs_*` tables (plus the demo objects it creates on request).
 - Uninstall removes the demo objects first (they are our data), then our options/meta/tables.
-- It never modifies BetterDocs keys (`betterdocs_*`, `doc_category_*`, `_docs_order`, `kb_order`, …). The `docs` posts and `doc_category` / `doc_tag` / `knowledge_base` terms are shared objects: uninstall never deletes them.
+- It never modifies BetterDocs keys (`betterdocs_*`, `doc_category_*`, `_docs_order`, `kb_order`, …) of existing content. Exception: the BetterDocs import writes them on the objects it imports (on a site without BetterDocs), so the imported data keeps the BetterDocs shape. The `docs` posts and `doc_category` / `doc_tag` / `knowledge_base` terms are shared objects: uninstall never deletes them.
 - `FX_DOCS_KEEP_DATA_ON_UNINSTALL` = true keeps even our own data on uninstall.
 
 ## Development and tests

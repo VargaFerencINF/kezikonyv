@@ -227,6 +227,9 @@ final class Plugin {
 			$search_command = new Cli\SearchCommand( $this->search, $this->search_log );
 			\WP_CLI::add_command( 'fx-docs search', $search_command );
 			\WP_CLI::add_command( 'fx-docs search-log', array( $search_command, 'log' ) );
+			$import_command = new Cli\ImportCommand( $this->importer() );
+			\WP_CLI::add_command( 'fx-docs import-betterdocs', array( $import_command, 'import' ) );
+			\WP_CLI::add_command( 'fx-docs import-redirects', array( $import_command, 'redirects' ) );
 		}
 
 		/**
@@ -274,12 +277,14 @@ final class Plugin {
 			'rest_search'   => new SearchController( $this->search, $this->search_log ),
 			'shortcodes'    => $shortcodes,
 			'compat_bd_sc'  => new BetterDocsShortcodes( $shortcodes, $this->settings ),
+			'compat_link'   => new Compat\LinkFromPostId( $this->settings ),
 			'seo_head'      => new Seo\Head( $seo_context, $seo_schema, $this->settings ),
 			'seo_sitemaps'  => new Seo\Sitemaps( $this->settings ),
 			'seo_plugins'   => new Seo\Integrations( $seo_context, $seo_schema ),
 			'views'         => new Analytics\ViewCounter( $this->relations, $this->settings ),
 			'rest_order'    => new Rest\OrderController( $this->meta, $this->tree, $this->kb_settings ),
 			'blocks'        => new Blocks\Blocks( $shortcodes, $this->settings ),
+			'rest_import'   => new Rest\ImportController( new Import\Importer( $this->meta, $this->tree, $index ) ),
 		);
 
 		if ( is_admin() ) {
@@ -290,6 +295,7 @@ final class Plugin {
 			$services['admin_settings']     = new \Flexium\Docs\Admin\SettingsPage( $this->settings, $this->kb_settings, $this->relations );
 			$services['admin_url_category'] = new \Flexium\Docs\Admin\UrlCategoryBox( $this->meta, $this->relations );
 			$services['admin_order']        = new \Flexium\Docs\Admin\OrderPage( $this->tree, $this->relations, $this->view );
+			$services['admin_import']       = new \Flexium\Docs\Admin\ImportPage( new Import\Importer( $this->meta, $this->tree, $index ) );
 		}
 
 		/**
@@ -416,5 +422,17 @@ final class Plugin {
 	 */
 	public function search_log(): ?Search\Log {
 		return $this->search_log;
+	}
+
+	/**
+	 * BetterDocs importer (null in standby).
+	 */
+	public function importer(): ?Import\Importer {
+		$index = $this->services['search_index'] ?? null;
+		if ( null === $this->meta || null === $this->tree || ! $index instanceof Search\Index ) {
+			return null;
+		}
+
+		return new Import\Importer( $this->meta, $this->tree, $index );
 	}
 }

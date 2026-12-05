@@ -101,3 +101,13 @@
 .fx-docs-order-bar{position:sticky;bottom:0;display:flex;align-items:center;gap:12px;max-width:820px;margin-top:16px;padding:12px 0;background:#f0f0f1}
 @media (prefers-reduced-motion:no-preference){.fx-docs-order-row{transition:box-shadow .15s ease,border-color .15s ease}}
 .fx-docs-order-group{margin:18px 0 4px;font-size:14px}
+
+/* ---------- Docs → Import (phase 11b) ---------- */
+.fx-docs-import-intro{max-width:760px}
+.fx-docs-import-plan,.fx-docs-import-result{max-width:760px}
+.fx-docs-import-plan .num,.fx-docs-import-result .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fx-docs-import-facts{margin:12px 0;list-style:disc;padding-left:20px}
+.fx-docs-import .notice.inline{max-width:740px;margin:8px 0}
+.fx-docs-import-progress{display:block;width:100%;max-width:760px;height:16px}
+.fx-docs-import [hidden]{display:none!important}
+.fx-docs-import-cancel{margin-top:20px}

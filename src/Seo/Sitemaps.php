@@ -9,6 +9,7 @@ declare( strict_types = 1 );
 
 namespace Flexium\Docs\Seo;
 
+use Flexium\Docs\Content\PostTypes;
 use Flexium\Docs\Content\Taxonomies;
 use Flexium\Docs\Contracts\Service;
 use Flexium\Docs\Settings\Settings;
@@ -22,6 +23,7 @@ defined( 'ABSPATH' ) || exit;
  *   (settings `index_categories`, `index_tags`), so the sitemap lists only
  *   indexable canonical URLs;
  * - adds the docs root (/dokumentacio/), which core does not list;
+ * - leaves out docs marked noindex in Yoast SEO (imported per-doc setting);
  * - does the same exclusions for Yoast SEO and Rank Math sitemaps.
  */
 final class Sitemaps implements Service {
@@ -48,6 +50,7 @@ final class Sitemaps implements Service {
 	public function register(): void {
 		add_filter( 'wp_sitemaps_taxonomies', array( $this, 'core_taxonomies' ) );
 		add_filter( 'wp_sitemaps_taxonomies_query_args', array( $this, 'core_term_args' ), 10, 2 );
+		add_filter( 'wp_sitemaps_posts_query_args', array( $this, 'core_post_args' ), 10, 2 );
 		add_filter( 'wpseo_sitemap_exclude_empty_terms', array( $this, 'yoast_keep_empty' ), 10, 2 );
 		add_filter( 'wpseo_exclude_from_sitemap_by_term_ids', array( $this, 'empty_category_ids' ) );
 		add_action( 'wp_sitemaps_init', array( $this, 'add_root_provider' ) );
@@ -128,6 +131,34 @@ final class Sitemaps implements Service {
 		}
 
 		return (array) $args;
+	}
+
+	/**
+	 * Core: docs marked noindex (Yoast meta) are not listed.
+	 *
+	 * @param array<string, mixed> $args      WP_Query arguments.
+	 * @param string               $post_type Post type.
+	 * @return array<string, mixed>
+	 */
+	public function core_post_args( $args, $post_type ): array {
+		$args = (array) $args;
+		if ( PostTypes::POST_TYPE === $post_type ) {
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- sitemap pages are cached by crawlers; one LEFT JOIN.
+			$args['meta_query'] = array(
+				'relation' => 'OR',
+				array(
+					'key'     => '_yoast_wpseo_meta-robots-noindex',
+					'compare' => 'NOT EXISTS',
+				),
+				array(
+					'key'     => '_yoast_wpseo_meta-robots-noindex',
+					'value'   => '1',
+					'compare' => '!=',
+				),
+			);
+		}
+
+		return $args;
 	}
 
 	/**

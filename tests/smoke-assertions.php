@@ -1326,6 +1326,157 @@ switch ( $scenario ) {
 		delete_option( 'fx_smoke_ids' );
 		break;
 
+	case 'import':
+		// BetterDocs export import (Phase 11b) on a site without demo content.
+		$fixtures = dirname( __FILE__ ) . '/fixtures/';
+		$importer = fx_docs()->importer();
+		$meta     = fx_docs()->meta();
+		$host     = 'bd-fixture.example';
+		$source   = Flexium\Docs\Import\Source::open( $fixtures . 'betterdocs-export.xml', get_temp_dir(), $fixtures . 'betterdocs-docs-index.csv' );
+		$index    = $source->index();
+		$options  = array(
+			'modified' => $index['modified'],
+			'links'    => $index['links'],
+			'batch'    => 2,
+		);
+		$run_all  = static function ( $file, array $opts ) use ( $importer ): array {
+			$reader = new Flexium\Docs\Import\WxrReader( $file );
+			$cursor = 'terms';
+			$total  = array();
+			$steps  = array();
+			while ( 'done' !== $cursor && count( $steps ) < 20 ) {
+				$step = $importer->run( $reader, $opts, $cursor );
+				if ( is_wp_error( $step ) ) {
+					$total['error'] = $step->get_error_message();
+					break;
+				}
+				$steps[] = $cursor;
+				foreach ( $step['stats'] as $key => $count ) {
+					$total[ $key ] = ( $total[ $key ] ?? 0 ) + (int) $count;
+				}
+				$cursor = $step['cursor'];
+			}
+			$total['steps'] = implode( ',', $steps );
+			return $total;
+		};
+
+		$reader = new Flexium\Docs\Import\WxrReader( $source->xml );
+		$check( 'reader: site, 7 terms, 4 items', 'https://bd-fixture.example/' === $reader->site()['base_url'] && 7 === count( $reader->terms() ) && 4 === count( $reader->items() ) );
+		$check( 'docs index: 2 dates (local → GMT), 2 links', 2 === count( $index['modified'] ) && 2 === count( $index['links'] ) );
+
+		$plan = $importer->plan( $reader, $options );
+		$check( 'dry run: 3 docs to create, KB / categories / tag to create', 3 === $plan['docs']['create'] && 2 === ( $plan['terms']['knowledge_base']['create'] ?? 0 ) && 3 === ( $plan['terms']['doc_category']['create'] ?? 0 ) && 1 === ( $plan['terms']['doc_tag']['create'] ?? 0 ), $json( $plan ) );
+		$check( 'dry run: FAQ category and FAQ post skipped, 1 link, 1 image', 1 === ( $plan['skipped']['betterdocs_faq_category'] ?? 0 ) && 1 === ( $plan['skipped']['betterdocs_faq'] ?? 0 ) && 1 === $plan['links'] && 1 === $plan['images'], $json( $plan ) );
+		$check( 'dry run writes nothing', null === term_exists( 'kb-a', 'knowledge_base' ) && null === get_page_by_path( 'alpha', OBJECT, 'docs' ) );
+
+		$stats = $run_all( $source->xml, $options );
+		$check( 'import runs in steps (terms, 2 doc batches, finalize)', 'terms,docs:0,docs:2,finalize' === $stats['steps'], $json( $stats ) );
+		$check( 'import counts', 3 === ( $stats['docs_created'] ?? 0 ) && 2 === ( $stats['knowledge_base_created'] ?? 0 ) && 3 === ( $stats['doc_category_created'] ?? 0 ) && 3 === ( $stats['links'] ?? 0 ) && 0 === ( $stats['links_missing'] ?? 0 ), $json( $stats ) );
+
+		$alpha = get_page_by_path( 'alpha', OBJECT, 'docs' );
+		$beta  = get_page_by_path( 'beta', OBJECT, 'docs' );
+		$gamma = get_page_by_path( 'gamma', OBJECT, 'docs' );
+		$kb_a  = get_term_by( 'slug', 'kb-a', 'knowledge_base' );
+		$kb_b  = get_term_by( 'slug', 'kb-b', 'knowledge_base' );
+		$par   = get_term_by( 'slug', 'cat-parent', 'doc_category' );
+		$child = get_term_by( 'slug', 'cat-child', 'doc_category' );
+		$cat_b = get_term_by( 'slug', 'cat-b', 'doc_category' );
+		$check( 'docs and terms exist', $alpha && $beta && $gamma && $kb_a && $kb_b && $par && $child && $cat_b );
+		if ( ! ( $alpha && $beta && $gamma && $kb_a && $kb_b && $par && $child && $cat_b ) ) {
+			break;
+		}
+		$path = static fn( $url ): string => (string) wp_parse_url( (string) $url, PHP_URL_PATH );
+		$check( 'KB order from kb_order', 2 === $meta->term_order( $kb_a ) && 1 === $meta->term_order( $kb_b ) );
+		$check( 'category parent and KB (empty KB list inherits)', $child->parent === $par->term_id && $kb_a->term_id === ( $meta->category_kb( $par->term_id )->term_id ?? 0 ) && $kb_b->term_id === ( $meta->category_kb( $cat_b->term_id )->term_id ?? 0 ) );
+		$check( 'doc URL: KB, own category slug, doc', '/dokumentacio/kb-a/cat-child/alpha/' === $path( get_permalink( $alpha ) ), $path( get_permalink( $alpha ) ) );
+		$check( 'URL category from the old URL (beats name order)', $par->term_id === $meta->doc_url_category_id( $beta->ID ), (string) $meta->doc_url_category_id( $beta->ID ) );
+		$check( 'URL category by name (accent folded) without old URL', $cat_b->term_id === $meta->doc_url_category_id( $gamma->ID ) );
+		$check( 'per-category doc order remapped', array( $gamma->ID, $beta->ID ) === array_map( 'intval', $meta->category_docs_order( $cat_b->term_id ) ), $json( $meta->category_docs_order( $cat_b->term_id ) ) );
+		$check( '[link_from_postid] rewritten to the new permalink', false === strpos( $alpha->post_content, 'link_from_postid' ) && false !== strpos( $alpha->post_content, 'href="' . get_permalink( $beta ) . '"' ) );
+		$check( 'absolute old category / doc links rewritten', false !== strpos( $alpha->post_content, (string) get_term_link( $cat_b ) ) && false !== strpos( get_post_field( 'post_content', $beta->ID ), (string) get_permalink( $alpha ) ) );
+		$check( 'images keep the old address (media=keep)', false !== strpos( $alpha->post_content, 'https://bd-fixture.example/wp-content/uploads/2026/01/fx-fixture-pic.png' ) );
+		$check( 'modification date from the docs index', '2026-02-12 01:40:09' === get_post_field( 'post_modified', $alpha->ID ), (string) get_post_field( 'post_modified', $alpha->ID ) );
+		$check( 'meta: Yoast, old slug and views copied, others not', 'Alpha description from Yoast.' === get_post_meta( $alpha->ID, '_yoast_wpseo_metadesc', true ) && 'alpha-old' === get_post_meta( $alpha->ID, '_wp_old_slug', true ) && 42 === (int) get_post_meta( $alpha->ID, '_fx_docs_views', true ) && '' === get_post_meta( $alpha->ID, '_unrelated_meta', true ) );
+		$check( 'Yoast primary category id remapped', $par->term_id === (int) get_post_meta( $beta->ID, '_yoast_wpseo_primary_doc_category', true ) );
+		$check( 'tag assigned', has_term( 'tag-x', 'doc_tag', $gamma ) );
+		$check( 'unknown author falls back to an administrator', user_can( (int) $alpha->post_author, 'manage_options' ), (string) $alpha->post_author );
+		$check( 'import ids stored', $host . ':101' === get_post_meta( $alpha->ID, '_fx_docs_import_id', true ) && $host . ':23' === get_term_meta( $cat_b->term_id, '_fx_docs_import_id', true ) );
+		$check( 'imported docs are searchable', in_array( $alpha->ID, array_map( 'intval', wp_list_pluck( (array) ( fx_docs_search( 'alpha lead', 'kb-a' )['results'] ?? array() ), 'id' ) ), true ) );
+		$check( 'SEO: Yoast noindex and description honored', Flexium\Docs\Seo\Context::yoast_noindex( $gamma->ID ) && ! Flexium\Docs\Seo\Context::yoast_noindex( $alpha->ID ) && 'Alpha description from Yoast.' === Flexium\Docs\Seo\Context::yoast_description( $alpha ) );
+		$sitemap_args = apply_filters( 'wp_sitemaps_posts_query_args', array(), 'docs' );
+		$check( 'core sitemap leaves out Yoast noindex docs', ! in_array( $gamma->ID, get_posts( array_merge( $sitemap_args, array( 'post_type' => 'docs', 'fields' => 'ids', 'posts_per_page' => -1 ) ) ), true ) );
+
+		// Compat: [link_from_postid] left in content.
+		$compat = fx_docs()->service( 'compat_link' );
+		$check( 'compat [link_from_postid] filter (old id → permalink, scheme replaced)', $compat && 'x <a href="' . esc_url( get_permalink( $beta ) ) . '">b</a>' === $compat->filter( 'x <a href="https://[link_from_postid id= 102 withHttp=true]">b</a>' ) );
+		$check( 'compat [link_from_postid] unknown id → #', $compat && '#' === $compat->url( 999999 ) );
+
+		// Re-import: idempotent.
+		$again = $run_all( $source->xml, $options );
+		$check( 're-import: everything unchanged, nothing created', 3 === ( $again['docs_unchanged'] ?? 0 ) && 0 === ( $again['docs_created'] ?? 0 ) && 0 === ( $again['doc_category_created'] ?? 0 ), $json( $again ) );
+		$check( 're-import keeps one doc per slug', 1 === count( get_posts( array( 'post_type' => 'docs', 'name' => 'alpha', 'post_status' => 'any', 'fields' => 'ids' ) ) ) );
+
+		// Changed source + local edit → conflict; force overwrites.
+		wp_update_post( array( 'ID' => $alpha->ID, 'post_title' => 'Alpha (edited here)' ) );
+		$changed = get_temp_dir() . 'fx-smoke-export-changed.xml';
+		file_put_contents( $changed, str_replace( array( '<title><![CDATA[Alpha]]>', '<title><![CDATA[Beta]]>' ), array( '<title><![CDATA[Alpha 2]]>', '<title><![CDATA[Beta 2]]>' ), (string) file_get_contents( $source->xml ) ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$plan2 = $importer->plan( new Flexium\Docs\Import\WxrReader( $changed ), $options );
+		$check( 'changed export: 1 update, 1 conflict (edited here), 1 unchanged', 1 === $plan2['docs']['update'] && 1 === $plan2['docs']['conflict'] && 1 === $plan2['docs']['unchanged'], $json( $plan2['docs'] ) );
+		$run_all( $changed, $options );
+		$check( 'conflict keeps the local edit, update applied', 'Alpha (edited here)' === get_the_title( $alpha->ID ) && 'Beta 2' === get_the_title( $beta->ID ) );
+		$run_all( $changed, array_merge( $options, array( 'force' => true ) ) );
+		$check( 'force overwrites the local edit', 'Alpha 2' === get_the_title( $alpha->ID ) );
+		wp_delete_file( $changed );
+
+		// media=local: source uploads address → this site when the file exists.
+		$uploads = wp_get_upload_dir();
+		wp_mkdir_p( $uploads['basedir'] . '/2026/01' );
+		file_put_contents( $uploads['basedir'] . '/2026/01/fx-fixture-pic.png', 'x' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		$media = array();
+		$html  = Flexium\Docs\Import\Importer::rewrite_uploads( '<img src="https://bd-fixture.example/wp-content/uploads/2026/01/fx-fixture-pic.png"><img src="https://bd-fixture.example/wp-content/uploads/2026/01/missing.png">', $host, $media );
+		$check( 'media=local rewrites existing files, keeps missing ones', 1 === ( $media['media_local'] ?? 0 ) && 1 === ( $media['media_missing'] ?? 0 ) && false !== strpos( $html, $uploads['baseurl'] . '/2026/01/fx-fixture-pic.png' ) && false !== strpos( $html, 'bd-fixture.example/wp-content/uploads/2026/01/missing.png' ) );
+		wp_delete_file( $uploads['basedir'] . '/2026/01/fx-fixture-pic.png' );
+
+		// REST import step: administrators only, needs an uploaded job.
+		wp_set_current_user( 0 );
+		$anon_req = new WP_REST_Request( 'POST', '/flexium-docs/v1/import/step' );
+		$anon_req->set_param( 'cursor', 'terms' );
+		$anon = rest_do_request( $anon_req );
+		$check( 'REST import step refuses visitors', in_array( $anon->get_status(), array( 401, 403 ), true ), (string) $anon->get_status() );
+		$admin_id = (int) ( get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID' ) )[0] ?? 0 );
+		wp_set_current_user( $admin_id );
+		$req = new WP_REST_Request( 'POST', '/flexium-docs/v1/import/step' );
+		$req->set_param( 'cursor', 'terms' );
+		$check( 'REST import step without upload → 404', 404 === rest_do_request( $req )->get_status() );
+		$req->set_param( 'cursor', '../etc' );
+		$check( 'REST import step rejects invalid cursor', 400 === rest_do_request( $req )->get_status() );
+		wp_set_current_user( 0 );
+
+		// Clean up: everything this import created.
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- test cleanup.
+		foreach ( $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_fx_docs_import_id' AND meta_value LIKE %s", $host . ':%' ) ) as $id ) {
+			wp_delete_post( (int) $id, true );
+		}
+		foreach ( array( 'doc_tag', 'doc_category', 'knowledge_base' ) as $taxonomy ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- test cleanup.
+			foreach ( $wpdb->get_col( $wpdb->prepare( "SELECT term_id FROM {$wpdb->termmeta} WHERE meta_key = '_fx_docs_import_id' AND meta_value LIKE %s", $host . ':%' ) ) as $id ) {
+				wp_delete_term( (int) $id, $taxonomy );
+			}
+		}
+		delete_option( 'fx_docs_import_last' );
+		fx_docs()->tree()->flush();
+		$check( 'fixture import cleaned up', null === get_page_by_path( 'alpha', OBJECT, 'docs' ) && null === term_exists( 'kb-a', 'knowledge_base' ) && null === term_exists( 'cat-b', 'doc_category' ) );
+		break;
+
+	case 'import_guard':
+		// With the demo content on the site the import refuses to run.
+		$reader = new Flexium\Docs\Import\WxrReader( dirname( __FILE__ ) . '/fixtures/betterdocs-export.xml' );
+		$check( 'import refuses while demo content is present', is_wp_error( fx_docs()->importer()->run( $reader, array(), 'terms' ) ) );
+		$plan = fx_docs()->importer()->plan( $reader );
+		$check( 'dry run warns about the demo content', (bool) preg_grep( '/demo/i', (array) $plan['warnings'] ) );
+		break;
+
 	default:
 		WP_CLI::error( "Unknown scenario: $scenario" );
 }

@@ -16,8 +16,8 @@ Phase plan from `docs/PROJECT-BRIEF.md`, with the changes decided since (reasons
 | 9 | Design integration | done | The mockups' CSS/JS are in; phase 9 = side-by-side comparison and fixes, new mockup versions. |
 | 10 | SEO and structured data | done | Category / tag indexing are settings (decided 2026-12-02: switchable; default categories indexed, tags not). |
 | 11 | Admin experience and analytics | done | Settings, ordering (incl. landing groups), URL category box, view counter + statistics, 2 Gutenberg blocks (switchable). |
-| **11b** | **BetterDocs import** | **next** | New. Import a BetterDocs export (`.zip` or plain export files) through an admin screen and WP-CLI; dry-run, idempotent, maps BetterDocs meta 1:1; handles the old URLs (301 map old → new structure, built from `docs/url-inventory.csv`-style data of the export). Can be pulled earlier if needed. |
-| 12 | Cutover runbook and QA | planned | Cutover = launching the new site; rollback = pointing the domain back. |
+| 11b | BetterDocs import | done | Docs → Import + `wp fx-docs import-betterdocs` (`.xml` / `.zip`, dry run, repeatable with conflict detection). No redirect table: the router fallback answers every old address (410 / 410 checked); `wp fx-docs import-redirects` builds the checks. The export has no media, dates, reactions: dates from a docs index CSV, images stay on / are pointed to the copied uploads. |
+| **12** | **Cutover runbook and QA** | **next** | Cutover = launching the new site; rollback = pointing the domain back. |
 
 ## Open decisions
 

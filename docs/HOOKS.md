@@ -689,6 +689,34 @@ add_filter( 'fx_docs_kb_settings', function ( $settings, $term ) {
 }, 10, 2 );
 ```
 
+### `fx_docs_import_copy_meta`
+
+Filter (Phase 11b). Whether a post meta key of a BetterDocs export is copied to the imported doc. Default: true for `_betterdocs_*`, `_yoast_wpseo_*`, `flexium_*`, `_wp_old_slug`, `_wp_old_date`, `footnotes`; false for everything else (`_edit_lock`, `_elementor_*`, `iawp_total_views`, …). Changing it also changes the change hash (docs are updated once).
+
+```php
+add_filter( 'fx_docs_import_copy_meta', fn( $copy, $key ) => $copy || 'iawp_total_views' === $key, 10, 2 );
+```
+
+### `fx_docs_import_step`
+
+Action (Phase 11b). After every import step (`terms`, `docs:{offset}`, `finalize`), with the step's counts and the options.
+
+```php
+add_action( 'fx_docs_import_step', function ( $cursor, $stats ) {
+	if ( 'finalize' === $cursor ) {
+		error_log( 'Docs import finished: ' . wp_json_encode( $stats ) );
+	}
+}, 10, 2 );
+```
+
+### `fx_docs_link_from_postid`
+
+Filter (Phase 11b). Address a leftover `[link_from_postid id=N]` link points to (`Compat\LinkFromPostId`; '#' when the old id is unknown).
+
+```php
+add_filter( 'fx_docs_link_from_postid', fn( $url, $old_id ) => '#' === $url ? home_url( '/dokumentacio/' ) : $url, 10, 2 );
+```
+
 ### `fx_docs_is_docs_context`
 Whether the current request is a docs page (controls asset loading).
 - `bool $is_docs_context`
@@ -711,6 +739,8 @@ add_filter( 'fx_docs_is_docs_context', fn( $is ) => $is || is_page( 'tamogatas' 
 | `wp fx-docs search <query> [--kb=<slug>] [--limit=<n>] [--format=table\|csv\|json]` | Phase 7 | rank like the live search, with timing (not logged) |
 | `wp fx-docs search-log [--days=30] [--zero-results] [--limit=20] [--format=…]` | Phase 7 | most frequent searches; `--zero-results` lists missing content |
 | `wp fx-docs tree [--kb=<slug>] [--docs] [--hide-ids] [--format=md\|json] [--fresh]` | Phase 3 | cached category tree; markdown matches `docs/discovery-data/category-tree.md` for diffing |
+| `wp fx-docs import-betterdocs <file> [--docs-index=<csv>] [--dry-run] [--force] [--media=keep\|local] [--author=<login>] [--batch=25]` | Phase 11b | import a BetterDocs export (`.xml`, or `.zip` with the `.xml` and the docs index); repeatable; `--force` overwrites docs edited here since their import |
+| `wp fx-docs import-redirects --inventory=<csv> --source=<url>` | Phase 11b | old → new URL checks of an imported export (`path,status,target`) for `wp fx-docs parity --csv` |
 
 ## REST API
 
@@ -725,6 +755,7 @@ Namespace `flexium-docs/v1` (`Rest\FeedbackController`). Public routes for anony
 | `POST /order` | `kbs[]`, `categories{parent: ids}`, `docs{category: ids}`, `groups{"kb:index": ids}`; cookie auth + `wp_rest` nonce, capability `manage_doc_terms` | 200 `{saved}`; 401 / 403 |
 | `GET /search` | `q` (≤ 100), `kb` (slug or id, empty = every KB), `limit` (1–20, default 8); no nonce (read-only) | 200 `{query, kb, total, results[], more_url}` (`Cache-Control: public, max-age=60`); 400 unknown KB; 429 |
 | `POST /search/log` | `q`, `kb` | 200 `{logged}`; the result count is computed on the server |
+| `POST /import/step` | `cursor` (`terms`, `docs:N`, `finalize`), `force`; cookie auth + `wp_rest` nonce, `manage_options`; needs an upload on Docs → Import | 200 `{cursor, stats, done, total}` (cursor `done`: files removed); 404 no upload; 409 another step running; 400 import error |
 
 ## Gutenberg blocks
 
@@ -746,6 +777,9 @@ Written only by Flexium Docs; BetterDocs keys are read as fallback, never writte
 | `_fx_docs_docs_order` | doc_category | int[] | `_docs_order` (CSV) |
 | `_fx_docs_url_category` | docs | doc_category term id | none (rule) |
 | `_fx_docs_kb_settings` | knowledge_base | array | none |
-| `_fx_docs_views` | docs | total view count (`Analytics\ViewCounter`; daily counts in `{prefix}fx_docs_views`); read by the popular docs | none (BetterDocs views: import, 11b) |
-| `_fx_docs_feedback_yes`, `_fx_docs_feedback_no` | docs | vote counters (details in `{prefix}fx_docs_feedback`) | none (BetterDocs reactions: import module, 11b) |
+| `_fx_docs_views` | docs | total view count (`Analytics\ViewCounter`; daily counts in `{prefix}fx_docs_views`); read by the popular docs | none (the import copies `_betterdocs_meta_views`) |
+| `_fx_docs_feedback_yes`, `_fx_docs_feedback_no` | docs | vote counters (details in `{prefix}fx_docs_feedback`) | none (BetterDocs reactions are not in the export) |
+| `_fx_docs_import_id` | docs, doc_category, doc_tag, knowledge_base | `{source host}:{old id}` of an imported object | none |
+| `_fx_docs_import_hash` | docs | md5 of the source data at the last import (change detection) | none |
+| `_fx_docs_import_modified` | docs | `post_modified_gmt` right after the import (local edit detection) | none |
 | `_fx_docs_demo` | docs, attachment, doc_category, knowledge_base | marker of demo objects | none |

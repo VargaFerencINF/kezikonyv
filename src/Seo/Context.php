@@ -153,7 +153,10 @@ final class Context {
 		if ( 'search' === $type ) {
 			$text = '';
 		} elseif ( $object instanceof WP_Post ) {
-			$text = '' !== trim( (string) $object->post_excerpt ) ? (string) $object->post_excerpt : self::lead( (string) $object->post_content );
+			$text = self::yoast_description( $object );
+			if ( '' === $text ) {
+				$text = '' !== trim( (string) $object->post_excerpt ) ? (string) $object->post_excerpt : self::lead( (string) $object->post_content );
+			}
 		} elseif ( $object instanceof WP_Term && '' !== trim( wp_strip_all_tags( (string) $object->description ) ) ) {
 			$text = (string) $object->description;
 		} else {
@@ -177,6 +180,27 @@ final class Context {
 		 * @param string $type Page type.
 		 */
 		return (string) apply_filters( 'fx_docs_seo_description', $text, $type );
+	}
+
+	/**
+	 * Meta description saved by Yoast SEO for a doc (kept by the BetterDocs
+	 * import; '' when none or when it uses Yoast variables).
+	 *
+	 * @param WP_Post $doc Doc.
+	 */
+	public static function yoast_description( WP_Post $doc ): string {
+		$text = trim( (string) get_post_meta( $doc->ID, '_yoast_wpseo_metadesc', true ) );
+
+		return str_contains( $text, '%%' ) ? '' : $text;
+	}
+
+	/**
+	 * Whether a doc is marked noindex in Yoast SEO ("1"; kept by the import).
+	 *
+	 * @param int $doc_id Doc id.
+	 */
+	public static function yoast_noindex( int $doc_id ): bool {
+		return '1' === (string) get_post_meta( $doc_id, '_yoast_wpseo_meta-robots-noindex', true );
 	}
 
 	/**
@@ -250,11 +274,14 @@ final class Context {
 
 	/**
 	 * Whether search engines may index the page: categories and tags per
-	 * setting, search results never.
+	 * setting, search results never, docs unless marked noindex in Yoast SEO
+	 * (the per-doc setting of the old site, kept by the import).
 	 */
 	public function indexable(): bool {
-		$type = $this->type();
-		$map  = array(
+		$type   = $this->type();
+		$object = $this->object();
+		$map    = array(
+			'single'   => ! ( $object instanceof WP_Post && self::yoast_noindex( $object->ID ) ),
 			'category' => (bool) $this->settings->get( 'index_categories', true ),
 			'tag'      => (bool) $this->settings->get( 'index_tags', false ),
 			'search'   => false,
@@ -267,7 +294,7 @@ final class Context {
 		 * @param string               $type   Page type.
 		 * @param WP_Post|WP_Term|null $object Queried object.
 		 */
-		return (bool) apply_filters( 'fx_docs_seo_indexable', $map[ $type ] ?? true, $type, $this->object() );
+		return (bool) apply_filters( 'fx_docs_seo_indexable', $map[ $type ] ?? true, $type, $object );
 	}
 
 	/**

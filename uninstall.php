@@ -33,6 +33,22 @@ function fx_docs_uninstall_site() {
 	// otherwise they would stay behind as unmarked "real" content.
 	fx_docs_uninstall_demo();
 
+	// Uploads of an unfinished Docs → Import (uploads/fx-docs-import/{token}/).
+	$fx_docs_uploads = wp_get_upload_dir();
+	$fx_docs_dir     = trailingslashit( $fx_docs_uploads['basedir'] ) . 'fx-docs-import';
+	if ( is_dir( $fx_docs_dir ) ) {
+		$fx_docs_files = array_merge( (array) glob( $fx_docs_dir . '/*/*' ), (array) glob( $fx_docs_dir . '/{,.}[!.]*', GLOB_BRACE ) );
+		foreach ( $fx_docs_files as $fx_docs_file ) {
+			if ( is_file( $fx_docs_file ) ) {
+				wp_delete_file( $fx_docs_file );
+			}
+		}
+		foreach ( (array) glob( $fx_docs_dir . '/*', GLOB_ONLYDIR ) as $fx_docs_sub ) {
+			rmdir( $fx_docs_sub ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- our own folder.
+		}
+		rmdir( $fx_docs_dir ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- our own folder.
+	}
+
 	// Options and transients with our prefix.
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off uninstall lookup of our own option names.
 	$options = $wpdb->get_col(
