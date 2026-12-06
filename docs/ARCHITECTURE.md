@@ -56,7 +56,7 @@ tools/discovery/          Phase 1 scripts (dev only)
 composer.json, phpcs.xml.dist   dev tooling (PHPCS, WPCS, PHPCompatibility)
 ```
 
-Since phase 11b: `src/Import` (BetterDocs import: `WxrReader`, `Source`, `Importer`, `Job`), `tests/fixtures/` (synthetic BetterDocs export for the smoke test). Since 1.3.0: `src/Update` (plugin updates from GitHub releases).
+Since phase 11b: `src/Import` (BetterDocs import: `WxrReader`, `Source`, `Importer`, `Job`), `tests/fixtures/` (synthetic BetterDocs export for the smoke test). Since 1.3.0: `src/Update` (plugin updates from GitHub releases). Since 1.5.0: `src/Health` (link and content check), `src/Pdf` (PDF export), `lib/` (runtime libraries of the PDF export: mPDF + mpdf/qrcode, installed `--no-dev` and pruned by `tools/prune-pdf-lib.sh`, committed; the only runtime Composer packages), `assets/fonts/pdf/` (Inter + DejaVu for the PDF).
 
 ## Boot sequence
 
@@ -282,6 +282,27 @@ The plugin is installed on the live site while BetterDocs still serves the docs.
 - **Admin:** menu "Flexium Docs (test)", notice with the test address on the docs screens, dashboard and plugins screen (`Admin\ParallelNotice`); `wp fx-docs preflight` warns (fails with `--launch`).
 - **Switching off** (after BetterDocs is removed): the docs move to `docs_base`; the rules are rebuilt, links between docs in the content follow (`Router::rewrite_content_links()`, our docs only, modification dates kept, action `fx_docs_base_changed`), and the test base redirects (301) to the real one (legacy base).
 - **Import in parallel mode:** the BetterDocs export is read with BetterDocs names and mapped to ours (`Import\WxrReader::NAMES`, including Yoast primary term keys). Category icons (`doc_category_image-id`) and KB header images (`knowledge_base_image-id`) are taken over when the attachment exists on the site (same site: always), unless one was set here since.
+
+## Search work list and synonyms (1.5.0, D1 + D2)
+
+Docs → Search (`Admin\SearchPage`, editors: capability of the statistics):
+
+- **No results:** `Analytics\Stats::missing()` reads the daily search log (`{prefix}fx_docs_search_log`: normalized query, KB, searches, result count; no visitor data) and lists the queries that never found anything in the period, merged when only the word order differs. Each row shows what the search finds now (the doc may exist since), and actions: "handled" (option `fx_docs_search_handled`, "kb|query" → day; the row comes back when the query is searched again later), "add as synonym" (prefills the synonym editor), "new doc" (`post-new.php?post_title=`).
+- **Synonyms:** `Search\Synonyms`, option `fx_docs_synonyms` (groups: id, KB term id or 0, one-way flag, words), last 5 versions in `fx_docs_synonyms_history` (restore). `Engine::query()` accepts a query word or any synonym of it (a word matches a group word when equal or the group word of 4+ letters plus a suffix of at most 4 letters: "számlát" → "számla", whose base form is searched too), and multi-word group words as phrases; synonym hits score a bit lower than the word itself. The search cache key includes `Synonyms::version()`.
+- **Exchange:** CSV `id;kb;direction;terms` (UTF-8 BOM, `;`, Excel-friendly; kb = slug or `*`, direction `=` / `>`, words separated by `|`) and an AI package (Hungarian task, KBs, categories, doc titles, no-result searches of 90 days, the CSV in a ```csv block). Import takes a file or pasted text (the ```csv block of an AI answer, `#` lines skipped, delimiter detected), shows a diff (new, changed, deleted with "replace", unchanged, invalid rows, words in two groups) and applies only the ticked changes.
+
+## Link and content check (1.5.0, D3)
+
+- `Health\Checker::check()` per doc, no HTTP requests: links to docs addresses resolved by the router (`link_broken`, `link_redirect` with a fix, `link_unpublished`), images (`image_missing` in the uploads folder, `image_external`, `image_alt`), `shortcode_left`, headings (`heading_h1`, `heading_skip`, `heading_empty`), `no_category`, `title_duplicate` (same KB), `title_long` (> 70), `no_description` (Yoast / Rank Math / excerpt), `short_doc` (< 50 words). Findings in `_fx_docs_health` (+ `_fx_docs_health_time`), ignored keys in `_fx_docs_health_ignored`, last full run in `fx_docs_health_last`. Category findings (empty, top-level without icon) are computed live.
+- `Health\Monitor`: checks a doc on save (not during an import step: `Importer::running()`), a full run daily (`fx_docs_health_daily`, scheduled from the admin, cleared on deactivation) and a minute after an import finished.
+- `Admin\HealthPage` (Docs → Check, editors): counts, filters, "fix the redirecting links" (rewrites hrefs to the canonical address, modification date kept), "ignore", "check now"; column in the docs list, dashboard widget. `wp fx-docs health [--fix] [--severity=] [--format=]`. 310 real docs: 7.5 s.
+
+## PDF export (1.5.0, D5)
+
+- `Pdf\Exporter` serves `{doc URL}?fx_docs_pdf=1` at `template_redirect` (component `pdf` per KB; published docs, or unpublished ones for users who may read them; password-protected docs never). Button "PDF" next to "Print" (`parts/doc-tools.php`).
+- Built with mPDF from `lib/vendor` (loaded only when a PDF is built; an mPDF already loaded by another plugin is used as is): A4, fonts Inter (text) and DejaVu Sans (fallback glyphs) / Sans Mono (code) from `assets/fonts/pdf`; header with the logo (setting `pdf_logo_id`, media picker on Settings, else the theme logo, else the site name) and the KB; footer with the address and "page / pages"; title block (KB › category chain, title, updated date, reading time), contents list for 3+ sections and PDF bookmarks for H2 / H3; content from `the_content` with scripts, forms, spacers and heading anchors removed, "Name: text" paragraphs / lists as field tables (same rule as the doc page script), images from the uploads folder by file path (others downloaded unless `fx_docs_pdf_remote_images` says no), YouTube / Vimeo embeds as a card with thumbnail (YouTube, cached), title, link and QR code; a closing box with the online address and its QR code.
+- Published docs are cached in `uploads/fx-docs-pdf/{id}-{hash}.pdf` (hash: modification date, version, logo, locale, address), removed on save / delete and on uninstall; unpublished docs are built under a random name and deleted after sending. Typical doc: 0.2–0.5 s, 60–100 KB.
+- Release zip: about 6.3 MB (mPDF ≈ 6 MB, QR tables ≈ 7 MB, fonts ≈ 5 MB uncompressed).
 
 ## Plugin updates (1.3.0)
 

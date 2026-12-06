@@ -22,6 +22,7 @@ Phase plan from `docs/PROJECT-BRIEF.md`, with the changes decided since (reasons
 | 14 | Landing page editor | done | New (2026-12-05): Docs → Landing page, per KB: tabs (add, rename, icon, order, delete), categories created straight into a tab and moved between tabs by drag & drop or buttons, header image; one save. Tab bar of the home page stays responsive with many / long tabs (scrolls inside its pill, faded edge + arrow). |
 | 1.3.0 | Fixes after the first live import | done | fixek.docx: home page tabs without the automatic "Categories" tab and real tab switching, lower hero, full-width header cover, content width, sidebar opens categories in place, titles without "Archives". New: updates from GitHub releases in the WordPress updater; import mode "merge" (default) that only extends and keeps the structure built here. |
 | 1.4.0 | Fixes 2, knowledge base design | done | fixek2.docx: wider doc column on 16:9, nicer sidebar and rail, branded print / PDF, clean centered search on the KB home without card, fade and glass. New per-KB design `hub` (Tudásbázis: category rows + popular docs) next to `manual` (Kézikönyv), chosen on the landing page editor. |
+| 1.5.0 | Development plan D1, D2, D3, D5 | done | No-result search work list, synonym dictionary with AI export / import, link and content check, own PDF export (mPDF). D4 (online icon set) waits for the icon set. |
 
 ## Open decisions
 

@@ -216,6 +216,15 @@ Requests after the import on the live site (fixek.docx) and two new features.
 - **Repeatable import that only extends:** import mode `merge` (default, "Extend" on Docs → Import, `--mode=merge`): new KBs, categories and docs are added; existing terms keep name, parent, order, KB and icon; existing docs keep categories, slug, status, order and URL category and only get the new text of the old site (unless edited here); new docs enter their category's order after the doc they follow on the old site; new top-level categories are reported (put them on a tab). `sync` ("Full sync") sets the structure from the export again. Checked with the real export on a copy with local changes: 407 existing objects unchanged, 3 missing docs added at their places.
 - Tests: 378 smoke checks (merge / sync import, updater with a mocked GitHub API, tabs on the home page, sidebar trees, KB title).
 
+### Development plan D1, D2, D3, D5 (2026-12-06, 1.5.0)
+
+- **D1 No results work list** (Docs → Search → No results): searches that found nothing, merged by word order, what the search finds now, actions handled / add as synonym / new doc.
+- **D2 Synonym dictionary** (Docs → Search → Synonyms): two-way and one-way groups, global or per KB; the search finds the synonyms of a word, also with Hungarian suffixes; test box; CSV and AI package export; import with a preview of every change; last 5 versions restorable.
+- **D3 Link and content check** (Docs → Check): broken / redirecting / unpublished docs links, missing images, missing alt, leftover BetterDocs shortcodes, heading problems, SEO basics; on save, nightly and after imports; fix for redirecting links, ignore per finding; docs list column, dashboard widget, `wp fx-docs health`.
+- **D5 PDF export**: "PDF" button on doc pages; designed A4 PDF with logo, KB, title block, contents, bookmarks, field tables, images, video cards with QR code, online address; cached per doc version. Bundles mPDF (lib/) and fonts (Inter, DejaVu). New setting `pdf_logo_id`, component `pdf`.
+- D4 (online icon set) waits for the choice of the icon set.
+- Tests: 417 smoke checks (scenarios health and pdf, synonym and work list checks in search, HTTP PDF download).
+
 ### Fixes 2 and the knowledge base design (2026-12-05, 1.4.0)
 
 - **Per-KB design of the home page** (setting `layout`, Docs → Landing page "Design of the home page" or Settings › KB tab): `manual` (Kézikönyv, as before) or the new `hub` (`templates/kb-hub.php`, Tudásbázis): large category rows with icon, name, description and doc count that lead to the category pages (no docs listed in them), the tab names as headings, and a sticky "Popular docs" card (`popular_limit`, default 8). REST `POST /landing/{kb}` takes `layout`.

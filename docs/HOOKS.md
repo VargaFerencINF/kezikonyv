@@ -661,6 +661,43 @@ add_filter( 'fx_docs_seo_replace_plugin_title', function ( $replace, $type ) {
 }, 10, 2 );
 ```
 
+### `fx_docs_search_synonyms`, `fx_docs_synonyms_saved`
+Synonym dictionary of the search (`Search\Synonyms`, Docs → Search → Synonyms). The filter gets the alternatives of a query (`array{phrases: string[], terms: array<string, string[]>}`, normalized words), the normalized query and the KB id; the action fires after the dictionary changed (`array $groups`, `string $note` = save, import or restore).
+
+```php
+// Always let "ÁFA" also find "adó".
+add_filter( 'fx_docs_search_synonyms', function ( $expansion, $query ) {
+	if ( str_contains( $query, 'afa' ) ) {
+		$expansion['terms']['afa'][] = 'ado';
+	}
+	return $expansion;
+}, 10, 2 );
+```
+
+### `fx_docs_health_findings`, `fx_docs_health_hosts`
+Link and content check (`Health\Checker`, Docs → Check). The filter changes the findings of a doc (`array $findings` of code, severity error / warning / notice, detail, optional fix; `WP_Post $doc`); the hosts filter lists the hosts whose links count as this site (old domains).
+
+```php
+add_filter( 'fx_docs_health_hosts', function ( $hosts ) {
+	$hosts[] = 'regi.flexium.hu';
+	return $hosts;
+} );
+// No "image without alt" suggestions.
+add_filter( 'fx_docs_health_findings', fn( $findings ) => array_values( array_filter( $findings, fn( $f ) => 'image_alt' !== $f['code'] ) ) );
+```
+
+### `fx_docs_pdf_logo`, `fx_docs_pdf_css`, `fx_docs_pdf_content`, `fx_docs_pdf_remote_images`, `fx_docs_pdf_before_output`, `fx_docs_pdf_failed`
+Own PDF export (`Pdf\Exporter`, `{doc URL}?fx_docs_pdf=1`, component `pdf`). Logo of the header (`string` local path or URL, '' = site name; default the setting `pdf_logo_id`, else the theme logo), the mPDF stylesheet (`string $css`), the prepared HTML of the doc (`string $html, WP_Post $doc`), whether an image outside this site's uploads is downloaded (`bool $fetch, string $src`; false leaves it out), the mPDF instance before the file is written (`\Mpdf\Mpdf $mpdf, WP_Post $doc`), and the error when a PDF could not be built (`\Throwable $e, WP_Post $doc`).
+
+```php
+add_filter( 'fx_docs_pdf_css', fn( $css ) => $css . ' h1{color:#6b2d90}' );
+add_action( 'fx_docs_pdf_before_output', function ( $mpdf ) {
+	$mpdf->SetWatermarkText( 'BELSŐ' );
+	$mpdf->showWatermarkText = true;
+} );
+add_action( 'fx_docs_pdf_failed', fn( $e ) => error_log( 'Flexium Docs PDF: ' . $e->getMessage() ) );
+```
+
 ### `fx_docs_update_check`, `fx_docs_update_repository`
 Plugin updates from GitHub releases (`Update\GitHubUpdater`): whether new versions are looked up (`bool`, setting `update_check`, default on) and the repository read (`string` "owner/name", default `VargaFerencINF/kezikonyv`; its latest release must carry a `flexium-docs-{version}.zip` asset).
 

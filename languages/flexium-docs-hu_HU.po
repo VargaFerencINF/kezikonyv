@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Flexium Docs 1.4.0\n"
+"Project-Id-Version: Flexium Docs 1.5.0\n"
 "Language: hu_HU\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -65,6 +65,159 @@ msgstr "Összes kategória"
 #: src/Admin/DocsList.php:66
 msgid "Filter by category"
 msgstr "Szűrés kategóriára"
+
+#: src/Admin/HealthPage.php:68
+msgid "Errors"
+msgstr "Hibák"
+
+#: src/Admin/HealthPage.php:69
+msgid "Warnings"
+msgstr "Figyelmeztetések"
+
+#: src/Admin/HealthPage.php:70
+msgid "Suggestions"
+msgstr "Javaslatok"
+
+#: src/Admin/HealthPage.php:80
+#: src/Admin/HealthPage.php:81
+#: src/Admin/HealthPage.php:185
+#: src/Admin/HealthPage.php:349
+msgid "Check"
+msgstr "Ellenőrzés"
+
+#: src/Admin/HealthPage.php:165
+#: src/Admin/HealthPage.php:406
+#: src/Admin/SearchPage.php:117
+#: src/Admin/StatsPage.php:120
+msgid "Sorry, you are not allowed to view this page."
+msgstr "Nincs jogosultságod az oldal megtekintéséhez."
+
+#: src/Admin/HealthPage.php:189
+msgid "Check now"
+msgstr "Ellenőrzés most"
+
+#. translators: %d: number of docs.
+#: src/Admin/HealthPage.php:195
+#, php-format
+msgid "%d docs checked."
+msgstr "%d dokumentum ellenőrizve."
+
+#. translators: %d: number of links.
+#: src/Admin/HealthPage.php:197
+#, php-format
+msgid "%d links now point to the canonical address."
+msgstr "%d link most már a végleges címre mutat."
+
+#: src/Admin/HealthPage.php:198
+msgid "The finding is ignored for this doc."
+msgstr "A jelzést ennél a dokumentumnál figyelmen kívül hagyjuk."
+
+#: src/Admin/HealthPage.php:199
+msgid "The ignored findings of the doc are shown again."
+msgstr "A dokumentum figyelmen kívül hagyott jelzései újra látszanak."
+
+#: src/Admin/HealthPage.php:206
+msgid "Links to docs pages that do not exist or redirect, missing images, leftover BetterDocs shortcodes, heading order and search engine basics. Every doc is checked when it is saved and every night; nothing is fetched from the internet."
+msgstr "Nem létező vagy átirányító dokumentációs linkek, hiányzó képek, maradék BetterDocs-shortcode-ok, címsorrend és keresőoptimalizálási alapok. Minden dokumentum ellenőrzése mentéskor és minden éjjel lefut; az internetről semmit nem tölt le."
+
+#. translators: %s: date and time.
+#: src/Admin/HealthPage.php:209
+#, php-format
+msgid "Last full check: %s."
+msgstr "Utolsó teljes ellenőrzés: %s."
+
+#: src/Admin/HealthPage.php:226
+msgid "Severity"
+msgstr "Súlyosság"
+
+#: src/Admin/HealthPage.php:228
+#: src/Admin/HealthPage.php:236
+#: src/Admin/SearchPage.php:236
+#: src/Admin/SearchPage.php:283
+#: src/Admin/SearchPage.php:365
+#: src/Admin/SearchPage.php:432
+#: src/Admin/StatsPage.php:139
+#: src/Admin/StatsPage.php:398
+msgid "All"
+msgstr "Mind"
+
+#: src/Admin/HealthPage.php:234
+msgid "Problem"
+msgstr "Probléma"
+
+#: src/Admin/HealthPage.php:244
+#: src/Admin/SearchPage.php:243
+#: src/Admin/StatsPage.php:145
+msgid "Filter"
+msgstr "Szűrés"
+
+#: src/Admin/HealthPage.php:270
+msgid "View"
+msgstr "Megtekintés"
+
+#: src/Admin/HealthPage.php:276
+msgid "Fix the redirecting links"
+msgstr "Átirányító linkek javítása"
+
+#: src/Admin/HealthPage.php:284
+msgid "Show ignored"
+msgstr "Figyelmen kívül hagyottak mutatása"
+
+#: src/Admin/HealthPage.php:302
+msgid "Ignore"
+msgstr "Figyelmen kívül hagyás"
+
+#: src/Admin/HealthPage.php:314
+msgid "Not checked yet: click \"Check now\"."
+msgstr "Még nem volt ellenőrzés: kattints az „Ellenőrzés most” gombra."
+
+#: src/Admin/HealthPage.php:314
+msgid "No findings. Everything looks fine."
+msgstr "Nincs jelzés, minden rendben."
+
+#: src/Admin/HealthPage.php:318
+#: src/Admin/StatsPage.php:189
+#: src/Admin/StatsPage.php:204
+#: src/Admin/StatsPage.php:256
+msgid "Doc"
+msgstr "Dokumentum"
+
+#: src/Admin/HealthPage.php:319
+msgid "Findings"
+msgstr "Jelzések"
+
+#: src/Admin/HealthPage.php:327
+#: src/Admin/ImportPage.php:353
+#: src/Admin/OrderPage.php:186
+#: src/Content/Taxonomies.php:82
+#: src/Front/Shortcodes.php:209
+#: src/Front/View.php:273
+#: templates/kb-home.php:48
+#: templates/kb-hub.php:46
+#: templates/parts/group-nav.php:19
+#: assets/js/blocks.js:71
+msgid "Categories"
+msgstr "Kategóriák"
+
+#: src/Admin/HealthPage.php:332
+msgid "no published doc (the category is hidden on the site)"
+msgstr "nincs benne publikált dokumentum (a kategória nem látszik az oldalon)"
+
+#: src/Admin/HealthPage.php:332
+msgid "top-level category without icon"
+msgstr "főkategória ikon nélkül"
+
+#: src/Admin/HealthPage.php:366
+msgid "No findings"
+msgstr "Nincs jelzés"
+
+#: src/Admin/HealthPage.php:385
+msgid "Docs check"
+msgstr "Dokumentáció-ellenőrzés"
+
+#: src/Admin/HealthPage.php:417
+msgid "Sorry, you are not allowed to edit this doc."
+msgstr "Ehhez a dokumentumhoz nincs szerkesztési jogod."
 
 #: src/Admin/ImportPage.php:70
 #: src/Admin/ImportPage.php:246
@@ -298,18 +451,6 @@ msgstr "Feltöltés és ellenőrzés"
 msgid "Knowledge bases"
 msgstr "Tudásbázisok"
 
-#: src/Admin/ImportPage.php:353
-#: src/Admin/OrderPage.php:186
-#: src/Content/Taxonomies.php:82
-#: src/Front/Shortcodes.php:209
-#: src/Front/View.php:273
-#: templates/kb-home.php:48
-#: templates/kb-hub.php:46
-#: templates/parts/group-nav.php:19
-#: assets/js/blocks.js:71
-msgid "Categories"
-msgstr "Kategóriák"
-
 #: src/Admin/ImportPage.php:354
 #: src/Content/Taxonomies.php:106
 msgid "Tags"
@@ -342,6 +483,7 @@ msgid "Content"
 msgstr "Tartalom"
 
 #: src/Admin/ImportPage.php:371
+#: src/Admin/SearchPage.php:530
 msgid "New"
 msgstr "Új"
 
@@ -432,11 +574,13 @@ msgstr "Fejléckép"
 
 #: src/Admin/KbLanding.php:110
 #: src/Admin/LandingEditor.php:227
+#: src/Admin/SettingsPage.php:370
 msgid "Choose image"
 msgstr "Kép kiválasztása"
 
 #: src/Admin/KbLanding.php:111
 #: src/Admin/LandingEditor.php:228
+#: src/Admin/SettingsPage.php:371
 msgid "Remove image"
 msgstr "Kép eltávolítása"
 
@@ -463,12 +607,12 @@ msgid "Landing page"
 msgstr "Főoldal"
 
 #: src/Admin/LandingEditor.php:220
-#: src/Admin/SettingsPage.php:310
+#: src/Admin/SettingsPage.php:323
 msgid "Design of the home page"
 msgstr "A főoldal dizájnja"
 
 #: src/Admin/LandingEditor.php:221
-#: src/Admin/SettingsPage.php:355
+#: src/Admin/SettingsPage.php:377
 #: src/Seo/Integrations.php:376
 msgid "Manual"
 msgstr "Kézikönyv"
@@ -478,7 +622,12 @@ msgid "Tabs; each category is a card that lists its docs (like the Kézikönyv).
 msgstr "Fülek; minden kategória egy kártya, benne a dokumentumaival (mint a Kézikönyv)."
 
 #: src/Admin/LandingEditor.php:223
-#: src/Admin/SettingsPage.php:356
+#: src/Admin/SearchPage.php:234
+#: src/Admin/SearchPage.php:254
+#: src/Admin/SearchPage.php:363
+#: src/Admin/SearchPage.php:406
+#: src/Admin/SearchPage.php:431
+#: src/Admin/SettingsPage.php:378
 #: src/Admin/StatsPage.php:137
 #: src/Admin/StatsPage.php:221
 #: src/Admin/StatsPage.php:237
@@ -751,8 +900,285 @@ msgstr "A Flexium Docs párhuzamos (teszt) módban fut a BetterDocs mellett: a d
 msgid "Flexium Docs runs in parallel (test) mode: the docs are at %s and not indexed. Turn off parallel mode in Flexium Docs (test) → Settings to move them to the real addresses."
 msgstr "A Flexium Docs párhuzamos (teszt) módban fut: a dokumentáció itt érhető el: %s, nem indexelt. A párhuzamos mód kikapcsolásával (Flexium Docs (teszt) → Beállítások) a végleges címekre költözik."
 
+#: src/Admin/SearchPage.php:73
+#: src/Admin/SearchPage.php:74
+#: src/Admin/SearchPage.php:130
+#: src/Admin/SearchPage.php:131
+#: src/Admin/SearchPage.php:253
+#: src/Admin/SearchPage.php:362
+#: src/Admin/StatsPage.php:221
+#: src/Admin/StatsPage.php:237
+#: src/Front/View.php:193
+#: src/Seo/Context.php:245
+#: templates/parts/group-nav.php:15
+#: templates/parts/search.php:19
+#: templates/search.php:26
+#: assets/js/blocks.js:49
+msgid "Search"
+msgstr "Keresés"
+
+#: src/Admin/SearchPage.php:132
+msgid "No results"
+msgstr "Nincs találat"
+
+#: src/Admin/SearchPage.php:133
+msgid "Synonyms"
+msgstr "Szinonimák"
+
+#. translators: %d: number of groups.
+#: src/Admin/SearchPage.php:157
+#, php-format
+msgid "Synonyms saved: %d groups."
+msgstr "Szinonimák mentve: %d csoport."
+
+#. translators: %d: number of groups.
+#: src/Admin/SearchPage.php:159
+#, php-format
+msgid "Import applied: %d groups."
+msgstr "Import alkalmazva: %d csoport."
+
+#: src/Admin/SearchPage.php:160
+msgid "Earlier version restored."
+msgstr "A korábbi változat visszaállítva."
+
+#: src/Admin/SearchPage.php:161
+msgid "Marked as handled. It comes back when somebody searches it again."
+msgstr "Kezeltnek jelölve. Ha valaki újra rákeres, visszakerül a listára."
+
+#: src/Admin/SearchPage.php:162
+msgid "Back on the list."
+msgstr "Visszakerült a listára."
+
+#: src/Admin/SearchPage.php:163
+msgid "Nothing to import: choose a file or paste the text."
+msgstr "Nincs mit importálni: válassz fájlt vagy illeszd be a szöveget."
+
+#: src/Admin/SearchPage.php:221
+msgid "What visitors searched for and did not find. Write a doc for it, add the word to an existing doc, or add it as a synonym of a word the docs use."
+msgstr "Amire a látogatók rákerestek, de nem találtak semmit. Írj róla dokumentumot, tedd bele a szót egy meglévőbe, vagy vedd fel szinonimaként egy olyan szóhoz, amit a dokumentumok használnak."
+
+#: src/Admin/SearchPage.php:226
+msgid "Period"
+msgstr "Időszak"
+
+#. translators: %d: number of days.
+#: src/Admin/SearchPage.php:230
+#: src/Admin/StatsPage.php:163
+#, php-format
+msgid "Last %d day"
+msgid_plural "Last %d days"
+msgstr[0] "Utolsó %d nap"
+msgstr[1] "Utolsó %d nap"
+
+#: src/Admin/SearchPage.php:242
+msgid "Show handled ones too"
+msgstr "A kezeltek is látszódjanak"
+
+#: src/Admin/SearchPage.php:246
+msgid "No searches without results in this period."
+msgstr "Ebben az időszakban nem volt találat nélküli keresés."
+
+#: src/Admin/SearchPage.php:255
+#: src/Admin/StatsPage.php:221
+#: src/Admin/StatsPage.php:237
+msgid "Times"
+msgstr "Alkalom"
+
+#: src/Admin/SearchPage.php:256
+msgid "Last searched"
+msgstr "Utoljára keresve"
+
+#: src/Admin/SearchPage.php:257
+msgid "Now"
+msgstr "Most"
+
+#: src/Admin/SearchPage.php:258
+msgid "Actions"
+msgstr "Műveletek"
+
+#: src/Admin/SearchPage.php:277
+msgid "Also:"
+msgstr "Még:"
+
+#: src/Admin/SearchPage.php:280
+#: src/Admin/SearchPage.php:300
+msgid "Handled"
+msgstr "Kezelve"
+
+#. translators: %d: number of docs.
+#: src/Admin/SearchPage.php:289
+#, php-format
+msgid "Finds %d doc"
+msgid_plural "Finds %d docs"
+msgstr[0] "%d dokumentumot talál"
+msgstr[1] "%d dokumentumot talál"
+
+#: src/Admin/SearchPage.php:291
+msgid "Still nothing"
+msgstr "Még mindig semmi"
+
+#: src/Admin/SearchPage.php:300
+msgid "Back to the list"
+msgstr "Vissza a listára"
+
+#: src/Admin/SearchPage.php:302
+msgid "Add as synonym"
+msgstr "Felvétel szinonimaként"
+
+#: src/Admin/SearchPage.php:303
+msgid "New doc"
+msgstr "Új dokumentum"
+
+#: src/Admin/SearchPage.php:354
+msgid "Words that should find each other in the docs search, e.g. \"számla, bizonylat\". A word with a suffix is found too (\"számlát\" finds \"számla\" and its synonyms). One-way: only the first word also finds the others (e.g. an abbreviation → the full name)."
+msgstr "Szavak, amelyek a dokumentációs keresésben megtalálják egymást, pl. „számla, bizonylat”. A ragozott alak is működik (a „számlát” megtalálja a „számla” szót és szinonimáit). Egyirányú: csak az első szó keresése adja a többit is (pl. rövidítés → teljes név)."
+
+#: src/Admin/SearchPage.php:357
+#: src/Admin/SearchPage.php:371
+msgid "Test"
+msgstr "Kipróbálás"
+
+#: src/Admin/SearchPage.php:383
+msgid "Also searched:"
+msgstr "Ezeket is keresi:"
+
+#: src/Admin/SearchPage.php:383
+msgid "nothing (no synonym matches)"
+msgstr "semmit (nincs illeszkedő szinonima)"
+
+#. translators: %d: number of docs.
+#: src/Admin/SearchPage.php:385
+#, php-format
+msgid "%d doc found"
+msgid_plural "%d docs found"
+msgstr[0] "%d dokumentum található"
+msgstr[1] "%d dokumentum található"
+
+#. translators: %d: number of groups.
+#: src/Admin/SearchPage.php:400
+#, php-format
+msgid "Dictionary (%d groups)"
+msgstr "Szótár (%d csoport)"
+
+#: src/Admin/SearchPage.php:405
+#: src/Admin/SearchPage.php:427
+msgid "Words (separated by commas)"
+msgstr "Szavak (vesszővel elválasztva)"
+
+#: src/Admin/SearchPage.php:407
+#: src/Admin/SearchPage.php:439
+msgid "Direction"
+msgstr "Irány"
+
+#: src/Admin/SearchPage.php:408
+#: src/Admin/SearchPage.php:446
+msgid "Delete"
+msgstr "Törlés"
+
+#: src/Admin/SearchPage.php:428
+msgid "e.g. számla, bizonylat, invoice"
+msgstr "pl. számla, bizonylat, invoice"
+
+#: src/Admin/SearchPage.php:440
+msgid "Two-way"
+msgstr "Kölcsönös"
+
+#: src/Admin/SearchPage.php:441
+msgid "One-way (first word → the others)"
+msgstr "Egyirányú (első szó → a többi)"
+
+#: src/Admin/SearchPage.php:453
+msgid "Three empty rows for new groups; save and more appear."
+msgstr "Három üres sor az új csoportokhoz; mentés után újak jelennek meg."
+
+#: src/Admin/SearchPage.php:454
+msgid "Save synonyms"
+msgstr "Szinonimák mentése"
+
+#: src/Admin/SearchPage.php:458
+msgid "Export and import"
+msgstr "Exportálás és importálás"
+
+#: src/Admin/SearchPage.php:459
+msgid "Extend the dictionary with an AI assistant: download the AI package (task, categories, doc titles, searches without results and the dictionary), give it to the assistant, then import its answer here. Every change is shown before it is applied. The CSV opens in Excel too."
+msgstr "Bővítsd a szótárt AI-asszisztenssel: töltsd le az AI-csomagot (feladat, kategóriák, dokumentumcímek, találat nélküli keresések és a szótár), add oda az asszisztensnek, majd a válaszát importáld itt. Minden változás látszik, mielőtt életbe lép. A CSV Excelben is megnyitható."
+
+#: src/Admin/SearchPage.php:461
+msgid "Download AI package (.txt)"
+msgstr "AI-csomag letöltése (.txt)"
+
+#: src/Admin/SearchPage.php:462
+msgid "Download dictionary (.csv)"
+msgstr "Szótár letöltése (.csv)"
+
+#: src/Admin/SearchPage.php:467
+msgid "File (.csv or .txt)"
+msgstr "Fájl (.csv vagy .txt)"
+
+#: src/Admin/SearchPage.php:468
+msgid "Or paste the answer of the AI assistant"
+msgstr "Vagy illeszd be az AI-asszisztens válaszát"
+
+#: src/Admin/SearchPage.php:469
+msgid "Also delete the groups that are missing from the file"
+msgstr "A fájlból hiányzó csoportok törlése is"
+
+#: src/Admin/SearchPage.php:470
+msgid "Check the import"
+msgstr "Import ellenőrzése"
+
+#: src/Admin/SearchPage.php:477
+msgid "Earlier versions"
+msgstr "Korábbi változatok"
+
+#. translators: 1: date, 2: user, 3: number of groups.
+#: src/Admin/SearchPage.php:488
+#, php-format
+msgid "Before the change of %1$s by %2$s: %3$d groups"
+msgstr "A módosítás előtti állapot (%1$s, %2$s): %3$d csoport"
+
+#: src/Admin/SearchPage.php:490
+msgid "Restore"
+msgstr "Visszaállítás"
+
+#: src/Admin/SearchPage.php:512
+msgid "Import preview"
+msgstr "Import előnézete"
+
+#. translators: 1: new, 2: changed, 3: deleted, 4: unchanged groups.
+#: src/Admin/SearchPage.php:515
+#, php-format
+msgid "New: %1$d, changed: %2$d, deleted: %3$d, unchanged: %4$d."
+msgstr "Új: %1$d, módosult: %2$d, törölt: %3$d, változatlan: %4$d."
+
+#. translators: %s: words.
+#: src/Admin/SearchPage.php:522
+#, php-format
+msgid "These words would be in more than one group (both groups apply): %s"
+msgstr "Ezek a szavak több csoportban is szerepelnének (mindkét csoport érvényes lesz): %s"
+
+#: src/Admin/SearchPage.php:533
+msgid "Changed"
+msgstr "Módosult"
+
+#: src/Admin/SearchPage.php:536
+msgid "Deleted"
+msgstr "Törölt"
+
+#: src/Admin/SearchPage.php:539
+msgid "Apply the selected changes"
+msgstr "A kijelölt változások alkalmazása"
+
+#: src/Admin/SearchPage.php:541
+msgid "The file brings no change."
+msgstr "A fájl nem hoz változást."
+
+#: src/Admin/SearchPage.php:543
+msgid "Cancel"
+msgstr "Mégse"
+
 #: src/Admin/SettingsPage.php:95
-#: src/Admin/SettingsPage.php:224
+#: src/Admin/SettingsPage.php:237
 msgid "Docs settings"
 msgstr "Dokumentáció beállításai"
 
@@ -760,314 +1186,326 @@ msgstr "Dokumentáció beállításai"
 msgid "Settings"
 msgstr "Beállítások"
 
-#: src/Admin/SettingsPage.php:124
+#: src/Admin/SettingsPage.php:135
 msgid "Parallel (test) mode"
 msgstr "Párhuzamos (teszt) mód"
 
-#: src/Admin/SettingsPage.php:127
+#: src/Admin/SettingsPage.php:138
 msgid "BetterDocs is active, so this stays on: the docs run under the test base, are not indexed and do not touch the BetterDocs addresses. Turn it off after BetterDocs is removed."
 msgstr "A BetterDocs aktív, ezért ez bekapcsolva marad: a dokumentáció a teszt URL-alap alatt fut, nem indexelt, és nem nyúl a BetterDocs címeihez. A BetterDocs törlése után kapcsold ki."
 
-#: src/Admin/SettingsPage.php:128
+#: src/Admin/SettingsPage.php:139
 msgid "On: the docs run under the test base, are not indexed and leave the old addresses alone. Off: the docs take over the docs base (use it after BetterDocs is removed)."
 msgstr "Bekapcsolva: a dokumentáció a teszt URL-alap alatt fut, nem indexelt, és a régi címeket békén hagyja. Kikapcsolva: a dokumentáció átveszi a végleges URL-alapot (a BetterDocs törlése után)."
 
-#: src/Admin/SettingsPage.php:130
+#: src/Admin/SettingsPage.php:141
 msgid "Test base"
 msgstr "Teszt URL-alap"
 
-#: src/Admin/SettingsPage.php:130
+#: src/Admin/SettingsPage.php:141
 msgid "First URL segment in parallel mode: /dokumentacio-teszt/{kb}/{category}/{doc}/."
 msgstr "Az első URL-szakasz párhuzamos módban: /dokumentacio-teszt/{kb}/{kategória}/{dokumentum}/."
 
-#: src/Admin/SettingsPage.php:131
+#: src/Admin/SettingsPage.php:142
 msgid "Docs base"
 msgstr "Dokumentáció alapcíme"
 
-#: src/Admin/SettingsPage.php:131
+#: src/Admin/SettingsPage.php:142
 msgid "First URL segment of every docs page: /dokumentacio/{kb}/{category}/{doc}/."
 msgstr "Minden dokumentációs oldal címének első része: /dokumentacio/{tudásbázis}/{kategória}/{dokumentum}/."
 
-#: src/Admin/SettingsPage.php:132
+#: src/Admin/SettingsPage.php:143
 msgid "Tag base"
 msgstr "Címkék alapcíme"
 
-#: src/Admin/SettingsPage.php:132
+#: src/Admin/SettingsPage.php:143
 msgid "Tag archives: /{docs base}/{tag base}/{tag}/. No knowledge base may use this slug."
 msgstr "Címkeoldalak: /{alapcím}/{címke-alapcím}/{címke}/. Tudásbázis nem használhatja ezt a slugot."
 
-#: src/Admin/SettingsPage.php:133
+#: src/Admin/SettingsPage.php:144
 msgid "Segment of docs without category"
 msgstr "Kategória nélküli dokumentumok szegmense"
 
-#: src/Admin/SettingsPage.php:133
+#: src/Admin/SettingsPage.php:144
 msgid "Category segment of docs that have no category: /{docs base}/{kb}/{segment}/{doc}/."
 msgstr "A kategória nélküli dokumentumok kategóriaszegmense: /{alapcím}/{tudásbázis}/{szegmens}/{dokumentum}/."
 
-#: src/Admin/SettingsPage.php:134
+#: src/Admin/SettingsPage.php:145
 msgid "Content width (px)"
 msgstr "Tartalom szélessége (px)"
 
-#: src/Admin/SettingsPage.php:134
+#: src/Admin/SettingsPage.php:145
 msgid "Maximum width of the docs pages. Larger: less empty space on wide screens. 0 = the full width of the screen. The mockups use 1240."
 msgstr "A dokumentációs oldalak legnagyobb szélessége. Nagyobb érték: kevesebb üres hely széles kijelzőn. 0 = a képernyő teljes szélessége. A tervek 1240-et használnak."
 
-#: src/Admin/SettingsPage.php:135
+#: src/Admin/SettingsPage.php:146
 msgid "Full-width header image"
 msgstr "Teljes szélességű fejléckép"
 
-#: src/Admin/SettingsPage.php:135
+#: src/Admin/SettingsPage.php:146
 msgid "Category and doc pages show the header image of the knowledge base across the whole header (off: a framed photo on the right)."
 msgstr "A kategória- és dokumentumoldalak fejlécében a tudásbázis fejlécképe teljes szélességben jelenik meg (kikapcsolva: keretes fotó jobb oldalt)."
 
-#: src/Admin/SettingsPage.php:136
+#: src/Admin/SettingsPage.php:147
 msgid "Load the Inter font"
 msgstr "Inter betűtípus betöltése"
 
-#: src/Admin/SettingsPage.php:136
+#: src/Admin/SettingsPage.php:147
 msgid "Turn off when the theme already loads Inter."
 msgstr "Kapcsold ki, ha a téma már betölti az Inter betűtípust."
 
-#: src/Admin/SettingsPage.php:137
+#: src/Admin/SettingsPage.php:148
+msgid "Logo of the PDF export"
+msgstr "A PDF-export logója"
+
+#: src/Admin/SettingsPage.php:148
+msgid "In the header of every page of the downloaded PDF (PNG or JPG). Empty: the site logo of the theme, else the site name."
+msgstr "A letöltött PDF minden oldalának fejlécében (PNG vagy JPG). Üresen: a téma logója, ennek hiányában az oldal neve."
+
+#: src/Admin/SettingsPage.php:149
 msgid "Updates from GitHub"
 msgstr "Frissítések a GitHubról"
 
-#: src/Admin/SettingsPage.php:137
+#: src/Admin/SettingsPage.php:149
 msgid "New versions published on GitHub appear in Plugins and Dashboard → Updates and install with one click (or automatically, when auto-updates are on). Settings and content are kept."
 msgstr "A GitHubon kiadott új verziók megjelennek a Bővítmények és a Vezérlőpult → Frissítések oldalon, és egy kattintással telepíthetők (bekapcsolt automatikus frissítésnél maguktól). A beállítások és a tartalom megmaradnak."
 
-#: src/Admin/SettingsPage.php:138
+#: src/Admin/SettingsPage.php:150
 msgid "Gutenberg blocks"
 msgstr "Gutenberg-blokkok"
 
-#: src/Admin/SettingsPage.php:138
+#: src/Admin/SettingsPage.php:150
 msgid "Docs search and category grid blocks in the block editor."
 msgstr "Dokumentációs keresés és kategóriarács blokk a blokkszerkesztőben."
 
-#: src/Admin/SettingsPage.php:139
+#: src/Admin/SettingsPage.php:151
 msgid "BetterDocs shortcodes"
 msgstr "BetterDocs shortcode-ok"
 
-#: src/Admin/SettingsPage.php:139
+#: src/Admin/SettingsPage.php:151
 msgid "Render [betterdocs_…] shortcodes left in imported content with the docs components."
 msgstr "Az importált tartalomban maradt [betterdocs_…] shortcode-ok megjelenítése a dokumentációs komponensekkel."
 
-#: src/Admin/SettingsPage.php:140
+#: src/Admin/SettingsPage.php:152
 msgid "Index category pages"
 msgstr "Kategóriaoldalak indexelése"
 
-#: src/Admin/SettingsPage.php:140
+#: src/Admin/SettingsPage.php:152
 msgid "Off: category pages get noindex, follow and are left out of the sitemaps."
 msgstr "Kikapcsolva: a kategóriaoldalak noindex, follow jelölést kapnak, és kimaradnak az oldaltérképből."
 
-#: src/Admin/SettingsPage.php:141
+#: src/Admin/SettingsPage.php:153
 msgid "Index tag pages"
 msgstr "Címkeoldalak indexelése"
 
-#: src/Admin/SettingsPage.php:141
+#: src/Admin/SettingsPage.php:153
 msgid "Tag pages are short lists; off by default."
 msgstr "A címkeoldalak rövid listák; alapból kikapcsolva."
 
-#: src/Admin/SettingsPage.php:144
+#: src/Admin/SettingsPage.php:156
 msgid "Own SEO tags"
 msgstr "Saját SEO-címkék"
 
 #. translators: %s: SEO plugin name.
-#: src/Admin/SettingsPage.php:148
+#: src/Admin/SettingsPage.php:160
 #, php-format
 msgid "%s is active: it prints titles, descriptions and schema; this setting has no effect."
 msgstr "A(z) %s aktív: ő írja ki a címeket, leírásokat és a sémát; ennek a beállításnak nincs hatása."
 
-#: src/Admin/SettingsPage.php:149
+#: src/Admin/SettingsPage.php:161
 msgid "Title, description, canonical, Open Graph and JSON-LD of the docs pages when no SEO plugin is active."
 msgstr "A dokumentációs oldalak címe, leírása, canonicalja, Open Graph és JSON-LD adatai, ha nincs aktív SEO-bővítmény."
 
-#: src/Admin/SettingsPage.php:151
+#: src/Admin/SettingsPage.php:163
 msgid "Title separator"
 msgstr "Címelválasztó"
 
-#: src/Admin/SettingsPage.php:151
+#: src/Admin/SettingsPage.php:163
 msgid "Between the parts of the page title: Doc | Knowledge base | Site."
 msgstr "Az oldalcím részei között: Dokumentum | Tudásbázis | Oldal."
 
-#: src/Admin/SettingsPage.php:152
+#: src/Admin/SettingsPage.php:164
 msgid "Help form recipient"
 msgstr "A segítségkérő űrlap címzettje"
 
-#: src/Admin/SettingsPage.php:152
+#: src/Admin/SettingsPage.php:164
 msgid "E-mail address of the \"Need more help?\" form. Empty: the site admin e-mail."
 msgstr "A „Szükséged van még segítségre?” űrlap e-mail-címe. Üresen: a webhely adminisztrátori e-mail-címe."
 
-#: src/Admin/SettingsPage.php:153
+#: src/Admin/SettingsPage.php:165
 msgid "Count doc views"
 msgstr "Megtekintések számlálása"
 
-#: src/Admin/SettingsPage.php:153
+#: src/Admin/SettingsPage.php:165
 msgid "Anonymous daily view counts for the statistics and the popular docs."
 msgstr "Névtelen napi megtekintésszám a statisztikához és a népszerű dokumentumokhoz."
 
-#: src/Admin/SettingsPage.php:154
+#: src/Admin/SettingsPage.php:166
 msgid "Count views of editors"
 msgstr "A szerkesztők megtekintéseinek számlálása"
 
-#: src/Admin/SettingsPage.php:154
+#: src/Admin/SettingsPage.php:166
 msgid "Also count logged-in users who can edit docs."
 msgstr "A dokumentumokat szerkeszteni tudó, bejelentkezett felhasználók megtekintéseit is számolja."
 
-#: src/Admin/SettingsPage.php:183
+#: src/Admin/SettingsPage.php:195
 msgid "Search bar"
 msgstr "Keresősáv"
 
-#: src/Admin/SettingsPage.php:184
+#: src/Admin/SettingsPage.php:196
 msgid "Breadcrumbs"
 msgstr "Morzsamenü"
 
-#: src/Admin/SettingsPage.php:185
+#: src/Admin/SettingsPage.php:197
 msgid "Category sidebar"
 msgstr "Kategória-oldalsáv"
 
-#: src/Admin/SettingsPage.php:186
+#: src/Admin/SettingsPage.php:198
 #: templates/parts/toc.php:17
 msgid "Table of contents"
 msgstr "Tartalomjegyzék"
 
-#: src/Admin/SettingsPage.php:187
+#: src/Admin/SettingsPage.php:199
 msgid "Reading time"
 msgstr "Olvasási idő"
 
-#: src/Admin/SettingsPage.php:188
+#: src/Admin/SettingsPage.php:200
 msgid "Last updated date"
 msgstr "Utolsó frissítés dátuma"
 
-#: src/Admin/SettingsPage.php:189
+#: src/Admin/SettingsPage.php:201
 msgid "Previous / next doc"
 msgstr "Előző / következő dokumentum"
 
-#: src/Admin/SettingsPage.php:190
+#: src/Admin/SettingsPage.php:202
 msgid "Print button"
 msgstr "Nyomtatás gomb"
 
-#: src/Admin/SettingsPage.php:191
+#: src/Admin/SettingsPage.php:203
+msgid "PDF download"
+msgstr "PDF-letöltés"
+
+#: src/Admin/SettingsPage.php:204
 msgid "\"Was this article helpful?\" vote"
 msgstr "„Hasznos volt ez a cikk?” szavazás"
 
-#: src/Admin/SettingsPage.php:192
+#: src/Admin/SettingsPage.php:205
 msgid "\"Need more help?\" form"
 msgstr "„Szükséged van még segítségre?” űrlap"
 
-#: src/Admin/SettingsPage.php:193
-#: src/Admin/SettingsPage.php:317
-#: src/Front/SingleComponents.php:244
+#: src/Admin/SettingsPage.php:206
+#: src/Admin/SettingsPage.php:330
+#: src/Front/SingleComponents.php:246
 msgid "Related docs"
 msgstr "Kapcsolódó dokumentumok"
 
-#: src/Admin/SettingsPage.php:212
-#: src/Admin/SettingsPage.php:390
+#: src/Admin/SettingsPage.php:225
+#: src/Admin/SettingsPage.php:412
 msgid "Sorry, you are not allowed to manage these settings."
 msgstr "Nincs jogosultságod ezeknek a beállításoknak a kezeléséhez."
 
-#: src/Admin/SettingsPage.php:227
+#: src/Admin/SettingsPage.php:240
 msgid "Settings saved."
 msgstr "A beállítások mentve."
 
-#: src/Admin/SettingsPage.php:230
+#: src/Admin/SettingsPage.php:243
 msgid "Settings sections"
 msgstr "Beállítási részek"
 
-#: src/Admin/SettingsPage.php:231
+#: src/Admin/SettingsPage.php:244
 msgid "General"
 msgstr "Általános"
 
-#: src/Admin/SettingsPage.php:261
+#: src/Admin/SettingsPage.php:274
 msgid "URLs"
 msgstr "Címek (URL-ek)"
 
-#: src/Admin/SettingsPage.php:262
+#: src/Admin/SettingsPage.php:275
 msgid "Display and content"
 msgstr "Megjelenés és tartalom"
 
-#: src/Admin/SettingsPage.php:263
+#: src/Admin/SettingsPage.php:276
 msgid "Search engines"
 msgstr "Keresőmotorok"
 
-#: src/Admin/SettingsPage.php:264
+#: src/Admin/SettingsPage.php:277
 msgid "Feedback and statistics"
 msgstr "Visszajelzés és statisztika"
 
-#: src/Admin/SettingsPage.php:271
+#: src/Admin/SettingsPage.php:284
 msgid "Changing these changes the address of every docs page. Old addresses are not redirected: change them before the site goes live, or add redirects."
 msgstr "Ezek módosítása minden dokumentációs oldal címét megváltoztatja. A régi címek nem irányítódnak át: az élesítés előtt módosítsd őket, vagy állíts be átirányítást."
 
-#: src/Admin/SettingsPage.php:293
+#: src/Admin/SettingsPage.php:306
 msgid "Landing page groups and the header image are set on the knowledge base screen."
 msgstr "A kezdőlap csoportjai és a fejléckép a tudásbázis szerkesztőoldalán állíthatók."
 
-#: src/Admin/SettingsPage.php:295
+#: src/Admin/SettingsPage.php:308
 msgid "Edit landing groups and header image"
 msgstr "Kezdőlap-csoportok és fejléckép szerkesztése"
 
-#: src/Admin/SettingsPage.php:298
-#: src/Admin/SettingsPage.php:300
+#: src/Admin/SettingsPage.php:311
+#: src/Admin/SettingsPage.php:313
 msgid "Components"
 msgstr "Komponensek"
 
-#: src/Admin/SettingsPage.php:307
+#: src/Admin/SettingsPage.php:320
 msgid "Pages"
 msgstr "Oldalak"
 
-#: src/Admin/SettingsPage.php:310
+#: src/Admin/SettingsPage.php:323
 msgid "Manual: tabs with category cards that list their docs. Knowledge base: category rows that lead to the category pages, with the popular docs. Also on Docs → Landing page."
 msgstr "Kézikönyv: fülek, kategóriakártyák a dokumentumaikkal. Tudásbázis: kategóriasorok, amelyek a kategóriaoldalakra visznek, mellettük a népszerű dokumentumok. A Főoldal menüpontban is beállítható."
 
-#: src/Admin/SettingsPage.php:311
+#: src/Admin/SettingsPage.php:324
 msgid "Popular docs on the home page"
 msgstr "Népszerű dokumentumok a főoldalon"
 
-#: src/Admin/SettingsPage.php:311
+#: src/Admin/SettingsPage.php:324
 msgid "Knowledge base design: number of popular docs next to the categories; 0 hides the box."
 msgstr "Tudásbázis dizájn: hány népszerű dokumentum jelenjen meg a kategóriák mellett; 0 = nincs doboz."
 
-#: src/Admin/SettingsPage.php:312
+#: src/Admin/SettingsPage.php:325
 msgid "Docs per category card"
 msgstr "Dokumentumok száma kategóriakártyánként"
 
-#: src/Admin/SettingsPage.php:312
+#: src/Admin/SettingsPage.php:325
 msgid "0 = all docs of the category (the old site showed all)."
 msgstr "0 = a kategória összes dokumentuma (a régi oldal mindet mutatta)."
 
-#: src/Admin/SettingsPage.php:313
+#: src/Admin/SettingsPage.php:326
 msgid "Heading of the category cards"
 msgstr "A kategóriakártyák címsora"
 
-#: src/Admin/SettingsPage.php:313
+#: src/Admin/SettingsPage.php:326
 msgid "Under the H2 of the landing groups: h3."
 msgstr "A kezdőlap-csoportok H2-je alatt: h3."
 
-#: src/Admin/SettingsPage.php:314
+#: src/Admin/SettingsPage.php:327
 msgid "Table of contents levels"
 msgstr "Tartalomjegyzék szintjei"
 
-#: src/Admin/SettingsPage.php:314
+#: src/Admin/SettingsPage.php:327
 msgid "Headings that get an anchor and a TOC entry."
 msgstr "Ezek a címsorok kapnak horgonyt és tartalomjegyzék-bejegyzést."
 
-#: src/Admin/SettingsPage.php:315
+#: src/Admin/SettingsPage.php:328
 msgid "Minimum headings for a TOC"
 msgstr "Tartalomjegyzékhez szükséges címsorok száma"
 
-#: src/Admin/SettingsPage.php:315
+#: src/Admin/SettingsPage.php:328
 msgid "Shorter docs show no table of contents."
 msgstr "A rövidebb dokumentumoknál nem jelenik meg tartalomjegyzék."
 
-#: src/Admin/SettingsPage.php:316
+#: src/Admin/SettingsPage.php:329
 msgid "Reading speed (words per minute)"
 msgstr "Olvasási sebesség (szó/perc)"
 
-#: src/Admin/SettingsPage.php:316
+#: src/Admin/SettingsPage.php:329
 msgid "For the reading time; 50 to 1000."
 msgstr "Az olvasási időhöz; 50 és 1000 között."
 
-#: src/Admin/SettingsPage.php:317
+#: src/Admin/SettingsPage.php:330
 msgid "Number of docs in the related docs box; 0 hides it."
 msgstr "A kapcsolódó dokumentumok dobozában megjelenő dokumentumok száma; 0 esetén rejtett."
 
@@ -1080,10 +1518,6 @@ msgstr "Dokumentáció statisztika"
 msgid "Statistics"
 msgstr "Statisztika"
 
-#: src/Admin/StatsPage.php:120
-msgid "Sorry, you are not allowed to view this page."
-msgstr "Nincs jogosultságod az oldal megtekintéséhez."
-
 #: src/Admin/StatsPage.php:135
 msgid "From"
 msgstr "Ettől"
@@ -1091,23 +1525,6 @@ msgstr "Ettől"
 #: src/Admin/StatsPage.php:136
 msgid "To"
 msgstr "Eddig"
-
-#: src/Admin/StatsPage.php:139
-#: src/Admin/StatsPage.php:398
-msgid "All"
-msgstr "Mind"
-
-#: src/Admin/StatsPage.php:145
-msgid "Filter"
-msgstr "Szűrés"
-
-#. translators: %d: number of days.
-#: src/Admin/StatsPage.php:163
-#, php-format
-msgid "Last %d day"
-msgid_plural "Last %d days"
-msgstr[0] "Utolsó %d nap"
-msgstr[1] "Utolsó %d nap"
 
 #: src/Admin/StatsPage.php:171
 msgid "Doc views"
@@ -1131,12 +1548,6 @@ msgstr "Találat nélküli keresés"
 #: src/Admin/StatsPage.php:187
 msgid "Most viewed docs"
 msgstr "Legtöbbet megtekintett dokumentumok"
-
-#: src/Admin/StatsPage.php:189
-#: src/Admin/StatsPage.php:204
-#: src/Admin/StatsPage.php:256
-msgid "Doc"
-msgstr "Dokumentum"
 
 #: src/Admin/StatsPage.php:189
 #: src/Admin/StatsPage.php:367
@@ -1168,25 +1579,9 @@ msgstr "Igen"
 msgid "Messages"
 msgstr "Üzenetek"
 
-#: src/Admin/StatsPage.php:221
-#: src/Admin/StatsPage.php:237
-#: src/Front/View.php:193
-#: src/Seo/Context.php:245
-#: templates/parts/group-nav.php:15
-#: templates/parts/search.php:19
-#: templates/search.php:26
-#: assets/js/blocks.js:49
-msgid "Search"
-msgstr "Keresés"
-
-#: src/Admin/StatsPage.php:221
-#: src/Admin/StatsPage.php:237
-msgid "Times"
-msgstr "Alkalom"
-
 #: src/Admin/StatsPage.php:231
-msgid "Write a doc for these, or add the words to an existing one."
-msgstr "Írj ezekre dokumentumot, vagy egészíts ki egy meglévőt ezekkel a szavakkal."
+msgid "Write a doc for these, or add the words to an existing one. Work list with actions: Docs → Search."
+msgstr "Írj róluk dokumentumot, vagy tedd bele a szavakat egy meglévőbe. Munkalista műveletekkel: Dokumentumok → Keresés."
 
 #: src/Admin/StatsPage.php:235
 msgid "Top searches"
@@ -1619,40 +2014,108 @@ msgstr "Hivatkozás erre a szakaszra: %s"
 msgid "Home"
 msgstr "Kezdőlap"
 
-#: src/Import/Importer.php:150
-#: src/Import/Importer.php:249
+#: src/Health/Checker.php:88
+msgid "Link to a docs page that does not exist"
+msgstr "Link nem létező dokumentációs oldalra"
+
+#: src/Health/Checker.php:89
+msgid "Link to an old or test address (redirects)"
+msgstr "Link régi vagy teszt-címre (átirányít)"
+
+#: src/Health/Checker.php:90
+msgid "Link to a doc that is not published"
+msgstr "Link nem publikált dokumentumra"
+
+#: src/Health/Checker.php:91
+msgid "Image file missing from the uploads folder"
+msgstr "A képfájl hiányzik a feltöltések mappájából"
+
+#: src/Health/Checker.php:92
+msgid "Image loaded from another site"
+msgstr "Másik oldalról betöltött kép"
+
+#: src/Health/Checker.php:93
+msgid "Image without alternative text"
+msgstr "Kép helyettesítő szöveg (alt) nélkül"
+
+#: src/Health/Checker.php:94
+msgid "Leftover BetterDocs shortcode in the text"
+msgstr "Maradék BetterDocs-shortcode a szövegben"
+
+#: src/Health/Checker.php:95
+msgid "H1 heading inside the text (the page title is the H1)"
+msgstr "H1 címsor a szövegben (az oldal címe a H1)"
+
+#: src/Health/Checker.php:96
+msgid "Skipped heading level"
+msgstr "Kihagyott címsorszint"
+
+#: src/Health/Checker.php:97
+msgid "Empty heading"
+msgstr "Üres címsor"
+
+#: src/Health/Checker.php:98
+msgid "Doc without category"
+msgstr "Kategória nélküli dokumentum"
+
+#: src/Health/Checker.php:99
+msgid "Another doc of the knowledge base has the same title"
+msgstr "A tudásbázis egy másik dokumentumának ugyanez a címe"
+
+#: src/Health/Checker.php:100
+msgid "Title longer than 70 characters (cut in search results)"
+msgstr "70 karakternél hosszabb cím (a keresőtalálatokban levágódik)"
+
+#: src/Health/Checker.php:101
+msgid "No description for search engines (Yoast or excerpt)"
+msgstr "Nincs leírás a keresőknek (Yoast vagy kivonat)"
+
+#: src/Health/Checker.php:102
+msgid "Very short doc (under 50 words)"
+msgstr "Nagyon rövid dokumentum (50 szó alatt)"
+
+#. translators: %d: number of words.
+#: src/Health/Checker.php:215
+#, php-format
+msgid "%d word"
+msgid_plural "%d words"
+msgstr[0] "%d szó"
+msgstr[1] "%d szó"
+
+#: src/Import/Importer.php:157
+#: src/Import/Importer.php:256
 msgid "The demo content is still on this site: remove it first (wp fx-docs demo reset)."
 msgstr "A demo tartalom még az oldalon van: előbb töröld (wp fx-docs demo reset)."
 
 #. translators: %d: number of images.
-#: src/Import/Importer.php:194
+#: src/Import/Importer.php:201
 #, php-format
 msgid "%d category icons or knowledge base header images refer to media library items that are not on this site: set them on the category and knowledge base screens."
 msgstr "%d kategóriaikon vagy tudásbázis-fejléckép olyan médiatár-elemre hivatkozik, ami nincs ezen az oldalon: állítsd be őket a kategóriák és a tudásbázisok oldalán."
 
 #. translators: %d: number of image addresses.
-#: src/Import/Importer.php:208
+#: src/Import/Importer.php:215
 #, php-format
 msgid "%d image addresses of the old site have no file in this site's uploads folder: they keep pointing to the old site."
 msgstr "%d régi képcímhez nincs fájl az oldal uploads mappájában: ezek továbbra is a régi oldalra mutatnak."
 
-#: src/Import/Importer.php:212
+#: src/Import/Importer.php:219
 msgid "The export has no modification dates: the \"Updated on\" date of the docs will be their publish date. Add a docs index CSV (id, modified) to keep the real dates."
 msgstr "Az exportban nincs módosítási dátum: a dokumentumok „Frissítve” dátuma a közzététel dátuma lesz. A valódi dátumokhoz adj meg dokumentumindex CSV-t (id, modified)."
 
 #. translators: %d: number of categories.
-#: src/Import/Importer.php:216
+#: src/Import/Importer.php:223
 #, php-format
 msgid "%d new top-level categories: while a knowledge base has tabs, they only show up in the sidebar until you put them on a tab (Docs → Landing page)."
 msgstr "%d új főkategória: amíg a tudásbázisnak vannak fülei, ezek csak az oldalsávban jelennek meg, amíg fülre nem teszed őket a Főoldal menüpontban."
 
 #. translators: %d: number of docs.
-#: src/Import/Importer.php:220
+#: src/Import/Importer.php:227
 #, php-format
 msgid "%d docs were edited on this site after their import and will be skipped (use force to overwrite them)."
 msgstr "%d dokumentumot az importálás után itt szerkesztettek, ezek kimaradnak (felülírásukhoz kérd a felülírást)."
 
-#: src/Import/Importer.php:275
+#: src/Import/Importer.php:282
 msgid "Unknown import step."
 msgstr "Ismeretlen importálási lépés."
 
@@ -1678,6 +2141,52 @@ msgstr "Nem lett fájl feltöltve."
 #, php-format
 msgid "Allowed file types: %s."
 msgstr "Engedélyezett fájltípusok: %s."
+
+#: src/Pdf/Exporter.php:112
+msgid "The PDF could not be created. Please use the print button instead."
+msgstr "A PDF-et nem sikerült elkészíteni. Kérjük, használd helyette a nyomtatás gombot."
+
+#. translators: %s: date.
+#: src/Pdf/Exporter.php:314
+#, php-format
+msgid "Updated on %s"
+msgstr "Frissítve: %s"
+
+#. translators: %s: minutes.
+#. translators: %s: reading time in minutes.
+#: src/Pdf/Exporter.php:316
+#: templates/parts/doc-tools.php:17
+#, php-format
+msgid "%s min read"
+msgid_plural "%s min read"
+msgstr[0] "%s perc olvasás"
+msgstr[1] "%s perc olvasás"
+
+#: src/Pdf/Exporter.php:324
+msgid "Contents"
+msgstr "Tartalom"
+
+#: src/Pdf/Exporter.php:334
+msgid "Online version"
+msgstr "Online változat"
+
+#: src/Pdf/Exporter.php:335
+msgid "The latest version of this doc, with videos and search:"
+msgstr "A dokumentum legfrissebb változata videókkal és kereséssel:"
+
+#. translators: %s: date.
+#: src/Pdf/Exporter.php:338
+#, php-format
+msgid "Exported on %s"
+msgstr "Exportálva: %s"
+
+#: src/Pdf/Exporter.php:463
+msgid "Video"
+msgstr "Videó"
+
+#: src/Pdf/Exporter.php:470
+msgid "Scan the code or open the link to watch the video."
+msgstr "A videóhoz olvasd be a kódot, vagy nyisd meg a linket."
 
 #: src/Rest/FeedbackController.php:209
 msgid "You have already rated this article."
@@ -1771,6 +2280,26 @@ msgstr "A kategóriának kell név."
 #: src/Rest/OrderController.php:180
 msgid "You are not allowed to reorder knowledge bases."
 msgstr "Nincs jogosultságod a tudásbázisok sorrendjének módosításához."
+
+#: src/Search/Synonyms.php:372
+msgid "The file has no rows."
+msgstr "A fájlban nincsenek sorok."
+
+#: src/Search/Synonyms.php:388
+msgid "The header row (id;kb;direction;terms) is missing."
+msgstr "Hiányzik a fejléc sor (id;kb;direction;terms)."
+
+#. translators: %d: row number.
+#: src/Search/Synonyms.php:400
+#, php-format
+msgid "Row %d: a group needs at least two different words."
+msgstr "%d. sor: egy csoporthoz legalább két különböző szó kell."
+
+#. translators: 1: row number, 2: knowledge base.
+#: src/Search/Synonyms.php:405
+#, php-format
+msgid "Row %1$d: unknown knowledge base \"%2$s\"."
+msgstr "%1$d. sor: ismeretlen tudásbázis: „%2$s”."
 
 #. translators: %s: search query.
 #: src/Seo/Context.php:244
@@ -1891,17 +2420,17 @@ msgstr "Előző:"
 msgid "Next:"
 msgstr "Következő:"
 
-#. translators: %s: reading time in minutes.
-#: templates/parts/doc-tools.php:17
-#, php-format
-msgid "%s min read"
-msgid_plural "%s min read"
-msgstr[0] "%s perc olvasás"
-msgstr[1] "%s perc olvasás"
-
 #: templates/parts/doc-tools.php:20
 msgid "Print"
 msgstr "Nyomtatás"
+
+#: templates/parts/doc-tools.php:23
+msgid "PDF"
+msgstr "PDF"
+
+#: templates/parts/doc-tools.php:23
+msgid "download"
+msgstr "letöltése"
 
 #: templates/parts/group-nav.php:13
 msgid "Category groups"

@@ -1,14 +1,14 @@
 # Development plan (next features)
 
-Features the user chose on 2026-12-05 from the idea list after 1.4.0. Not started; each one is worked on as its own step (build → report → wait for OK), like the phases. Smaller, unscheduled requests stay in `docs/BACKLOG.md`.
+Features the user chose on 2026-12-05 from the idea list after 1.4.0. D1, D2, D3 and D5 were built in 1.5.0 (details: `docs/ARCHITECTURE.md`); each one is worked on as its own step (build → report → wait for OK), like the phases. Smaller, unscheduled requests stay in `docs/BACKLOG.md`.
 
 | # | Feature | Status |
 |---|---|---|
-| D1 | "No results" search report | planned |
-| D2 | Synonym dictionary with export → AI extension → import | planned |
-| D3 | Link and content health check ("mini SEO") | planned |
+| D1 | "No results" search report | done (1.5.0) |
+| D2 | Synonym dictionary with export → AI extension → import | done (1.5.0) |
+| D3 | Link and content health check ("mini SEO") | done (1.5.0); external link check not built (off by default in the plan) |
 | D4 | Online icon set for category and tab icons | waiting for input (which icon set the site uses) |
-| D5 | Own PDF export of a doc | planned, needs a library decision |
+| D5 | Own PDF export of a doc | done (1.5.0, mPDF); "category as PDF" not built |
 
 ---
 
