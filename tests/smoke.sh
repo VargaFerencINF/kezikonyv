@@ -168,6 +168,7 @@ scenario landing
 scenario health
 scenario pdf
 scenario icons
+scenario security
 # HTTP checks need a running site: FX_DOCS_SMOKE_URL=http://localhost:8890
 if [ -n "${FX_DOCS_SMOKE_URL:-}" ]; then
 	echo "== HTTP (${FX_DOCS_SMOKE_URL})"
@@ -194,6 +195,10 @@ if [ -n "${FX_DOCS_SMOKE_URL:-}" ]; then
 	hub="$(curl -s "$FX_DOCS_SMOKE_URL/dokumentacio/tudasbazis/")"
 	w eval 'fx_docs()->kb_settings()->update( get_term_by( "slug", "tudasbazis", Flexium\Docs\Content\Taxonomies::KB ), array( "layout" => "manual" ) );' >/dev/null 2>&1
 	if grep -qF 'fx-docs-hub' <<<"$hub" && grep -qF 'class="fx-hub-cat"' <<<"$hub" && [ "$(grep -o '<h1' <<<"$hub" | wc -l)" = 1 ] && ! grep -qF 'betterdocs-articles-list' <<<"$hub"; then record < <(echo "PASS hub design: category rows without docs, one H1"); else record < <(echo "FAIL hub design"); fi
+	# 1.7.0: cacheable pages: no nonce in the HTML of the docs pages.
+	if ! grep -q 'nonce' <<<"$doc" && ! grep -q 'nonce' <<<"$kb_home" && ! grep -q 'nonce' <<<"$cat_page"; then record < <(echo "PASS docs pages carry no nonce (page cache safe)"); else record < <(echo "FAIL a docs page prints a nonce"); fi
+	token_headers="$(curl -s -D - -o /dev/null "$FX_DOCS_SMOKE_URL/wp-json/flexium-docs/v1/token")"
+	if grep -qi '^cache-control:.*no-store' <<<"$token_headers"; then record < <(echo "PASS token route: no-store over HTTP"); else record < <(echo "FAIL token route cache headers"); fi
 	# 1.6.0: KB home designs explorer and bento; icon-set icons in the cards.
 	w eval 'foreach ( array( "kezikonyv" => "explorer", "tudasbazis" => "bento" ) as $s => $l ) { fx_docs()->kb_settings()->update( get_term_by( "slug", $s, Flexium\Docs\Content\Taxonomies::KB ), array( "layout" => $l ) ); }' >/dev/null 2>&1
 	explorer="$(curl -s "$FX_DOCS_SMOKE_URL/dokumentacio/kezikonyv/")"

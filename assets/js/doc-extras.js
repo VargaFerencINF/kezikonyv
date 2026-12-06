@@ -4,7 +4,9 @@
  * - helpful vote   [data-fx-docs-helpful] → POST flexium-docs/v1/feedback (+ /{id}/message)
  * - help form      form[data-fx-docs-help] → POST flexium-docs/v1/help
  * - view counter   cfg.viewDoc → POST flexium-docs/v1/view (once per tab session)
- * Config: window.fxDocsConfig { rest, nonce, i18n } (Templates\Loader).
+ * Config: window.fxDocsConfig { rest, i18n } (Templates\Loader). The page
+ * carries no nonce (page caches may keep it for days): it is fetched from
+ * GET /token on the first request and fetched again once when it expired.
  * The dialog of the help form itself is handled by single.js (mockup script).
  */
 (function () {
@@ -14,17 +16,37 @@
 	var t = cfg.i18n || {};
 	var STORE = 'fxDocsVotes';
 
-	function post(path, data) {
-		data.nonce = cfg.nonce;
-		return fetch(cfg.rest + path, {
-			method: 'POST',
-			credentials: 'same-origin',
-			headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-			body: JSON.stringify(data)
+	var tokenRequest = null;
+	function token(fresh) {
+		if (fresh || !tokenRequest) {
+			tokenRequest = fetch(cfg.rest + 'token', { credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' } })
+				.then(function (res) { return res.ok ? res.json() : {}; })
+				.then(function (body) { return (body && body.nonce) || ''; })
+				.catch(function () { tokenRequest = null; return ''; });
+		}
+		return tokenRequest;
+	}
+
+	function send(path, data, fresh) {
+		return token(fresh).then(function (nonce) {
+			data.nonce = nonce;
+			return fetch(cfg.rest + path, {
+				method: 'POST',
+				credentials: 'same-origin',
+				headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+				body: JSON.stringify(data)
+			});
 		}).then(function (res) {
 			return res.json().catch(function () { return {}; }).then(function (body) {
 				return { ok: res.ok, status: res.status, body: body };
 			});
+		});
+	}
+
+	function post(path, data) {
+		return send(path, data, false).then(function (r) {
+			// Expired nonce (e.g. the tab was open for a day): once more with a fresh one.
+			return r.status === 403 && r.body && r.body.code === 'fx_docs_bad_nonce' ? send(path, data, true) : r;
 		});
 	}
 

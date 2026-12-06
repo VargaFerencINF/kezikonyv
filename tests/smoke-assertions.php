@@ -1343,7 +1343,7 @@ switch ( $scenario ) {
 			'assets'       => array(
 				array(
 					'name'                 => 'flexium-docs-99.0.0.zip',
-					'browser_download_url' => 'https://github.com/x/y/releases/download/v99.0.0/flexium-docs-99.0.0.zip',
+					'browser_download_url' => 'https://github.com/VargaFerencINF/kezikonyv/releases/download/v99.0.0/flexium-docs-99.0.0.zip',
 				),
 			),
 		);
@@ -2144,6 +2144,102 @@ switch ( $scenario ) {
 		rsort( $sorted );
 		$ids = fx_docs_view()->kb_doc_ids( $kb );
 		$check( 'layouts: recently updated docs of the KB, newest first; unique doc ids', array() !== $recent && $sorted === $dates && count( $ids ) === count( array_unique( $ids ) ) && count( $recent ) === count( $ids ) );
+		break;
+
+	case 'security':
+		// 1.7.0: page cache compatibility and hardening.
+		wp_set_current_user( 0 );
+		$visitor = Flexium\Docs\Support\Visitor::class;
+		$request = new WP_REST_Request( 'GET', '/flexium-docs/v1/token' );
+		$r       = rest_do_request( $request );
+		$token   = (string) ( $r->get_data()['nonce'] ?? '' );
+		$headers = $r->get_headers();
+		$check( 'token: fresh nonce, never cached', 200 === $r->get_status() && '' !== $token && str_contains( (string) ( $headers['Cache-Control'] ?? '' ), 'no-store' ), $json( $headers ) );
+		$probe = new WP_REST_Request( 'POST', '/flexium-docs/v1/search/log' );
+		$probe->set_param( 'nonce', $token );
+		$bad = new WP_REST_Request( 'POST', '/flexium-docs/v1/search/log' );
+		$bad->set_param( 'nonce', 'nincs' );
+		$check( 'token: accepted by the public routes, a wrong one refused', true === $visitor::check_nonce( $probe ) && is_wp_error( $visitor::check_nonce( $bad ) ) );
+
+		$_SERVER['REMOTE_ADDR']     = '198.51.100.7';
+		$_SERVER['HTTP_USER_AGENT'] = 'smoke-a';
+		$limit                      = static fn(): int => 2;
+		add_filter( 'fx_docs_rate_limit', $limit );
+		$visitor::rate_limited( 'smoke', 2 );
+		$_SERVER['HTTP_USER_AGENT'] = 'smoke-b';
+		$visitor::rate_limited( 'smoke', 2 );
+		$_SERVER['HTTP_USER_AGENT'] = 'smoke-c';
+		$check( 'rate limit: per IP address, a new user agent does not reset it', is_wp_error( $visitor::rate_limited( 'smoke', 2 ) ) );
+		remove_filter( 'fx_docs_rate_limit', $limit );
+		add_filter( 'fx_docs_global_rate_limit', $limit );
+		$visitor::global_limited( 'smoke', 2 );
+		$_SERVER['REMOTE_ADDR'] = '198.51.100.8';
+		$visitor::global_limited( 'smoke', 2 );
+		$check( 'rate limit: site-wide cap over all addresses', is_wp_error( $visitor::global_limited( 'smoke', 2 ) ) );
+		remove_filter( 'fx_docs_global_rate_limit', $limit );
+		global $wpdb;
+		$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '%fx_docs_rl%smoke%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+
+		$uploads = wp_get_upload_dir();
+		$check( 'uploads path: no way out with ../ (also URL-encoded)', null === Flexium\Docs\Health\Checker::upload_file( $uploads['baseurl'] . '/..%2F..%2Fwp-config.php', $uploads ) && null === Flexium\Docs\Health\Checker::upload_file( $uploads['baseurl'] . '/2026/../../x.png', $uploads ) && null !== Flexium\Docs\Health\Checker::upload_file( $uploads['baseurl'] . '/2026/12/kep.png', $uploads ) );
+
+		$check( 'synonyms: no spreadsheet formulas in the words', array( 'cmd', 'számla' ) === Flexium\Docs\Search\Synonyms::split_terms( '=cmd|+számla' ) );
+
+		$release                                    = array(
+			'tag_name' => 'v99.0.0',
+			'assets'   => array(
+				array(
+					'name'                 => 'flexium-docs-99.0.0.zip',
+					'browser_download_url' => 'https://evil.example/flexium-docs-99.0.0.zip',
+				),
+			),
+		);
+		$other                                      = $release;
+		$other['assets'][0]['browser_download_url'] = 'https://github.com/someone/else/releases/download/v99.0.0/flexium-docs-99.0.0.zip';
+		$check( 'updater: only the release asset of our repository is installed', null === Flexium\Docs\Update\GitHubUpdater::parse( $release ) && null === Flexium\Docs\Update\GitHubUpdater::parse( $other ) );
+
+		add_filter( 'fx_docs_pdf_remote_images', '__return_true' );
+		$pdf  = fx_docs()->service( 'pdf' );
+		$doc  = wp_insert_post(
+			array(
+				'post_type'    => PostTypes::POST_TYPE,
+				'post_status'  => 'draft',
+				'post_title'   => 'FX smoke pdf security',
+				'post_content' => '<p style="background:url(http://127.0.0.1/x.png)">a</p><p><img src="http://127.0.0.1/secret.png" alt=""><img src="' . $uploads['baseurl'] . '/..%2F..%2Fwp-config.php" alt=""></p><iframe src="http://127.0.0.1/"></iframe><object data="http://127.0.0.1/"></object><link rel="stylesheet" href="http://127.0.0.1/x.css"><svg><image href="http://127.0.0.1/y.png"/></svg>', // phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedStylesheet -- test content, not output.
+			)
+		);
+		$html = $pdf->content( get_post( $doc ) )['html'];
+		$check( 'pdf: no outside resources reach the PDF engine (local network images, frames, objects, CSS url(), SVG)', ! str_contains( $html, '127.0.0.1' ) && ! str_contains( $html, 'wp-config' ) && ! str_contains( $html, '<iframe' ) && ! str_contains( $html, '<object' ) && ! str_contains( $html, '<svg' ), $html );
+		wp_delete_post( $doc, true );
+		remove_all_filters( 'fx_docs_pdf_remote_images' );
+
+		// Page cache: every docs URL is purged once after a change, then at most once a minute.
+		if ( ! function_exists( 'w3tc_flush_url' ) ) {
+			/**
+			 * Stand-in of W3 Total Cache's URL purge.
+			 *
+			 * @param string $url URL.
+			 */
+			function w3tc_flush_url( $url ) { // phpcs:ignore Universal.Files.SeparateFunctionsFromOO
+				$GLOBALS['fx_smoke_w3tc'][] = $url;
+			}
+		}
+		$GLOBALS['fx_smoke_w3tc'] = array();
+		delete_transient( 'fx_docs_cache_purged' );
+		wp_clear_scheduled_hook( Flexium\Docs\Compat\PageCache::CRON_HOOK );
+		$cache = fx_docs()->service( 'page_cache' );
+		$besz  = get_page_by_path( 'altalanos-szuresi-feltetelek', OBJECT, PostTypes::POST_TYPE );
+		wp_update_post( array( 'ID' => $besz->ID ) );
+		$cache->maybe_purge();
+		$purged = (array) $GLOBALS['fx_smoke_w3tc'];
+		$kb     = get_term_link( 'kezikonyv', Taxonomies::KB );
+		$check( 'page cache: a saved doc purges the docs root, KB homes, categories and docs', in_array( get_permalink( $besz ), $purged, true ) && in_array( $kb, $purged, true ) && in_array( get_term_link( 'penzugy', Taxonomies::CATEGORY ), $purged, true ) && count( $purged ) >= 15, count( $purged ) . ' URLs' );
+		$GLOBALS['fx_smoke_w3tc'] = array();
+		$cache->mark();
+		$cache->maybe_purge();
+		$check( 'page cache: a second change within a minute is purged once, a bit later', array() === $GLOBALS['fx_smoke_w3tc'] && false !== wp_next_scheduled( Flexium\Docs\Compat\PageCache::CRON_HOOK ) );
+		wp_clear_scheduled_hook( Flexium\Docs\Compat\PageCache::CRON_HOOK );
+		delete_transient( 'fx_docs_cache_purged' );
 		break;
 
 	default:

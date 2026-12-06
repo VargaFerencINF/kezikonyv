@@ -161,7 +161,7 @@ final class SearchController implements Service {
 			return $kb;
 		}
 
-		$limited = Visitor::rate_limited( 'search_log', 60 );
+		$limited = Visitor::rate_limited( 'search_log', 60 ) ?? Visitor::global_limited( 'search_log', 3000 );
 		if ( null !== $limited ) {
 			return $limited;
 		}

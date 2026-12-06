@@ -164,7 +164,8 @@ final class GitHubUpdater implements Service {
 				break;
 			}
 		}
-		if ( '' === $package || ! str_starts_with( $package, 'https://' ) ) {
+		// Only the release asset of this repository on github.com is installed.
+		if ( '' === $package || ! str_starts_with( strtolower( $package ), strtolower( 'https://github.com/' . self::repository() . '/releases/download/' ) ) || ! wp_http_validate_url( $package ) ) {
 			return null;
 		}
 

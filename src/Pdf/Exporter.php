@@ -114,6 +114,8 @@ final class Exporter implements Service {
 
 		nocache_headers();
 		header( 'Content-Type: application/pdf' );
+		header( 'X-Content-Type-Options: nosniff' );
+		header( 'X-Robots-Tag: noindex, nofollow' );
 		header( 'Content-Disposition: attachment; filename="' . sanitize_file_name( $doc->post_name ?: 'dokumentum' ) . '.pdf"' ); // phpcs:ignore Universal.Operators.DisallowShortTernary.Found -- file name fallback.
 		header( 'Content-Length: ' . (string) filesize( $file ) );
 		readfile( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile -- stream the generated file.
@@ -377,15 +379,29 @@ final class Exporter implements Service {
 			);
 		}
 
-		// Interactive leftovers.
+		// Interactive leftovers; inline CSS that loads something (url(), @import).
 		foreach ( iterator_to_array( $xpath->query( './/script|.//style|.//noscript|.//button|.//form|.//input|.//select|.//textarea', $root ) ) as $node ) {
 			$node->parentNode?->removeChild( $node );
+		}
+		foreach ( iterator_to_array( $xpath->query( './/*[@style or @background]', $root ) ) as $node ) {
+			if ( $node instanceof DOMElement ) {
+				$node->removeAttribute( 'background' );
+				if ( preg_match( '/url\s*\(|@import|expression\s*\(/i', (string) $node->getAttribute( 'style' ) ) ) {
+					$node->removeAttribute( 'style' );
+				}
+			}
 		}
 		foreach ( iterator_to_array( $xpath->query( './/*[contains(concat(" ", normalize-space(@class), " "), " batterdocs-anchor ") or contains(concat(" ", normalize-space(@class), " "), " wp-block-spacer ")]', $root ) ) as $node ) {
 			$node->parentNode?->removeChild( $node );
 		}
 
 		$this->videos( $dom, $xpath, $root );
+		// After the video cards: anything else that would make the PDF engine
+		// load an outside resource (frames, objects, media, external SVG,
+		// stylesheet links) goes; only our own checked image files remain.
+		foreach ( iterator_to_array( $xpath->query( './/iframe|.//frame|.//object|.//embed|.//link|.//meta|.//base|.//svg|.//video|.//audio|.//source|.//track', $root ) ) as $node ) {
+			$node->parentNode?->removeChild( $node );
+		}
 		$this->images( $xpath, $root );
 		self::fields( $dom, $xpath, $root );
 
@@ -519,13 +535,12 @@ final class Exporter implements Service {
 			}
 			$src  = (string) $img->getAttribute( 'src' );
 			$file = \Flexium\Docs\Health\Checker::upload_file( $src, $uploads );
-			if ( null !== $file && is_readable( $file ) ) {
+			if ( null !== $file && is_readable( $file ) && self::local_image( $file ) ) {
 				$img->setAttribute( 'src', $file );
 				continue;
 			}
 			if ( str_starts_with( $src, '/' ) && ! str_starts_with( $src, '//' ) ) {
 				$src = home_url( $src );
-				$img->setAttribute( 'src', $src );
 			}
 
 			/**
@@ -535,9 +550,13 @@ final class Exporter implements Service {
 			 * @param bool   $fetch Default true.
 			 * @param string $src   Image URL.
 			 */
-			if ( null !== $file || ! apply_filters( 'fx_docs_pdf_remote_images', true, $src ) ) {
+			$local = null === $file && apply_filters( 'fx_docs_pdf_remote_images', true, $src ) ? self::cache_remote( $src ) : '';
+			if ( '' === $local ) {
 				$img->parentNode?->removeChild( $img );
+				continue;
 			}
+			// A checked local copy: the PDF engine never fetches a URL itself.
+			$img->setAttribute( 'src', $local );
 		}
 	}
 
@@ -643,27 +662,64 @@ final class Exporter implements Service {
 	}
 
 	/**
-	 * Local copy of a remote image (video thumbnails), '' on failure.
+	 * Whether a file of the uploads folder may go into the PDF: a raster image,
+	 * or an SVG that loads nothing from outside.
+	 *
+	 * @param string $file Path.
+	 */
+	private static function local_image( string $file ): bool {
+		if ( 'svg' === strtolower( pathinfo( $file, PATHINFO_EXTENSION ) ) ) {
+			$svg = (string) file_get_contents( $file, false, null, 0, 2 * MB_IN_BYTES ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local file.
+
+			return str_contains( $svg, '<svg' ) && ! preg_match( '/(?:href|src)\s*=\s*["\']\s*(?!#|data:)|url\(\s*["\']?\s*(?!#|data:)|<!ENTITY|<\?xml-stylesheet/i', $svg );
+		}
+
+		return false !== @getimagesize( $file ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- not an image: false.
+	}
+
+	/**
+	 * Local copy of a remote image (video thumbnails, images of other
+	 * sites), '' on failure. Only http(s), through wp_safe_remote_get()
+	 * (no local or private network addresses), at most 8 MB, and only real
+	 * JPEG / PNG / GIF / WebP files are kept.
 	 *
 	 * @param string $url Image URL.
 	 */
 	private static function cache_remote( string $url ): string {
-		$dir  = self::dir();
-		$file = '' !== $dir ? $dir . 'tmp/' . md5( $url ) . '.jpg' : '';
-		if ( '' === $file ) {
+		$scheme = strtolower( (string) wp_parse_url( $url, PHP_URL_SCHEME ) );
+		$dir    = self::dir();
+		if ( '' === $dir || ! in_array( $scheme, array( 'http', 'https' ), true ) || ! wp_http_validate_url( $url ) ) {
 			return '';
 		}
-		if ( is_readable( $file ) && filesize( $file ) > 0 ) {
-			return $file;
+		$base = $dir . 'tmp/' . md5( $url );
+		foreach ( array( 'jpg', 'png', 'gif', 'webp' ) as $ext ) {
+			if ( is_readable( $base . '.' . $ext ) && filesize( $base . '.' . $ext ) > 0 ) {
+				return $base . '.' . $ext;
+			}
 		}
-		$response = wp_safe_remote_get( $url, array( 'timeout' => 6 ) );
+		$response = wp_safe_remote_get(
+			$url,
+			array(
+				'timeout'             => 6,
+				'redirection'         => 2,
+				'limit_response_size' => 8 * MB_IN_BYTES,
+			)
+		);
 		if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
 			return '';
 		}
 		$body = (string) wp_remote_retrieve_body( $response );
-		if ( '' === $body || ! str_starts_with( $body, "\xFF\xD8" ) ) {
+		$info = '' !== $body ? @getimagesizefromstring( $body ) : false; // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- not an image: false.
+		$exts = array(
+			IMAGETYPE_JPEG => 'jpg',
+			IMAGETYPE_PNG  => 'png',
+			IMAGETYPE_GIF  => 'gif',
+			IMAGETYPE_WEBP => 'webp',
+		);
+		if ( ! is_array( $info ) || ! isset( $exts[ $info[2] ] ) ) {
 			return '';
 		}
+		$file = $base . '.' . $exts[ $info[2] ];
 		file_put_contents( $file, $body ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- own cache folder.
 
 		return $file;

@@ -31,6 +31,7 @@ defined( 'ABSPATH' ) || exit;
  * - a per-visitor rate limit (transient, filter `fx_docs_rate_limit`).
  *
  * Routes (namespace flexium-docs/v1):
+ * - GET  /token                    → { nonce } (never cached: the page HTML carries no nonce, so page caches can keep it)
  * - POST /feedback                 { doc_id, vote: yes|no, nonce } → { id, token, counts }
  * - POST /feedback/{id}/message    { token, message, nonce }       → { saved }
  * - POST /help                     { doc_id, name, email, message, website (honeypot), nonce } → { sent, message }
@@ -94,6 +95,15 @@ final class FeedbackController implements Service {
 	 * Registers the routes.
 	 */
 	public function routes(): void {
+		register_rest_route(
+			self::NAMESPACE,
+			'/token',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'token_response' ),
+				'permission_callback' => '__return_true',
+			)
+		);
 		register_rest_route(
 			self::NAMESPACE,
 			'/feedback',
@@ -177,6 +187,33 @@ final class FeedbackController implements Service {
 	}
 
 	/**
+	 * GET /token: a fresh nonce for the public routes. The docs pages are
+	 * fully cacheable (W3 Total Cache and other page caches): the scripts ask
+	 * for the nonce only when a visitor votes, writes or searches.
+	 *
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function token_response() {
+		$limited = Visitor::rate_limited( 'token', 120 );
+		if ( null !== $limited ) {
+			return $limited;
+		}
+		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+			define( 'DONOTCACHEPAGE', true ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedConstantFound -- page cache convention (W3 Total Cache, WP Super Cache, …).
+		}
+
+		$response = new WP_REST_Response( array( 'nonce' => Visitor::token() ), 200 );
+		foreach ( wp_get_nocache_headers() as $name => $value ) {
+			if ( '' !== (string) $value ) {
+				$response->header( $name, (string) $value );
+			}
+		}
+		$response->header( 'Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0, private' );
+
+		return $response;
+	}
+
+	/**
 	 * Permission callback: public routes guarded by the page nonce
 	 * (Support\Visitor::check_nonce()).
 	 *
@@ -200,7 +237,7 @@ final class FeedbackController implements Service {
 		}
 
 		$visitor = Visitor::hash();
-		$limited = Visitor::rate_limited( 'vote', 30, $visitor );
+		$limited = Visitor::rate_limited( 'vote', 30 ) ?? Visitor::global_limited( 'vote', 3000 );
 		if ( null !== $limited ) {
 			return $limited;
 		}
@@ -250,7 +287,7 @@ final class FeedbackController implements Service {
 			return new WP_Error( 'fx_docs_bad_token', __( 'Something went wrong. Please try again later.', 'flexium-docs' ), array( 'status' => 403 ) );
 		}
 
-		$limited = Visitor::rate_limited( 'message', 10, $visitor );
+		$limited = Visitor::rate_limited( 'message', 10 ) ?? Visitor::global_limited( 'message', 200 );
 		if ( null !== $limited ) {
 			return $limited;
 		}
@@ -325,7 +362,7 @@ final class FeedbackController implements Service {
 			);
 		}
 
-		$limited = Visitor::rate_limited( 'help', 5, Visitor::hash() );
+		$limited = Visitor::rate_limited( 'help', 5 ) ?? Visitor::global_limited( 'help', 40 );
 		if ( null !== $limited ) {
 			return $limited;
 		}

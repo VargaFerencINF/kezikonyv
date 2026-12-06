@@ -300,6 +300,7 @@ final class Plugin {
 			'rest_import'   => new Rest\ImportController( new Import\Importer( $this->meta, $this->tree, $index ) ),
 			'health'        => new Health\Monitor( $this->health_checker() ),
 			'pdf'           => new Pdf\Exporter( $this->settings ),
+			'page_cache'    => new Compat\PageCache(),
 			'updater'       => new Update\GitHubUpdater( $this->settings ),
 		);
 

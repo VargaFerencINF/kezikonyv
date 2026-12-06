@@ -564,17 +564,33 @@ add_filter( 'fx_docs_search_script_config', function ( $config ) {
 ```
 
 ### `fx_docs_feedback_require_nonce`
-Whether the public feedback routes require the page nonce (`bool $require, WP_REST_Request $request`). Default true. Pages served from a cache older than the nonce lifetime (12–24 h) fail the check: turn it off there (dedupe and rate limits still apply).
+Whether the public routes (vote, message, help form, search log) require the nonce (`bool $require, WP_REST_Request $request`). Default true. Since 1.7.0 the page HTML carries no nonce (page caches such as W3 Total Cache may keep a page for days): the scripts fetch one from `GET /flexium-docs/v1/token` (never cached, `no-store`, `DONOTCACHEPAGE`) on first use and once more after a `fx_docs_bad_nonce` answer, so there is no need to turn the check off for cached pages.
 
 ```php
 add_filter( 'fx_docs_feedback_require_nonce', '__return_false' );
 ```
 
 ### `fx_docs_rate_limit`
-Requests per visitor per 10 minutes of a public route (`int $limit, string $action` = `vote` 30 / `message` 10 / `help` 5 / `search` 300 / `search_log` 60); 0 turns the limit off.
+Requests per IP address per 10 minutes of a public route (`int $limit, string $action` = `vote` 30 / `message` 10 / `help` 5 / `search` 300 / `search_log` 60 / `view` 120 / `token` 120); 0 turns the limit off. Since 1.7.0 the limit counts per IP (a changed user agent does not reset it).
 
 ```php
 add_filter( 'fx_docs_rate_limit', fn( $limit, $action ) => 'help' === $action ? 2 : $limit, 10, 2 );
+```
+
+### `fx_docs_global_rate_limit`
+Site-wide requests per hour of a public route, over all visitors together (`int $limit, string $action` = `help` 40 / `message` 200 / `vote` 3000 / `search_log` 3000); 0 turns it off. Protects the mailbox and the tables against floods from many addresses.
+
+```php
+add_filter( 'fx_docs_global_rate_limit', fn( $limit, $action ) => 'help' === $action ? 100 : $limit, 10, 2 );
+```
+
+### `fx_docs_purge_urls`, `fx_docs_purge_cache`
+After a docs change (doc, category, order, landing page, settings) `Compat\PageCache` purges every docs URL from the page cache once at the end of the request (at most once a minute; later changes by one cron event `fx_docs_purge_cache_later`): W3 Total Cache (`w3tc_flush_url`), WP Super Cache, WP Rocket, LiteSpeed Cache. `fx_docs_purge_urls` filters the URL list (`string[]`; return `[]` to turn the purge off); the action `fx_docs_purge_cache` fires with the URLs (an empty list = the whole cache, after a change of the docs base) for other caches or a CDN.
+
+```php
+add_action( 'fx_docs_purge_cache', function ( $urls ) {
+	my_cdn_purge( $urls ); // e.g. Cloudflare API
+} );
 ```
 
 ### `fx_docs_visitor_ip`
@@ -593,7 +609,7 @@ add_filter( 'fx_docs_help_recipient', fn( $to, $doc ) => 'tudasbazis' === fx_doc
 ```
 
 ### `fx_docs_doc_script_config`
-Config of `assets/js/doc-extras.js` (`window.fxDocsConfig`: `rest`, `nonce`, `i18n` strings).
+Config of `assets/js/doc-extras.js` (`window.fxDocsConfig`: `rest`, `i18n` strings; since 1.7.0 no `nonce`, the script fetches it from `/token`).
 
 ```php
 add_filter( 'fx_docs_doc_script_config', function ( $config ) {

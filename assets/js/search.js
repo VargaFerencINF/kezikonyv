@@ -7,7 +7,8 @@
  * - "All results (N)" links to the results page;
  * - a search counts in the log when a result is opened or the results were
  *   on screen for 2 s (the results page logs on its own).
- * Config: window.fxDocsSearch { rest, nonce, minChars, limit, i18n } (Templates\Loader).
+ * Config: window.fxDocsSearch { rest, minChars, limit, i18n } (Templates\Loader); the nonce
+ * of the search log comes from GET /token (the page HTML carries none, so it can be cached).
  */
 (function () {
 	'use strict';
@@ -18,6 +19,18 @@
 	var uid = 0;
 
 	function fmt(str, n) { return String(str || '').replace('%d', n); }
+
+	// Nonce of the search log, fetched once per page (the cached page has none).
+	var tokenRequest = null;
+	function token() {
+		if (!tokenRequest) {
+			tokenRequest = fetch(cfg.rest + 'token', { credentials: 'same-origin', cache: 'no-store' })
+				.then(function (res) { return res.ok ? res.json() : {}; })
+				.then(function (body) { return (body && body.nonce) || ''; })
+				.catch(function () { tokenRequest = null; return ''; });
+		}
+		return tokenRequest;
+	}
 
 	function url(path, params) {
 		var base = cfg.rest + path;
@@ -100,12 +113,14 @@
 			if (!q || logged[key]) { return; }
 			logged[key] = true;
 			try {
-				fetch(cfg.rest + 'search/log', {
-					method: 'POST',
-					credentials: 'same-origin',
-					keepalive: true,
-					headers: { 'Content-Type': 'application/json' },
-					body: JSON.stringify({ q: q, kb: kb, nonce: cfg.nonce })
+				token().then(function (nonce) {
+					return fetch(cfg.rest + 'search/log', {
+						method: 'POST',
+						credentials: 'same-origin',
+						keepalive: true,
+						headers: { 'Content-Type': 'application/json' },
+						body: JSON.stringify({ q: q, kb: kb, nonce: nonce })
+					});
 				}).catch(function () {});
 			} catch (e) { /* logging is best effort */ }
 		}

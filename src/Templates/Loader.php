@@ -314,9 +314,9 @@ final class Loader implements Service {
 		);
 
 		$config = array(
-			'rest'  => esc_url_raw( rest_url( \Flexium\Docs\Rest\FeedbackController::NAMESPACE . '/' ) ),
-			'nonce' => wp_create_nonce( \Flexium\Docs\Rest\FeedbackController::NONCE_ACTION ),
-			'i18n'  => array(
+			// No nonce here: the page stays cacheable; doc-extras.js fetches one from /token.
+			'rest' => esc_url_raw( rest_url( \Flexium\Docs\Rest\FeedbackController::NAMESPACE . '/' ) ),
+			'i18n' => array(
 				'thanks'      => __( 'Thank you for your feedback!', 'flexium-docs' ),
 				'thanksNo'    => __( 'Thank you! What could we improve?', 'flexium-docs' ),
 				'messageSent' => __( 'Thank you, we have received your message.', 'flexium-docs' ),
@@ -330,7 +330,7 @@ final class Loader implements Service {
 		/**
 		 * Filters the front-end config of the doc components script.
 		 *
-		 * @param array<string, mixed> $config REST base, nonce, strings.
+		 * @param array<string, mixed> $config REST base, strings.
 		 */
 		$config = (array) apply_filters( 'fx_docs_doc_script_config', $config );
 
@@ -358,7 +358,6 @@ final class Loader implements Service {
 
 		$config = array(
 			'rest'     => esc_url_raw( rest_url( \Flexium\Docs\Rest\FeedbackController::NAMESPACE . '/' ) ),
-			'nonce'    => wp_create_nonce( \Flexium\Docs\Support\Visitor::NONCE_ACTION ),
 			'minChars' => \Flexium\Docs\Search\Engine::MIN_LENGTH,
 			'limit'    => 8,
 			'i18n'     => array(
@@ -377,7 +376,7 @@ final class Loader implements Service {
 		/**
 		 * Filters the front-end config of the live search script.
 		 *
-		 * @param array<string, mixed> $config REST base, nonce, min chars, limit, strings.
+		 * @param array<string, mixed> $config REST base, min chars, limit, strings.
 		 */
 		$config = (array) apply_filters( 'fx_docs_search_script_config', $config );
 

@@ -565,7 +565,13 @@ final class Checker {
 			return null;
 		}
 
-		return trailingslashit( (string) $uploads['basedir'] ) . rawurldecode( substr( $path, strlen( trailingslashit( $base ) ) ) );
+		$relative = rawurldecode( substr( $path, strlen( trailingslashit( $base ) ) ) );
+		// No way out of the uploads folder ("../", also URL-encoded) and no NUL bytes.
+		if ( str_contains( $relative, "\0" ) || in_array( '..', explode( '/', str_replace( '\\', '/', $relative ) ), true ) ) {
+			return null;
+		}
+
+		return trailingslashit( (string) $uploads['basedir'] ) . $relative;
 	}
 
 	/**

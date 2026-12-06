@@ -177,7 +177,8 @@ final class Synonyms {
 		$out  = array();
 		$seen = array();
 		foreach ( (array) $list as $term ) {
-			$term = trim( sanitize_text_field( (string) $term ) );
+			// No leading = + - @ (a spreadsheet would run the cell as a formula).
+			$term = ltrim( trim( sanitize_text_field( (string) $term ) ), "=+-@\t\r " );
 			$norm = Normalizer::normalize( $term );
 			if ( '' === $norm || isset( $seen[ $norm ] ) || mb_strlen( $norm, 'UTF-8' ) < 2 ) {
 				continue;

@@ -216,6 +216,13 @@ Requests after the import on the live site (fixek.docx) and two new features.
 - **Repeatable import that only extends:** import mode `merge` (default, "Extend" on Docs → Import, `--mode=merge`): new KBs, categories and docs are added; existing terms keep name, parent, order, KB and icon; existing docs keep categories, slug, status, order and URL category and only get the new text of the old site (unless edited here); new docs enter their category's order after the doc they follow on the old site; new top-level categories are reported (put them on a tab). `sync` ("Full sync") sets the structure from the export again. Checked with the real export on a copy with local changes: 407 existing objects unchanged, 3 missing docs added at their places.
 - Tests: 378 smoke checks (merge / sync import, updater with a mocked GitHub API, tabs on the home page, sidebar trees, KB title).
 
+### Page cache and hardening (2026-12-06, 1.7.0)
+
+- **W3 Total Cache / page caches:** the docs pages print no nonce any more; vote, help form and search log fetch one from the new `GET /flexium-docs/v1/token` (never cached) and retry once with a fresh one when it expired. Before, a page kept longer than 12–24 h in the cache made these fail with "The page has expired". (Logged-in editors also got that error, since the REST request runs without their login; the token fixes it.)
+- **Purge after changes:** new `Compat\PageCache`: a saved doc, category, order, landing page or setting purges every docs URL from W3 Total Cache (and WP Super Cache, WP Rocket, LiteSpeed Cache), at most once a minute; filter `fx_docs_purge_urls`, action `fx_docs_purge_cache`. Checked with W3 Total Cache 2.11.
+- **Hardening:** rate limits per IP address and site-wide hourly caps (filter `fx_docs_global_rate_limit`); the PDF engine never loads URLs itself (safe download with size and type checks, frames / objects / external SVG / CSS `url()` removed); no path traversal from link and image URLs into files outside the uploads folder; the updater installs only our repository's release asset; synonym words without spreadsheet formula characters; PDF response with `nosniff` / `noindex`.
+- Tests: 451 smoke checks (scenario security, HTTP: no nonce in the pages, token route not cacheable).
+
 ### Fix (2026-12-06, 1.6.1)
 
 - Docs → Check, the docs list and the dashboard failed with a fatal error (TypeError) while a doc had never been checked (no `_fx_docs_health` meta yet, e.g. right after installing 1.5.0 before the nightly run). Stored findings are now read through `Checker::stored()` / `Checker::ignored()`, which accept missing or malformed meta. Smoke check added.

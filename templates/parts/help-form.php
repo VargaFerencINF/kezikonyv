@@ -31,7 +31,6 @@ if ( ! $fx_docs_doc instanceof WP_Post ) {
 				<p class="betterdocs-feedback-form-website" aria-hidden="true" style="position:absolute !important;left:-10000px !important;width:1px;height:1px;overflow:hidden;"><label for="message_website"><?php esc_html_e( 'Leave this field empty', 'flexium-docs' ); ?> <input type="text" id="message_website" name="website" value="" tabindex="-1" autocomplete="off"></label></p>
 				<div class="feedback-from-button">
 					<input type="hidden" name="doc_id" value="<?php echo (int) $fx_docs_doc->ID; ?>">
-					<input type="hidden" name="nonce" value="<?php echo esc_attr( wp_create_nonce( Flexium\Docs\Rest\FeedbackController::NONCE_ACTION ) ); ?>">
 					<input type="submit" class="button" id="feedback_form_submit_btn" value="<?php esc_attr_e( 'Send', 'flexium-docs' ); ?>">
 				</div>
 			</form>
