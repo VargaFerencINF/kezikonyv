@@ -87,6 +87,11 @@ final class Settings {
 				'type'    => 'bool',
 				'default' => true,
 			),
+			// Logo in the header of the PDF export (attachment id; 0 = the theme logo, else the site name).
+			'pdf_logo_id'           => array(
+				'type'    => 'int',
+				'default' => 0,
+			),
 			// Offer new versions from the GitHub releases in Plugins / Dashboard → Updates (Update\GitHubUpdater).
 			'update_check'          => array(
 				'type'    => 'bool',

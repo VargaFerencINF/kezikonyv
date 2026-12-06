@@ -108,6 +108,17 @@ final class SettingsPage implements Service {
 	public function enqueue( $hook ): void {
 		if ( str_ends_with( (string) $hook, '_page_' . self::SLUG ) ) {
 			wp_enqueue_style( 'fx-docs-admin', FX_DOCS_URL . 'assets/css/admin.css', array(), FX_DOCS_VERSION );
+			wp_enqueue_media();
+			wp_enqueue_script(
+				'fx-docs-admin-image-field',
+				FX_DOCS_URL . 'assets/js/admin-image-field.js',
+				array( 'media-editor' ),
+				FX_DOCS_VERSION,
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
+			);
 		}
 	}
 
@@ -134,6 +145,7 @@ final class SettingsPage implements Service {
 			'content_width'         => array( 'display', __( 'Content width (px)', 'flexium-docs' ), 'number', __( 'Maximum width of the docs pages. Larger: less empty space on wide screens. 0 = the full width of the screen. The mockups use 1240.', 'flexium-docs' ) ),
 			'header_cover'          => array( 'display', __( 'Full-width header image', 'flexium-docs' ), 'bool', __( 'Category and doc pages show the header image of the knowledge base across the whole header (off: a framed photo on the right).', 'flexium-docs' ) ),
 			'load_font'             => array( 'display', __( 'Load the Inter font', 'flexium-docs' ), 'bool', __( 'Turn off when the theme already loads Inter.', 'flexium-docs' ) ),
+			'pdf_logo_id'           => array( 'display', __( 'Logo of the PDF export', 'flexium-docs' ), 'image', __( 'In the header of every page of the downloaded PDF (PNG or JPG). Empty: the site logo of the theme, else the site name.', 'flexium-docs' ) ),
 			'update_check'          => array( 'display', __( 'Updates from GitHub', 'flexium-docs' ), 'bool', __( 'New versions published on GitHub appear in Plugins and Dashboard → Updates and install with one click (or automatically, when auto-updates are on). Settings and content are kept.', 'flexium-docs' ) ),
 			'blocks'                => array( 'display', __( 'Gutenberg blocks', 'flexium-docs' ), 'bool', __( 'Docs search and category grid blocks in the block editor.', 'flexium-docs' ) ),
 			'betterdocs_shortcodes' => array( 'display', __( 'BetterDocs shortcodes', 'flexium-docs' ), 'bool', __( 'Render [betterdocs_…] shortcodes left in imported content with the docs components.', 'flexium-docs' ) ),
@@ -188,6 +200,7 @@ final class SettingsPage implements Service {
 			'last_updated' => __( 'Last updated date', 'flexium-docs' ),
 			'prev_next'    => __( 'Previous / next doc', 'flexium-docs' ),
 			'print'        => __( 'Print button', 'flexium-docs' ),
+			'pdf'          => __( 'PDF download', 'flexium-docs' ),
 			'feedback'     => __( '"Was this article helpful?" vote', 'flexium-docs' ),
 			'help_form'    => __( '"Need more help?" form', 'flexium-docs' ),
 			'related'      => __( 'Related docs', 'flexium-docs' ),
@@ -326,7 +339,7 @@ final class SettingsPage implements Service {
 	 * @param string $group Input name group: settings or kb.
 	 * @param string $key   Setting key.
 	 * @param string $label Label.
-	 * @param string $type  slug, text, email, bool, number, heading, levels, layout.
+	 * @param string $type  slug, text, email, bool, number, heading, levels, layout, image.
 	 * @param mixed  $value Current value.
 	 * @param string $help  Description.
 	 */
@@ -348,6 +361,15 @@ final class SettingsPage implements Service {
 				break;
 			case 'number':
 				echo '<input type="number" class="small-text" min="0" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( (string) (int) $value ) . '" aria-describedby="' . esc_attr( $desc ) . '">';
+				break;
+			case 'image':
+				$url = (int) $value > 0 ? (string) wp_get_attachment_image_url( (int) $value, 'medium' ) : '';
+				echo '<div class="fx-docs-image-field" data-fx-docs-image-field>';
+				echo '<input type="hidden" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( (string) (int) $value ) . '" data-fx-docs-image-input>';
+				echo '<span class="fx-docs-image-preview" data-fx-docs-image-preview>' . ( '' !== $url ? '<img src="' . esc_url( $url ) . '" alt="">' : '' ) . '</span> ';
+				echo '<button type="button" class="button" data-fx-docs-image-choose data-title="' . esc_attr( $label ) . '" aria-describedby="' . esc_attr( $desc ) . '">' . esc_html__( 'Choose image', 'flexium-docs' ) . '</button> ';
+				echo '<button type="button" class="button-link button-link-delete" data-fx-docs-image-remove' . ( (int) $value > 0 ? '' : ' hidden' ) . '>' . esc_html__( 'Remove image', 'flexium-docs' ) . '</button>';
+				echo '</div>';
 				break;
 			case 'layout':
 				echo '<select id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" aria-describedby="' . esc_attr( $desc ) . '">';

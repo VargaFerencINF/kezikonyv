@@ -1967,6 +1967,47 @@ switch ( $scenario ) {
 		wp_clear_scheduled_hook( Flexium\Docs\Health\Monitor::CRON_HOOK );
 		break;
 
+	case 'pdf':
+		// D5: own PDF export.
+		add_filter( 'fx_docs_pdf_remote_images', '__return_false' );
+		$exporter = fx_docs()->service( 'pdf' );
+		$doc      = get_page_by_path( 'altalanos-szuresi-feltetelek', OBJECT, PostTypes::POST_TYPE );
+		$check( 'pdf: library and fonts bundled', Flexium\Docs\Pdf\Exporter::available() && is_readable( FX_DOCS_DIR . 'assets/fonts/pdf/Inter-Regular.ttf' ) );
+		$exporter->purge( $doc->ID );
+		$file = $exporter->file( $doc );
+		$head = is_string( $file ) ? (string) file_get_contents( $file, false, null, 0, 8 ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$check( 'pdf: a published doc is exported and stored', null !== $file && str_starts_with( $head, '%PDF' ) && filesize( $file ) > 20000 && str_contains( (string) $file, '/fx-docs-pdf/' . $doc->ID . '-' ), (string) $file );
+		$check( 'pdf: second request served from the cache', $file === $exporter->file( $doc ) );
+		$probe    = wp_insert_post(
+			array(
+				'post_type'    => PostTypes::POST_TYPE,
+				'post_status'  => 'draft',
+				'post_title'   => 'FX smoke pdf',
+				'post_content' => '<p><strong>Cikk-kód:</strong> az azonosító</p><p><strong>Név</strong>: a teljes név</p><figure class="wp-block-embed is-provider-youtube wp-block-embed-youtube"><div class="wp-block-embed__wrapper"><iframe title="Bemutató videó" src="https://www.youtube.com/embed/sgGg9yIsOJ4?feature=oembed"></iframe></div></figure><h2>Első rész</h2><p>x</p><h3>Alrész</h3><div class="wp-block-spacer" style="height:40px"></div><script>alert(1)</script><a class="batterdocs-anchor" href="#a">#</a>',
+			)
+		);
+		$prepared = $exporter->content( get_post( $probe ) );
+		$html     = $prepared['html'];
+		$check( 'pdf: "Name: text" paragraphs become a field table', str_contains( $html, '<table class="fields">' ) && str_contains( $html, '<td class="f-l">Cikk-kód</td>' ) && str_contains( $html, '<td class="f-l">Név</td>' ), $html );
+		$check( 'pdf: YouTube embed becomes a card with link and QR code', str_contains( $html, 'class="video"' ) && str_contains( $html, 'https://www.youtube.com/watch?v=sgGg9yIsOJ4' ) && str_contains( $html, 'type="QR"' ) && str_contains( $html, 'Bemutató videó' ) && ! str_contains( $html, '<iframe' ), $html );
+		$check( 'pdf: scripts, spacers and heading anchors removed; sections and bookmarks', ! str_contains( $html, '<script' ) && ! str_contains( $html, 'wp-block-spacer' ) && ! str_contains( $html, 'batterdocs-anchor' ) && array( 'Első rész' ) === $prepared['sections'] && 2 === substr_count( $html, '<bookmark' ), $json( $prepared['sections'] ) );
+		$draft = $exporter->file( get_post( $probe ) );
+		$check( 'pdf: an unpublished doc is built on the fly (not cached under a stable name)', null !== $draft && str_contains( (string) $draft, '-preview-' ) );
+		if ( null !== $draft ) {
+			wp_delete_file( $draft );
+		}
+		wp_delete_post( $probe, true );
+		$check(
+			'pdf: saving the doc removes its stored PDF',
+			( static function () use ( $doc, $file ): bool {
+				wp_update_post( array( 'ID' => $doc->ID ) );
+				return ! file_exists( (string) $file );
+			} )()
+		);
+		$check( 'pdf: video URLs recognised (YouTube watch / short / embed, Vimeo)', 'https://www.youtube.com/watch?v=abcdefghijk' === ( Flexium\Docs\Pdf\Exporter::video( 'https://youtu.be/abcdefghijk' )['url'] ?? '' ) && 'Vimeo' === ( Flexium\Docs\Pdf\Exporter::video( 'https://player.vimeo.com/video/123' )['service'] ?? '' ) && null === Flexium\Docs\Pdf\Exporter::video( 'https://example.org/v' ) );
+		remove_all_filters( 'fx_docs_pdf_remote_images' );
+		break;
+
 	default:
 		WP_CLI::error( "Unknown scenario: $scenario" );
 }

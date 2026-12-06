@@ -166,8 +166,9 @@ final class SingleComponents implements Service {
 		$kb      = $this->view->current_kb();
 		$reading = $this->view->component( 'reading_time', $kb ) ? $this->reading_time( $doc, $kb ) : 0;
 		$print   = $this->view->component( 'print', $kb );
+		$pdf     = $this->view->component( 'pdf', $kb ) && \Flexium\Docs\Pdf\Exporter::available() ? \Flexium\Docs\Pdf\Exporter::url( $doc ) : '';
 
-		if ( 0 === $reading && ! $print ) {
+		if ( 0 === $reading && ! $print && '' === $pdf ) {
 			return;
 		}
 
@@ -177,6 +178,7 @@ final class SingleComponents implements Service {
 				'doc'     => $doc,
 				'minutes' => $reading,
 				'print'   => $print,
+				'pdf'     => $pdf,
 			)
 		);
 	}

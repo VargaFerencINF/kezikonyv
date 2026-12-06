@@ -299,6 +299,7 @@ final class Plugin {
 			'blocks'        => new Blocks\Blocks( $shortcodes, $this->settings ),
 			'rest_import'   => new Rest\ImportController( new Import\Importer( $this->meta, $this->tree, $index ) ),
 			'health'        => new Health\Monitor( $this->health_checker() ),
+			'pdf'           => new Pdf\Exporter( $this->settings ),
 			'updater'       => new Update\GitHubUpdater( $this->settings ),
 		);
 

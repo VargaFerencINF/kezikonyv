@@ -34,6 +34,7 @@ final class KbSettings {
 		'last_updated',
 		'prev_next',
 		'print',
+		'pdf',
 		'feedback',
 		'help_form',
 		'related',

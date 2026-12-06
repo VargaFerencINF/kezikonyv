@@ -190,3 +190,6 @@
 .fx-docs-health-widget{display:flex;gap:18px;margin:0}
 .fx-docs-health-widget strong{font-size:20px}
 .column-fx_docs_health{width:110px}
+/* Settings: image field (PDF logo) */
+.fx-docs-image-field{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.fx-docs-image-preview img{display:block;max-height:48px;max-width:220px;padding:4px;border:1px solid #dcdcde;border-radius:4px;background:#fff}

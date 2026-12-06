@@ -18,3 +18,5 @@
 /docs/releases       export-ignore
 /designs             export-ignore
 /docs/screens        export-ignore
+/lib/composer.json   export-ignore
+/lib/composer.lock   export-ignore

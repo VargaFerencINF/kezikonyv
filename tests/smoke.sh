@@ -166,6 +166,7 @@ scenario import_guard
 scenario performance
 scenario landing
 scenario health
+scenario pdf
 # HTTP checks need a running site: FX_DOCS_SMOKE_URL=http://localhost:8890
 if [ -n "${FX_DOCS_SMOKE_URL:-}" ]; then
 	echo "== HTTP (${FX_DOCS_SMOKE_URL})"
@@ -192,6 +193,8 @@ if [ -n "${FX_DOCS_SMOKE_URL:-}" ]; then
 	hub="$(curl -s "$FX_DOCS_SMOKE_URL/dokumentacio/tudasbazis/")"
 	w eval 'fx_docs()->kb_settings()->update( get_term_by( "slug", "tudasbazis", Flexium\Docs\Content\Taxonomies::KB ), array( "layout" => "manual" ) );' >/dev/null 2>&1
 	if grep -qF 'fx-docs-hub' <<<"$hub" && grep -qF 'class="fx-hub-cat"' <<<"$hub" && [ "$(grep -o '<h1' <<<"$hub" | wc -l)" = 1 ] && ! grep -qF 'betterdocs-articles-list' <<<"$hub"; then record < <(echo "PASS hub design: category rows without docs, one H1"); else record < <(echo "FAIL hub design"); fi
+	pdf_type="$(curl -s -o /dev/null -w '%{content_type}' "$FX_DOCS_SMOKE_URL/dokumentacio/kezikonyv/beszamolok/altalanos-szuresi-feltetelek/?fx_docs_pdf=1")"
+	if [ "$pdf_type" = "application/pdf" ] && grep -qF 'data-fx-docs-pdf' <<<"$doc"; then record < <(echo "PASS doc page: PDF button and download"); else record < <(echo "FAIL PDF download ($pdf_type)"); fi
 	if grep -qF 'fx-docs-print-brand' <<<"$doc" && grep -qF 'fx-docs-print-foot' <<<"$doc"; then record < <(echo "PASS doc page has the print header and source line"); else record < <(echo "FAIL doc page print parts"); fi
 	short="$(curl -s "$FX_DOCS_SMOKE_URL/dokumentacio/kezikonyv/bank/kod-definiciok-bank/banki-kodok/")"
 	if grep -qF 's05-tartalomjegyzek' <<<"$short"; then record < <(echo "FAIL TOC on a doc with too few headings"); else record < <(echo "PASS no TOC below toc_min_headings"); fi

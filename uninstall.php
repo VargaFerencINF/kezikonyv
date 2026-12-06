@@ -49,6 +49,20 @@ function fx_docs_uninstall_site() {
 		rmdir( $fx_docs_dir ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- our own folder.
 	}
 
+	// Stored PDF exports (uploads/fx-docs-pdf/, with the mPDF temp folder).
+	$fx_docs_pdf_dir = trailingslashit( $fx_docs_uploads['basedir'] ) . 'fx-docs-pdf';
+	if ( is_dir( $fx_docs_pdf_dir ) ) {
+		$fx_docs_items = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $fx_docs_pdf_dir, FilesystemIterator::SKIP_DOTS ), RecursiveIteratorIterator::CHILD_FIRST );
+		foreach ( $fx_docs_items as $fx_docs_item ) {
+			if ( $fx_docs_item->isDir() ) {
+				rmdir( $fx_docs_item->getPathname() ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- our own folder.
+			} else {
+				wp_delete_file( $fx_docs_item->getPathname() );
+			}
+		}
+		rmdir( $fx_docs_pdf_dir ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- our own folder.
+	}
+
 	// Options and transients with our prefix.
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off uninstall lookup of our own option names.
 	$options = $wpdb->get_col(

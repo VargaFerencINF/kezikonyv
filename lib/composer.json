@@ -1,0 +1,16 @@
+{
+    "name": "flexium/flexium-docs-lib",
+    "description": "Runtime libraries bundled with Flexium Docs (PDF export). Installed with --no-dev and committed; fonts pruned by tools/prune-pdf-lib.sh.",
+    "type": "project",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=8.1",
+        "mpdf/mpdf": "^8.2",
+        "mpdf/qrcode": "^1.2"
+    },
+    "config": {
+        "platform": { "php": "8.1.0" },
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}
