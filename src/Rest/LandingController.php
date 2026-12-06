@@ -13,6 +13,8 @@ use Flexium\Docs\Content\CategoryTree;
 use Flexium\Docs\Content\Meta;
 use Flexium\Docs\Content\Taxonomies;
 use Flexium\Docs\Contracts\Service;
+use Flexium\Docs\Front\IconLibrary;
+use Flexium\Docs\Front\Icons;
 use Flexium\Docs\Settings\KbSettings;
 use WP_Error;
 use WP_REST_Request;
@@ -23,7 +25,8 @@ use WP_Term;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * POST /flexium-docs/v1/landing/{kb}: tabs (landing groups: label, icon,
+ * POST /flexium-docs/v1/landing/{kb}: icon-set icons of categories
+ * (`category_icons`: { term id: 'lucide:name' | '' }), tabs (landing groups: label, icon,
  * ordered top-level categories), header image and design (`layout`) of a
  * KB home, in one request. Capability: managing KB terms (editors and admins by default).
  *
@@ -97,7 +100,7 @@ final class LandingController implements Service {
 				'callback'            => array( $this, 'save' ),
 				'permission_callback' => static fn(): bool => current_user_can( self::capability() ),
 				'args'                => array(
-					'groups'        => array(
+					'groups'         => array(
 						'type'     => 'array',
 						'required' => true,
 						'items'    => array(
@@ -112,13 +115,17 @@ final class LandingController implements Service {
 							),
 						),
 					),
-					'hero_image_id' => array(
+					'hero_image_id'  => array(
 						'type'    => 'integer',
 						'minimum' => 0,
 					),
-					'layout'        => array(
+					'layout'         => array(
 						'type' => 'string',
 						'enum' => KbSettings::LAYOUTS,
+					),
+					'category_icons' => array(
+						'type'                 => 'object',
+						'additionalProperties' => array( 'type' => 'string' ),
 					),
 				),
 			)
@@ -179,6 +186,16 @@ final class LandingController implements Service {
 		}
 		$this->kb_settings->update( $kb, $values );
 
+		// Icon-set icons of the KB's categories ('' = back to the image icon).
+		if ( is_array( $request['category_icons'] ) && current_user_can( (string) get_taxonomy( Taxonomies::CATEGORY )->cap->edit_terms ) ) {
+			foreach ( $request['category_icons'] as $term_id => $icon ) {
+				if ( in_array( (int) $term_id, $allowed, true ) && current_user_can( 'edit_term', (int) $term_id ) ) {
+					$this->meta->set_category_icon( (int) $term_id, IconLibrary::sanitize( (string) $icon ) );
+				}
+			}
+			$this->tree->flush();
+		}
+
 		/**
 		 * Fires after the landing page editor saved a KB home.
 		 *
@@ -233,17 +250,20 @@ final class LandingController implements Service {
 	 * @return array<string, mixed>
 	 */
 	public static function category_data( int $term_id ): array {
-		$term = get_term( $term_id, Taxonomies::CATEGORY );
-		$node = fx_docs()->tree()->node( $term_id );
-		$icon = (int) ( $node['icon_id'] ?? 0 );
-		$edit = $term instanceof WP_Term ? get_edit_term_link( $term, Taxonomies::CATEGORY ) : '';
+		$term  = get_term( $term_id, Taxonomies::CATEGORY );
+		$node  = fx_docs()->tree()->node( $term_id );
+		$icon  = (int) ( $node['icon_id'] ?? 0 );
+		$glyph = (string) ( $node['icon'] ?? '' );
+		$edit  = $term instanceof WP_Term ? get_edit_term_link( $term, Taxonomies::CATEGORY ) : '';
 
 		return array(
-			'id'    => $term_id,
-			'name'  => $term instanceof WP_Term ? $term->name : '',
-			'count' => (int) ( $node['total'] ?? 0 ),
-			'icon'  => $icon ? (string) wp_get_attachment_image_url( $icon, 'thumbnail' ) : '',
-			'edit'  => is_string( $edit ) ? $edit : '',
+			'id'       => $term_id,
+			'name'     => $term instanceof WP_Term ? $term->name : '',
+			'count'    => (int) ( $node['total'] ?? 0 ),
+			'icon'     => $icon ? (string) wp_get_attachment_image_url( $icon, 'thumbnail' ) : '',
+			'glyph'    => $glyph,
+			'glyphSvg' => '' !== $glyph ? Icons::svg( $glyph, 20 ) : '',
+			'edit'     => is_string( $edit ) ? $edit : '',
 		);
 	}
 

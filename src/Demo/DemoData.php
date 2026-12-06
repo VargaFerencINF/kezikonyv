@@ -91,7 +91,7 @@ final class DemoData {
 	 *
 	 * `kb` null = no own knowledge base: inherited from the parent category.
 	 *
-	 * @return array<string, array{name: string, parent: string, kb: ?string, order: int, icon: ?string, description: string, expected_path: string, case: string}>
+	 * @return array<string, array{name: string, parent: string, kb: ?string, order: int, icon: ?string, glyph?: string, description: string, expected_path: string, case: string}>
 	 */
 	public static function categories(): array {
 		return array(
@@ -121,6 +121,7 @@ final class DemoData {
 				'kb'            => 'kezikonyv',
 				'order'         => 20,
 				'icon'          => 'icon-reports',
+				'glyph'         => 'lucide:chart-pie',
 				'description'   => 'Beszámolók készítése, szűrése és nyomtatása.',
 				'expected_path' => '/dokumentacio/kezikonyv/beszamolok/',
 				'case'          => 'top-level category',
@@ -181,6 +182,7 @@ final class DemoData {
 				'kb'            => 'tudasbazis',
 				'order'         => 10,
 				'icon'          => 'icon-modules',
+				'glyph'         => 'lucide:blocks',
 				'description'   => 'Az ERP általános moduljainak áttekintése.',
 				'expected_path' => '/dokumentacio/tudasbazis/altalanos-modulok/',
 				'case'          => 'second KB',

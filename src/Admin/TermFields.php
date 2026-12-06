@@ -13,12 +13,14 @@ use Flexium\Docs\Content\Meta;
 use Flexium\Docs\Content\Relations;
 use Flexium\Docs\Content\Taxonomies;
 use Flexium\Docs\Contracts\Service;
+use Flexium\Docs\Front\IconLibrary;
+use Flexium\Docs\Front\Icons;
 use WP_Term;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Category screens (doc_category): knowledge base selector, order, icon (Media Library) on the
+ * Category screens (doc_category): knowledge base selector, order, icon (icon set or Media Library) on the
  * add and edit screens; KB / icon / order columns in the list.
  * knowledge_base: order field and column.
  *
@@ -90,14 +92,15 @@ final class TermFields implements Service {
 		}
 
 		wp_enqueue_media();
-		wp_enqueue_style( 'fx-docs-admin', FX_DOCS_URL . 'assets/css/admin.css', array(), FX_DOCS_VERSION );
-		wp_enqueue_script( 'fx-docs-admin-term-icon', FX_DOCS_URL . 'assets/js/admin-term-icon.js', array( 'media-editor' ), FX_DOCS_VERSION, array( 'strategy' => 'defer' ) );
+		IconPicker::enqueue();
+		wp_enqueue_script( 'fx-docs-admin-term-icon', FX_DOCS_URL . 'assets/js/admin-term-icon.js', array( 'media-editor', IconPicker::HANDLE ), FX_DOCS_VERSION, array( 'strategy' => 'defer' ) );
 		wp_localize_script(
 			'fx-docs-admin-term-icon',
 			'fxDocsTermIcon',
 			array(
-				'title'  => __( 'Choose category icon', 'flexium-docs' ),
-				'button' => __( 'Use as icon', 'flexium-docs' ),
+				'title'     => __( 'Choose category icon', 'flexium-docs' ),
+				'button'    => __( 'Use as icon', 'flexium-docs' ),
+				'iconTitle' => __( 'Category icon', 'flexium-docs' ),
 			)
 		);
 	}
@@ -126,7 +129,7 @@ final class TermFields implements Service {
 		</div>
 		<div class="form-field fx-docs-term-field">
 			<span class="fx-docs-term-field__label"><?php esc_html_e( 'Icon', 'flexium-docs' ); ?></span>
-			<?php $this->icon_picker( 0 ); ?>
+			<?php $this->icon_picker( 0, '' ); ?>
 		</div>
 		<?php
 	}
@@ -168,7 +171,7 @@ final class TermFields implements Service {
 		</tr>
 		<tr class="form-field fx-docs-term-field">
 			<th scope="row"><?php esc_html_e( 'Icon', 'flexium-docs' ); ?></th>
-			<td><?php $this->icon_picker( $this->meta->category_icon_id( $term->term_id ) ); ?></td>
+			<td><?php $this->icon_picker( $this->meta->category_icon_id( $term->term_id ), $this->meta->category_icon( $term->term_id ) ); ?></td>
 		</tr>
 		<?php
 	}
@@ -190,8 +193,17 @@ final class TermFields implements Service {
 		if ( isset( $_POST['fx_docs_order'] ) ) {
 			$this->meta->set_term_order( $term_id, (int) sanitize_text_field( wp_unslash( $_POST['fx_docs_order'] ) ) );
 		}
-		if ( isset( $_POST['fx_docs_icon_id'] ) ) {
-			$this->meta->set_category_icon_id( $term_id, absint( wp_unslash( $_POST['fx_docs_icon_id'] ) ) );
+		// The icon-set icon wins: choosing it clears the image (Meta::set_category_icon()).
+		$glyph = isset( $_POST['fx_docs_icon'] ) ? IconLibrary::sanitize( sanitize_text_field( wp_unslash( $_POST['fx_docs_icon'] ) ) ) : null;
+		if ( null !== $glyph && IconLibrary::is_library( $glyph ) ) {
+			$this->meta->set_category_icon( $term_id, $glyph );
+		} else {
+			if ( null !== $glyph ) {
+				$this->meta->set_category_icon( $term_id, '' );
+			}
+			if ( isset( $_POST['fx_docs_icon_id'] ) ) {
+				$this->meta->set_category_icon_id( $term_id, absint( wp_unslash( $_POST['fx_docs_icon_id'] ) ) );
+			}
 		}
 		// phpcs:enable
 	}
@@ -246,6 +258,10 @@ final class TermFields implements Service {
 				return $term instanceof WP_Term ? esc_html( (string) $this->meta->term_order( $term ) ) : '';
 
 			case 'fx_docs_icon':
+				$glyph = $this->meta->category_icon( $term_id );
+				if ( '' !== $glyph ) {
+					return '<span class="fx-docs-term-icon fx-docs-term-icon--svg">' . wp_kses( Icons::svg( $glyph, 22 ), Icons::allowed_html() ) . '</span>';
+				}
 				$icon_id = $this->meta->category_icon_id( $term_id );
 				return $icon_id ? (string) wp_get_attachment_image(
 					$icon_id,
@@ -382,24 +398,31 @@ final class TermFields implements Service {
 	}
 
 	/**
-	 * Icon picker: preview, hidden attachment id, choose/remove buttons.
+	 * Icon picker: preview, hidden icon-set value and attachment id, buttons
+	 * for the icon set, the Media Library and removing.
 	 * Behaviour in assets/js/admin-term-icon.js (data-fx-docs-* hooks).
 	 *
-	 * @param int $icon_id Attachment id, 0 = none.
+	 * @param int    $icon_id Attachment id, 0 = none.
+	 * @param string $glyph   Icon-set icon (`lucide:name`), '' = none.
 	 */
-	private function icon_picker( int $icon_id ): void {
+	private function icon_picker( int $icon_id, string $glyph ): void {
 		$preview = $icon_id ? wp_get_attachment_image_url( $icon_id, 'thumbnail' ) : '';
+		$has     = '' !== $glyph || $icon_id;
 		?>
 		<div class="fx-docs-icon-picker" data-fx-docs-icon-picker>
-			<span class="fx-docs-icon-picker__preview" data-fx-docs-icon-preview>
-				<?php if ( $preview ) : ?>
+			<span class="fx-docs-icon-picker__preview<?php echo '' !== $glyph ? ' fx-docs-icon-picker__preview--svg' : ''; ?>" data-fx-docs-icon-preview>
+				<?php if ( '' !== $glyph ) : ?>
+					<?php echo wp_kses( Icons::svg( $glyph, 28 ), Icons::allowed_html() ); ?>
+				<?php elseif ( $preview ) : ?>
 					<img src="<?php echo esc_url( $preview ); ?>" alt="">
 				<?php endif; ?>
 			</span>
+			<input type="hidden" name="fx_docs_icon" value="<?php echo esc_attr( $glyph ); ?>" data-fx-docs-icon-glyph>
 			<input type="hidden" name="fx_docs_icon_id" value="<?php echo esc_attr( (string) $icon_id ); ?>" data-fx-docs-icon-input>
-			<button type="button" class="button" data-fx-docs-icon-choose><?php esc_html_e( 'Choose icon', 'flexium-docs' ); ?></button>
-			<button type="button" class="button-link button-link-delete" data-fx-docs-icon-remove <?php echo $icon_id ? '' : 'hidden'; ?>><?php esc_html_e( 'Remove icon', 'flexium-docs' ); ?></button>
-			<p class="description"><?php esc_html_e( 'SVG or PNG, shown on category cards. Without an icon the default icon is used.', 'flexium-docs' ); ?></p>
+			<button type="button" class="button button-primary" data-fx-docs-icon-library><?php esc_html_e( 'Choose from the icon set', 'flexium-docs' ); ?></button>
+			<button type="button" class="button" data-fx-docs-icon-choose><?php esc_html_e( 'Upload image', 'flexium-docs' ); ?></button>
+			<button type="button" class="button-link button-link-delete" data-fx-docs-icon-remove <?php echo $has ? '' : 'hidden'; ?>><?php esc_html_e( 'Remove icon', 'flexium-docs' ); ?></button>
+			<p class="description"><?php esc_html_e( 'An icon of the icon set of the website (it takes the brand colour), or an own image (SVG or PNG). Without an icon the default icon is used.', 'flexium-docs' ); ?></p>
 		</div>
 		<?php
 	}

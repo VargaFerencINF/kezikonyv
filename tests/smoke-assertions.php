@@ -2008,6 +2008,94 @@ switch ( $scenario ) {
 		remove_all_filters( 'fx_docs_pdf_remote_images' );
 		break;
 
+	case 'icons':
+		// D4: icon set of flexium.hu (Lucide) for categories and tabs.
+		$lib = Flexium\Docs\Front\IconLibrary::class;
+		$check( 'icons: library icon known, unknown and malformed refused', $lib::exists( 'lucide:truck' ) && str_contains( $lib::inner( 'lucide:truck' ), '<circle' ) && ! $lib::exists( 'lucide:nincs-ilyen' ) && ! $lib::exists( 'truck' ) && '' === $lib::inner( 'lucide:../x' ) );
+		$check( 'icons: sanitize keeps library and template icons, drops the rest', 'lucide:truck' === $lib::sanitize( ' LUCIDE:Truck ' ) && 'folder' === $lib::sanitize( 'folder' ) && '' === $lib::sanitize( 'lucide:nincs-ilyen' ) && '' === $lib::sanitize( '<script>' ) && '' === $lib::sanitize( array( 'x' ) ) );
+		$svg  = Flexium\Docs\Front\Icons::svg( 'lucide:warehouse', 20 );
+		$kept = wp_kses( $svg, Flexium\Docs\Front\Icons::allowed_html() );
+		$check( 'icons: library SVG (stroke 2, 24 grid) survives kses', str_contains( $svg, 'stroke-width="2"' ) && str_contains( $svg, 'width="20"' ) && str_replace( ' />', '/>', strtolower( $kept ) ) === strtolower( $svg ), $kept );
+		$pick = json_decode( (string) file_get_contents( FX_DOCS_DIR . 'assets/icons/lucide.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$names = array_column( (array) ( $pick['icons'] ?? array() ), 0 );
+		$check( 'icons: picker data with every icon, the site icons first-class and known', count( $names ) > 2000 && 143 === count( (array) $pick['site'] ) && array() === array_diff( (array) $pick['site'], $names ) && array_reduce( (array) $pick['site'], static fn( bool $ok, string $n ): bool => $ok && $lib::exists( 'lucide:' . $n ), true ) );
+		$warehouse = array_values( array_filter( (array) $pick['icons'], static fn( array $row ): bool => 'warehouse' === $row[0] ) )[0] ?? array();
+		$check( 'icons: Hungarian keywords in the picker data', str_contains( (string) ( $warehouse[2] ?? '' ), 'raktár' ) );
+
+		$meta = fx_docs()->meta();
+		$besz = get_term_by( 'slug', 'beszamolok', Taxonomies::CATEGORY );
+		$pen  = get_term_by( 'slug', 'penzugy', Taxonomies::CATEGORY );
+		$check( 'icons: demo seed gives a category an icon-set icon', 'lucide:chart-pie' === $meta->category_icon( $besz->term_id ) && 0 === $meta->category_icon_id( $besz->term_id ) );
+		$img_before = $meta->category_icon_id( $pen->term_id );
+		$meta->set_category_icon( $pen->term_id, 'lucide:wallet' );
+		$node = fx_docs()->tree()->node( $pen->term_id );
+		$check( 'icons: choosing an icon-set icon clears the image and reaches the cached tree', 'lucide:wallet' === ( $node['icon'] ?? '' ) && 0 === $meta->category_icon_id( $pen->term_id ) && $img_before > 0 );
+		$html = fx_docs_view()->category_icon( $node, 24, 'betterdocs-category-icon-img' );
+		$check( 'icons: category icon printed as inline SVG with the card class', str_starts_with( $html, '<svg class="betterdocs-category-icon-img fx-docs-cat-ic fx-docs-cat-ic--svg"' ), $html );
+		$check( 'icons: fx_docs_get_category_icon() gives the SVG for an icon-set icon', str_starts_with( fx_docs_get_category_icon( $pen ), '<svg' ) );
+		$meta->set_category_icon( $pen->term_id, 'lucide:nincs-ilyen' );
+		$check( 'icons: unknown icon not stored', '' === $meta->category_icon( $pen->term_id ) );
+		$meta->set_category_icon_id( $pen->term_id, $img_before );
+		$node = fx_docs()->tree()->node( $pen->term_id );
+		$check( 'icons: image icon again; the default icon as SVG only when asked', str_starts_with( fx_docs_view()->category_icon( $node ), '<img' ) && str_starts_with( fx_docs_view()->category_icon( array( 'icon_id' => 0 ), 24, '', true ), '<svg' ) && str_starts_with( fx_docs_view()->category_icon( array( 'icon_id' => 0 ) ), '<img' ) );
+		$health = array_filter( fx_docs()->health_checker()->categories(), static fn( array $f ): bool => ( $f['term'] instanceof WP_Term ? $f['term']->term_id : 0 ) === $besz->term_id && 'category_icon' === ( $f['code'] ?? '' ) );
+		$check( 'icons: health check does not report a category with an icon-set icon', array() === $health );
+
+		// Tabs and the landing editor.
+		$kb     = get_term_by( 'slug', 'kezikonyv', Taxonomies::KB );
+		$before = fx_docs()->kb_settings()->get( $kb );
+		$roots  = array_map( 'intval', wp_list_pluck( fx_docs()->tree()->kb_tree( $kb ), 'id' ) );
+		$admin  = (int) ( get_users(
+			array(
+				'role'   => 'administrator',
+				'number' => 1,
+				'fields' => 'ID',
+			)
+		)[0] ?? 1 );
+		wp_set_current_user( $admin );
+		$request = new WP_REST_Request( 'POST', '/flexium-docs/v1/landing/' . $kb->term_id );
+		$request->set_header( 'content-type', 'application/json' );
+		$request->set_body(
+			(string) wp_json_encode(
+				array(
+					'groups'         => array(
+						array(
+							'label'    => 'Ikon',
+							'icon'     => 'lucide:truck',
+							'term_ids' => $roots,
+						),
+						array(
+							'label'    => 'Rossz',
+							'icon'     => 'lucide:nincs-ilyen',
+							'term_ids' => array(),
+						),
+					),
+					'category_icons' => array(
+						(string) $roots[0] => 'lucide:rocket',
+						'999999'           => 'lucide:rocket',
+					),
+				)
+			)
+		);
+		$r     = rest_do_request( $request );
+		$saved = (array) ( $r->get_data()['groups'] ?? array() );
+		$check( 'icons: landing editor saves tab icons (library) and drops unknown ones', 200 === $r->get_status() && 'lucide:truck' === ( $saved[0]['icon'] ?? '' ) && '' === ( $saved[1]['icon'] ?? 'x' ), $json( $r->get_data() ) );
+		$check( 'icons: landing editor sets the icon of the KB\'s own categories only', 'lucide:rocket' === $meta->category_icon( $roots[0] ) && 'lucide:rocket' === ( Flexium\Docs\Rest\LandingController::category_data( $roots[0] )['glyph'] ?? '' ) && str_starts_with( (string) Flexium\Docs\Rest\LandingController::category_data( $roots[0] )['glyphSvg'], '<svg' ) );
+		$check( 'icons: tab icon printed from the library', str_contains( Flexium\Docs\Front\Icons::svg( fx_docs_view()->groups( $kb, true )[0]['icon'], 16 ), '<svg' ) );
+		$meta->set_category_icon( $roots[0], '' );
+		fx_docs()->kb_settings()->update( $kb, array( 'landing_groups' => $before['landing_groups'] ) );
+		wp_set_current_user( 0 );
+
+		// 1.6.0: KB home designs explorer and bento.
+		$check( 'layouts: four designs, unknown falls back to manual', array( 'manual', 'hub', 'explorer', 'bento' ) === Flexium\Docs\Settings\KbSettings::LAYOUTS && 'bento' === fx_docs()->kb_settings()->sanitize( array( 'layout' => 'bento' ) )['layout'] && 'manual' === fx_docs()->kb_settings()->sanitize( array( 'layout' => 'nope' ) )['layout'] );
+		$recent = fx_docs_view()->recent( $kb, 50 );
+		$dates  = array_map( static fn( WP_Post $d ): string => $d->post_modified_gmt, $recent );
+		$sorted = $dates;
+		rsort( $sorted );
+		$ids    = fx_docs_view()->kb_doc_ids( $kb );
+		$check( 'layouts: recently updated docs of the KB, newest first; unique doc ids', array() !== $recent && $sorted === $dates && count( $ids ) === count( array_unique( $ids ) ) && count( $recent ) === count( $ids ) );
+		break;
+
 	default:
 		WP_CLI::error( "Unknown scenario: $scenario" );
 }

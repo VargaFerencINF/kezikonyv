@@ -37,7 +37,7 @@ $fx_docs_more = ( $fx_docs_limit > 0 && count( $fx_docs_node['docs'] ) > $fx_doc
 		<div class="betterdocs-category-header">
 			<div class="betterdocs-category-header-inner">
 				<?php if ( $fx_docs_flags['icon'] ) : ?>
-					<div class="betterdocs-category-icon"><img class="betterdocs-category-icon-img" src="<?php echo esc_url( $fx_docs_view->category_icon_src( $fx_docs_node ), array( 'http', 'https', 'data' ) ); ?>" alt="" width="24" height="24" loading="lazy"></div>
+					<div class="betterdocs-category-icon"><?php fx_docs_category_icon( $fx_docs_node, 24, 'betterdocs-category-icon-img' ); ?></div>
 				<?php endif; ?>
 				<<?php echo esc_attr( $fx_docs_tag ); ?> class="betterdocs-category-title"><?php echo esc_html( $fx_docs_node['name'] ); ?></<?php echo esc_attr( $fx_docs_tag ); ?>>
 				<?php if ( $fx_docs_flags['count'] ) : ?>

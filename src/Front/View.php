@@ -490,14 +490,80 @@ final class View {
 	}
 
 	/**
+	 * Unique published doc ids of a KB (every top-level category subtree).
+	 *
+	 * @param WP_Term $kb KB term.
+	 * @return int[]
+	 */
+	public function kb_doc_ids( WP_Term $kb ): array {
+		$ids = array();
+		foreach ( $this->tree->kb_tree( $kb ) as $node ) {
+			$ids = array_merge( $ids, $this->subtree_doc_ids( $node ) );
+		}
+
+		return array_values( array_unique( array_map( 'intval', $ids ) ) );
+	}
+
+	/**
+	 * Most recently updated docs of a KB (KB home designs explorer / bento).
+	 *
+	 * @param WP_Term $kb    KB term.
+	 * @param int     $limit Max docs.
+	 * @return WP_Post[]
+	 */
+	public function recent( WP_Term $kb, int $limit = 5 ): array {
+		$docs = $this->docs( $this->kb_doc_ids( $kb ) );
+		usort(
+			$docs,
+			static function ( WP_Post $a, WP_Post $b ): int {
+				$by = strcmp( $b->post_modified_gmt, $a->post_modified_gmt );
+				return 0 !== $by ? $by : $a->ID <=> $b->ID;
+			}
+		);
+
+		return array_slice( $docs, 0, max( 0, $limit ) );
+	}
+
+	/**
 	 * Category icon <img> src: the term's icon, else the default line icon.
 	 *
 	 * @param array<string, mixed> $node Tree node.
 	 */
 	public function category_icon_src( array $node ): string {
-		$url = $node['icon_id'] ? (string) wp_get_attachment_image_url( (int) $node['icon_id'], 'thumbnail' ) : '';
+		$url = ! empty( $node['icon_id'] ) ? (string) wp_get_attachment_image_url( (int) $node['icon_id'], 'thumbnail' ) : '';
 
 		return '' !== $url ? $url : Icons::data_uri( 'folder' );
+	}
+
+	/**
+	 * Category icon markup: the icon-set icon as inline SVG (stroke =
+	 * currentColor, so CSS colours it), else the image icon or the default
+	 * line icon as <img>. Escaped; print it with fx_docs_category_icon().
+	 *
+	 * @param array<string, mixed> $node      Tree node.
+	 * @param int                  $size      Width/height in px.
+	 * @param string               $css_class Class of the <svg> / <img>.
+	 * @param bool                 $svg       Default icon as inline SVG (brand colour) instead of an <img>.
+	 */
+	public function category_icon( array $node, int $size = 24, string $css_class = '', bool $svg = false ): string {
+		$icon = (string) ( $node['icon'] ?? '' );
+		if ( '' === $icon && $svg && '' === ( ! empty( $node['icon_id'] ) ? (string) wp_get_attachment_image_url( (int) $node['icon_id'], 'thumbnail' ) : '' ) ) {
+			$icon = 'folder';
+		}
+		$css_class = trim( $css_class . ' fx-docs-cat-ic' );
+		if ( '' !== $icon ) {
+			$markup = Icons::svg( $icon, $size );
+			if ( '' !== $markup ) {
+				return (string) preg_replace( '/^<svg /', '<svg class="' . esc_attr( $css_class . ' fx-docs-cat-ic--svg' ) . '" ', $markup );
+			}
+		}
+
+		return sprintf(
+			'<img class="%1$s" src="%2$s" alt="" width="%3$d" height="%3$d" loading="lazy">',
+			esc_attr( $css_class ),
+			esc_url( $this->category_icon_src( $node ), array( 'http', 'https', 'data' ) ),
+			$size
+		);
 	}
 
 	/*

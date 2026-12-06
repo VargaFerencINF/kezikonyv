@@ -25,6 +25,7 @@ defined( 'ABSPATH' ) || exit;
  *       'parent' => 0, 'depth' => 0,
  *       'kb' => 375,            // explicit KB term id, 0 = none
  *       'order' => 30, 'icon_id' => 0,
+ *       'icon' => 'lucide:truck', // icon-set icon, '' = none (wins over icon_id)
  *       'count' => 6,           // published docs directly in this category
  *       'total' => 7,           // unique published docs in the subtree
  *       'docs' => [ 22339, ... ], // published doc ids, in display order
@@ -264,6 +265,7 @@ final class CategoryTree implements Service {
 				'kb'       => null !== $kb ? $kb->term_id : 0,
 				'order'    => $this->meta->term_order( $term ),
 				'icon_id'  => $this->meta->category_icon_id( $term->term_id ),
+				'icon'     => $this->meta->category_icon( $term->term_id ),
 				'count'    => count( $docs_by_cat[ $term->term_id ] ?? array() ),
 				'total'    => 0,
 				'docs'     => $this->ordered_docs( $term->term_id, $docs_by_cat[ $term->term_id ] ?? array() ),

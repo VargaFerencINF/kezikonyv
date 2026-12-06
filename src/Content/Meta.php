@@ -10,6 +10,7 @@ declare( strict_types = 1 );
 namespace Flexium\Docs\Content;
 
 use Flexium\Docs\Contracts\Service;
+use Flexium\Docs\Front\IconLibrary;
 use WP_Term;
 
 defined( 'ABSPATH' ) || exit;
@@ -28,6 +29,7 @@ defined( 'ABSPATH' ) || exit;
  * | category → KB               | `_fx_docs_kb` term meta (KB term id)    | `doc_category_knowledge_base` (array of KB slugs) |
  * | category order              | `_fx_docs_order` term meta (int)        | `doc_category_order`                             |
  * | category icon               | `_fx_docs_icon_id` term meta (att. id)  | `doc_category_image-id`                          |
+ * | category icon (icon set)    | `_fx_docs_icon` term meta (`lucide:x`)  | none (wins over the image when set)              |
  * | doc order inside a category | `_fx_docs_docs_order` term meta (int[]) | `_docs_order` (comma separated ids)              |
  * | KB order                    | `_fx_docs_order` term meta (int)        | `kb_order`                                       |
  * | doc → URL category          | `_fx_docs_url_category` post meta (id)  | none (computed, see Relations)                   |
@@ -39,6 +41,7 @@ final class Meta implements Service {
 	public const CATEGORY_KB      = '_fx_docs_kb';
 	public const ORDER            = '_fx_docs_order';
 	public const ICON_ID          = '_fx_docs_icon_id';
+	public const ICON             = '_fx_docs_icon';
 	public const DOCS_ORDER       = '_fx_docs_docs_order';
 	public const DOC_URL_CATEGORY = '_fx_docs_url_category';
 
@@ -55,6 +58,7 @@ final class Meta implements Service {
 		self::CATEGORY_KB,
 		self::ORDER,
 		self::ICON_ID,
+		self::ICON,
 		self::DOCS_ORDER,
 		self::BD_CATEGORY_KB,
 		self::BD_CAT_ORDER,
@@ -87,6 +91,17 @@ final class Meta implements Service {
 
 		register_term_meta( Taxonomies::CATEGORY, self::CATEGORY_KB, $int );
 		register_term_meta( Taxonomies::CATEGORY, self::ICON_ID, $int );
+		register_term_meta(
+			Taxonomies::CATEGORY,
+			self::ICON,
+			array(
+				'type'              => 'string',
+				'single'            => true,
+				'sanitize_callback' => array( IconLibrary::class, 'sanitize' ),
+				'show_in_rest'      => true,
+				'auth_callback'     => $term_auth,
+			)
+		);
 		// Not the native intval(): sanitize_meta passes 4 arguments, which PHP 8
 		// rejects for internal functions (ArgumentCountError).
 		$signed = array_merge( $int, array( 'sanitize_callback' => static fn( $value ): int => (int) $value ) );
@@ -258,6 +273,35 @@ final class Meta implements Service {
 	public function set_category_icon_id( int $category_id, int $attachment_id ): void {
 		$attachment_id = ( $attachment_id && 'attachment' === get_post_type( $attachment_id ) ) ? $attachment_id : 0;
 		update_term_meta( $category_id, self::ICON_ID, $attachment_id );
+	}
+
+	/**
+	 * Icon of the category from the icon set (`lucide:truck`), '' when none.
+	 * It wins over the image icon (category_icon_id()).
+	 *
+	 * @param int $category_id doc_category term id.
+	 */
+	public function category_icon( int $category_id ): string {
+		$value = (string) get_term_meta( $category_id, self::ICON, true );
+
+		return IconLibrary::exists( $value ) ? $value : '';
+	}
+
+	/**
+	 * Sets (or clears with '') the icon-set icon of a category. Choosing one
+	 * also clears the image icon, so the two never compete.
+	 *
+	 * @param int    $category_id doc_category term id.
+	 * @param string $icon        `lucide:name` or ''.
+	 */
+	public function set_category_icon( int $category_id, string $icon ): void {
+		$icon = IconLibrary::exists( $icon ) ? $icon : '';
+		if ( '' === $icon ) {
+			delete_term_meta( $category_id, self::ICON );
+			return;
+		}
+		update_term_meta( $category_id, self::ICON, $icon );
+		update_term_meta( $category_id, self::ICON_ID, 0 );
 	}
 
 	/*

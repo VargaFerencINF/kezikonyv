@@ -167,6 +167,7 @@ scenario performance
 scenario landing
 scenario health
 scenario pdf
+scenario icons
 # HTTP checks need a running site: FX_DOCS_SMOKE_URL=http://localhost:8890
 if [ -n "${FX_DOCS_SMOKE_URL:-}" ]; then
 	echo "== HTTP (${FX_DOCS_SMOKE_URL})"
@@ -193,6 +194,14 @@ if [ -n "${FX_DOCS_SMOKE_URL:-}" ]; then
 	hub="$(curl -s "$FX_DOCS_SMOKE_URL/dokumentacio/tudasbazis/")"
 	w eval 'fx_docs()->kb_settings()->update( get_term_by( "slug", "tudasbazis", Flexium\Docs\Content\Taxonomies::KB ), array( "layout" => "manual" ) );' >/dev/null 2>&1
 	if grep -qF 'fx-docs-hub' <<<"$hub" && grep -qF 'class="fx-hub-cat"' <<<"$hub" && [ "$(grep -o '<h1' <<<"$hub" | wc -l)" = 1 ] && ! grep -qF 'betterdocs-articles-list' <<<"$hub"; then record < <(echo "PASS hub design: category rows without docs, one H1"); else record < <(echo "FAIL hub design"); fi
+	# 1.6.0: KB home designs explorer and bento; icon-set icons in the cards.
+	w eval 'foreach ( array( "kezikonyv" => "explorer", "tudasbazis" => "bento" ) as $s => $l ) { fx_docs()->kb_settings()->update( get_term_by( "slug", $s, Flexium\Docs\Content\Taxonomies::KB ), array( "layout" => $l ) ); }' >/dev/null 2>&1
+	explorer="$(curl -s "$FX_DOCS_SMOKE_URL/dokumentacio/kezikonyv/")"
+	bento="$(curl -s "$FX_DOCS_SMOKE_URL/dokumentacio/tudasbazis/")"
+	w eval 'foreach ( array( "kezikonyv", "tudasbazis" ) as $s ) { fx_docs()->kb_settings()->update( get_term_by( "slug", $s, Flexium\Docs\Content\Taxonomies::KB ), array( "layout" => "manual" ) ); }' >/dev/null 2>&1
+	if grep -qF 'fx-docs-x' <<<"$explorer" && grep -qF 'data-fx-docs-explorer-nav' <<<"$explorer" && grep -qF 'class="fx-x-doc' <<<"$explorer" && grep -qF "id='fx-docs-layouts-css'" <<<"$explorer" && grep -qF 'kb-explorer.js' <<<"$explorer" && [ "$(grep -o '<h1' <<<"$explorer" | wc -l)" = 1 ]; then record < <(echo "PASS explorer design: side navigation, docs in category cards, own CSS / JS, one H1"); else record < <(echo "FAIL explorer design"); fi
+	if grep -qF 'fx-docs-b' <<<"$bento" && grep -qF 'class="fx-b-card' <<<"$bento" && grep -qF 'class="fx-b-hero"' <<<"$bento" && grep -qF "id='fx-docs-layouts-css'" <<<"$bento" && ! grep -qF 'kb-explorer.js' <<<"$bento" && ! grep -qF 'class="fx-x-doc' <<<"$bento" && [ "$(grep -o '<h1' <<<"$bento" | wc -l)" = 1 ]; then record < <(echo "PASS bento design: hero and category tiles, no doc lists, one H1"); else record < <(echo "FAIL bento design"); fi
+	if grep -qF 'fx-docs-cat-ic--svg' <<<"$kb_home" && ! grep -qF "id='fx-docs-layouts-css'" <<<"$kb_home"; then record < <(echo "PASS manual design: icon-set icons as inline SVG, no layouts CSS"); else record < <(echo "FAIL manual design icons / CSS"); fi
 	pdf_type="$(curl -s -o /dev/null -w '%{content_type}' "$FX_DOCS_SMOKE_URL/dokumentacio/kezikonyv/beszamolok/altalanos-szuresi-feltetelek/?fx_docs_pdf=1")"
 	if [ "$pdf_type" = "application/pdf" ] && grep -qF 'data-fx-docs-pdf' <<<"$doc"; then record < <(echo "PASS doc page: PDF button and download"); else record < <(echo "FAIL PDF download ($pdf_type)"); fi
 	if grep -qF 'fx-docs-print-brand' <<<"$doc" && grep -qF 'fx-docs-print-foot' <<<"$doc"; then record < <(echo "PASS doc page has the print header and source line"); else record < <(echo "FAIL doc page print parts"); fi

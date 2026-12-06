@@ -320,7 +320,7 @@ final class SettingsPage implements Service {
 		<h2><?php esc_html_e( 'Pages', 'flexium-docs' ); ?></h2>
 		<table class="form-table" role="presentation"><tbody>
 			<?php
-			$this->field_row( 'kb', 'layout', __( 'Design of the home page', 'flexium-docs' ), 'layout', $values['layout'], __( 'Manual: tabs with category cards that list their docs. Knowledge base: category rows that lead to the category pages, with the popular docs. Also on Docs → Landing page.', 'flexium-docs' ) );
+			$this->field_row( 'kb', 'layout', __( 'Design of the home page', 'flexium-docs' ), 'layout', $values['layout'], __( 'Manual: tabs with category cards that list their docs; with side navigation: a sticky category menu and one card per category. Knowledge base: category rows that lead to the category pages, with the popular docs; with tiles: an icon mosaic and large category tiles. Also on Docs → Landing page.', 'flexium-docs' ) );
 			$this->field_row( 'kb', 'popular_limit', __( 'Popular docs on the home page', 'flexium-docs' ), 'number', $values['popular_limit'], __( 'Knowledge base design: number of popular docs next to the categories; 0 hides the box.', 'flexium-docs' ) );
 			$this->field_row( 'kb', 'docs_per_card', __( 'Docs per category card', 'flexium-docs' ), 'number', $values['docs_per_card'], __( '0 = all docs of the category (the old site showed all).', 'flexium-docs' ) );
 			$this->field_row( 'kb', 'card_title_tag', __( 'Heading of the category cards', 'flexium-docs' ), 'heading', $values['card_title_tag'], __( 'Under the H2 of the landing groups: h3.', 'flexium-docs' ) );
@@ -374,8 +374,10 @@ final class SettingsPage implements Service {
 			case 'layout':
 				echo '<select id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" aria-describedby="' . esc_attr( $desc ) . '">';
 				foreach ( array(
-					'manual' => __( 'Manual', 'flexium-docs' ),
-					'hub'    => __( 'Knowledge base', 'flexium-docs' ),
+					'manual'   => __( 'Manual', 'flexium-docs' ),
+					'explorer' => __( 'Manual with side navigation', 'flexium-docs' ),
+					'hub'      => __( 'Knowledge base', 'flexium-docs' ),
+					'bento'    => __( 'Knowledge base with tiles', 'flexium-docs' ),
 				) as $layout => $layout_label ) {
 					echo '<option value="' . esc_attr( $layout ) . '"' . selected( $value, $layout, false ) . '>' . esc_html( $layout_label ) . '</option>';
 				}

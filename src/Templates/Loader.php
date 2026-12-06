@@ -27,7 +27,7 @@ defined( 'ABSPATH' ) || exit;
  * | Page          | File                     |
  * |---------------|--------------------------|
  * | docs root     | archive-docs-root.php    |
- * | KB home       | kb-home.php (design `hub`: kb-hub.php) |
+ * | KB home       | kb-home.php (designs hub / explorer / bento: kb-hub.php, kb-explorer.php, kb-bento.php) |
  * | category      | category.php             |
  * | tag           | tag.php                  |
  * | single doc    | single.php               |
@@ -118,13 +118,28 @@ final class Loader implements Service {
 		}
 
 		// KB home: the design chosen for the KB (per-KB setting `layout`).
-		if ( 'kb' === $this->page && 'hub' === ( fx_docs_view()->kb_settings( fx_docs_view()->current_kb() )['layout'] ?? '' ) ) {
-			$files['kb'] = 'kb-hub.php';
+		if ( 'kb' === $this->page ) {
+			$layouts = array(
+				'hub'      => 'kb-hub.php',
+				'explorer' => 'kb-explorer.php',
+				'bento'    => 'kb-bento.php',
+			);
+			$layout  = self::kb_layout();
+			if ( isset( $layouts[ $layout ] ) ) {
+				$files['kb'] = $layouts[ $layout ];
+			}
 		}
 
 		$located = self::locate( $files[ $this->page ] );
 
 		return '' !== $located ? $located : (string) $template;
+	}
+
+	/**
+	 * Design of the current KB home (KbSettings::LAYOUTS), 'manual' by default.
+	 */
+	private static function kb_layout(): string {
+		return (string) ( fx_docs_view()->kb_settings( fx_docs_view()->current_kb() )['layout'] ?? 'manual' );
 	}
 
 	/**
@@ -212,6 +227,25 @@ final class Loader implements Service {
 		);
 
 		$this->enqueue_search();
+
+		// KB home designs explorer and bento (plugin additions): own styles,
+		// and the side navigation that follows the scrolling.
+		$layout = 'kb' === $page ? self::kb_layout() : '';
+		if ( in_array( $layout, array( 'explorer', 'bento' ), true ) ) {
+			wp_enqueue_style( 'fx-docs-layouts', FX_DOCS_URL . 'assets/css/fx-docs-layouts.css', array( 'fx-docs', $css ), FX_DOCS_VERSION );
+		}
+		if ( 'explorer' === $layout ) {
+			wp_enqueue_script(
+				'fx-docs-kb-explorer',
+				FX_DOCS_URL . 'assets/js/kb-explorer.js',
+				array(),
+				FX_DOCS_VERSION,
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
+			);
+		}
 
 		// Tab bar overflow hint (plugin addition) on the pages with tabs.
 		if ( 'kb' === $page || 'root' === $page ) {

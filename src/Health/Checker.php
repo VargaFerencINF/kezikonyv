@@ -381,7 +381,7 @@ final class Checker {
 					'code' => 'category_empty',
 				);
 			}
-			if ( 0 === (int) $term->parent && 0 === $this->meta->category_icon_id( (int) $term->term_id ) ) {
+			if ( 0 === (int) $term->parent && 0 === $this->meta->category_icon_id( (int) $term->term_id ) && '' === $this->meta->category_icon( (int) $term->term_id ) ) {
 				$out[] = array(
 					'term' => $term,
 					'code' => 'category_icon',

@@ -57,9 +57,20 @@ final class Icons {
 	}
 
 	/**
-	 * SVG markup of an icon ('' for unknown names). Decorative: aria-hidden.
+	 * Whether a value is a known icon (template icon or `lucide:` icon).
 	 *
-	 * @param string $name Icon name.
+	 * @param string $name Icon value.
+	 */
+	public static function valid( string $name ): bool {
+		return IconLibrary::is_library( $name ) ? IconLibrary::exists( $name ) : in_array( $name, self::names(), true );
+	}
+
+	/**
+	 * SVG markup of an icon ('' for unknown names). Decorative: aria-hidden.
+	 * Names with the `lucide:` prefix come from the bundled icon set
+	 * (IconLibrary), the others from the template icons below.
+	 *
+	 * @param string $name Icon name (`folder` or `lucide:truck`).
 	 * @param int    $size Width/height in px.
 	 */
 	public static function svg( string $name, int $size = 20 ): string {
@@ -69,12 +80,21 @@ final class Icons {
 		 *
 		 * @param array<string, string[]> $icons Icons.
 		 */
-		$icons = (array) apply_filters( 'fx_docs_icons', self::ICONS );
-		if ( ! isset( $icons[ $name ] ) ) {
-			return '';
-		}
+		if ( IconLibrary::is_library( $name ) ) {
+			$inner = IconLibrary::inner( $name );
+			if ( '' === $inner ) {
+				return '';
+			}
+			$view_box = '0 0 24 24';
+			$stroke   = '2';
+		} else {
+			$icons = (array) apply_filters( 'fx_docs_icons', self::ICONS );
+			if ( ! isset( $icons[ $name ] ) ) {
+				return '';
+			}
 
-		list( $view_box, $stroke, $inner ) = $icons[ $name ];
+			list( $view_box, $stroke, $inner ) = $icons[ $name ];
+		}
 
 		return sprintf(
 			'<svg xmlns="http://www.w3.org/2000/svg" width="%1$d" height="%1$d" viewBox="%2$s" fill="none" stroke="currentColor" stroke-width="%3$s" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%4$s</svg>',
@@ -129,6 +149,16 @@ final class Icons {
 					'x'      => true,
 					'y'      => true,
 					'rx'     => true,
+					'ry'     => true,
+				)
+			),
+			'ellipse'  => array_merge(
+				$common,
+				array(
+					'cx' => true,
+					'cy' => true,
+					'rx' => true,
+					'ry' => true,
 				)
 			),
 			'polygon'  => array_merge( $common, array( 'points' => true ) ),

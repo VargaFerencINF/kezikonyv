@@ -58,7 +58,7 @@ fx_docs_header();
 								?>
 								<li>
 									<a class="fx-hub-cat" href="<?php echo esc_url( is_string( $fx_docs_url ) ? $fx_docs_url : '' ); ?>" data-id="<?php echo esc_attr( (string) $fx_docs_node['id'] ); ?>">
-										<span class="fx-hub-ic" aria-hidden="true"><img src="<?php echo esc_url( $fx_docs_view->category_icon_src( $fx_docs_node ), array( 'http', 'https', 'data' ) ); ?>" alt="" width="48" height="48" loading="lazy"></span>
+										<span class="fx-hub-ic" aria-hidden="true"><?php fx_docs_category_icon( $fx_docs_node, 48 ); ?></span>
 										<span class="fx-hub-body">
 											<h3 class="fx-hub-title"><?php echo esc_html( $fx_docs_node['name'] ); ?></h3>
 											<?php if ( '' !== $fx_docs_desc ) : ?>

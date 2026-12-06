@@ -342,6 +342,8 @@ final class Seeder {
 			$this->meta->set_category_kb( $id, null === $category['kb'] ? 0 : $kbs[ $category['kb'] ] );
 			$this->meta->set_term_order( $id, $category['order'] );
 			$this->meta->set_category_icon_id( $id, null === $category['icon'] ? 0 : $attachments[ $category['icon'] ] );
+			// Icon-set icon (D4): wins over the image and clears it.
+			$this->meta->set_category_icon( $id, (string) ( $category['glyph'] ?? '' ) );
 		}
 
 		return $ids;

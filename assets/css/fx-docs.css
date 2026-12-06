@@ -399,3 +399,8 @@
 .fx-docs-hub .fx-hub-gt{font-size:19px}
 }
 @media (prefers-reduced-motion:reduce){.fx-docs-hub .fx-hub-cat,.fx-docs-hub .fx-hub-arrow{transition:none}.fx-docs-hub .fx-hub-cat:hover{transform:none}.fx-docs-hub .fx-hub-cat:hover .fx-hub-arrow{transform:none}}
+/* ---- D4: category icons from the icon set (inline SVG, stroke = currentColor) ---- */
+.fx-docs svg.fx-docs-cat-ic--svg{display:block;flex:none;max-width:none;margin:0;fill:none;color:var(--fxd-brand)}
+.fx-docs .betterdocs-single-category-inner svg.betterdocs-category-icon-img{opacity:1;object-fit:initial}
+.fx-docs-hub .fx-hub-ic svg.fx-docs-cat-ic--svg{width:34px;height:34px}
+@media (max-width:767px){.fx-docs-hub .fx-hub-ic svg.fx-docs-cat-ic--svg{width:26px;height:26px}}

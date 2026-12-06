@@ -149,13 +149,22 @@ function fx_docs_get_category_icon_id( int|WP_Term $category ): int {
 }
 
 /**
- * Category icon as an <img> tag ('' when the category has no icon).
+ * Category icon: the icon-set icon as inline SVG (a size array gives the
+ * width, default 24 px), else the image icon as an <img> tag ('' when the
+ * category has no icon).
  *
  * @param int|WP_Term          $category doc_category term or id.
  * @param string|int[]         $size     Image size.
  * @param array<string, mixed> $attr     Extra attributes (class, alt, …).
  */
 function fx_docs_get_category_icon( int|WP_Term $category, string|array $size = 'thumbnail', array $attr = array() ): string {
+	$meta = fx_docs()->meta();
+	$name = null !== $meta ? $meta->category_icon( $category instanceof WP_Term ? $category->term_id : $category ) : '';
+	if ( '' !== $name ) {
+		$px = is_array( $size ) ? (int) reset( $size ) : 24;
+		return Flexium\Docs\Front\Icons::svg( $name, $px > 0 ? $px : 24 );
+	}
+
 	$icon_id = fx_docs_get_category_icon_id( $category );
 	if ( 0 === $icon_id ) {
 		return '';
@@ -255,6 +264,29 @@ function fx_docs_footer(): void {
  */
 function fx_docs_icon( string $name, int $size = 20 ): void {
 	echo wp_kses( Flexium\Docs\Front\Icons::svg( $name, $size ), Flexium\Docs\Front\Icons::allowed_html() );
+}
+
+/**
+ * Prints the icon of a category tree node: the icon-set icon as inline SVG,
+ * else the image icon or the default icon as <img> (View::category_icon()).
+ *
+ * @param array<string, mixed> $node      Tree node.
+ * @param int                  $size      Width/height in px.
+ * @param string               $css_class Class of the <svg> / <img>.
+ * @param bool                 $svg       Default icon (no icon set) as inline SVG in the brand colour.
+ */
+function fx_docs_category_icon( array $node, int $size = 24, string $css_class = '', bool $svg = false ): void {
+	$allowed        = Flexium\Docs\Front\Icons::allowed_html();
+	$allowed['img'] = array(
+		'class'   => true,
+		'src'     => true,
+		'alt'     => true,
+		'width'   => true,
+		'height'  => true,
+		'loading' => true,
+	);
+
+	echo wp_kses( fx_docs_view()->category_icon( $node, $size, $css_class, $svg ), $allowed, array( 'http', 'https', 'data' ) );
 }
 
 /*

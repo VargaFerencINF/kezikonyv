@@ -13,6 +13,7 @@
 	<!-- Development scripts, not shipped with the plugin. -->
 	<exclude-pattern>/tools/*</exclude-pattern>
 	<exclude-pattern>/docs/*</exclude-pattern>
+	<exclude-pattern>/lib/*</exclude-pattern>
 
 	<arg name="extensions" value="php"/>
 	<arg name="colors"/>

@@ -18,10 +18,14 @@
 
 	var cats = cfg.categories || {};
 	var icons = cfg.icons || [];
+	var glyphs = cfg.glyphs || {};
+	var catIcons = {};
+	var picker = window.fxDocsIconPicker;
 	var dirty = false;
 	var uid = 0;
 	var hero = { id: (cfg.hero || {}).id || 0, url: (cfg.hero || {}).url || '' };
-	var layout = cfg.layout === 'hub' ? 'hub' : 'manual';
+	var LAYOUTS = ['manual', 'explorer', 'hub', 'bento'];
+	var layout = LAYOUTS.indexOf(cfg.layout) !== -1 ? cfg.layout : 'manual';
 
 	/* ---------- helpers ---------- */
 	function el(tag, attrs, children) {
@@ -37,6 +41,7 @@
 		return String(str || '').replace(/%(\d)\$[sd]|%[sd]/g, function (m, n) { return n ? args[n - 1] : args[i++]; });
 	}
 	function iconSvg(name) {
+		if (name && glyphs[name]) { return glyphs[name]; }
 		for (var i = 0; i < icons.length; i++) { if (icons[i].name === name) { return icons[i].svg; } }
 		for (var j = 0; j < icons.length; j++) { if (icons[j].name === 'folder') { return icons[j].svg; } }
 		return '';
@@ -62,22 +67,39 @@
 	}
 
 	/* ---------- design of the home page ---------- */
+	// Small schematic previews of the designs (decorative).
+	var THUMBS = {
+		manual: '<rect x="8" y="6" width="104" height="14" rx="3" class="t"/><rect x="8" y="26" width="32" height="6" rx="3"/><rect x="44" y="26" width="32" height="6" rx="3" class="s"/><rect x="8" y="38" width="32" height="34" rx="4" class="c"/><rect x="44" y="38" width="32" height="34" rx="4" class="c"/><rect x="80" y="38" width="32" height="34" rx="4" class="c"/>',
+		explorer: '<rect x="8" y="6" width="58" height="8" rx="3" class="s"/><rect x="8" y="18" width="46" height="6" rx="3" class="t"/><rect x="74" y="6" width="38" height="22" rx="4" class="c"/><rect x="8" y="34" width="26" height="38" rx="4" class="c"/><rect x="12" y="40" width="18" height="5" rx="2" class="s"/><rect x="40" y="34" width="72" height="18" rx="4" class="c"/><rect x="40" y="56" width="72" height="16" rx="4" class="c"/>',
+		hub: '<rect x="8" y="6" width="104" height="14" rx="3" class="t"/><rect x="8" y="26" width="68" height="12" rx="4" class="c"/><rect x="8" y="42" width="68" height="12" rx="4" class="c"/><rect x="8" y="58" width="68" height="12" rx="4" class="c"/><rect x="82" y="26" width="30" height="44" rx="4" class="c"/>',
+		bento: '<rect x="8" y="6" width="50" height="8" rx="3" class="s"/><rect x="8" y="18" width="40" height="6" rx="3" class="t"/><rect x="68" y="4" width="44" height="26" rx="4" class="c"/><rect x="72" y="8" width="8" height="8" rx="2" class="s"/><rect x="84" y="8" width="8" height="8" rx="2" class="s"/><rect x="96" y="8" width="8" height="8" rx="2" class="s"/><rect x="72" y="19" width="8" height="8" rx="2" class="s"/><rect x="8" y="36" width="64" height="16" rx="4" class="s"/><rect x="76" y="36" width="36" height="16" rx="4" class="c"/><rect x="8" y="56" width="32" height="16" rx="4" class="c"/><rect x="44" y="56" width="68" height="16" rx="4" class="c"/>'
+	};
 	function designSection() {
 		function option(value, label, help) {
 			var id = 'fxl-design-' + value;
 			var input = el('input', { type: 'radio', name: 'fxl-design', id: id, value: value, checked: layout === value, 'aria-describedby': id + '-d' });
 			input.addEventListener('change', function () { if (input.checked) { layout = value; changed(); } });
+			var thumb = el('span', { 'class': 'fxl-design-thumb', 'aria-hidden': 'true' });
+			thumb.innerHTML = '<svg viewBox="0 0 120 78" width="120" height="78" focusable="false">' + THUMBS[value] + '</svg>';
 			return el('div', { 'class': 'fxl-design-opt' }, [
 				input,
-				el('label', { 'for': id }, [el('strong', { text: label }), el('span', { id: id + '-d', 'class': 'description', text: help })])
+				el('label', { 'for': id }, [thumb, el('strong', { text: label }), el('span', { id: id + '-d', 'class': 'description', text: help })])
 			]);
 		}
 		return el('section', { 'class': 'fxl-panel fxl-design', 'aria-labelledby': 'fxl-design-h' }, [
 			el('h2', { id: 'fxl-design-h', text: t.design }),
 			el('fieldset', {}, [
 				el('legend', { 'class': 'screen-reader-text', text: t.design }),
-				option('manual', t.designManual, t.designManualD),
-				option('hub', t.designHub, t.designHubD)
+				el('p', { 'class': 'fxl-design-kind', text: t.designManualT }),
+				el('div', { 'class': 'fxl-design-row' }, [
+					option('manual', t.designManual, t.designManualD),
+					option('explorer', t.designExplorer, t.designExplorerD)
+				]),
+				el('p', { 'class': 'fxl-design-kind', text: t.designHubT }),
+				el('div', { 'class': 'fxl-design-row' }, [
+					option('hub', t.designHub, t.designHubD),
+					option('bento', t.designBento, t.designBentoD)
+				])
 			])
 		]);
 	}
@@ -118,8 +140,7 @@
 	/* ---------- cards ---------- */
 	function card(id) {
 		var c = cats[String(id)] || { name: '#' + id, count: 0, icon: '', edit: '' };
-		var ic = el('span', { 'class': 'fxl-card-ic', 'aria-hidden': 'true' });
-		if (c.icon) { ic.appendChild(el('img', { src: c.icon, alt: '' })); } else { ic.innerHTML = iconSvg('folder'); }
+		var ic = cardIcon(id, c);
 		var select = el('select', { 'class': 'fxl-move', 'aria-label': t.moveTo + ': ' + c.name });
 		var li = el('li', { 'class': 'fxl-card', 'data-fxl-item': 'card', 'data-id': String(id), 'data-name': c.name }, [
 			button('fxl-handle', t.drag + ': ' + c.name, HANDLE, { tabindex: '-1' }),
@@ -134,6 +155,39 @@
 			c.edit ? el('a', { 'class': 'fxl-edit', href: c.edit, text: t.edit, 'aria-label': t.edit + ': ' + c.name }) : null
 		]);
 		return li;
+	}
+
+	// Category icon: a button that opens the icon picker (icon-set icon wins
+	// over the image icon; saved with the tabs as category_icons).
+	function paintCardIcon(ic, c) {
+		ic.textContent = '';
+		if (c.glyph && c.glyphSvg) { ic.innerHTML = c.glyphSvg; ic.classList.add('is-glyph'); return; }
+		ic.classList.remove('is-glyph');
+		if (c.icon) { ic.appendChild(el('img', { src: c.icon, alt: '' })); } else { ic.innerHTML = iconSvg('folder'); }
+	}
+	function cardIcon(id, c) {
+		if (!cfg.canCreate || !picker) {
+			var span = el('span', { 'class': 'fxl-card-ic', 'aria-hidden': 'true' });
+			paintCardIcon(span, c);
+			return span;
+		}
+		var b = el('button', { type: 'button', 'class': 'fxl-card-ic fxl-ic-btn', 'aria-label': fmt(t.changeIcon, [c.name]), title: fmt(t.changeIcon, [c.name]) });
+		paintCardIcon(b, c);
+		b.addEventListener('click', function () {
+			picker.open({
+				value: c.glyph || '',
+				title: t.catIcon + ': ' + c.name,
+				opener: b,
+				noneLabel: c.glyph ? (c.icon ? t.ownImage : t.defaultIcon2) : '',
+				onSelect: function (value, svg) {
+					c.glyph = value; c.glyphSvg = svg;
+					catIcons[String(id)] = value;
+					paintCardIcon(b, c);
+					changed();
+				}
+			});
+		});
+		return b;
 	}
 
 	function newCategoryForm() {
@@ -172,18 +226,25 @@
 
 	/* ---------- tabs ---------- */
 	function iconSelect(current, label) {
-		var preview = el('span', { 'class': 'fxl-tab-ic', 'aria-hidden': 'true' });
-		var select = el('select', { 'class': 'fxl-icon', 'aria-label': label });
-		select.appendChild(el('option', { value: '', text: t.defaultIcon }));
-		icons.forEach(function (i) {
-			var o = el('option', { value: i.name, text: i.name.replace(/-/g, ' ') });
-			if (i.name === current) { o.selected = true; }
-			select.appendChild(o);
+		var input = el('input', { type: 'hidden', 'class': 'fxl-icon', value: current || '' });
+		var b = el('button', { type: 'button', 'class': 'fxl-tab-ic fxl-ic-btn', 'aria-label': t.tabIcon, title: t.tabIcon });
+		function paint() { b.innerHTML = iconSvg(input.value || 'folder'); }
+		b.addEventListener('click', function () {
+			if (!picker) { return; }
+			picker.open({
+				value: input.value,
+				title: t.tabIcon,
+				opener: b,
+				noneLabel: input.value ? t.defaultIcon2 : '',
+				onSelect: function (value, svg) {
+					if (value) { glyphs[value] = svg.replace(/width="24" height="24"/, 'width="18" height="18"'); }
+					input.value = value;
+					paint(); changed();
+				}
+			});
 		});
-		function paint() { preview.innerHTML = iconSvg(select.value || 'folder'); }
-		select.addEventListener('change', function () { paint(); changed(); });
 		paint();
-		return [preview, select];
+		return [b, input];
 	}
 
 	function tab(group) {
@@ -400,11 +461,12 @@
 		fetch(cfg.rest.save, {
 			method: 'POST', credentials: 'same-origin',
 			headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': cfg.nonce },
-			body: JSON.stringify({ groups: groups, hero_image_id: hero.id, layout: layout })
+			body: JSON.stringify({ groups: groups, hero_image_id: hero.id, layout: layout, category_icons: Object.keys(catIcons).length ? catIcons : undefined })
 		}).then(function (res) {
 			return res.json().then(function (data) { if (!res.ok) { throw new Error(data.message || String(res.status)); } return data; });
 		}).then(function () {
 			dirty = false;
+			catIcons = {};
 			status.textContent = t.saved || '';
 		}).catch(function (err) {
 			saveBtn.disabled = false;

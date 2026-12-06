@@ -193,3 +193,53 @@
 /* Settings: image field (PDF logo) */
 .fx-docs-image-field{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .fx-docs-image-preview img{display:block;max-height:48px;max-width:220px;padding:4px;border:1px solid #dcdcde;border-radius:4px;background:#fff}
+/* ---- D4: icon set (category screens, landing editor) and the picker dialog (admin-icon-picker.js) ---- */
+.fx-docs-icon-picker__preview--svg,.fx-docs-term-icon--svg{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:#f5ebf5;color:#662d91;box-sizing:border-box}
+.fx-docs-term-icon--svg{width:32px;height:32px;border:0;border-radius:8px;padding:0}
+.fx-docs-icon-picker__preview--svg svg{display:block}
+.fxip{width:min(920px,calc(100vw - 32px));max-height:min(760px,calc(100vh - 48px));padding:0;border:0;border-radius:12px;box-shadow:0 24px 64px rgb(20 6 32 / .28);color:#1d2327}
+.fxip[open]{display:flex;flex-direction:column}
+.fxip::backdrop{background:rgb(20 6 32 / .45)}
+.fxip-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px 8px}
+.fxip-head h2{margin:0;font-size:18px}
+.fxip-x{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:0;border-radius:8px;background:none;color:#50575e;cursor:pointer}
+.fxip-x:hover,.fxip-x:focus-visible{background:#f0f0f1;color:#1d2327}
+.fxip-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px 20px 4px}
+.fxip-q{flex:1 1 260px;min-height:38px;padding:4px 12px;border-radius:8px}
+.fxip-sets{display:inline-flex;padding:3px;border-radius:10px;background:#f0f0f1}
+.fxip-set{min-height:32px;padding:0 12px;border:0;border-radius:8px;background:none;color:#50575e;font-weight:500;cursor:pointer}
+.fxip-set[aria-pressed="true"]{background:#fff;color:#662d91;box-shadow:0 1px 3px rgb(0 0 0 / .12)}
+.fxip-set:focus-visible{outline:2px solid #662d91;outline-offset:1px}
+.fxip-status{min-height:20px;margin:4px 20px;color:#50575e}
+.fxip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:0;padding:4px 20px 12px;overflow:auto;list-style:none;flex:1 1 auto;min-height:200px}
+.fxip-grid li{margin:0}
+.fxip-i{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;height:84px;padding:8px 4px;border:1px solid #e5e5e5;border-radius:10px;background:#fff;color:#3c434a;cursor:pointer;position:relative}
+.fxip-i svg{flex:none;color:#662d91}
+.fxip-i--site{background:#faf6fa;border-color:#efe2f3}
+.fxip-i--site::after{content:"";position:absolute;top:7px;right:7px;width:6px;height:6px;border-radius:50%;background:#662d91}
+.fxip-i:hover{border-color:#b98adb;background:#f5ebf5}
+.fxip-i:focus-visible{outline:2px solid #662d91;outline-offset:1px}
+.fxip-i.is-current{border-color:#662d91;box-shadow:inset 0 0 0 1px #662d91;background:#f5ebf5}
+.fxip-n{max-width:100%;overflow:hidden;font-size:11px;line-height:1.3;text-overflow:ellipsis;white-space:nowrap}
+.fxip-more{align-self:center;margin:0 0 10px}
+.fxip-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-top:1px solid #f0f0f1}
+.fxip-note{color:#646970;font-size:12px}
+@media (prefers-reduced-motion:no-preference){.fxip-i{transition:background-color .15s,border-color .15s}}
+.fxip-actions{display:inline-flex;gap:8px}
+.fx-docs-landing .fxl-ic-btn{padding:0;border:1px solid transparent;cursor:pointer;position:relative}
+.fx-docs-landing .fxl-ic-btn:hover{border-color:#b98adb;background:#e9daf3}
+.fx-docs-landing .fxl-ic-btn:focus-visible{outline:2px solid #662d91;outline-offset:1px}
+.fx-docs-landing .fxl-ic-btn svg{width:20px;height:20px}
+.fx-docs-landing .fxl-ic-btn::after{content:"";position:absolute;right:-3px;bottom:-3px;width:12px;height:12px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23662d91' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z'/%3E%3C/svg%3E") center/8px no-repeat;box-shadow:0 0 0 1px #dcc6ec}
+.fxip [hidden]{display:none!important}
+/* 1.6.0: four KB home designs in two rows (manual-type / knowledge-base-type), with schematic previews */
+.fx-docs-landing .fxl-design fieldset{display:block}
+.fx-docs-landing .fxl-design-kind{margin:14px 0 8px;color:#50575e;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.fx-docs-landing .fxl-design-kind:first-of-type{margin-top:0}
+.fx-docs-landing .fxl-design-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.fx-docs-landing .fxl-design-thumb{display:block;width:120px;height:78px;margin-bottom:6px;border-radius:6px;background:#faf6fa;box-shadow:inset 0 0 0 1px #efe2f3}
+.fx-docs-landing .fxl-design-thumb svg{display:block}
+.fx-docs-landing .fxl-design-thumb rect{fill:#e3cdf4}
+.fx-docs-landing .fxl-design-thumb rect.t{fill:#c9aedd}
+.fx-docs-landing .fxl-design-thumb rect.s{fill:#662d91}
+.fx-docs-landing .fxl-design-thumb rect.c{fill:#fff;stroke:#dcc6ec}

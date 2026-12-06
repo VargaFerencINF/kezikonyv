@@ -45,7 +45,7 @@ final class KbSettings {
 	 * their docs (Kézikönyv), `hub` = a list of categories linking to their
 	 * pages and the popular docs (Tudásbázis).
 	 */
-	public const LAYOUTS = array( 'manual', 'hub' );
+	public const LAYOUTS = array( 'manual', 'hub', 'explorer', 'bento' );
 
 	/**
 	 * Setting definitions: key => [type, default]. Consumers: Phase 5 (landing,
@@ -254,7 +254,7 @@ final class KbSettings {
 
 	/**
 	 * Landing groups: list of ['label' => string, 'icon' => string, 'term_ids' => int[]]
-	 * (icon: a Front\Icons name or ''); a term
+	 * (icon: a Front\Icons name, `lucide:name` or ''); a term
 	 * id may appear in one group only (first wins), empty labels are dropped.
 	 *
 	 * @param mixed $groups Raw value.
@@ -280,10 +280,10 @@ final class KbSettings {
 
 			$ids     = array_values( array_diff( Sanitizer::int_list( $group['term_ids'] ?? array() ), $seen ) );
 			$seen    = array_merge( $seen, $ids );
-			$icon    = sanitize_key( (string) ( $group['icon'] ?? '' ) );
 			$clean[] = array(
 				'label'    => $label,
-				'icon'     => in_array( $icon, \Flexium\Docs\Front\Icons::names(), true ) ? $icon : '',
+				// A template icon name or an icon of the icon set (`lucide:name`).
+				'icon'     => \Flexium\Docs\Front\IconLibrary::sanitize( $group['icon'] ?? '' ),
 				'term_ids' => $ids,
 			);
 		}
