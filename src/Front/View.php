@@ -387,7 +387,11 @@ final class View {
 	 */
 	public function is_video( WP_Post $doc ): bool {
 		$content = (string) $doc->post_content;
-		$video   = str_contains( $content, 'wp:embed' ) && ( str_contains( $content, 'youtube' ) || str_contains( $content, 'vimeo' ) );
+		// Block editor: an embed block of YouTube / Vimeo. Classic editor: the
+		// link alone on its line (oEmbed), an [embed] shortcode or an iframe.
+		$video = ( str_contains( $content, 'wp:embed' ) && ( str_contains( $content, 'youtube' ) || str_contains( $content, 'vimeo' ) ) )
+			|| 1 === preg_match( '~(?:^|\n|<p>)\s*https?://(?:www\.|m\.)?(?:youtube\.com/(?:watch|shorts|embed)|youtu\.be/|vimeo\.com/)\S*\s*(?:</p>|\r?\n|$)~i', $content )
+			|| 1 === preg_match( '~\[embed[^\]]*\][^\[]*(?:youtube\.com|youtu\.be|vimeo\.com)|<iframe[^>]+(?:youtube(?:-nocookie)?\.com|vimeo\.com)~i', $content );
 
 		/**
 		 * Filters whether a doc counts as a video doc.

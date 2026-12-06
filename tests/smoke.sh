@@ -169,6 +169,7 @@ scenario health
 scenario pdf
 scenario icons
 scenario security
+scenario classic
 # HTTP checks need a running site: FX_DOCS_SMOKE_URL=http://localhost:8890
 if [ -n "${FX_DOCS_SMOKE_URL:-}" ]; then
 	echo "== HTTP (${FX_DOCS_SMOKE_URL})"
@@ -195,6 +196,16 @@ if [ -n "${FX_DOCS_SMOKE_URL:-}" ]; then
 	hub="$(curl -s "$FX_DOCS_SMOKE_URL/dokumentacio/tudasbazis/")"
 	w eval 'fx_docs()->kb_settings()->update( get_term_by( "slug", "tudasbazis", Flexium\Docs\Content\Taxonomies::KB ), array( "layout" => "manual" ) );' >/dev/null 2>&1
 	if grep -qF 'fx-docs-hub' <<<"$hub" && grep -qF 'class="fx-hub-cat"' <<<"$hub" && [ "$(grep -o '<h1' <<<"$hub" | wc -l)" = 1 ] && ! grep -qF 'betterdocs-articles-list' <<<"$hub"; then record < <(echo "PASS hub design: category rows without docs, one H1"); else record < <(echo "FAIL hub design"); fi
+	# 1.7.1: a doc written in the classic editor (no block markup): TOC, heading anchors, embed, video icon in the list.
+	classic_id="$(w post create --post_type=fx_doc --post_status=publish --post_title='FX smoke klasszikus' --post_name=fx-smoke-klasszikus --post_content="$(printf 'Bevezető.\n\n<h2>Első lépés</h2>\nSzöveg.\n<h2>Második lépés</h2>\nhttps://www.youtube.com/watch?v=sgGg9yIsOJ4\n\n<h2>Harmadik lépés</h2>\nVége.')" --porcelain 2>/dev/null)"
+	if [ -n "$classic_id" ]; then
+		w post term set "$classic_id" fx_doc_category beszamolok >/dev/null 2>&1
+		w post term set "$classic_id" fx_knowledge_base kezikonyv >/dev/null 2>&1
+		classic="$(curl -s "$(w post url "$classic_id" 2>/dev/null)")"
+		classic_list="$(curl -s "$FX_DOCS_SMOKE_URL/dokumentacio/kezikonyv/beszamolok/")"
+		if grep -qF 's05-tartalomjegyzek' <<<"$classic" && grep -qF 'id="elso-lepes"' <<<"$classic" && grep -qF '<iframe' <<<"$classic" && grep -qE 'fxc-doc--video" href="[^"]*fx-smoke-klasszikus' <<<"$classic_list"; then record < <(echo "PASS classic editor doc: TOC, anchors, video embed and video icon"); else record < <(echo "FAIL classic editor doc"); fi
+		w post delete "$classic_id" --force >/dev/null 2>&1
+	fi
 	# 1.7.0: cacheable pages: no nonce in the HTML of the docs pages.
 	if ! grep -q 'nonce' <<<"$doc" && ! grep -q 'nonce' <<<"$kb_home" && ! grep -q 'nonce' <<<"$cat_page"; then record < <(echo "PASS docs pages carry no nonce (page cache safe)"); else record < <(echo "FAIL a docs page prints a nonce"); fi
 	token_headers="$(curl -s -D - -o /dev/null "$FX_DOCS_SMOKE_URL/wp-json/flexium-docs/v1/token")"

@@ -2242,6 +2242,33 @@ switch ( $scenario ) {
 		delete_transient( 'fx_docs_cache_purged' );
 		break;
 
+	case 'classic':
+		// 1.7.1: docs written in the classic editor (no block markup).
+		$view = fx_docs_view();
+		$doc  = static fn( string $content ): WP_Post => new WP_Post(
+			(object) array(
+				'ID'           => 0,
+				'post_type'    => PostTypes::POST_TYPE,
+				'post_content' => $content,
+			)
+		);
+		$check( 'classic: a YouTube link alone on its line, [embed] or an iframe is a video doc', $view->is_video( $doc( "Bevezető.\n\nhttps://www.youtube.com/watch?v=sgGg9yIsOJ4\n\nVége." ) ) && $view->is_video( $doc( '[embed]https://youtu.be/sgGg9yIsOJ4[/embed]' ) ) && $view->is_video( $doc( '<iframe src="https://player.vimeo.com/video/1"></iframe>' ) ) );
+		$check( 'classic: a YouTube link inside a sentence is not a video doc', ! $view->is_video( $doc( 'Lásd: https://www.youtube.com/watch?v=x a részletekért.' ) ) );
+		$id = wp_insert_post(
+			array(
+				'post_type'    => PostTypes::POST_TYPE,
+				'post_status'  => 'draft',
+				'post_title'   => 'FX smoke classic',
+				'post_content' => "Bevezető.\n\n<h2>Első lépés</h2>\n<strong>Cikk-kód:</strong> az azonosító\n\n<strong>Megnevezés:</strong> a neve\n<h3>Részletek</h3>\nhttps://www.youtube.com/watch?v=sgGg9yIsOJ4\n\n<h2>Második lépés</h2>\nSzöveg.\n<h2>Harmadik lépés</h2>\nVége.",
+			)
+		);
+		add_filter( 'fx_docs_pdf_remote_images', '__return_false' );
+		$pdf = fx_docs()->service( 'pdf' )->content( get_post( $id ) );
+		remove_all_filters( 'fx_docs_pdf_remote_images' );
+		$check( 'classic: PDF has the sections, the field table and the video card', array( 'Első lépés', 'Második lépés', 'Harmadik lépés' ) === $pdf['sections'] && str_contains( $pdf['html'], 'class="fields"' ) && str_contains( $pdf['html'], 'class="video"' ), $json( $pdf['sections'] ) );
+		wp_delete_post( $id, true );
+		break;
+
 	default:
 		WP_CLI::error( "Unknown scenario: $scenario" );
 }

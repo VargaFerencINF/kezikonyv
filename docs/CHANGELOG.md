@@ -216,6 +216,12 @@ Requests after the import on the live site (fixek.docx) and two new features.
 - **Repeatable import that only extends:** import mode `merge` (default, "Extend" on Docs → Import, `--mode=merge`): new KBs, categories and docs are added; existing terms keep name, parent, order, KB and icon; existing docs keep categories, slug, status, order and URL category and only get the new text of the old site (unless edited here); new docs enter their category's order after the doc they follow on the old site; new top-level categories are reported (put them on a tab). `sync` ("Full sync") sets the structure from the export again. Checked with the real export on a copy with local changes: 407 existing objects unchanged, 3 missing docs added at their places.
 - Tests: 378 smoke checks (merge / sync import, updater with a mocked GitHub API, tabs on the home page, sidebar trees, KB title).
 
+### Classic editor check (2026-12-06, 1.7.1)
+
+- Checked both editors on a test site: with the Classic Editor plugin (edit screen, URL category box, category and KB boxes, save) and with the block editor (our blocks with live preview, save); docs written in the classic editor get the TOC, heading anchors, embeds, PDF sections, field tables and video cards like block docs.
+- Fixed: the video icon of doc lists now also recognises classic-editor videos (a YouTube / Vimeo link alone on its line, an `[embed]` shortcode or an iframe), not only embed blocks.
+- Tests: 455 smoke checks (scenario classic, HTTP check of a classic-editor doc).
+
 ### Page cache and hardening (2026-12-06, 1.7.0)
 
 - **W3 Total Cache / page caches:** the docs pages print no nonce any more; vote, help form and search log fetch one from the new `GET /flexium-docs/v1/token` (never cached) and retry once with a fresh one when it expired. Before, a page kept longer than 12–24 h in the cache made these fail with "The page has expired". (Logged-in editors also got that error, since the REST request runs without their login; the token fixes it.)
