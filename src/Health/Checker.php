@@ -303,9 +303,37 @@ final class Checker {
 	 * @return array<int, array<string, mixed>>
 	 */
 	public static function visible( array $findings, int $doc_id ): array {
-		$ignored = array_flip( (array) get_post_meta( $doc_id, self::IGNORED, true ) );
+		$ignored = array_flip( array_filter( self::ignored( $doc_id ), 'is_string' ) );
+		// Only well-formed findings: a doc that was never checked has no meta
+		// (get_post_meta() gives '', which must not reach the callback).
+		$findings = array_filter( $findings, static fn( $f ): bool => is_array( $f ) && isset( $f['code'], $f['severity'] ) );
 
 		return array_values( array_filter( $findings, static fn( array $f ): bool => ! isset( $ignored[ self::key( $f ) ] ) ) );
+	}
+
+	/**
+	 * Stored findings of a doc that are not ignored; [] when the doc was not
+	 * checked yet.
+	 *
+	 * @param int $doc_id Doc id.
+	 * @return array<int, array<string, mixed>>
+	 */
+	public static function stored( int $doc_id ): array {
+		$findings = get_post_meta( $doc_id, self::META, true );
+
+		return self::visible( is_array( $findings ) ? $findings : array(), $doc_id );
+	}
+
+	/**
+	 * Ignored finding keys of a doc ([] when none).
+	 *
+	 * @param int $doc_id Doc id.
+	 * @return string[]
+	 */
+	public static function ignored( int $doc_id ): array {
+		$keys = get_post_meta( $doc_id, self::IGNORED, true );
+
+		return is_array( $keys ) ? array_values( array_filter( $keys, static fn( $k ): bool => is_string( $k ) && '' !== $k ) ) : array();
 	}
 
 	/**
@@ -314,7 +342,7 @@ final class Checker {
 	 * @param array<string, mixed> $finding Finding.
 	 */
 	public static function key( array $finding ): string {
-		return (string) $finding['code'] . ':' . substr( md5( (string) $finding['detail'] ), 0, 10 );
+		return (string) ( $finding['code'] ?? '' ) . ':' . substr( md5( (string) ( $finding['detail'] ?? '' ) ), 0, 10 );
 	}
 
 	/**

@@ -216,6 +216,10 @@ Requests after the import on the live site (fixek.docx) and two new features.
 - **Repeatable import that only extends:** import mode `merge` (default, "Extend" on Docs → Import, `--mode=merge`): new KBs, categories and docs are added; existing terms keep name, parent, order, KB and icon; existing docs keep categories, slug, status, order and URL category and only get the new text of the old site (unless edited here); new docs enter their category's order after the doc they follow on the old site; new top-level categories are reported (put them on a tab). `sync` ("Full sync") sets the structure from the export again. Checked with the real export on a copy with local changes: 407 existing objects unchanged, 3 missing docs added at their places.
 - Tests: 378 smoke checks (merge / sync import, updater with a mocked GitHub API, tabs on the home page, sidebar trees, KB title).
 
+### Fix (2026-12-06, 1.6.1)
+
+- Docs → Check, the docs list and the dashboard failed with a fatal error (TypeError) while a doc had never been checked (no `_fx_docs_health` meta yet, e.g. right after installing 1.5.0 before the nightly run). Stored findings are now read through `Checker::stored()` / `Checker::ignored()`, which accept missing or malformed meta. Smoke check added.
+
 ### Icon set of the website and two new home page designs (2026-12-06, 1.6.0)
 
 - **D4 Icon set of the website:** the site pages of flexium.hu (`designs/wp ready/`) use Lucide icons (143 different ones). The whole Lucide set (2181 icons, ISC) is bundled (`lib/icons/`, `Front\IconLibrary`, rebuilt with `tools/build-icons.py`); nothing is loaded from outside.

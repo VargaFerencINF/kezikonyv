@@ -76,7 +76,7 @@ final class HealthCommand {
 		$labels   = Checker::labels();
 		$rows     = array();
 		foreach ( $this->checker->doc_ids() as $id ) {
-			foreach ( Checker::visible( (array) get_post_meta( $id, Checker::META, true ), $id ) as $finding ) {
+			foreach ( Checker::stored( $id ) as $finding ) {
 				if ( '' !== $severity && $finding['severity'] !== $severity ) {
 					continue;
 				}

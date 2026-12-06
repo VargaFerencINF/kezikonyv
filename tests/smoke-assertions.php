@@ -1961,6 +1961,45 @@ switch ( $scenario ) {
 		wp_delete_post( $dupe, true );
 		wp_delete_post( $doc_id, true );
 		$check( 'health: category findings (empty / without icon) listed', is_array( $checker->categories() ) );
+		// A doc that was never checked has no stored findings: the page, the docs list column and the dashboard widget must not fail.
+		$unchecked = (int) get_posts(
+			array(
+				'post_type'   => PostTypes::POST_TYPE,
+				'numberposts' => 1,
+				'fields'      => 'ids',
+			)
+		)[0];
+		$kept_meta = get_post_meta( $unchecked, Flexium\Docs\Health\Checker::META, true );
+		delete_post_meta( $unchecked, Flexium\Docs\Health\Checker::META );
+		update_post_meta( $unchecked, Flexium\Docs\Health\Checker::IGNORED, '' );
+		wp_set_current_user(
+			(int) ( get_users(
+				array(
+					'role'   => 'administrator',
+					'number' => 1,
+					'fields' => 'ID',
+				)
+			)[0] ?? 1 )
+		);
+		require_once ABSPATH . 'wp-admin/includes/template.php';
+		$page = new Flexium\Docs\Admin\HealthPage( fx_docs()->health_checker() );
+		ob_start();
+		try {
+			$page->rows();
+			$page->column_value( 'fx_docs_health', $unchecked );
+			$page->render_widget();
+			$page->render();
+			$survived = true;
+		} catch ( Throwable $e ) {
+			$survived = $e->getMessage();
+		}
+		$out = (string) ob_get_clean();
+		$check( 'health: never-checked doc does not break the page, the docs list and the dashboard', true === $survived && array() === Flexium\Docs\Health\Checker::stored( $unchecked ) && str_contains( $out, 'fx-docs-health-cards' ), is_string( $survived ) ? $survived : '' );
+		delete_post_meta( $unchecked, Flexium\Docs\Health\Checker::IGNORED );
+		if ( is_array( $kept_meta ) ) {
+			update_post_meta( $unchecked, Flexium\Docs\Health\Checker::META, $kept_meta );
+		}
+		wp_set_current_user( 0 );
 		wp_clear_scheduled_hook( Flexium\Docs\Health\Monitor::CRON_HOOK );
 		fx_docs()->service( 'health' )->schedule();
 		$check( 'health: daily event scheduled from the admin', false !== wp_next_scheduled( Flexium\Docs\Health\Monitor::CRON_HOOK ) );
@@ -2016,7 +2055,7 @@ switch ( $scenario ) {
 		$svg  = Flexium\Docs\Front\Icons::svg( 'lucide:warehouse', 20 );
 		$kept = wp_kses( $svg, Flexium\Docs\Front\Icons::allowed_html() );
 		$check( 'icons: library SVG (stroke 2, 24 grid) survives kses', str_contains( $svg, 'stroke-width="2"' ) && str_contains( $svg, 'width="20"' ) && str_replace( ' />', '/>', strtolower( $kept ) ) === strtolower( $svg ), $kept );
-		$pick = json_decode( (string) file_get_contents( FX_DOCS_DIR . 'assets/icons/lucide.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$pick  = json_decode( (string) file_get_contents( FX_DOCS_DIR . 'assets/icons/lucide.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 		$names = array_column( (array) ( $pick['icons'] ?? array() ), 0 );
 		$check( 'icons: picker data with every icon, the site icons first-class and known', count( $names ) > 2000 && 143 === count( (array) $pick['site'] ) && array() === array_diff( (array) $pick['site'], $names ) && array_reduce( (array) $pick['site'], static fn( bool $ok, string $n ): bool => $ok && $lib::exists( 'lucide:' . $n ), true ) );
 		$warehouse = array_values( array_filter( (array) $pick['icons'], static fn( array $row ): bool => 'warehouse' === $row[0] ) )[0] ?? array();
@@ -2092,7 +2131,7 @@ switch ( $scenario ) {
 		$dates  = array_map( static fn( WP_Post $d ): string => $d->post_modified_gmt, $recent );
 		$sorted = $dates;
 		rsort( $sorted );
-		$ids    = fx_docs_view()->kb_doc_ids( $kb );
+		$ids = fx_docs_view()->kb_doc_ids( $kb );
 		$check( 'layouts: recently updated docs of the KB, newest first; unique doc ids', array() !== $recent && $sorted === $dates && count( $ids ) === count( array_unique( $ids ) ) && count( $recent ) === count( $ids ) );
 		break;
 

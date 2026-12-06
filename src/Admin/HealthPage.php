@@ -127,7 +127,7 @@ final class HealthPage implements Service {
 			_prime_post_caches( $chunk, false, true );
 			foreach ( $chunk as $id ) {
 				$doc      = get_post( $id );
-				$findings = Checker::visible( (array) get_post_meta( $id, Checker::META, true ), $id );
+				$findings = Checker::stored( $id );
 				if ( $doc instanceof WP_Post && array() !== $findings ) {
 					$rows[] = array(
 						'doc'      => $doc,
@@ -150,7 +150,9 @@ final class HealthPage implements Service {
 		$counts = array_fill_keys( array_keys( self::severities() ), 0 );
 		foreach ( $rows as $row ) {
 			foreach ( $row['findings'] as $finding ) {
-				++$counts[ $finding['severity'] ];
+				if ( isset( $counts[ $finding['severity'] ] ) ) {
+					++$counts[ $finding['severity'] ];
+				}
 			}
 		}
 
@@ -276,7 +278,7 @@ final class HealthPage implements Service {
 								| <button type="submit" class="button-link"><?php esc_html_e( 'Fix the redirecting links', 'flexium-docs' ); ?></button>
 							</form>
 						<?php endif; ?>
-						<?php if ( array() !== array_filter( (array) get_post_meta( $doc->ID, Checker::IGNORED, true ) ) ) : ?>
+						<?php if ( array() !== Checker::ignored( $doc->ID ) ) : ?>
 							<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="fx-docs-inline">
 								<?php wp_nonce_field( 'fx_docs_health_unignore' ); ?>
 								<input type="hidden" name="action" value="fx_docs_health_unignore">
@@ -291,7 +293,7 @@ final class HealthPage implements Service {
 								<li class="fx-docs-health-<?php echo esc_attr( $finding['severity'] ); ?>">
 									<span class="fx-docs-health-sev"><?php echo esc_html( self::severities()[ $finding['severity'] ] ?? '' ); ?></span>
 									<?php echo esc_html( $labels[ $finding['code'] ][1] ?? $finding['code'] ); ?>
-									<?php if ( '' !== (string) $finding['detail'] ) : ?>
+									<?php if ( '' !== (string) ( $finding['detail'] ?? '' ) ) : ?>
 										<code><?php echo esc_html( (string) $finding['detail'] ); ?></code>
 									<?php endif; ?>
 									<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="fx-docs-inline">
@@ -361,7 +363,7 @@ final class HealthPage implements Service {
 		if ( 'fx_docs_health' !== $column ) {
 			return;
 		}
-		$findings = Checker::visible( (array) get_post_meta( (int) $post_id, Checker::META, true ), (int) $post_id );
+		$findings = Checker::stored( (int) $post_id );
 		if ( array() === $findings ) {
 			echo '<span class="fx-docs-health-ok" aria-label="' . esc_attr__( 'No findings', 'flexium-docs' ) . '">✓</span>';
 			return;
@@ -467,7 +469,7 @@ final class HealthPage implements Service {
 		check_admin_referer( 'fx_docs_health_ignore' );
 		$doc     = $this->posted_doc();
 		$key     = isset( $_POST['key'] ) ? sanitize_text_field( wp_unslash( $_POST['key'] ) ) : '';
-		$ignored = array_filter( (array) get_post_meta( $doc->ID, Checker::IGNORED, true ) );
+		$ignored = Checker::ignored( $doc->ID );
 		if ( '' !== $key && ! in_array( $key, $ignored, true ) ) {
 			$ignored[] = $key;
 			update_post_meta( $doc->ID, Checker::IGNORED, array_values( $ignored ) );
