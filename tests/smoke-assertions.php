@@ -1058,6 +1058,17 @@ switch ( $scenario ) {
 		$check( 'synonyms: import diff (1 new, 2 same)', 1 === count( $diff['add'] ) && 2 === $diff['same'] && array() === $diff['remove'] );
 		$check( 'synonyms: only chosen changes applied', 2 === $syn::apply( $diff, array() ) && 3 === $syn::apply( $diff, array( 'add:0' ) ) );
 		$check( 'synonyms: AI package has the task, context and the CSV block', str_contains( $syn::ai_package( array( 'docs' => array( 'Nyomtatás' ) ) ), '```csv' ) );
+		$syn::save(
+			array(
+				array( 'terms' => 'termék, cikk' ),
+				array( 'terms' => 'termékdíj, környezetvédelmi díj' ),
+			)
+		);
+		$check(
+			'synonyms: the closest group word wins (termékdíj is not widened by termék)',
+			array( 'kornyezetvedelmi dij' ) === ( $syn::expand( 'termekdij', 0 )['terms']['termekdij'] ?? null ) && in_array( 'cikk', $syn::expand( 'termekek', 0 )['terms']['termekek'] ?? array(), true ),
+			$json( $syn::expand( 'termekdij', 0 ) )
+		);
 		delete_option( $syn::OPTION );
 		delete_option( $syn::HISTORY_OPTION );
 		$syn::reset();

@@ -219,6 +219,7 @@ Requests after the import on the live site (fixek.docx) and two new features.
 ### Fix (2026-12-06, 1.6.1)
 
 - Docs → Check, the docs list and the dashboard failed with a fatal error (TypeError) while a doc had never been checked (no `_fx_docs_health` meta yet, e.g. right after installing 1.5.0 before the nightly run). Stored findings are now read through `Checker::stored()` / `Checker::ignored()`, which accept missing or malformed meta. Smoke check added.
+- Synonyms: when a query word matches several groups, only the closest (longest) group word counts, so a compound with its own group ("termékdíj") is not widened by the group of its first part ("termék" + suffix). Smoke check added.
 
 ### Icon set of the website and two new home page designs (2026-12-06, 1.6.0)
 

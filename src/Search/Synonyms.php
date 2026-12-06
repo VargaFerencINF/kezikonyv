@@ -191,6 +191,9 @@ final class Synonyms {
 
 	/**
 	 * Alternatives of a query: for the whole query (phrases) and per word.
+	 * When a query word matches words of several groups, only the closest
+	 * (longest) group word counts: "termékdíj" uses its own group, not the
+	 * group of "termék" + suffix.
 	 *
 	 * @param string $normalized Normalized query.
 	 * @param int    $kb_id      KB scope (0 = all).
@@ -199,6 +202,7 @@ final class Synonyms {
 	public static function expand( string $normalized, int $kb_id ): array {
 		$phrases = array();
 		$terms   = array();
+		$found   = array();
 		$words   = array_values( array_unique( array_filter( explode( ' ', $normalized ) ) ) );
 
 		foreach ( self::groups() as $group ) {
@@ -219,13 +223,19 @@ final class Synonyms {
 				foreach ( $words as $word ) {
 					if ( self::matches( $word, $source ) ) {
 						// "számlát" also looks for the base form "számla" itself.
-						$terms[ $word ] = array_merge( $terms[ $word ] ?? array(), $word === $source ? array() : array( $source ), $others );
+						$found[ $word ][ mb_strlen( $source, 'UTF-8' ) ][] = array_merge( $word === $source ? array() : array( $source ), $others );
 					}
 				}
 			}
 		}
 
-		$terms = array_map( static fn( array $alts ): array => array_values( array_unique( $alts ) ), $terms );
+		// Only the closest group word counts for a query word: "termékdíj" is
+		// a word of its own group, so the group of "termék" (shorter, matched
+		// as base + suffix) does not widen it.
+		foreach ( $found as $word => $by_length ) {
+			krsort( $by_length );
+			$terms[ $word ] = array_values( array_unique( array_merge( ...reset( $by_length ) ) ) );
+		}
 
 		/**
 		 * Filters the synonym alternatives of a search.
