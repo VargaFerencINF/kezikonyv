@@ -1,13 +1,13 @@
 # Development plan (next features)
 
-Features the user chose on 2026-12-05 from the idea list after 1.4.0. D1, D2, D3 and D5 were built in 1.5.0 (details: `docs/ARCHITECTURE.md`); each one is worked on as its own step (build → report → wait for OK), like the phases. Smaller, unscheduled requests stay in `docs/BACKLOG.md`.
+Features the user chose on 2026-12-05 from the idea list after 1.4.0. D4 was built in 1.6.0 (the icon set read from the site pages in `designs/wp ready/`); D1, D2, D3 and D5 were built in 1.5.0 (details: `docs/ARCHITECTURE.md`); each one is worked on as its own step (build → report → wait for OK), like the phases. Smaller, unscheduled requests stay in `docs/BACKLOG.md`.
 
 | # | Feature | Status |
 |---|---|---|
 | D1 | "No results" search report | done (1.5.0) |
 | D2 | Synonym dictionary with export → AI extension → import | done (1.5.0) |
 | D3 | Link and content health check ("mini SEO") | done (1.5.0); external link check not built (off by default in the plan) |
-| D4 | Online icon set for category and tab icons | waiting for input (which icon set the site uses) |
+| D4 | Online icon set for category and tab icons | done (1.6.0, Lucide, bundled) |
 | D5 | Own PDF export of a doc | done (1.5.0, mPDF); "category as PDF" not built |
 
 ---
@@ -56,7 +56,7 @@ Features the user chose on 2026-12-05 from the idea list after 1.4.0. D1, D2, D3
 
 **Why:** pick icons instead of uploading images, consistent with the rest of flexium.hu. Replaces backlog #1 and #6.
 
-- **Waiting for input:** which icon set the site already uses (e.g. Font Awesome, Lucide, Material Symbols, Elementor's icon library, a custom kit) and how it is loaded (CDN kit, theme, plugin). Decide whether we load the same source or ship the used icons as inline SVG (faster, no external request, GDPR-friendly).
+- **Decided (1.6.0):** the site pages (`designs/wp ready/`) use Lucide icons as inline SVG; the whole set is bundled and printed as inline SVG (no external request). Details: `docs/ARCHITECTURE.md` › Icon set of the website.
 - Icon picker (searchable grid with preview, Hungarian keywords) on the category screen and in the landing editor (tabs and categories); the uploaded image stays possible and wins when set.
 - Stored as `_fx_docs_icon` = `set:name`; rendered as inline SVG in cards, hub rows, sidebar and print.
 - Optional: suggest an icon per category from its name (keyword match), confirm in bulk.

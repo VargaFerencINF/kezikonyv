@@ -32,14 +32,15 @@ define( 'FX_DOCS_FORCE_STANDBY', true );
 | `fx_docs_get_doc_kb( $doc )` | `?WP_Term`: the doc's own KB term, else the KB of its URL category |
 | `fx_docs_get_doc_url_category( $doc )` | `?WP_Term`: category whose chain builds the doc URL (frozen `_fx_docs_url_category`, else first by name, ties by term id) |
 | `fx_docs_get_category_icon_id( $category )` | `int`: icon attachment id, 0 when none |
-| `fx_docs_get_category_icon( $category, $size = 'thumbnail', $attr = [] )` | `string`: `<img>` of the icon, `''` when none |
+| `fx_docs_get_category_icon( $category, $size = 'thumbnail', $attr = [] )` | `string`: the icon-set icon as inline SVG (width from a size array, default 24 px), else the `<img>` of the image icon, `''` when none |
+| `fx_docs_category_icon( $node, $size = 24, $css_class = '', $svg = false )` | prints the icon of a tree node: icon-set icon as inline SVG (brand colour via `currentColor`), else the image icon or the default icon as `<img>`; `$svg = true`: the default icon as SVG too (`View::category_icon()` returns the markup) |
 | `fx_docs_get_kb_tree( $kb )` | `array`: cached category tree of a KB (node shape below) |
 | `fx_docs_get_category_node( $category_id )` | `?array`: one node with children, docs and counts |
 
 | `fx_docs_view()` | `?Flexium\Docs\Front\View`: template data builders |
 | `fx_docs_get_template_part( $name, $args = [] )` | loads `parts/{$name}.php` (theme override first) with `$args` |
 | `fx_docs_header()` / `fx_docs_footer()` | theme header / footer (classic or block theme) |
-| `fx_docs_icon( $name, $size = 20 )` | prints a design icon (`Front\Icons::names()`) |
+| `fx_docs_icon( $name, $size = 20 )` | prints a design icon (`Front\Icons::names()`) or an icon of the bundled icon set (`lucide:truck`, `Front\IconLibrary`) |
 | `fx_docs_search( $query, $kb = null, $limit = 10 )` | `array{query, normalized, terms, kb, total, results}`: ranked search (KB id / slug / term, null = every KB); results have `id, title, title_html, url, kb, path, snippet` (HTML with `<mark>`) |
 | `fx_docs_search_url( $query = '', $kb = null )` | results page URL: `/dokumentacio/{kb}/?fx_docs_s=` or `/dokumentacio/?fx_docs_s=` |
 | `fx_docs_log_search( $result )` | counts a finished search (result of `fx_docs_search()`) in the anonymous search log |
@@ -50,6 +51,8 @@ The data model and template helpers return `null` / empty values in standby.
 // {theme}/flexium-docs/parts/doc-list.php can call the same helpers:
 fx_docs_get_template_part( 'breadcrumbs', array( 'items' => fx_docs_view()->breadcrumbs() ) );
 fx_docs_icon( 'folder', 20 );
+fx_docs_icon( 'lucide:warehouse', 20 );                                   // icon set of the website (D4)
+fx_docs_category_icon( fx_docs_get_category_node( 346 ), 24, 'my-icon', true ); // category icon, SVG or <img>
 ```
 
 ```php
@@ -492,7 +495,7 @@ add_filter( 'fx_docs_is_video_doc', fn( $video, $doc ) => $video || has_term( 'v
 ```
 
 ### `fx_docs_icons`
-The icon set (`name => [viewBox, stroke-width, inner SVG]`), also the choices of the landing group icon.
+The template icons (`name => [viewBox, stroke-width, inner SVG]`). Tab and category icons can also come from the bundled Lucide set of flexium.hu (`lucide:name`, D4): those are not filtered here; they are read from `lib/icons/lucide/*.php` (`Front\IconLibrary`, rebuilt with `tools/build-icons.py`). `IconLibrary::sanitize()` accepts both kinds.
 
 ```php
 add_filter( 'fx_docs_icons', function ( $icons ) {

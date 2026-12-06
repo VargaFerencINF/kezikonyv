@@ -216,6 +216,14 @@ Requests after the import on the live site (fixek.docx) and two new features.
 - **Repeatable import that only extends:** import mode `merge` (default, "Extend" on Docs → Import, `--mode=merge`): new KBs, categories and docs are added; existing terms keep name, parent, order, KB and icon; existing docs keep categories, slug, status, order and URL category and only get the new text of the old site (unless edited here); new docs enter their category's order after the doc they follow on the old site; new top-level categories are reported (put them on a tab). `sync` ("Full sync") sets the structure from the export again. Checked with the real export on a copy with local changes: 407 existing objects unchanged, 3 missing docs added at their places.
 - Tests: 378 smoke checks (merge / sync import, updater with a mocked GitHub API, tabs on the home page, sidebar trees, KB title).
 
+### Icon set of the website and two new home page designs (2026-12-06, 1.6.0)
+
+- **D4 Icon set of the website:** the site pages of flexium.hu (`designs/wp ready/`) use Lucide icons (143 different ones). The whole Lucide set (2181 icons, ISC) is bundled (`lib/icons/`, `Front\IconLibrary`, rebuilt with `tools/build-icons.py`); nothing is loaded from outside.
+- Icon picker (`assets/js/admin-icon-picker.js`): search in Hungarian and English, "used on the website" first, keyboard navigation. On the category screens ("Choose from the icon set" next to "Upload image") and in the landing editor (tab icons, category icons). Categories store `_fx_docs_icon` (`lucide:name`; wins over the image and clears it); tab icons may be `lucide:name`. Icon-set icons are inline SVG in the brand colour on cards, hub rows and the new designs; the health check counts them as icons.
+- **Two new KB home designs** (Docs → Landing page, now four in two rows with previews): `explorer` "Manual with side navigation" (split hero with the recently updated docs, sticky side menu with the category icons, one card per category with docs and sub-categories) and `bento` "Knowledge base with tiles" (hero with an icon mosaic, overview with every category, bento grid of category tiles, popular and recent docs). Own CSS `assets/css/fx-docs-layouts.css`, scroll-spy `assets/js/kb-explorer.js`. Demo: two categories and a tab with icon-set icons.
+- Helpers: `fx_docs_category_icon()`, `fx_docs_icon( 'lucide:…' )`; `View::category_icon()`, `View::recent()`, `View::kb_doc_ids()`.
+- Tests: 437 smoke checks (scenario icons, HTTP checks of the two designs).
+
 ### Development plan D1, D2, D3, D5 (2026-12-06, 1.5.0)
 
 - **D1 No results work list** (Docs → Search → No results): searches that found nothing, merged by word order, what the search finds now, actions handled / add as synonym / new doc.

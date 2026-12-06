@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Flexium Docs 1.5.0\n"
+"Project-Id-Version: Flexium Docs 1.6.0\n"
 "Language: hu_HU\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -192,6 +192,9 @@ msgstr "Jelzések"
 #: src/Content/Taxonomies.php:82
 #: src/Front/Shortcodes.php:209
 #: src/Front/View.php:273
+#: templates/kb-bento.php:88
+#: templates/kb-bento.php:133
+#: templates/kb-explorer.php:90
 #: templates/kb-home.php:48
 #: templates/kb-hub.php:46
 #: templates/parts/group-nav.php:19
@@ -218,6 +221,80 @@ msgstr "Dokumentáció-ellenőrzés"
 #: src/Admin/HealthPage.php:417
 msgid "Sorry, you are not allowed to edit this doc."
 msgstr "Ehhez a dokumentumhoz nincs szerkesztési jogod."
+
+#: src/Admin/IconPicker.php:38
+msgid "Choose an icon"
+msgstr "Ikon választása"
+
+#: src/Admin/IconPicker.php:39
+#: templates/parts/help-form.php:24
+#: templates/parts/sidebar.php:24
+#: templates/single.php:108
+msgid "Close"
+msgstr "Bezárás"
+
+#: src/Admin/IconPicker.php:40
+#: src/Admin/SearchPage.php:543
+msgid "Cancel"
+msgstr "Mégse"
+
+#: src/Admin/IconPicker.php:41
+msgid "Search icons"
+msgstr "Ikonok keresése"
+
+#: src/Admin/IconPicker.php:42
+msgid "Search, e.g. warehouse, invoice, truck"
+msgstr "Keresés, pl. raktár, számla, kamion"
+
+#: src/Admin/IconPicker.php:43
+msgid "Icon sets"
+msgstr "Ikonkészletek"
+
+#. translators: %d: number of icons.
+#: src/Admin/IconPicker.php:45
+#, php-format
+msgid "Used on the website (%d)"
+msgstr "A honlapon használt (%d)"
+
+#. translators: %d: number of icons.
+#: src/Admin/IconPicker.php:47
+#, php-format
+msgid "All icons (%d)"
+msgstr "Összes ikon (%d)"
+
+#: src/Admin/IconPicker.php:48
+msgid "used on the website"
+msgstr "a honlapon használt"
+
+#: src/Admin/IconPicker.php:49
+msgid "Icons"
+msgstr "Ikonok"
+
+#: src/Admin/IconPicker.php:50
+msgid "Show more icons"
+msgstr "További ikonok"
+
+#. translators: %d: number of icons found.
+#: src/Admin/IconPicker.php:52
+#, php-format
+msgid "%d icons found."
+msgstr "%d ikon található."
+
+#: src/Admin/IconPicker.php:53
+msgid "No icon found. Try another word, in Hungarian or English."
+msgstr "Nincs ilyen ikon. Próbálj másik szót, magyarul vagy angolul."
+
+#: src/Admin/IconPicker.php:54
+msgid "Loading the icons…"
+msgstr "Ikonok betöltése…"
+
+#: src/Admin/IconPicker.php:55
+msgid "The icons could not be loaded. Reload the page and try again."
+msgstr "Az ikonokat nem sikerült betölteni. Töltsd újra az oldalt, és próbáld meg ismét."
+
+#: src/Admin/IconPicker.php:56
+msgid "Lucide icon set, the same as on the pages of the website. Marked: used on the website."
+msgstr "Lucide ikonkészlet, ugyanaz, mint a honlap oldalain. Ponttal jelölve: a honlapon használt."
 
 #: src/Admin/ImportPage.php:70
 #: src/Admin/ImportPage.php:246
@@ -443,7 +520,7 @@ msgid "Upload and check"
 msgstr "Feltöltés és ellenőrzés"
 
 #: src/Admin/ImportPage.php:352
-#: src/Admin/LandingEditor.php:282
+#: src/Admin/LandingEditor.php:300
 #: src/Admin/OrderPage.php:150
 #: src/Admin/OrderPage.php:151
 #: src/Admin/OrderPage.php:160
@@ -500,6 +577,7 @@ msgid "Edited here"
 msgstr "Itt szerkesztve"
 
 #: src/Admin/ImportPage.php:394
+#: templates/kb-bento.php:188
 msgid "Docs"
 msgstr "Dokumentumok"
 
@@ -558,28 +636,28 @@ msgid "Cancel and remove the uploaded file"
 msgstr "Mégse, a feltöltött fájl törlése"
 
 #: src/Admin/KbLanding.php:82
-#: src/Admin/LandingEditor.php:229
+#: src/Admin/LandingEditor.php:241
 msgid "Choose header image"
 msgstr "Fejléckép kiválasztása"
 
 #: src/Admin/KbLanding.php:83
-#: src/Admin/LandingEditor.php:230
+#: src/Admin/LandingEditor.php:242
 msgid "Use as header image"
 msgstr "Beállítás fejlécképként"
 
 #: src/Admin/KbLanding.php:100
-#: src/Admin/LandingEditor.php:225
+#: src/Admin/LandingEditor.php:237
 msgid "Header image"
 msgstr "Fejléckép"
 
 #: src/Admin/KbLanding.php:110
-#: src/Admin/LandingEditor.php:227
+#: src/Admin/LandingEditor.php:239
 #: src/Admin/SettingsPage.php:370
 msgid "Choose image"
 msgstr "Kép kiválasztása"
 
 #: src/Admin/KbLanding.php:111
-#: src/Admin/LandingEditor.php:228
+#: src/Admin/LandingEditor.php:240
 #: src/Admin/SettingsPage.php:371
 msgid "Remove image"
 msgstr "Kép eltávolítása"
@@ -600,202 +678,250 @@ msgstr "Még nincs fül: minden kategória a „Kategóriák” alatt jelenik me
 msgid "Edit tabs and categories"
 msgstr "Fülek és kategóriák szerkesztése"
 
-#: src/Admin/LandingEditor.php:87
 #: src/Admin/LandingEditor.php:88
-#: src/Admin/LandingEditor.php:280
+#: src/Admin/LandingEditor.php:89
+#: src/Admin/LandingEditor.php:298
 msgid "Landing page"
 msgstr "Főoldal"
 
-#: src/Admin/LandingEditor.php:220
+#: src/Admin/LandingEditor.php:226
 #: src/Admin/SettingsPage.php:323
 msgid "Design of the home page"
 msgstr "A főoldal dizájnja"
 
-#: src/Admin/LandingEditor.php:221
+#: src/Admin/LandingEditor.php:227
 #: src/Admin/SettingsPage.php:377
 #: src/Seo/Integrations.php:376
 msgid "Manual"
 msgstr "Kézikönyv"
 
-#: src/Admin/LandingEditor.php:222
+#: src/Admin/LandingEditor.php:228
 msgid "Tabs; each category is a card that lists its docs (like the Kézikönyv)."
 msgstr "Fülek; minden kategória egy kártya, benne a dokumentumaival (mint a Kézikönyv)."
 
-#: src/Admin/LandingEditor.php:223
+#: src/Admin/LandingEditor.php:229
 #: src/Admin/SearchPage.php:234
 #: src/Admin/SearchPage.php:254
 #: src/Admin/SearchPage.php:363
 #: src/Admin/SearchPage.php:406
 #: src/Admin/SearchPage.php:431
-#: src/Admin/SettingsPage.php:378
+#: src/Admin/SettingsPage.php:379
 #: src/Admin/StatsPage.php:137
 #: src/Admin/StatsPage.php:221
 #: src/Admin/StatsPage.php:237
-#: src/Admin/TermFields.php:118
-#: src/Admin/TermFields.php:144
-#: src/Admin/TermFields.php:213
+#: src/Admin/TermFields.php:121
+#: src/Admin/TermFields.php:147
+#: src/Admin/TermFields.php:225
 #: src/Seo/Integrations.php:373
 #: assets/js/blocks.js:50
 #: assets/js/blocks.js:72
 msgid "Knowledge base"
 msgstr "Tudásbázis"
 
-#: src/Admin/LandingEditor.php:224
+#: src/Admin/LandingEditor.php:230
 msgid "A list of large category rows that lead to the category pages, with the popular docs next to them (like the Tudásbázis). Tabs become headings above the rows."
 msgstr "Nagy kategóriasorok listája, amelyek a kategóriaoldalakra visznek, mellettük a népszerű dokumentumok (mint a Tudásbázis). A fülekből címsorok lesznek a sorok fölött."
 
-#: src/Admin/LandingEditor.php:226
+#: src/Admin/LandingEditor.php:231
+#: src/Admin/SettingsPage.php:378
+msgid "Manual with side navigation"
+msgstr "Kézikönyv oldalsávval"
+
+#: src/Admin/LandingEditor.php:232
+msgid "A sticky side navigation with the category icons and one card per category with its docs and sub-categories, in the style of the service pages of the website. Tabs become headings."
+msgstr "Görgetéskor is látható oldalsó menü a kategóriák ikonjaival, és minden kategória egy kártya a dokumentumaival és alkategóriáival, a honlap szolgáltatásoldalainak stílusában. A fülekből címsorok lesznek."
+
+#: src/Admin/LandingEditor.php:233
+#: src/Admin/SettingsPage.php:380
+msgid "Knowledge base with tiles"
+msgstr "Tudásbázis csempékkel"
+
+#: src/Admin/LandingEditor.php:234
+msgid "A hero with a mosaic of the category icons, an overview with every category, then large category tiles that lead to the category pages, in the style of the module pages of the website."
+msgstr "Fejléc a kategóriaikonok mozaikjával, áttekintő az összes kategóriával, majd nagy kategóriacsempék, amelyek a kategóriaoldalakra visznek, a honlap moduloldalainak stílusában."
+
+#: src/Admin/LandingEditor.php:235
+msgid "Manual-type designs (docs listed on the home page)"
+msgstr "Kézikönyv típusú dizájnok (a dokumentumok a főoldalon is látszanak)"
+
+#: src/Admin/LandingEditor.php:236
+msgid "Knowledge-base-type designs (categories lead to their pages)"
+msgstr "Tudásbázis típusú dizájnok (a kategóriák a saját oldalukra visznek)"
+
+#: src/Admin/LandingEditor.php:238
 msgid "Photo behind the search box of the knowledge base home (also in the header of the category and doc pages). Without an image a soft colour band is shown."
 msgstr "Fotó a tudásbázis főoldalán a kereső mögött (a kategória- és dokumentumoldalak fejlécében is). Kép nélkül egy halvány színsáv jelenik meg."
 
-#: src/Admin/LandingEditor.php:231
+#: src/Admin/LandingEditor.php:243
 msgid "Tabs and categories"
 msgstr "Fülek és kategóriák"
 
-#: src/Admin/LandingEditor.php:232
+#: src/Admin/LandingEditor.php:244
 msgid "The tabs are the buttons under the header of the home page; each tab shows its categories as cards, in this order. Drag a card or a tab by its handle, or use the buttons."
 msgstr "A fülek a főoldal fejléce alatti gombok; minden fül a saját kategóriáit mutatja kártyákon, ebben a sorrendben. Egy kártyát vagy fület a fogantyújánál fogva húzhatsz, vagy használd a gombokat."
 
-#: src/Admin/LandingEditor.php:233
+#: src/Admin/LandingEditor.php:245
 msgid "Tab"
 msgstr "Fül"
 
-#: src/Admin/LandingEditor.php:234
+#: src/Admin/LandingEditor.php:246
 msgid "Tab name"
 msgstr "Fül neve"
 
-#: src/Admin/LandingEditor.php:235
-#: src/Admin/TermFields.php:128
-#: src/Admin/TermFields.php:170
-#: src/Admin/TermFields.php:209
+#: src/Admin/LandingEditor.php:247
+#: src/Admin/TermFields.php:131
+#: src/Admin/TermFields.php:173
+#: src/Admin/TermFields.php:221
 msgid "Icon"
 msgstr "Ikon"
 
-#: src/Admin/LandingEditor.php:236
+#: src/Admin/LandingEditor.php:248
+msgid "Icon of the tab"
+msgstr "A fül ikonja"
+
+#: src/Admin/LandingEditor.php:249
+msgid "Icon of the category"
+msgstr "A kategória ikonja"
+
+#: src/Admin/LandingEditor.php:250
+msgid "Default icon"
+msgstr "Alapértelmezett ikon"
+
+#: src/Admin/LandingEditor.php:251
+msgid "Back to the image icon"
+msgstr "Vissza a képes ikonra"
+
+#. translators: %s: category name.
+#: src/Admin/LandingEditor.php:253
+#, php-format
+msgid "Change the icon: %s"
+msgstr "Ikon módosítása: %s"
+
+#: src/Admin/LandingEditor.php:254
 msgid "Add tab"
 msgstr "Új fül"
 
-#: src/Admin/LandingEditor.php:237
+#: src/Admin/LandingEditor.php:255
 msgid "New tab"
 msgstr "Új fül"
 
-#: src/Admin/LandingEditor.php:238
+#: src/Admin/LandingEditor.php:256
 msgid "Delete tab"
 msgstr "Fül törlése"
 
 #. translators: %s: tab name.
-#: src/Admin/LandingEditor.php:240
+#: src/Admin/LandingEditor.php:258
 #, php-format
 msgid "Delete the tab \"%s\"? Its categories stay and move to \"Without tab\"."
 msgstr "Törlöd a(z) „%s” fület? A kategóriái megmaradnak, és a „Fül nélkül” részbe kerülnek."
 
-#: src/Admin/LandingEditor.php:241
+#: src/Admin/LandingEditor.php:259
 msgid "No categories yet: the tab stays hidden on the home page until it has one."
 msgstr "Még nincs benne kategória: a fül addig nem jelenik meg a főoldalon."
 
-#: src/Admin/LandingEditor.php:242
+#: src/Admin/LandingEditor.php:260
 msgid "Without tab"
 msgstr "Fül nélkül"
 
-#: src/Admin/LandingEditor.php:243
+#: src/Admin/LandingEditor.php:261
 msgid "Not shown on the home page while the knowledge base has tabs (the sidebar still lists them). Without any tab, every category is shown."
 msgstr "Amíg a tudásbázisnak vannak fülei, ezek nem jelennek meg a főoldalon (az oldalsávban továbbra is ott vannak). Ha nincs egy fül sem, minden kategória megjelenik."
 
-#: src/Admin/LandingEditor.php:244
+#: src/Admin/LandingEditor.php:262
 msgid "Move up"
 msgstr "Feljebb"
 
-#: src/Admin/LandingEditor.php:245
+#: src/Admin/LandingEditor.php:263
 msgid "Move down"
 msgstr "Lejjebb"
 
-#: src/Admin/LandingEditor.php:246
+#: src/Admin/LandingEditor.php:264
 msgid "Drag to move"
 msgstr "Húzd az áthelyezéshez"
 
-#: src/Admin/LandingEditor.php:247
+#: src/Admin/LandingEditor.php:265
 msgid "Tab of the category"
 msgstr "A kategória füle"
 
-#: src/Admin/LandingEditor.php:248
+#: src/Admin/LandingEditor.php:266
 msgid "docs"
 msgstr "dokumentum"
 
-#: src/Admin/LandingEditor.php:249
+#: src/Admin/LandingEditor.php:267
 msgid "Edit category"
 msgstr "Kategória szerkesztése"
 
-#: src/Admin/LandingEditor.php:250
+#: src/Admin/LandingEditor.php:268
 msgid "New category name"
 msgstr "Új kategória neve"
 
-#: src/Admin/LandingEditor.php:251
+#: src/Admin/LandingEditor.php:269
 msgid "Add category"
 msgstr "Kategória hozzáadása"
 
-#: src/Admin/LandingEditor.php:252
+#: src/Admin/LandingEditor.php:270
 msgid "Creating the category…"
 msgstr "Kategória létrehozása…"
 
 #. translators: %s: category name.
-#: src/Admin/LandingEditor.php:254
+#: src/Admin/LandingEditor.php:272
 #, php-format
 msgid "Category \"%s\" created. Save to keep its place."
 msgstr "A(z) „%s” kategória létrejött. Mentsd el, hogy a helye is megmaradjon."
 
-#: src/Admin/LandingEditor.php:255
+#: src/Admin/LandingEditor.php:273
 msgid "The category could not be created:"
 msgstr "A kategória nem hozható létre:"
 
 #. translators: 1: item name, 2: position, 3: number of items, 4: list name.
-#: src/Admin/LandingEditor.php:257
+#: src/Admin/LandingEditor.php:275
 #, php-format
 msgid "%1$s: position %2$d of %3$d in %4$s."
 msgstr "%1$s: %2$d. hely a(z) %3$d közül itt: %4$s."
 
-#: src/Admin/LandingEditor.php:258
+#: src/Admin/LandingEditor.php:276
 msgid "Save"
 msgstr "Mentés"
 
-#: src/Admin/LandingEditor.php:259
+#: src/Admin/LandingEditor.php:277
 #: src/Admin/OrderPage.php:120
 msgid "Saving…"
 msgstr "Mentés…"
 
-#: src/Admin/LandingEditor.php:260
+#: src/Admin/LandingEditor.php:278
 msgid "Saved. The home page shows the new layout."
 msgstr "Mentve. A főoldal már az új elrendezést mutatja."
 
-#: src/Admin/LandingEditor.php:261
+#: src/Admin/LandingEditor.php:279
 msgid "Could not save:"
 msgstr "A mentés nem sikerült:"
 
-#: src/Admin/LandingEditor.php:262
+#: src/Admin/LandingEditor.php:280
 msgid "Every tab needs a name."
 msgstr "Minden fülnek kell név."
 
-#: src/Admin/LandingEditor.php:263
+#: src/Admin/LandingEditor.php:281
 #: src/Admin/OrderPage.php:123
 msgid "You have unsaved changes."
 msgstr "Nem mentett módosításaid vannak."
 
-#: src/Admin/LandingEditor.php:264
+#: src/Admin/LandingEditor.php:282
 msgid "View the home page"
 msgstr "Főoldal megtekintése"
 
-#: src/Admin/LandingEditor.php:265
+#: src/Admin/LandingEditor.php:283
 msgid "folder (default)"
 msgstr "mappa (alapértelmezett)"
 
-#: src/Admin/LandingEditor.php:274
+#: src/Admin/LandingEditor.php:292
 msgid "Sorry, you are not allowed to edit the landing page."
 msgstr "Nincs jogosultságod a főoldal szerkesztéséhez."
 
-#: src/Admin/LandingEditor.php:290
+#: src/Admin/LandingEditor.php:308
 msgid "Create a knowledge base first."
 msgstr "Előbb hozz létre egy tudásbázist."
 
-#: src/Admin/LandingEditor.php:293
+#: src/Admin/LandingEditor.php:311
 msgid "The landing page editor needs JavaScript."
 msgstr "A főoldal-szerkesztőhöz JavaScript szükséges."
 
@@ -805,12 +931,12 @@ msgid "Order of categories and docs"
 msgstr "Kategóriák és dokumentumok sorrendje"
 
 #: src/Admin/OrderPage.php:83
-#: src/Admin/TermFields.php:123
-#: src/Admin/TermFields.php:163
-#: src/Admin/TermFields.php:214
-#: src/Admin/TermFields.php:277
-#: src/Admin/TermFields.php:292
-#: src/Admin/TermFields.php:326
+#: src/Admin/TermFields.php:126
+#: src/Admin/TermFields.php:166
+#: src/Admin/TermFields.php:226
+#: src/Admin/TermFields.php:293
+#: src/Admin/TermFields.php:308
+#: src/Admin/TermFields.php:342
 msgid "Order"
 msgstr "Sorrend"
 
@@ -843,6 +969,8 @@ msgid "Categories and docs of %s"
 msgstr "%s kategóriái és dokumentumai"
 
 #: src/Admin/OrderPage.php:172
+#: templates/kb-bento.php:183
+#: templates/kb-explorer.php:169
 #: templates/kb-home.php:57
 #: templates/kb-hub.php:77
 msgid "This knowledge base has no categories yet."
@@ -1173,10 +1301,6 @@ msgstr "A kijelölt változások alkalmazása"
 msgid "The file brings no change."
 msgstr "A fájl nem hoz változást."
 
-#: src/Admin/SearchPage.php:543
-msgid "Cancel"
-msgstr "Mégse"
-
 #: src/Admin/SettingsPage.php:95
 #: src/Admin/SettingsPage.php:237
 msgid "Docs settings"
@@ -1400,7 +1524,7 @@ msgid "Related docs"
 msgstr "Kapcsolódó dokumentumok"
 
 #: src/Admin/SettingsPage.php:225
-#: src/Admin/SettingsPage.php:412
+#: src/Admin/SettingsPage.php:414
 msgid "Sorry, you are not allowed to manage these settings."
 msgstr "Nincs jogosultságod ezeknek a beállításoknak a kezeléséhez."
 
@@ -1454,8 +1578,8 @@ msgid "Pages"
 msgstr "Oldalak"
 
 #: src/Admin/SettingsPage.php:323
-msgid "Manual: tabs with category cards that list their docs. Knowledge base: category rows that lead to the category pages, with the popular docs. Also on Docs → Landing page."
-msgstr "Kézikönyv: fülek, kategóriakártyák a dokumentumaikkal. Tudásbázis: kategóriasorok, amelyek a kategóriaoldalakra visznek, mellettük a népszerű dokumentumok. A Főoldal menüpontban is beállítható."
+msgid "Manual: tabs with category cards that list their docs; with side navigation: a sticky category menu and one card per category. Knowledge base: category rows that lead to the category pages, with the popular docs; with tiles: an icon mosaic and large category tiles. Also on Docs → Landing page."
+msgstr "Kézikönyv: fülek, a kategóriakártyákban a dokumentumokkal; oldalsávval: rögzített kategóriamenü és kategóriánként egy kártya. Tudásbázis: kategóriasorok, amelyek a kategóriaoldalakra visznek, a népszerű dokumentumokkal; csempékkel: ikonmozaik és nagy kategóriacsempék. A Dokumentumok → Főoldal menüpontban is beállítható."
 
 #: src/Admin/SettingsPage.php:324
 msgid "Popular docs on the home page"
@@ -1642,60 +1766,68 @@ msgstr "Nincs jogosultságod a statisztika exportálásához."
 msgid "Unknown report."
 msgstr "Ismeretlen kimutatás."
 
-#: src/Admin/TermFields.php:99
+#: src/Admin/TermFields.php:101
 msgid "Choose category icon"
 msgstr "Kategória ikonjának kiválasztása"
 
-#: src/Admin/TermFields.php:100
+#: src/Admin/TermFields.php:102
 msgid "Use as icon"
 msgstr "Beállítás ikonként"
 
-#: src/Admin/TermFields.php:120
-#: src/Admin/TermFields.php:151
+#: src/Admin/TermFields.php:103
+msgid "Category icon"
+msgstr "Kategória ikonja"
+
+#: src/Admin/TermFields.php:123
+#: src/Admin/TermFields.php:154
 msgid "Top-level categories appear in this knowledge base. It also decides the archive URL; without a knowledge base the URL uses the non-knowledgebase segment."
 msgstr "A főkategóriák ebben a tudásbázisban jelennek meg. Ez határozza meg az archívum URL-jét is; tudásbázis nélkül az URL a non-knowledgebase szegmenst használja."
 
-#: src/Admin/TermFields.php:125
-#: src/Admin/TermFields.php:166
+#: src/Admin/TermFields.php:128
+#: src/Admin/TermFields.php:169
 msgid "Lower numbers come first."
 msgstr "A kisebb szám kerül előrébb."
 
 #. translators: %s: knowledge base name.
-#: src/Admin/TermFields.php:156
+#: src/Admin/TermFields.php:159
 #, php-format
 msgid "Shown under the parent category in: %s."
 msgstr "A szülőkategória alatt jelenik meg itt: %s."
 
 #. translators: %s: knowledge base name.
-#: src/Admin/TermFields.php:240
+#: src/Admin/TermFields.php:252
 #, php-format
 msgid "via parent: %s"
 msgstr "szülőn keresztül: %s"
 
-#: src/Admin/TermFields.php:242
+#: src/Admin/TermFields.php:254
 msgid "none"
 msgstr "nincs"
 
-#: src/Admin/TermFields.php:279
-#: src/Admin/TermFields.php:296
+#: src/Admin/TermFields.php:295
+#: src/Admin/TermFields.php:312
 msgid "Order of the knowledge bases on the docs root page. Lower numbers come first."
 msgstr "A tudásbázisok sorrendje a dokumentáció főoldalán. A kisebb szám kerül előrébb."
 
-#: src/Admin/TermFields.php:376
+#: src/Admin/TermFields.php:392
 msgid "— No knowledge base —"
 msgstr "— Nincs tudásbázis —"
 
-#: src/Admin/TermFields.php:400
-msgid "Choose icon"
-msgstr "Ikon kiválasztása"
+#: src/Admin/TermFields.php:422
+msgid "Choose from the icon set"
+msgstr "Választás az ikonkészletből"
 
-#: src/Admin/TermFields.php:401
+#: src/Admin/TermFields.php:423
+msgid "Upload image"
+msgstr "Kép feltöltése"
+
+#: src/Admin/TermFields.php:424
 msgid "Remove icon"
 msgstr "Ikon eltávolítása"
 
-#: src/Admin/TermFields.php:402
-msgid "SVG or PNG, shown on category cards. Without an icon the default icon is used."
-msgstr "SVG vagy PNG, a kategóriakártyákon jelenik meg. Ikon nélkül az alapértelmezett ikon látszik."
+#: src/Admin/TermFields.php:425
+msgid "An icon of the icon set of the website (it takes the brand colour), or an own image (SVG or PNG). Without an icon the default icon is used."
+msgstr "Ikon a honlap ikonkészletéből (a márkaszínt veszi fel), vagy saját kép (SVG vagy PNG). Ikon nélkül az alapértelmezett ikon jelenik meg."
 
 #: src/Admin/UrlCategoryBox.php:67
 #: src/Admin/UrlCategoryBox.php:85
@@ -2000,6 +2132,7 @@ msgid "&larr; Go to Tags"
 msgstr "&larr; Vissza a címkékhez"
 
 #: src/Front/Shortcodes.php:238
+#: templates/kb-bento.php:193
 #: templates/kb-hub.php:83
 msgid "Popular docs"
 msgstr "Népszerű dokumentumok"
@@ -2194,7 +2327,7 @@ msgstr "Ezt a cikket már értékelted."
 
 #: src/Rest/FeedbackController.php:216
 #: src/Rest/FeedbackController.php:250
-#: src/Templates/Loader.php:291
+#: src/Templates/Loader.php:325
 msgid "Something went wrong. Please try again later."
 msgstr "Hiba történt. Kérjük, próbáld újra később."
 
@@ -2266,13 +2399,13 @@ msgstr "Egy másik importálási lépés fut. Várj egy percet, és próbáld ú
 msgid "There is no uploaded import. Upload the export again."
 msgstr "Nincs feltöltött import. Töltsd fel újra az exportot."
 
-#: src/Rest/LandingController.php:158
-#: src/Rest/LandingController.php:210
+#: src/Rest/LandingController.php:165
+#: src/Rest/LandingController.php:227
 #: src/Rest/SearchController.php:190
 msgid "Unknown knowledge base."
 msgstr "Ismeretlen tudásbázis."
 
-#: src/Rest/LandingController.php:214
+#: src/Rest/LandingController.php:231
 msgid "The category needs a name."
 msgstr "A kategóriának kell név."
 
@@ -2320,58 +2453,58 @@ msgstr "Túl sok kérés. Kérjük, próbáld újra kicsit később."
 msgid "The page has expired. Please reload it and try again."
 msgstr "Az oldal lejárt. Kérjük, töltsd újra, és próbáld meg ismét."
 
-#: src/Templates/Loader.php:286
+#: src/Templates/Loader.php:320
 msgid "Thank you for your feedback!"
 msgstr "Köszönjük a visszajelzést!"
 
-#: src/Templates/Loader.php:287
+#: src/Templates/Loader.php:321
 msgid "Thank you! What could we improve?"
 msgstr "Köszönjük! Min javíthatnánk?"
 
-#: src/Templates/Loader.php:288
+#: src/Templates/Loader.php:322
 msgid "Thank you, we have received your message."
 msgstr "Köszönjük, megkaptuk az üzenetedet."
 
-#: src/Templates/Loader.php:289
+#: src/Templates/Loader.php:323
 msgid "You have already rated this article. Thank you!"
 msgstr "Ezt a cikket már értékelted. Köszönjük!"
 
-#: src/Templates/Loader.php:290
+#: src/Templates/Loader.php:324
 msgid "Sending…"
 msgstr "Küldés…"
 
-#: src/Templates/Loader.php:292
+#: src/Templates/Loader.php:326
 msgid "Please fill in every field correctly."
 msgstr "Kérjük, tölts ki minden mezőt helyesen."
 
-#: src/Templates/Loader.php:331
+#: src/Templates/Loader.php:365
 msgid "Search results"
 msgstr "Keresési találatok"
 
 #. translators: %d: number of results.
-#: src/Templates/Loader.php:333
+#: src/Templates/Loader.php:367
 #, php-format
 msgid "%d results"
 msgstr "%d találat"
 
-#: src/Templates/Loader.php:334
+#: src/Templates/Loader.php:368
 msgid "1 result"
 msgstr "1 találat"
 
-#: src/Templates/Loader.php:335
+#: src/Templates/Loader.php:369
 msgid "No docs match your search."
 msgstr "Nincs a keresésnek megfelelő dokumentum."
 
-#: src/Templates/Loader.php:336
+#: src/Templates/Loader.php:370
 msgid "Searching…"
 msgstr "Keresés…"
 
-#: src/Templates/Loader.php:337
+#: src/Templates/Loader.php:371
 msgid "The search is not available right now."
 msgstr "A keresés most nem érhető el."
 
 #. translators: %d: number of results.
-#: src/Templates/Loader.php:339
+#: src/Templates/Loader.php:373
 #, php-format
 msgid "All results (%d)"
 msgstr "Az összes találat (%d)"
@@ -2385,6 +2518,7 @@ msgid "Check for updates"
 msgstr "Frissítések keresése"
 
 #: templates/archive-docs-root.php:49
+#: templates/kb-explorer.php:100
 #: templates/kb-hub.php:68
 #: templates/parts/category-card.php:44
 #: templates/parts/category-list.php:33
@@ -2399,6 +2533,58 @@ msgstr "Még nincs tudásbázis."
 #: templates/category.php:72
 msgid "This category has no docs yet."
 msgstr "Ebben a kategóriában még nincs dokumentum."
+
+#: templates/kb-bento.php:77
+#: templates/kb-explorer.php:62
+msgid "Documentation"
+msgstr "Dokumentáció"
+
+#: templates/kb-bento.php:107
+msgid "Overview"
+msgstr "Áttekintés"
+
+#. translators: %s: number of docs.
+#: templates/kb-bento.php:166
+#: templates/kb-explorer.php:74
+#: templates/kb-explorer.php:130
+#, php-format
+msgid "%s doc"
+msgid_plural "%s docs"
+msgstr[0] "%s dokumentum"
+msgstr[1] "%s dokumentum"
+
+#. translators: %s: number of sub-categories.
+#: templates/kb-bento.php:169
+#, php-format
+msgid "%s sub-category"
+msgid_plural "%s sub-categories"
+msgstr[0] "%s alkategória"
+msgstr[1] "%s alkategória"
+
+#: templates/kb-bento.php:194
+#: templates/kb-explorer.php:79
+msgid "Recently updated"
+msgstr "Legutóbb frissítve"
+
+#. translators: %s: number of categories.
+#: templates/kb-explorer.php:72
+#, php-format
+msgid "%s category"
+msgid_plural "%s categories"
+msgstr[0] "%s kategória"
+msgstr[1] "%s kategória"
+
+#: templates/kb-explorer.php:93
+msgid "Categories of the knowledge base"
+msgstr "A tudásbázis kategóriái"
+
+#: templates/kb-explorer.php:135
+msgid "No docs in this category yet."
+msgstr "Ebben a kategóriában még nincs dokumentum."
+
+#: templates/kb-explorer.php:162
+msgid "Open the category"
+msgstr "Kategória megnyitása"
 
 #: templates/parts/breadcrumbs.php:18
 msgid "Breadcrumb"
@@ -2439,12 +2625,6 @@ msgstr "Kategóriacsoportok"
 #: templates/parts/help-form.php:22
 msgid "Need more help?"
 msgstr "Szükséged van még segítségre?"
-
-#: templates/parts/help-form.php:24
-#: templates/parts/sidebar.php:24
-#: templates/single.php:108
-msgid "Close"
-msgstr "Bezárás"
 
 #: templates/parts/help-form.php:25
 msgid "How can we help you?"
