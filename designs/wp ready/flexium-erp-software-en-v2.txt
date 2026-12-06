@@ -1,0 +1,717 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap');
+/* ==========================================================================
+   Flexium · ERP software page (EN): WordPress export (Gutenberg "Custom HTML" block)
+   Every selector is scoped under the #fx-erp-en ID: ID specificity beats theme rules
+   like .entry-content h2 / p / ul / a / img, so the theme cannot override them.
+   ========================================================================== */
+/* ===== wrapper: base typography (replaces the theme body styles) ===== */
+#fx-erp-en{display:block;position:relative;container:fx-erp-en/inline-size;width:100%;max-width:none!important;margin-top:0!important;margin-bottom:0!important;padding:0;font-family:'Inter','Roboto',system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;font-weight:400;font-style:normal;line-height:1.5;letter-spacing:normal;text-transform:none;text-align:left;color:#1a1a2e;background:#fff;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+/* max-width/margin !important: WP block layout (.is-layout-constrained > *) would shrink it to content width and push it with margins */
+@supports not (overflow-x:clip){#fx-erp-en{overflow-x:hidden}}
+/* ===== FULL-BLEED (opt-in) ===================================================
+   The fx-erp-en--bleed class stretches the page to full browser width even if the
+   theme content column is narrower. --fx-sbw = scrollbar width (measured by JS),
+   so 100vw never causes horizontal scroll; overflow-x:clip on the wrapper.
+   !important beats the WP block-layout margin-left/right:auto!important rule.
+   To turn it off: remove the class from the wrapper.
+   ========================================================================== */
+#fx-erp-en.fx-erp-en--bleed{width:calc(100vw - var(--fx-sbw,0px))!important;max-width:none!important;margin-left:calc(50% - 50vw + var(--fx-sbw,0px) / 2)!important;margin-right:calc(50% - 50vw + var(--fx-sbw,0px) / 2)!important}
+/* ===== scoped reset: neutralises typical theme styles ===== */
+#fx-erp-en,#fx-erp-en *,#fx-erp-en *::before,#fx-erp-en *::after{box-sizing:border-box}
+#fx-erp-en h1,#fx-erp-en h2,#fx-erp-en h3,#fx-erp-en h4,#fx-erp-en p,#fx-erp-en ul,#fx-erp-en ol,#fx-erp-en li,#fx-erp-en figure,#fx-erp-en figcaption,#fx-erp-en blockquote,#fx-erp-en section,#fx-erp-en article,#fx-erp-en nav,#fx-erp-en header{margin:0;padding:0;border:0;background:none;box-shadow:none;float:none;max-width:none;min-height:0}
+#fx-erp-en h1,#fx-erp-en h2,#fx-erp-en h3,#fx-erp-en h4{font-family:inherit;font-style:normal;text-transform:none;text-shadow:none;clear:none}
+#fx-erp-en h1::before,#fx-erp-en h1::after,#fx-erp-en h2::before,#fx-erp-en h2::after,#fx-erp-en h3::before,#fx-erp-en h3::after,#fx-erp-en blockquote::before,#fx-erp-en blockquote::after{content:none}
+#fx-erp-en p,#fx-erp-en li,#fx-erp-en blockquote,#fx-erp-en figcaption{font:inherit;color:inherit;letter-spacing:inherit;text-transform:none;text-indent:0}
+#fx-erp-en blockquote{quotes:none;font-style:normal}
+#fx-erp-en span,#fx-erp-en a,#fx-erp-en b,#fx-erp-en strong,#fx-erp-en em{font-family:inherit}
+/* list-style !important: many themes force bullets on lists with !important */
+#fx-erp-en ul,#fx-erp-en ol,#fx-erp-en li{list-style:none!important}
+#fx-erp-en li::before{content:none}
+#fx-erp-en li::marker{content:none}
+/* text-decoration !important: themes often force underlines on content links with !important */
+#fx-erp-en a{color:#662D91;text-decoration:none!important;background-image:none;box-shadow:none;border-bottom:0}
+#fx-erp-en a:hover{color:#4e2270}
+#fx-erp-en img{max-width:100%;height:auto;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:none}
+/* inline SVG icons: stroke icons stay unfilled even if the theme sets svg{fill:currentColor} */
+#fx-erp-en svg{fill:none}
+#fx-erp-en button{-webkit-appearance:none;appearance:none;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer}
+#fx-erp-en.fx-erp-en{--brand:#662D91;--brand-dark:#4e2270;--brand-deep:#3B1857;--pink:#F163A3;--ink:#1a1a2e;--sub:#6B7280;--body:#4B5563;--tint:#FAF6FA;--tint-2:#F5EBF5;--line:#E5E7EB;--lav:#E3CDF4;--edge:#EFE2F3;overflow-wrap:break-word}
+#fx-erp-en .fx-rl2-inner{max-width:1240px;margin:0 auto}
+#fx-erp-en .fx-rl2-head{max-width:760px;width:100%;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+#fx-erp-en .fx-rl2-chip{display:block;font-size:13px;font-weight:600;color:#662D91;letter-spacing:2px;text-transform:uppercase;margin:0}
+#fx-erp-en .fx-rl2-chip--ar::before{content:"→ "}
+#fx-erp-en .fx-rl2-h2{font-size:clamp(30px,3.5vw,44px);font-weight:700;color:#1A1A2E;line-height:1.2;letter-spacing:-0.01em;margin:0;text-wrap:balance}
+#fx-erp-en .fx-rl2-ico{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:var(--tint-2);color:#662D91;flex:0 0 48px;transition:background-color .25s ease,color .25s ease,transform .35s cubic-bezier(.22,.7,.24,1)}
+#fx-erp-en .fx-rl2-ico svg{width:24px;height:24px;stroke-width:1.6}
+#fx-erp-en.fx-erp-en :focus-visible{outline:3px solid #662D91;outline-offset:3px;border-radius:8px}
+#fx-erp-en.fx-erp-en figure{margin:0}
+#fx-erp-en.fx-erp-en strong{color:var(--ink);font-weight:600}
+#fx-erp-en .fx-tex{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjAwJyBoZWlnaHQ9JzgwMCcgdmlld0JveD0nMCAwIDEyMDAgODAwJyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSd4TWlkWU1pZCBzbGljZSc+PGcgZmlsbD0nbm9uZScgc3Ryb2tlPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTQpJyBzdHJva2Utd2lkdGg9JzEuNic+PHBhdGggZD0nTS02MCwyNTAgQzI1MCwxMzAgNTIwLDUyMCAxMjgwLDI5MCcvPjxwYXRoIGQ9J00tNjAsMzk1IEMyNjAsMjk1IDU0MCw2OTAgMTI4MCw0MzUnLz48cGF0aCBkPSdNLTYwLDU0MCBDMjQwLDQ0MCA1NjAsODMwIDEyODAsNTgwJy8+PHBhdGggZD0nTS02MCw2ODUgQzI4MCw2MDAgNTIwLDk3MCAxMjgwLDcyNScvPjwvZz48L3N2Zz4=");background-size:cover;background-position:center}
+#fx-erp-en .fx-md-h3{margin:0;display:flex;align-items:center;gap:14px;font-size:clamp(22px,2.4vw,28px);font-weight:700;line-height:1.2;letter-spacing:-0.01em;color:var(--ink)}
+#fx-erp-en .fx-md-n{flex:0 0 46px;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;background:var(--brand);color:#fff;box-shadow:0 10px 24px rgba(102,45,145,.22)}
+#fx-erp-en .fx-md-n svg{width:22px;height:22px;stroke-width:2}
+#fx-erp-en .fx-md-p{margin:0;max-width:72ch;font-size:17px;line-height:1.78;color:var(--body);text-wrap:pretty}
+#fx-erp-en .fx-ph-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+#fx-erp-en .fx-ph-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:100px;background:#fff;border:1px solid var(--lav);font-size:13.5px;font-weight:600;line-height:1.3;color:#4e2270}
+#fx-erp-en .fx-ph-chip::before{content:"";flex:0 0 6px;height:6px;border-radius:1px;background:#662D91;transform:rotate(45deg)}
+#fx-erp-en .fx-ph-link{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#662D91;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s ease}
+#fx-erp-en .fx-ph-link:hover{border-bottom-color:#662D91}
+#fx-erp-en .fx-ph-link>span,#fx-erp-en .fx-ph-link>svg{transition:transform .2s ease}
+#fx-erp-en .fx-ph-link>svg{width:16px;height:16px;stroke-width:2.2}
+#fx-erp-en .fx-ph-link:hover>span,#fx-erp-en .fx-ph-link:hover>svg{transform:translateX(3px)}
+#fx-erp-en .fx-ph-stat{display:inline-flex;align-items:center;gap:12px;padding:7px 20px 7px 7px;border-radius:14px;background:var(--brand);color:#fff;box-shadow:0 12px 28px rgba(102,45,145,.22)}
+#fx-erp-en .fx-ph-stat .fx-rl2-ico{width:40px;height:40px;flex:0 0 40px;border-radius:10px;background:rgba(255,255,255,.16);color:#fff}
+#fx-erp-en .fx-ph-stat .fx-rl2-ico svg{width:20px;height:20px}
+#fx-erp-en .fx-ph-stat b{font-size:20px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap}
+#fx-erp-en .fx-pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;background:#662D91;color:#fff!important;padding:14px 32px;border-radius:100px;font-size:16px;font-weight:600;text-decoration:none;transition:background .3s ease,transform .3s ease,box-shadow .3s ease}
+#fx-erp-en .fx-pill svg{width:18px;height:18px;stroke-width:2.2}
+#fx-erp-en .fx-pill:hover{background:#F163A3;transform:translateY(-2px);box-shadow:0 6px 20px rgba(241,99,163,.4)}
+#fx-erp-en .fx-cta-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;background:#fff;color:#4e2270!important;border-radius:14px;font-size:15px;font-weight:600;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
+#fx-erp-en .fx-cta-btn svg{width:17px;height:17px;stroke-width:2.2;transition:transform .2s ease}
+#fx-erp-en .fx-cta-btn:hover{color:#3B1857!important;transform:translateY(-2px);box-shadow:0 14px 30px rgba(20,6,32,.28)}
+#fx-erp-en .fx-cta-btn:hover svg{transform:translateX(3px)}
+#fx-erp-en .fx-sec{position:relative;background:#fff;padding:clamp(80px,10vh,140px) 80px}
+#fx-erp-en .fx-sec--t{background:var(--tint)}
+#fx-erp-en .fx-sec>.fx-rl2-inner{position:relative;z-index:1;display:flex;flex-direction:column;gap:clamp(40px,5vh,56px)}
+#fx-erp-en .fx-st{display:flex;flex-direction:column;gap:14px;padding:22px 22px 18px;background:#fff;border:1px solid var(--edge);border-radius:20px;box-shadow:0 18px 44px rgba(46,14,70,.07);text-align:left}
+#fx-erp-en .fx-st-top{order:-1;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;line-height:1.35;letter-spacing:2px;text-transform:uppercase;color:#662D91}
+#fx-erp-en .fx-st-top .fx-rl2-ico{width:34px;height:34px;flex:0 0 34px;border-radius:10px}
+#fx-erp-en .fx-st-top .fx-rl2-ico svg{width:17px;height:17px}
+#fx-erp-en .fx-st-num{font-size:clamp(28px,2.8vw,36px);font-weight:800;line-height:1.1;letter-spacing:-0.03em;font-variant-numeric:tabular-nums;color:#150a22;white-space:nowrap}
+#fx-erp-en .fx-st-num em{font-style:normal;color:var(--brand)}
+/* ===== s01-hero · HERO ===== */
+#fx-erp-en .fx-pg-top{position:relative;overflow:hidden;background:var(--tint)}
+#fx-erp-en .fx-pg-top::before{content:"";position:absolute;top:-180px;left:50%;transform:translateX(-50%);width:min(980px,96vw);height:560px;background:radial-gradient(ellipse at center,rgba(102,45,145,.12),rgba(102,45,145,0) 70%);pointer-events:none}
+#fx-erp-en #s01-hero{position:relative;padding:clamp(80px,11vh,140px) 80px clamp(72px,9vh,112px)}
+#fx-erp-en .fx-hero-inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center}
+#fx-erp-en.fx-root.fx-erp-en .fx-hero-eb{display:inline-flex;align-items:center;gap:14px;font-size:12px;font-weight:700;letter-spacing:2.5px}
+#fx-erp-en .fx-hero-eb::before,#fx-erp-en .fx-hero-eb::after{content:"";width:24px;height:2px;border-radius:2px;background:#662D91}
+#fx-erp-en .fx-hero-h1{max-width:21ch;margin:0;font-size:clamp(40px,5.4vw,72px);font-weight:800;line-height:1.06;letter-spacing:-0.03em;color:#150a22;text-wrap:balance}
+#fx-erp-en .fx-h-dash{color:var(--pink)}
+#fx-erp-en .fx-h-l2{display:block;margin-top:.24em;font-size:.55em;font-weight:700;line-height:1.2;letter-spacing:-0.02em;color:var(--brand-dark);text-wrap:balance}
+#fx-erp-en .fx-hero-lead{margin:0;max-width:52ch;font-size:clamp(18px,1.7vw,21px);line-height:1.5;font-weight:500;color:#4e2270;text-wrap:balance}
+#fx-erp-en .fx-hero-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 28px;margin-top:4px}
+#fx-erp-en .fx-hero-cta .fx-ph-link{align-self:center;font-size:16px}
+#fx-erp-en .fx-st-row{list-style:none;margin:24px 0 0;padding:0;width:100%;max-width:1080px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+#fx-erp-en .fx-pt{width:100%;display:flex;flex-direction:column;gap:20px;margin-top:40px}
+#fx-erp-en .fx-pt-lbl{margin:0;display:flex;align-items:center;gap:18px;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--sub)}
+#fx-erp-en .fx-pt-lbl::before,#fx-erp-en .fx-pt-lbl::after{content:"";flex:1;height:1px;background:#E7D7EF}
+#fx-erp-en .fx-pt-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;--la:2600;--lw:108;--lh:44}
+#fx-erp-en .fx-pt-grid>li{display:flex}
+#fx-erp-en .fx-pt-tile{flex:1;display:flex;align-items:center;justify-content:center;height:84px;padding:12px;background:#fff;border:1px solid var(--edge);border-radius:16px;box-shadow:inset 0 1px 0 #fff,0 8px 22px rgba(46,14,70,.05)}
+#fx-erp-en .fx-pt-tile img{display:block;max-width:100%;height:auto;object-fit:contain}
+#fx-erp-en .fx-tr{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#fx-erp-en .fx-tr li{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:100px;background:#fff;border:1px solid var(--lav);font-size:14px;font-weight:600;line-height:1.3;color:#4e2270}
+#fx-erp-en .fx-tr-ck{display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:var(--brand);color:#fff}
+#fx-erp-en .fx-tr-ck svg{width:13px;height:13px;stroke-width:3}
+/* ===== s02-fajdalompontok · PAIN POINTS ===== */
+#fx-erp-en .fx-pn-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+#fx-erp-en .fx-pn-card{display:flex;flex-direction:column;gap:14px;height:100%;background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(24px,2.4vw,30px);transition:transform .2s ease,box-shadow .25s ease,border-color .25s ease}
+#fx-erp-en .fx-pn-card:hover{transform:translateY(-3px);border-color:#D9BFEC;box-shadow:0 20px 44px rgba(102,45,145,.12)}
+#fx-erp-en .fx-pn-card:hover .fx-rl2-ico{transform:rotate(-6deg) scale(1.06)}
+#fx-erp-en .fx-pn-card .fx-rl2-ico{margin-bottom:2px}
+#fx-erp-en .fx-pn-em{font-weight:800}
+#fx-erp-en .fx-pn-ne{display:inline-block;padding:0 .12em;font-size:1.2em;line-height:1;font-weight:800}
+#fx-erp-en .fx-pn-p{margin:0;font-size:15.5px;line-height:1.68;color:var(--body);text-wrap:pretty}
+/* ===== s03-technologiai-elonyok · 5 TECHNOLOGY ADVANTAGES ===== */
+#fx-erp-en .fx-rd-layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:clamp(32px,4vw,56px);align-items:start}
+#fx-erp-en .fx-sn{position:sticky;top:max(120px,calc(var(--fx-hdr,0px) + 24px));z-index:5;background:#fff;border:1px solid var(--edge);border-radius:20px;padding:12px;box-shadow:0 18px 44px rgba(46,14,70,.06)}
+#fx-erp-en .fx-sn ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+#fx-erp-en .fx-sn-a{display:flex;align-items:center;gap:12px;padding:8px 12px 8px 8px;border-radius:12px;font-size:15.5px;font-weight:600;line-height:1.3;color:var(--ink);text-decoration:none;transition:background-color .2s ease,color .2s ease}
+#fx-erp-en .fx-sn-a:hover{background:var(--tint);color:var(--ink)}
+#fx-erp-en .fx-sn-n{flex:0 0 36px;width:36px;height:36px;border-radius:10px;background:var(--tint-2);color:#4e2270;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;transition:background-color .2s ease,color .2s ease}
+#fx-erp-en .fx-sn-a[aria-current="true"]{background:var(--tint-2);color:#4e2270}
+#fx-erp-en .fx-sn-a[aria-current="true"] .fx-sn-n{background:var(--brand);color:#fff}
+#fx-erp-en .fx-sn-pg{display:block;position:relative;height:3px;margin:10px 12px 4px;border-radius:3px;background:var(--tint-2);overflow:hidden}
+#fx-erp-en .fx-sn-pg span{position:absolute;inset:0;background:linear-gradient(90deg,#B98ADB,#662D91);transform-origin:left center;transform:scaleX(0)}
+#fx-erp-en .fx-rd-content{display:flex;flex-direction:column;gap:24px;min-width:0}
+#fx-erp-en .fx-rd-block{position:relative;overflow:hidden;background:#fff;border:1px solid var(--edge);border-radius:24px;padding:clamp(26px,3.4vw,48px);display:flex;flex-direction:column;gap:20px;scroll-margin-top:120px}
+#fx-erp-en .fx-rd-block>*{position:relative;z-index:1}
+#fx-erp-en .fx-te-chip{align-self:flex-start;display:inline-flex;align-items:center;padding:5px 12px;border-radius:100px;background:var(--tint-2);font-size:13px;font-weight:700;letter-spacing:.08em;color:#4e2270;font-variant-numeric:tabular-nums}
+/* ===== s04-magyar-megfeleles · HUNGARIAN COMPLIANCE ===== */
+#fx-erp-en .fx-hu{background:linear-gradient(180deg,#fff 0%,#FBF8FC 22%,#FBF8FC 78%,#fff 100%);overflow:hidden}
+#fx-erp-en .fx-hu-aurora{position:absolute;left:50%;top:64%;width:min(1180px,96%);height:min(760px,64%);transform:translate(-50%,-50%);pointer-events:none;background:radial-gradient(50% 50% at 50% 50%,rgba(102,45,145,.18) 0%,rgba(102,45,145,.10) 36%,rgba(102,45,145,.03) 58%,rgba(102,45,145,0) 74%),radial-gradient(22% 28% at 62% 46%,rgba(241,99,163,.09) 0%,rgba(241,99,163,0) 70%);animation:fxErpEnHuBreathe 16s ease-in-out infinite alternate}
+@keyframes fxErpEnHuBreathe{0%{transform:translate(-50%,-50%) scale(1);opacity:.88}100%{transform:translate(-50%,-50%) scale(1.05);opacity:1}}
+#fx-erp-en .fx-hu-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 64px;align-items:center}
+#fx-erp-en .fx-hu-top .fx-h2{max-width:24ch}
+#fx-erp-en .fx-hu-seal{position:relative;overflow:hidden;margin:0 24px 0 0;width:188px;height:188px;border-radius:50%;background:var(--brand);box-shadow:0 24px 54px rgba(102,45,145,.26);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+#fx-erp-en .fx-hu-seal>.fx-tex{position:absolute;inset:0}
+#fx-erp-en .fx-hu-seal>*:not(.fx-tex){position:relative;z-index:1}
+#fx-erp-en .fx-hu-seal::before{content:"";position:absolute;inset:9px;border-radius:50%;border:1.5px solid rgba(255,255,255,.22);z-index:1}
+#fx-erp-en .fx-hu-seal svg{width:22px;height:22px;stroke-width:1.8;color:var(--lav)}
+#fx-erp-en .fx-hu-seal-b{font-size:30px;font-weight:800;line-height:1;letter-spacing:-0.03em;color:#fff;white-space:nowrap}
+#fx-erp-en .fx-hu-seal-c{max-width:16ch;font-size:12px;letter-spacing:.04em;font-weight:600;line-height:1.3;color:rgba(255,255,255,.92)}
+@keyframes fxErpEnHuSpin{to{transform:rotate(360deg)}}
+#fx-erp-en .fx-hu-q{position:relative;display:block;background:#fff;border:1px solid var(--edge);border-radius:24px;padding:clamp(26px,3vw,40px);padding-right:clamp(88px,9vw,120px);box-shadow:0 18px 44px rgba(46,14,70,.06)}
+#fx-erp-en .fx-hu-orn{position:absolute;top:22px;right:24px;display:inline-flex;color:var(--lav);line-height:0}
+#fx-erp-en .fx-hu-orn svg{width:52px;height:52px;stroke-width:1.4;fill:var(--tint-2)}
+#fx-erp-en .fx-hu-q blockquote{margin:0}
+#fx-erp-en .fx-hu-q blockquote p{margin:0;max-width:62ch;font-size:clamp(18px,1.7vw,20px);font-weight:500;line-height:1.7;color:var(--ink);text-wrap:pretty}
+#fx-erp-en .fx-hu-q figcaption{margin-top:18px;font-size:15px;font-weight:600;color:var(--brand)}
+#fx-erp-en .fx-hu-usp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:28px;overflow:hidden;background:rgba(255,255,255,.38);-webkit-backdrop-filter:blur(24px) saturate(1.15);backdrop-filter:blur(24px) saturate(1.15);border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 1px rgba(102,45,145,.07),0 30px 70px -10px rgba(102,45,145,.16)}
+#fx-erp-en .fx-hu-u{display:flex;flex-direction:column;gap:14px;padding:32px 28px 34px;background:rgba(255,255,255,.48);box-shadow:1px 0 0 rgba(102,45,145,.10),0 1px 0 rgba(102,45,145,.10);transition:background-color .25s ease}
+#fx-erp-en .fx-hu-u:hover{background:rgba(255,255,255,.95)}
+#fx-erp-en .fx-hu-u:hover .fx-rl2-ico{background:var(--brand);color:#fff;transform:rotate(-8deg) scale(1.08)}
+#fx-erp-en .fx-hu-p{margin:0;font-size:15px;line-height:1.65;color:var(--body);text-wrap:pretty}
+#fx-erp-en .fx-hu-nav{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:32px 28px 34px;background:var(--brand);color:#fff}
+#fx-erp-en .fx-hu-nav>.fx-tex{position:absolute;right:-30%;bottom:-40%;width:150%;height:140%;pointer-events:none}
+#fx-erp-en .fx-hu-nav>*:not(.fx-tex){position:relative;z-index:1}
+#fx-erp-en .fx-hu-nav .fx-rl2-ico{background:rgba(255,255,255,.16);color:#fff}
+#fx-erp-en .fx-hu-nav-b{margin:4px 0 0;font-size:clamp(20px,2vw,24px);font-weight:700;line-height:1.15;letter-spacing:-0.01em;color:#fff}
+#fx-erp-en .fx-hu-nav-b span{display:block;font-size:clamp(44px,4.4vw,56px);font-weight:800;line-height:1;letter-spacing:-0.04em}
+#fx-erp-en .fx-hu-nav-c{margin:0;font-size:15px;line-height:1.6;color:rgba(255,255,255,.92)}
+/* ===== s05-iparagak · INDUSTRY SOLUTIONS ===== */
+#fx-erp-en .fx-ip-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+#fx-erp-en .fx-ip-grid>li{display:flex}
+#fx-erp-en .fx-ip-card{position:relative;flex:1;display:flex;flex-direction:column;gap:14px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(24px,2.4vw,30px);transition:transform .2s ease,box-shadow .25s ease,border-color .25s ease}
+#fx-erp-en .fx-ip-card:hover{transform:translateY(-3px);border-color:#D9BFEC;box-shadow:0 20px 44px rgba(102,45,145,.12)}
+#fx-erp-en .fx-ip-card:hover .fx-rl2-ico{transform:rotate(-6deg) scale(1.06)}
+#fx-erp-en .fx-ip-card:focus-within{outline:3px solid #662D91;outline-offset:3px}
+#fx-erp-en .fx-ip-hd{display:flex;align-items:center;gap:14px;padding-right:48px;margin-bottom:2px}
+#fx-erp-en .fx-ip-badge{display:inline-flex;padding:5px 10px;border-radius:6px;background:var(--tint-2);font-size:12px;font-weight:700;letter-spacing:.1em;line-height:1.3;color:#4e2270}
+#fx-erp-en .fx-ip-a{color:inherit!important;text-decoration:none}
+#fx-erp-en .fx-ip-a:focus-visible{outline:none}
+#fx-erp-en .fx-ip-a::after{content:"";position:absolute;inset:0;border-radius:20px;z-index:2}
+#fx-erp-en .fx-ip-arr{position:absolute;top:clamp(24px,2.4vw,30px);right:clamp(24px,2.4vw,30px);display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--tint-2);color:var(--brand);transition:background-color .2s ease,color .2s ease,transform .25s ease}
+#fx-erp-en .fx-ip-arr svg{width:18px;height:18px;stroke-width:2.2}
+#fx-erp-en .fx-ip-card:hover .fx-ip-arr{background:var(--brand);color:#fff;transform:translateX(3px)}
+#fx-erp-en .fx-ip-p{margin:0;font-size:15.5px;line-height:1.7;color:var(--body);text-wrap:pretty}
+/* ===== s06-arazas-finanszirozas · PRICING & FINANCING ===== */
+#fx-erp-en .fx-ar-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch}
+#fx-erp-en .fx-ar-f{display:flex;flex-direction:column;gap:22px;background:var(--tint);border:1px solid var(--edge);border-radius:24px;padding:clamp(26px,3vw,40px)}
+#fx-erp-en .fx-ar-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+#fx-erp-en .fx-ar-list li{display:flex;gap:14px;align-items:center;padding:14px 16px;background:#fff;border:1px solid var(--edge);border-radius:14px}
+#fx-erp-en .fx-ar-list .fx-rl2-ico{width:42px;height:42px;flex:0 0 42px;border-radius:10px}
+#fx-erp-en .fx-ar-list .fx-rl2-ico svg{width:20px;height:20px}
+#fx-erp-en .fx-ar-list p{margin:0;display:flex;flex-direction:column;gap:2px;font-size:15px;line-height:1.55;color:var(--body)}
+#fx-erp-en.fx-erp-en .fx-ar-list strong{font-size:16px;font-weight:700}
+#fx-erp-en .fx-ar-g{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:20px;background:linear-gradient(164deg,#662D91 0%,#471D62 100%);color:#fff;border-radius:24px;padding:clamp(26px,3vw,40px);box-shadow:0 24px 54px rgba(102,45,145,.22)}
+#fx-erp-en .fx-ar-g>.fx-tex{position:absolute;right:-20%;bottom:-30%;width:110%;height:130%;pointer-events:none}
+#fx-erp-en .fx-ar-g>*:not(.fx-tex){position:relative;z-index:1}
+#fx-erp-en .fx-ar-g::after{content:"";position:absolute;top:-80px;right:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(241,99,163,.28) 0%,rgba(241,99,163,0) 65%);pointer-events:none}
+#fx-erp-en .fx-ar-rib{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:6px 16px 6px 6px;border-radius:100px;background:var(--pink);color:#3B1857;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 10px 24px rgba(181,68,123,.35)}
+#fx-erp-en .fx-ar-rib span{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#fff;color:#B5447B}
+#fx-erp-en .fx-ar-rib svg{width:15px;height:15px;stroke-width:2.6}
+#fx-erp-en .fx-ar-g-h3{margin:0;font-size:clamp(24px,2.6vw,32px);font-weight:700;line-height:1.15;letter-spacing:-0.02em;color:#fff;text-wrap:balance}
+#fx-erp-en .fx-ar-prog{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+#fx-erp-en .fx-ar-prog li{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:100px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);font-size:14px;font-weight:600;line-height:1.3;color:#fff}
+#fx-erp-en .fx-ar-prog li::before{content:"";flex:0 0 6px;height:6px;border-radius:1px;background:#fff;transform:rotate(45deg)}
+#fx-erp-en .fx-ar-g-p{margin:0;max-width:56ch;font-size:16.5px;line-height:1.7;color:rgba(255,255,255,.92);text-wrap:pretty}
+#fx-erp-en .fx-ar-g .fx-cta-btn{margin-top:auto;align-self:flex-start}
+#fx-erp-en .fx-ar-g :focus-visible{outline-color:#fff}
+/* ===== s08-bevezetes · IMPLEMENTATION IN 6 STEPS ===== */
+#fx-erp-en .fx-vc{position:relative}
+#fx-erp-en .fx-vc-line{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--lav);overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 48px,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(180deg,transparent,#000 48px,#000 calc(100% - 48px),transparent)}
+#fx-erp-en .fx-vc-fill{position:absolute;inset:0;background:linear-gradient(180deg,#B98ADB,#662D91);transform-origin:center top;transform:scaleY(0);transition:transform .2s linear}
+#fx-erp-en .fx-vc-list{position:relative;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(28px,4vh,44px)}
+#fx-erp-en .fx-vc-row{display:grid;grid-template-columns:minmax(0,1fr) 104px minmax(0,1fr);align-items:center}
+#fx-erp-en .fx-vc-dur{grid-column:1;grid-row:1;justify-self:end}
+#fx-erp-en .fx-vc-node{grid-column:2;grid-row:1;justify-self:center;position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid var(--lav);color:#4e2270;font-size:17px;font-weight:800;box-shadow:0 0 0 8px rgba(102,45,145,.06)}
+#fx-erp-en .fx-vc-node::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #662D91;opacity:0;pointer-events:none}
+#fx-erp-en .fx-vc-row.fx-is-on .fx-vc-node{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 0 0 8px rgba(102,45,145,.14),0 0 0 18px rgba(102,45,145,.05),0 12px 32px rgba(102,45,145,.35)}
+#fx-erp-en .fx-vc-row.fx-is-on .fx-vc-node::after{animation:fxErpEnVcRing 2.4s ease-out infinite}
+@keyframes fxErpEnVcRing{0%{opacity:.5;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+#fx-erp-en .fx-vc-card{grid-column:3;grid-row:1;position:relative;display:flex;flex-direction:column;gap:12px;background:#fff;border:1px solid var(--edge);border-radius:22px;box-shadow:0 18px 44px rgba(46,14,70,.06);padding:clamp(22px,2.4vw,30px)}
+#fx-erp-en .fx-vc-card::before{content:"";position:absolute;top:50%;left:-8px;width:14px;height:14px;margin-top:-7px;background:#fff;border-left:1px solid var(--edge);border-bottom:1px solid var(--edge);transform:rotate(45deg)}
+#fx-erp-en .fx-vc-row--rev .fx-vc-dur{grid-column:3;justify-self:start}
+#fx-erp-en .fx-vc-row--rev .fx-vc-card{grid-column:1}
+#fx-erp-en .fx-vc-row--rev .fx-vc-card::before{left:auto;right:-8px;border:0;border-right:1px solid var(--edge);border-top:1px solid var(--edge)}
+#fx-erp-en.fx-root.fx-erp-en .fx-vc-h3.fx-h3{font-size:clamp(20px,2vw,24px);letter-spacing:-0.015em}
+#fx-erp-en .fx-vc-card p{margin:0;font-size:16px;line-height:1.7;color:var(--body);text-wrap:pretty}
+#fx-erp-en .fx-vc-dur,#fx-erp-en .fx-vc-card{transition:opacity .7s ease,transform .7s cubic-bezier(.22,.7,.24,1)}
+#fx-erp-en .fx-vc-card{transition-delay:.15s}
+#fx-erp-en .fx-vc-node{transition:opacity .5s ease .08s,transform .5s cubic-bezier(.22,.7,.24,1) .08s,background-color .4s ease,border-color .4s ease,color .4s ease,box-shadow .4s ease}
+#fx-erp-en.fx-rv-ready .fx-vc-row:not(.fx-vc-in) .fx-vc-dur{opacity:0;transform:translateX(-24px)}
+#fx-erp-en.fx-rv-ready .fx-vc-row--rev:not(.fx-vc-in) .fx-vc-dur{transform:translateX(24px)}
+#fx-erp-en.fx-rv-ready .fx-vc-row:not(.fx-vc-in) .fx-vc-card{opacity:0;transform:translateX(24px)}
+#fx-erp-en.fx-rv-ready .fx-vc-row--rev:not(.fx-vc-in) .fx-vc-card{transform:translateX(-24px)}
+#fx-erp-en.fx-rv-ready .fx-vc-row:not(.fx-vc-in) .fx-vc-node{opacity:0;transform:scale(.6)}
+#fx-erp-en .fx-bv-sum{position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px 24px;align-items:center;width:100%;max-width:1040px;margin:0 auto;padding:clamp(26px,3vw,40px);border-radius:24px;background:var(--brand);color:#fff;box-shadow:0 24px 54px rgba(102,45,145,.22)}
+#fx-erp-en .fx-bv-sum>.fx-tex{position:absolute;right:-12%;bottom:-40%;width:80%;height:160%;pointer-events:none}
+#fx-erp-en .fx-bv-sum>*:not(.fx-tex){position:relative;z-index:1}
+#fx-erp-en .fx-bv-sum>.fx-rl2-ico{width:56px;height:56px;flex:0 0 56px;border-radius:14px;background:rgba(255,255,255,.16);color:#fff}
+#fx-erp-en .fx-bv-sum>.fx-rl2-ico svg{width:28px;height:28px}
+#fx-erp-en .fx-bv-sum-h3{margin:0;font-size:clamp(20px,2.1vw,26px);font-weight:700;line-height:1.2;letter-spacing:-0.015em;color:#fff;text-wrap:balance}
+#fx-erp-en .fx-bv-sum-t p{margin:8px 0 0;font-size:16px;line-height:1.6;color:rgba(255,255,255,.9)}
+#fx-erp-en .fx-bv-sum :focus-visible{outline-color:#fff}
+/* ===== s09-esettanulmanyok · CASE STUDIES ===== */
+#fx-erp-en .fx-cs-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+#fx-erp-en .fx-cs-grid>li{display:flex}
+#fx-erp-en .fx-cs-card{flex:1;display:flex;flex-direction:column;gap:18px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(24px,2.6vw,32px);transition:transform .2s ease,box-shadow .25s ease,border-color .25s ease}
+#fx-erp-en .fx-cs-card:hover{transform:translateY(-3px);border-color:#D9BFEC;box-shadow:0 20px 44px rgba(102,45,145,.12)}
+#fx-erp-en .fx-cs-hd{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+#fx-erp-en .fx-cs-tag{display:inline-flex;padding:5px 10px;border-radius:6px;background:var(--tint-2);font-size:12px;font-weight:700;letter-spacing:.1em;line-height:1.3;text-transform:uppercase;color:#4e2270}
+#fx-erp-en .fx-cs-card .fx-st{background:var(--tint);box-shadow:none;width:100%}
+#fx-erp-en .fx-cs-p{margin:0;font-size:15.5px;line-height:1.7;color:var(--body);text-wrap:pretty}
+#fx-erp-en .fx-cs-card .fx-ph-link{margin-top:auto}
+#fx-erp-en .fx-cs-more{display:flex;justify-content:center}
+/* ===== s10-cta · CTA ===== */
+#fx-erp-en #s10-cta{background:#fff;border-top:1px solid var(--edge);padding:clamp(80px,10vh,140px) 80px clamp(96px,11vh,150px)}
+#fx-erp-en .fx-cta-panel{position:relative;overflow:hidden;max-width:960px;margin:0 auto;background:var(--brand);color:#fff;border-radius:24px;padding:clamp(40px,5vw,68px) clamp(24px,4vw,56px);text-align:center;box-shadow:0 30px 70px rgba(102,45,145,.26);clip-path:polygon(0 0,100% 0,100% calc(100% - 64px),calc(100% - 64px) 100%,0 100%)}
+#fx-erp-en .fx-cta-panel>*{position:relative;z-index:1}
+#fx-erp-en .fx-cta-chip{display:block;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--lav);margin:0 0 16px}
+#fx-erp-en .fx-cta-h2{margin:0 0 14px;font-size:clamp(26px,3vw,38px);font-weight:700;line-height:1.2;letter-spacing:-0.02em;color:#fff}
+#fx-erp-en .fx-cta-p{max-width:54ch;margin:0 auto 30px;font-size:17px;line-height:1.7;color:rgba(255,255,255,.9)}
+#fx-erp-en .fx-cta-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px}
+#fx-erp-en .fx-cta-link{color:#fff!important;font-weight:600;font-size:15px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45);padding-bottom:2px;transition:border-color .2s ease}
+#fx-erp-en .fx-cta-link:hover{border-bottom-color:#fff}
+#fx-erp-en .fx-cta-panel :focus-visible{outline-color:#fff}
+/* ===== reveal animation + responsive breakpoints ===== */
+#fx-erp-en .fx-rv{opacity:1}
+#fx-erp-en.fx-rv-ready .fx-rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+#fx-erp-en.fx-rv-ready .fx-rv.fx-is-in{opacity:1;transform:none}
+@media (hover:none){
+#fx-erp-en .fx-pn-card:hover,#fx-erp-en .fx-ip-card:hover,#fx-erp-en .fx-cs-card:hover,#fx-erp-en .fx-pill:hover,#fx-erp-en .fx-cta-btn:hover{transform:none;box-shadow:none}
+#fx-erp-en .fx-ip-card:hover .fx-rl2-ico,#fx-erp-en .fx-pn-card:hover .fx-rl2-ico,#fx-erp-en .fx-hu-u:hover .fx-rl2-ico{transform:none}
+}
+@media (max-width:1180px){
+#fx-erp-en .fx-pt-grid{gap:10px;--la:2000;--lw:92;--lh:40}
+}
+@container fx-erp-en (max-width:1180px){
+#fx-erp-en .fx-pt-grid{gap:10px;--la:2000;--lw:92;--lh:40}
+}
+@media (max-width:1024px){
+#fx-erp-en #s01-hero,#fx-erp-en .fx-sec,#fx-erp-en #s10-cta{padding-left:32px;padding-right:32px}
+#fx-erp-en .fx-cta-panel{clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),calc(100% - 44px) 100%,0 100%)}
+#fx-erp-en .fx-sec{padding-top:clamp(72px,9vw,96px);padding-bottom:clamp(72px,9vw,96px)}
+#fx-erp-en .fx-st-row{grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px}
+#fx-erp-en .fx-pt-grid{grid-template-columns:repeat(4,minmax(0,1fr));max-width:720px;margin:0 auto;width:100%;--la:2400;--lw:108;--lh:44}
+#fx-erp-en .fx-pn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#fx-erp-en .fx-rd-layout{display:block}
+#fx-erp-en .fx-sn{position:static;margin:0 0 24px;padding:12px}
+#fx-erp-en .fx-sn ul{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px}
+#fx-erp-en .fx-sn-a{padding:5px 14px 5px 5px;border-radius:100px;background:var(--tint);border:1px solid var(--edge);font-size:14.5px}
+#fx-erp-en .fx-sn-n{width:30px;height:30px;flex-basis:30px;border-radius:50%;font-size:12px}
+#fx-erp-en .fx-sn-pg{display:none}
+#fx-erp-en .fx-hu-usp{grid-template-columns:repeat(2,minmax(0,1fr))}
+#fx-erp-en .fx-ip-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+}
+@container fx-erp-en (max-width:1024px){
+#fx-erp-en #s01-hero,#fx-erp-en .fx-sec,#fx-erp-en #s10-cta{padding-left:32px;padding-right:32px}
+#fx-erp-en .fx-cta-panel{clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),calc(100% - 44px) 100%,0 100%)}
+#fx-erp-en .fx-sec{padding-top:clamp(72px,9vw,96px);padding-bottom:clamp(72px,9vw,96px)}
+#fx-erp-en .fx-st-row{grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px}
+#fx-erp-en .fx-pt-grid{grid-template-columns:repeat(4,minmax(0,1fr));max-width:720px;margin:0 auto;width:100%;--la:2400;--lw:108;--lh:44}
+#fx-erp-en .fx-pn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#fx-erp-en .fx-rd-layout{display:block}
+#fx-erp-en .fx-sn{position:static;margin:0 0 24px;padding:12px}
+#fx-erp-en .fx-sn ul{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px}
+#fx-erp-en .fx-sn-a{padding:5px 14px 5px 5px;border-radius:100px;background:var(--tint);border:1px solid var(--edge);font-size:14.5px}
+#fx-erp-en .fx-sn-n{width:30px;height:30px;flex-basis:30px;border-radius:50%;font-size:12px}
+#fx-erp-en .fx-sn-pg{display:none}
+#fx-erp-en .fx-hu-usp{grid-template-columns:repeat(2,minmax(0,1fr))}
+#fx-erp-en .fx-ip-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+}
+@media (max-width:900px){
+#fx-erp-en .fx-hu-top{grid-template-columns:minmax(0,1fr)}
+#fx-erp-en .fx-hu-seal{order:-1;margin:0;width:156px;height:156px}
+#fx-erp-en .fx-hu-seal-b{font-size:26px}
+#fx-erp-en .fx-ar-grid{grid-template-columns:minmax(0,1fr)}
+#fx-erp-en .fx-cs-grid{grid-template-columns:minmax(0,1fr);max-width:640px;width:100%;margin:0 auto}
+}
+@container fx-erp-en (max-width:900px){
+#fx-erp-en .fx-hu-top{grid-template-columns:minmax(0,1fr)}
+#fx-erp-en .fx-hu-seal{order:-1;margin:0;width:156px;height:156px}
+#fx-erp-en .fx-hu-seal-b{font-size:26px}
+#fx-erp-en .fx-ar-grid{grid-template-columns:minmax(0,1fr)}
+#fx-erp-en .fx-cs-grid{grid-template-columns:minmax(0,1fr);max-width:640px;width:100%;margin:0 auto}
+}
+@media (max-width:820px){
+#fx-erp-en .fx-ph-link,#fx-erp-en .fx-cta-link{position:relative}
+#fx-erp-en .fx-ph-link::before,#fx-erp-en .fx-cta-link::before{content:"";position:absolute;left:-6px;right:-6px;top:-11px;bottom:-11px}
+#fx-erp-en #s01-hero{padding:64px 20px 72px}
+#fx-erp-en .fx-sec{padding:72px 20px}
+#fx-erp-en #s10-cta{padding:72px 20px 88px}
+#fx-erp-en .fx-vc-line{left:23px}
+#fx-erp-en .fx-vc-list{gap:32px}
+#fx-erp-en .fx-vc-row,#fx-erp-en .fx-vc-row--rev{grid-template-columns:46px minmax(0,1fr);column-gap:14px;row-gap:12px;align-items:start}
+#fx-erp-en .fx-vc-node{grid-column:1;grid-row:1/3;align-self:start;width:46px;height:46px;font-size:15px}
+#fx-erp-en .fx-vc-dur,#fx-erp-en .fx-vc-row--rev .fx-vc-dur{grid-column:2;grid-row:1;justify-self:start}
+#fx-erp-en .fx-vc-card,#fx-erp-en .fx-vc-row--rev .fx-vc-card{grid-column:2;grid-row:2}
+#fx-erp-en .fx-vc-card::before{display:none}
+#fx-erp-en .fx-ph-stat{padding:5px 16px 5px 5px}
+#fx-erp-en .fx-ph-stat .fx-rl2-ico{width:34px;height:34px;flex-basis:34px}
+#fx-erp-en .fx-ph-stat b{font-size:17px}
+#fx-erp-en.fx-rv-ready .fx-vc-row:not(.fx-vc-in) .fx-vc-dur,#fx-erp-en.fx-rv-ready .fx-vc-row--rev:not(.fx-vc-in) .fx-vc-dur,#fx-erp-en.fx-rv-ready .fx-vc-row:not(.fx-vc-in) .fx-vc-card,#fx-erp-en.fx-rv-ready .fx-vc-row--rev:not(.fx-vc-in) .fx-vc-card{transform:translateY(16px)}
+#fx-erp-en .fx-bv-sum{grid-template-columns:minmax(0,1fr);justify-items:start}
+}
+@container fx-erp-en (max-width:820px){
+#fx-erp-en .fx-ph-link,#fx-erp-en .fx-cta-link{position:relative}
+#fx-erp-en .fx-ph-link::before,#fx-erp-en .fx-cta-link::before{content:"";position:absolute;left:-6px;right:-6px;top:-11px;bottom:-11px}
+#fx-erp-en #s01-hero{padding:64px 20px 72px}
+#fx-erp-en .fx-sec{padding:72px 20px}
+#fx-erp-en #s10-cta{padding:72px 20px 88px}
+#fx-erp-en .fx-vc-line{left:23px}
+#fx-erp-en .fx-vc-list{gap:32px}
+#fx-erp-en .fx-vc-row,#fx-erp-en .fx-vc-row--rev{grid-template-columns:46px minmax(0,1fr);column-gap:14px;row-gap:12px;align-items:start}
+#fx-erp-en .fx-vc-node{grid-column:1;grid-row:1/3;align-self:start;width:46px;height:46px;font-size:15px}
+#fx-erp-en .fx-vc-dur,#fx-erp-en .fx-vc-row--rev .fx-vc-dur{grid-column:2;grid-row:1;justify-self:start}
+#fx-erp-en .fx-vc-card,#fx-erp-en .fx-vc-row--rev .fx-vc-card{grid-column:2;grid-row:2}
+#fx-erp-en .fx-vc-card::before{display:none}
+#fx-erp-en .fx-ph-stat{padding:5px 16px 5px 5px}
+#fx-erp-en .fx-ph-stat .fx-rl2-ico{width:34px;height:34px;flex-basis:34px}
+#fx-erp-en .fx-ph-stat b{font-size:17px}
+#fx-erp-en.fx-rv-ready .fx-vc-row:not(.fx-vc-in) .fx-vc-dur,#fx-erp-en.fx-rv-ready .fx-vc-row--rev:not(.fx-vc-in) .fx-vc-dur,#fx-erp-en.fx-rv-ready .fx-vc-row:not(.fx-vc-in) .fx-vc-card,#fx-erp-en.fx-rv-ready .fx-vc-row--rev:not(.fx-vc-in) .fx-vc-card{transform:translateY(16px)}
+#fx-erp-en .fx-bv-sum{grid-template-columns:minmax(0,1fr);justify-items:start}
+}
+@media (max-width:560px){
+#fx-erp-en .fx-hero-cta{flex-direction:column;width:100%}
+#fx-erp-en .fx-hero-cta .fx-pill{width:100%}
+#fx-erp-en .fx-st-row{gap:12px}
+#fx-erp-en .fx-st{padding:20px 16px 18px}
+#fx-erp-en .fx-st-top{font-size:12px;letter-spacing:1.5px}
+#fx-erp-en .fx-pt-grid{gap:8px;--la:1300;--lw:66;--lh:30}
+#fx-erp-en .fx-pt-tile{height:64px;padding:8px;border-radius:12px}
+#fx-erp-en .fx-pn-grid,#fx-erp-en .fx-hu-usp,#fx-erp-en .fx-ip-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+#fx-erp-en .fx-hu-usp{gap:0}
+#fx-erp-en .fx-hu-u,#fx-erp-en .fx-hu-nav{padding:26px 22px 28px}
+#fx-erp-en .fx-hu-q{padding:56px 22px 26px}
+#fx-erp-en .fx-hu-orn{top:16px;right:18px}
+#fx-erp-en .fx-hu-orn svg{width:40px;height:40px}
+#fx-erp-en .fx-md-h3{align-items:flex-start}
+#fx-erp-en .fx-rd-block{padding:24px 20px}
+#fx-erp-en .fx-sn{padding:10px}
+#fx-erp-en .fx-sn ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#fx-erp-en .fx-sn ul>li:last-child{grid-column:1/-1}
+#fx-erp-en .fx-sn-a{height:100%;border-radius:14px;font-size:14px;line-height:1.25}
+#fx-erp-en .fx-ar-list li{align-items:flex-start}
+#fx-erp-en .fx-ar-g .fx-cta-btn,#fx-erp-en .fx-bv-sum .fx-cta-btn,#fx-erp-en .fx-cta-panel .fx-cta-btn{width:100%;justify-content:center}
+#fx-erp-en .fx-cs-more .fx-pill{width:100%}
+}
+@container fx-erp-en (max-width:560px){
+#fx-erp-en .fx-hero-cta{flex-direction:column;width:100%}
+#fx-erp-en .fx-hero-cta .fx-pill{width:100%}
+#fx-erp-en .fx-st-row{gap:12px}
+#fx-erp-en .fx-st{padding:20px 16px 18px}
+#fx-erp-en .fx-st-top{font-size:12px;letter-spacing:1.5px}
+#fx-erp-en .fx-pt-grid{gap:8px;--la:1300;--lw:66;--lh:30}
+#fx-erp-en .fx-pt-tile{height:64px;padding:8px;border-radius:12px}
+#fx-erp-en .fx-pn-grid,#fx-erp-en .fx-hu-usp,#fx-erp-en .fx-ip-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+#fx-erp-en .fx-hu-usp{gap:0}
+#fx-erp-en .fx-hu-u,#fx-erp-en .fx-hu-nav{padding:26px 22px 28px}
+#fx-erp-en .fx-hu-q{padding:56px 22px 26px}
+#fx-erp-en .fx-hu-orn{top:16px;right:18px}
+#fx-erp-en .fx-hu-orn svg{width:40px;height:40px}
+#fx-erp-en .fx-md-h3{align-items:flex-start}
+#fx-erp-en .fx-rd-block{padding:24px 20px}
+#fx-erp-en .fx-sn{padding:10px}
+#fx-erp-en .fx-sn ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#fx-erp-en .fx-sn ul>li:last-child{grid-column:1/-1}
+#fx-erp-en .fx-sn-a{height:100%;border-radius:14px;font-size:14px;line-height:1.25}
+#fx-erp-en .fx-ar-list li{align-items:flex-start}
+#fx-erp-en .fx-ar-g .fx-cta-btn,#fx-erp-en .fx-bv-sum .fx-cta-btn,#fx-erp-en .fx-cta-panel .fx-cta-btn{width:100%;justify-content:center}
+#fx-erp-en .fx-cs-more .fx-pill{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+#fx-erp-en.fx-erp-en *,#fx-erp-en.fx-erp-en *::before,#fx-erp-en.fx-erp-en *::after{animation:none!important;transition:none!important}
+#fx-erp-en .fx-rv{opacity:1;transform:none}
+}
+/* ===== Flexium heading system (fx-eyebrow, fx-h1/h2/h3, fx-lead) ===== */
+#fx-erp-en.fx-root{--fx-brand:#662D91;--fx-brand-dark:#4e2270;--fx-ink:#1A1A2E;--fx-ink-strong:#150a22;--fx-sub:#6B7280;--fx-font:'Inter','Roboto',system-ui,-apple-system,"Segoe UI",sans-serif;--fx-gap-eyebrow:16px;--fx-gap-lead:16px;--fx-gap-body:20px;--fx-gap-content:clamp(40px,5vh,56px);--fx-head-w:760px}
+#fx-erp-en.fx-root .fx-eyebrow{display:block;margin:0;padding:0;background:none;font-family:var(--fx-font);font-size:13px;font-weight:600;line-height:1.4;letter-spacing:2px;text-transform:uppercase;color:var(--fx-brand)}
+#fx-erp-en.fx-root .fx-h1{margin:0;font-family:var(--fx-font);font-size:clamp(40px,5.5vw,72px);font-weight:800;line-height:1.06;letter-spacing:-0.03em;color:var(--fx-ink-strong);text-wrap:balance}
+#fx-erp-en.fx-root .fx-h2{margin:0;font-family:var(--fx-font);font-size:clamp(30px,3.5vw,44px);font-weight:700;line-height:1.2;letter-spacing:-0.01em;color:var(--fx-ink);text-wrap:balance}
+#fx-erp-en.fx-root .fx-h3{margin:0;font-family:var(--fx-font);font-size:clamp(22px,2.4vw,28px);font-weight:700;line-height:1.2;letter-spacing:-0.01em;color:var(--fx-ink);text-wrap:balance}
+#fx-erp-en.fx-root .fx-h3.fx-h3--compact{font-size:20px;line-height:1.3;letter-spacing:0;color:var(--fx-brand);text-wrap:pretty}
+#fx-erp-en.fx-root .fx-lead{margin:0;font-family:var(--fx-font);font-size:clamp(16px,1.5vw,17px);font-weight:400;line-height:1.6;letter-spacing:0;color:var(--fx-sub);text-wrap:pretty}
+#fx-erp-en.fx-root .fx-head{display:flex;flex-direction:column;gap:var(--fx-gap-eyebrow)}
+#fx-erp-en.fx-root .fx-head--center{align-items:center;text-align:center;width:100%;max-width:var(--fx-head-w);margin-left:auto;margin-right:auto}
+#fx-erp-en.fx-root .fx-head--center>.fx-h2{max-width:26ch}
+#fx-erp-en.fx-root .fx-head--center>.fx-lead,#fx-erp-en.fx-root .fx-head--left>.fx-lead{max-width:60ch}
+#fx-erp-en.fx-root .fx-head--left{align-items:flex-start;text-align:left}
+#fx-erp-en.fx-root .fx-split{gap:var(--fx-gap-body)}
+#fx-erp-en.fx-root .fx-split>.fx-eyebrow{margin-bottom:calc(var(--fx-gap-eyebrow) - var(--fx-gap-body))}
+#fx-erp-en.fx-root .fx-flow>.fx-h3{margin:36px 0 12px}
+#fx-erp-en.fx-root .fx-flow>.fx-h3:first-child{margin-top:0}
+#fx-erp-en.fx-root .fx-badge{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:46px;padding:0 10px;border-radius:12px;background:var(--fx-brand);color:#fff;font-size:18px;font-weight:800;line-height:1;letter-spacing:-0.02em;box-shadow:0 10px 24px rgba(102,45,145,.22)}
+#fx-erp-en.fx-root .fx-badge svg{width:22px;height:22px;stroke-width:2}
+@media (max-width:600px){
+#fx-erp-en.fx-root .fx-h1{font-size:clamp(32px,8.5vw,40px)}
+}
+@container fx-erp-en (max-width:600px){
+#fx-erp-en.fx-root .fx-h1{font-size:clamp(32px,8.5vw,40px)}
+}
+</style>
+<div class="fx-root fx-erp-en fx-erp-en--bleed" id="fx-erp-en" lang="en">
+<div class="fx-pg-top">
+<!-- ===== s01-hero · HERO ===== -->
+<section id="s01-hero">
+<div class="fx-rl2-inner fx-hero-inner">
+<p class="fx-rl2-chip fx-eyebrow fx-hero-eb">HUNGARIAN-DEVELOPED ERP SOFTWARE</p>
+<h1 class="fx-hero-h1 fx-h1">Flexium ERP Software <span class="fx-h-dash">–</span><br><span class="fx-h-l2">Modern Business Management for Hungarian SMEs</span></h1>
+<p class="fx-hero-lead">Platform-independent. NAV 3.0. EKÁER. Grant-financeable. 20 years, 100+ companies.</p>
+<div class="fx-hero-cta">
+<a class="fx-pill" href="https://flexium.hu/en/contact/">Get in Touch <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+<a class="fx-ph-link" href="https://flexium.hu/en/prices/">Open &amp; transparent pricing <span aria-hidden="true">→</span></a>
+</div>
+<ul class="fx-st-row">
+<li class="fx-st"><span class="fx-st-num">15<em>+</em></span><span class="fx-st-top"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path><circle cx="12" cy="8" r="6"></circle></svg></span><span>years of experience</span></span></li>
+<li class="fx-st"><span class="fx-st-num">60<em>+</em></span><span class="fx-st-top"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg></span><span>systems deployed</span></span></li>
+<li class="fx-st"><span class="fx-st-num">1&nbsp;000<em>+</em></span><span class="fx-st-top"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span><span>active users</span></span></li>
+<li class="fx-st"><span class="fx-st-num">30<em>+</em></span><span class="fx-st-top"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"></path></svg></span><span>modules</span></span></li>
+</ul>
+<div class="fx-pt">
+<p class="fx-pt-lbl" id="pt-lbl">OUR PARTNERS</p>
+<ul class="fx-pt-grid" data-norm="" aria-labelledby="pt-lbl">
+<li><span class="fx-pt-tile"><img src="https://flexium.hu/wp-content/uploads/2024/02/mayekava.webp" alt="Mayekawa logo" width="239" height="64" loading="eager" fetchpriority="high" decoding="async"></span></li>
+<li><span class="fx-pt-tile"><img src="https://flexium.hu/wp-content/uploads/2024/02/adoblog-partner.webp" alt="Adóblog logo" width="529" height="100" loading="lazy" decoding="async"></span></li>
+<li><span class="fx-pt-tile"><img src="https://flexium.hu/wp-content/uploads/2024/02/Ami_Italy.webp" alt="Ami Italia logo" width="375" height="119" loading="lazy" decoding="async"></span></li>
+<li data-boost="1.35"><span class="fx-pt-tile"><img src="https://flexium.hu/wp-content/uploads/2024/02/Dobakestarsa.png" alt="Dobák és Társa logo" width="250" height="25" loading="lazy" decoding="async"></span></li>
+<li><span class="fx-pt-tile"><img src="https://flexium.hu/wp-content/uploads/2024/02/papertrade_logo-1024x281.webp" alt="Paper Trade logo" width="1024" height="281" loading="lazy" decoding="async"></span></li>
+<li><span class="fx-pt-tile"><img src="https://flexium.hu/wp-content/uploads/2023/08/logo_tvt.webp" alt="TVT Vagyonvédelem logo" width="532" height="296" loading="lazy" decoding="async"></span></li>
+<li><span class="fx-pt-tile"><img src="https://flexium.hu/wp-content/uploads/2024/02/Cool4U.webp" alt="Cool4U logo" width="168" height="46" loading="lazy" decoding="async"></span></li>
+<li><span class="fx-pt-tile"><img src="https://flexium.hu/wp-content/uploads/2024/05/images.webp" alt="Energofish logo" width="174" height="174" loading="lazy" decoding="async"></span></li>
+<li><span class="fx-pt-tile"><img src="https://flexium.hu/wp-content/uploads/2023/08/logo_homecontroll.webp" alt="HomeControl logo" width="154" height="44" loading="lazy" decoding="async"></span></li>
+<li><span class="fx-pt-tile"><img src="https://flexium.hu/wp-content/uploads/2024/02/Stiefel_logo_magas_kicsi.webp" alt="Stiefel logo" width="192" height="46" loading="lazy" decoding="async"></span></li>
+<li><span class="fx-pt-tile"><img src="https://flexium.hu/wp-content/uploads/2024/02/cropped-RC_logo_RGB_300dpi.webp" alt="Reliable Connection logo" width="200" height="49" loading="lazy" decoding="async"></span></li>
+<li><span class="fx-pt-tile"><img src="https://flexium.hu/wp-content/uploads/2023/08/logo_sanxo.webp" alt="Sanxo logo" width="945" height="631" loading="lazy" decoding="async"></span></li>
+<li><span class="fx-pt-tile"><img src="https://flexium.hu/wp-content/uploads/2023/08/logo_THEISS-1.webp" alt="Theiss Drive logo" width="500" height="186" loading="lazy" decoding="async"></span></li>
+<li><span class="fx-pt-tile"><img src="https://flexium.hu/wp-content/uploads/2023/08/logo_iramko.webp" alt="Iramko logo" width="179" height="74" loading="lazy" decoding="async"></span></li>
+<li><span class="fx-pt-tile"><img src="https://flexium.hu/wp-content/uploads/2023/08/panonnmatics_logo_web.png" alt="Pannonmatics logo" width="268" height="55" loading="lazy" decoding="async"></span></li>
+<li data-boost="1.35"><span class="fx-pt-tile"><img src="https://flexium.hu/wp-content/uploads/2023/08/logo_cadcam.webp" alt="CadCam logo" width="353" height="119" loading="lazy" decoding="async"></span></li>
+</ul>
+</div>
+<ul class="fx-tr">
+<li><span class="fx-tr-ck" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"></path></svg></span>NAV ONLINE INVOICE 3.0</li>
+<li><span class="fx-tr-ck" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"></path></svg></span>EKÁER</li>
+<li><span class="fx-tr-ck" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"></path></svg></span>HUNGARIAN-DEVELOPED</li>
+<li><span class="fx-tr-ck" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"></path></svg></span>GRANT PARTNER</li>
+<li><span class="fx-tr-ck" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"></path></svg></span>MODERN ENTERPRISES PROGRAMME</li>
+</ul>
+</div>
+</section>
+</div>
+<!-- ===== s02-fajdalompontok · PAIN POINTS ===== -->
+<section id="s02-fajdalompontok" class="fx-sec">
+<div class="fx-rl2-inner fx-rv">
+<div class="fx-rl2-head fx-head fx-head--center">
+<p class="fx-rl2-chip fx-rl2-chip--ar fx-eyebrow">SOUNDS FAMILIAR?</p>
+<h2 class="fx-rl2-h2 fx-h2">These are the pain points companies bring to us</h2>
+<p class="fx-lead">If at least one sounds familiar, it’s worth reading on.</p>
+</div>
+<ul class="fx-pn-grid">
+<li><article class="fx-pn-card"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M8 13h2"></path><path d="M14 13h2"></path><path d="M8 17h2"></path><path d="M14 17h2"></path></svg></span><h3 class="fx-pn-h3 fx-h3 fx-h3--compact">Scattered Excel files everywhere</h3><p class="fx-pn-p">Nobody knows which version is current. The product master in the warehouse differs from the one at accounting. Every report is a manual hunt.</p></article></li>
+<li><article class="fx-pn-card"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 22h14"></path><path d="M5 2h14"></path><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"></path><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"></path></svg></span><h3 class="fx-pn-h3 fx-h3 fx-h3--compact"><span class="fx-pn-em">3 days</span> to produce a monthly report</h3><p class="fx-pn-p">Your assistant spends days chasing data across different systems. By the time it’s done, the data is already out of date.</p></article></li>
+<li><article class="fx-pn-card"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg></span><h3 class="fx-pn-h3 fx-h3 fx-h3--compact">NAV compliance, done manually</h3><p class="fx-pn-p">Rewrites after every regulatory change. One wrong VAT code and the risk is on you. The NAV 3.0 migration will drag on for weeks again.</p></article></li>
+<li><article class="fx-pn-card"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"></path><path d="m7.5 4.27 9 5.15"></path><polyline points="3.29 7 12 12 20.71 7"></polyline><line x1="12" x2="12" y1="22" y2="12"></line><path d="m17 13 5 5m-5 0 5-5"></path></svg></span><h3 class="fx-pn-h3 fx-h3 fx-h3--compact">Stock data <span class="fx-pn-ne">≠</span> reality</h3><p class="fx-pn-p">The system shows 50 units, the shelf holds 38. Weekly inventory firefighting, and you still have to tell the customer it’s out of stock.</p></article></li>
+</ul>
+</div>
+</section>
+<!-- ===== s03-technologiai-elonyok · 5 TECHNOLOGY ADVANTAGES ===== -->
+<section id="s03-technologiai-elonyok" class="fx-sec fx-sec--t">
+<div class="fx-rl2-inner">
+<div class="fx-rl2-head fx-rv fx-head fx-head--center">
+<p class="fx-rl2-chip fx-rl2-chip--ar fx-eyebrow">WHY FLEXIUM ERP</p>
+<h2 class="fx-rl2-h2 fx-h2" id="te-title">5 technological advantages that set us apart</h2>
+<p class="fx-lead">Two decades of experience in a modern architecture built with no compromises.</p>
+</div>
+<div class="fx-rd-layout">
+<nav class="fx-sn" aria-labelledby="te-title">
+<ul>
+<li><a class="fx-sn-a" href="#elony-platform-fuggetlenseg" aria-current="true"><span class="fx-sn-n" aria-hidden="true">01</span><span>Platform independence</span></a></li>
+<li><a class="fx-sn-a" href="#elony-felho"><span class="fx-sn-n" aria-hidden="true">02</span><span>Cloud</span></a></li>
+<li><a class="fx-sn-a" href="#elony-modern-architektura"><span class="fx-sn-n" aria-hidden="true">03</span><span>Modern architecture</span></a></li>
+<li><a class="fx-sn-a" href="#elony-rugalmassag"><span class="fx-sn-n" aria-hidden="true">04</span><span>Flexibility &amp; customizability</span></a></li>
+<li><a class="fx-sn-a" href="#elony-biztonsag"><span class="fx-sn-n" aria-hidden="true">05</span><span>Security</span></a></li>
+</ul>
+<span class="fx-sn-pg" aria-hidden="true"><span></span></span>
+</nav>
+<div class="fx-rd-content">
+<article class="fx-rd-block fx-rv" id="elony-platform-fuggetlenseg">
+<h3 class="fx-md-h3 fx-h3"><span class="fx-md-n fx-badge" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 10 2 2 4-4"></path><rect width="20" height="14" x="2" y="3" rx="2"></rect><path d="M12 17v4"></path><path d="M8 21h8"></path></svg></span><span>Platform independence</span></h3>
+<p class="fx-md-p">Flexium is built on open-source technologies: the <strong>Java</strong> development environment and the <strong>MySQL</strong> database engine are fast, cost-efficient and continuously evolving. As a result, Flexium ERP runs on multiple operating systems (<strong>MacOS, Windows, Linux</strong>), , and thanks to its freely usable components there's no need to purchase costly third-party systems.</p>
+<ul class="fx-ph-chips"><li class="fx-ph-chip">Windows / Mac / Linux</li><li class="fx-ph-chip">Java-based</li><li class="fx-ph-chip">MySQL database</li></ul>
+<a class="fx-ph-link" href="https://flexium.hu/dokumentacio/tudasbazis/erp-elonyok/platform-fuggetlenseg/">Read more in the Knowledge Base <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+</article>
+<article class="fx-rd-block fx-rv" id="elony-felho">
+<h3 class="fx-md-h3 fx-h3"><span class="fx-md-n fx-badge" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg></span><span>Cloud</span></h3>
+<p class="fx-md-p">Flexium's cloud-based system efficiently minimizes data traffic <strong>and offers secure, fast remote access from anywhere.</strong> With custom-built data-storage technology and <strong>network encryption</strong>designed for multiple sites and mobile sales reps, there's no need for remote-desktop solutions or terminal servers.</p>
+<ul class="fx-ph-chips"><li class="fx-ph-chip">Network encryption</li><li class="fx-ph-chip">Multi-site</li><li class="fx-ph-chip">Mobile access</li></ul>
+<a class="fx-ph-link" href="https://flexium.hu/dokumentacio/tudasbazis/erp-elonyok/felho/">Read more in the Knowledge Base <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+</article>
+<article class="fx-rd-block fx-rv" id="elony-modern-architektura">
+<h3 class="fx-md-h3 fx-h3"><span class="fx-md-n fx-badge" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg></span><span>Modern architecture</span></h3>
+<p class="fx-md-p">Our system successfully combines <strong>object-based technology</strong> with the <strong>relational database methodologies</strong> that dominate ERP systems. This architecture enables instant navigation between related records and drill-down to any depth.</p>
+<p class="fx-md-p"><strong>The system is fundamentally built on modules and objects</strong>: a modern architecture that allows <strong>rapid implementation</strong> of new modules, features and <strong>custom requirements</strong>.</p>
+<ul class="fx-ph-chips"><li class="fx-ph-chip">Object-oriented</li><li class="fx-ph-chip">Relational database</li><li class="fx-ph-chip">Deep drill-down</li></ul>
+<a class="fx-ph-link" href="https://flexium.hu/dokumentacio/tudasbazis/erp-elonyok/modern-architektura/">Read more in the Knowledge Base <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+</article>
+<article class="fx-rd-block fx-rv" id="elony-rugalmassag">
+<h3 class="fx-md-h3 fx-h3"><span class="fx-md-n fx-badge" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="21" x2="14" y1="4" y2="4"></line><line x1="10" x2="3" y1="4" y2="4"></line><line x1="21" x2="12" y1="12" y2="12"></line><line x1="8" x2="3" y1="12" y2="12"></line><line x1="21" x2="16" y1="20" y2="20"></line><line x1="12" x2="3" y1="20" y2="20"></line><line x1="14" x2="14" y1="2" y2="6"></line><line x1="8" x2="8" y1="10" y2="14"></line><line x1="16" x2="16" y1="18" y2="22"></line></svg></span><span>Flexibility &amp; customizability</span></h3>
+<p class="fx-md-p">Flexium ERP adapts to your business processes with endless flexibility. During deployment and live operation, <strong>process changes are made easily through settings, no development required</strong>. Every report, table and printout is customizable without programming.</p>
+<ul class="fx-ph-chips"><li class="fx-ph-chip">No development needed</li><li class="fx-ph-chip">Custom views</li><li class="fx-ph-chip">Custom printouts</li></ul>
+<a class="fx-ph-link" href="https://flexium.hu/dokumentacio/tudasbazis/erp-elonyok/rugalmas/">Read more in the Knowledge Base <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+</article>
+<article class="fx-rd-block fx-rv" id="elony-biztonsag">
+<h3 class="fx-md-h3 fx-h3"><span class="fx-md-n fx-badge" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></span><span>Security</span></h3>
+<p class="fx-md-p">Flexium's <strong>advanced access-rights management</strong> strongly supports operational security. Users can be assigned traditional access or <strong>data-ownership permissions</strong> <strong>organized into a hierarchy</strong>, and <strong>all data is archived</strong> and traceable, including full retrospective tracking of changes.</p>
+<ul class="fx-ph-chips"><li class="fx-ph-chip">Hierarchical permissions</li><li class="fx-ph-chip">Full audit log</li><li class="fx-ph-chip">Multi-dimensional control</li></ul>
+<a class="fx-ph-link" href="https://flexium.hu/dokumentacio/tudasbazis/erp-elonyok/biztonsag/">Read more in the Knowledge Base <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+</article>
+</div>
+</div>
+</div>
+</section>
+<!-- ===== s04-magyar-megfeleles · HUNGARIAN COMPLIANCE ===== -->
+<section id="s04-magyar-megfeleles" class="fx-sec fx-hu">
+<span class="fx-hu-aurora" aria-hidden="true"></span>
+<div class="fx-rl2-inner">
+<div class="fx-hu-top fx-rv">
+<div class="fx-head fx-head--left">
+<p class="fx-rl2-chip fx-rl2-chip--ar fx-eyebrow">HUNGARIAN LAW, HUNGARIAN MARKET</p>
+<h2 class="fx-rl2-h2 fx-h2">Everything that matters to a Hungarian company: built into the ERP software by default</h2>
+<p class="fx-lead">Not an international product translated into Hungarian. Flexium was born for the Hungarian market.</p>
+</div>
+<p class="fx-hu-seal"><span class="fx-tex" aria-hidden="true"></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg><span class="fx-hu-seal-b">20 YEARS</span><span class="fx-hu-seal-c">DEVELOPED IN HUNGARY, FOR HUNGARY</span></p>
+</div>
+<figure class="fx-hu-q fx-rv">
+<span class="fx-hu-orn" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path></svg></span>
+<div>
+<blockquote><p>When EKÁER and NAV Online Invoice 3.0 were introduced, we were among the first on the market to ensure full regulatory compliance for our clients.</p></blockquote>
+<figcaption>– THE FLEXIUM DEVELOPMENT TEAM</figcaption>
+</div>
+</figure>
+<div class="fx-hu-usp fx-rv">
+<article class="fx-hu-u"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path><path d="M14 8H8"></path><path d="M16 12H8"></path><path d="M13 16H8"></path></svg></span><h3 class="fx-h3 fx-h3--compact">NAV Online Invoice 3.0</h3><p class="fx-hu-p">Real-time data reporting of outgoing and incoming invoices, with automatic VAT-code handling.</p></article>
+<article class="fx-hu-u"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path><circle cx="17" cy="18" r="2"></circle><circle cx="7" cy="18" r="2"></circle></svg></span><h3 class="fx-h3 fx-h3--compact">EKÁER reporting</h3><p class="fx-hu-p">An integrated module since 2014; we track every regulatory change automatically. (EKÁER: Hungary's Electronic Public Road Trade Control System.)</p></article>
+<article class="fx-hu-u"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"></path><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"></path><path d="m14 16-3 3 3 3"></path><path d="M8.293 13.596 7.196 9.5 3.1 10.598"></path><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"></path><path d="m13.378 9.633 4.096 1.098 1.097-4.096"></path></svg></span><h3 class="fx-h3 fx-h3--compact">EPR - Product Fee</h3><p class="fx-hu-p">Product-fee declaration and record-keeping in line with EPR (Extended Producer Responsibility) rules, with built-in calculation.</p></article>
+<article class="fx-hu-u"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg></span><h3 class="fx-h3 fx-h3--compact">Intrastat / Extrastat</h3><p class="fx-hu-p">Automatic generation of EU statistical reporting based on trade transactions.</p></article>
+<article class="fx-hu-u"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="3" x2="21" y1="22" y2="22"></line><line x1="6" x2="6" y1="18" y2="11"></line><line x1="10" x2="10" y1="18" y2="11"></line><line x1="14" x2="14" y1="18" y2="11"></line><line x1="18" x2="18" y1="18" y2="11"></line><polygon points="12 2 20 7 4 7"></polygon></svg></span><h3 class="fx-h3 fx-h3--compact">Banking interface</h3><p class="fx-hu-p">Direct banking connection (e.g. Electra), with automatic bank-statement processing and reconciliation.</p></article>
+<article class="fx-hu-u"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2"></rect><line x1="8" x2="16" y1="6" y2="6"></line><line x1="16" x2="16" y1="14" y2="18"></line><path d="M16 10h.01"></path><path d="M12 10h.01"></path><path d="M8 10h.01"></path><path d="M12 14h.01"></path><path d="M8 14h.01"></path><path d="M12 18h.01"></path><path d="M8 18h.01"></path></svg></span><h3 class="fx-h3 fx-h3--compact">Fixed-asset accounting</h3><p class="fx-hu-p">Parallel records under accounting and tax law, with automatic depreciation calculation.</p></article>
+<article class="fx-hu-u"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="m9 15 2 2 4-4"></path></svg></span><h3 class="fx-h3 fx-h3--compact">MKVK auditor data export</h3><p class="fx-hu-p">Standard data export compliant with the requirements of the Chamber of Hungarian Auditors (MKVK).</p></article>
+<div class="fx-hu-nav"><div class="fx-tex" aria-hidden="true"></div><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path><path d="m9 12 2 2 4-4"></path></svg></span><p class="fx-hu-nav-b"><span>100%</span> NAV-compatible</p><p class="fx-hu-nav-c">Built-in compliance, not a separate plugin.</p></div>
+</div>
+</div>
+</section>
+<!-- ===== s05-iparagak · INDUSTRY SOLUTIONS ===== -->
+<section id="s05-iparagak" class="fx-sec fx-sec--t">
+<div class="fx-rl2-inner">
+<div class="fx-rl2-head fx-rv fx-head fx-head--center">
+<p class="fx-rl2-chip fx-rl2-chip--ar fx-eyebrow">IN YOUR INDUSTRY</p>
+<h2 class="fx-rl2-h2 fx-h2">Industry-specific ERP solutions</h2>
+<p class="fx-lead">Every sector has its own challenges. We know what matters in yours.</p>
+</div>
+<ul class="fx-ip-grid fx-rv">
+<li><article class="fx-ip-card"><span class="fx-ip-arr" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span><div class="fx-ip-hd"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M17 18h1"></path><path d="M12 18h1"></path><path d="M7 18h1"></path></svg></span><span class="fx-ip-badge">MANUFACTURING</span></div><h3 class="fx-h3 fx-h3--compact"><a class="fx-ip-a" href="https://flexium.hu/dokumentacio/tudasbazis/esettanulmanyok/ami-italia/">ERP for manufacturers</a></h3><p class="fx-ip-p">Batch and project manufacturing, MRP, capacity planning, up to 14 production levels. Supports recipe-based and complex manufacturing too.</p></article></li>
+<li><article class="fx-ip-card"><span class="fx-ip-arr" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span><div class="fx-ip-hd"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"></path><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"></path><path d="M2 7h20"></path><path d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7"></path></svg></span><span class="fx-ip-badge">TRADE</span></div><h3 class="fx-h3 fx-h3--compact"><a class="fx-ip-a" href="https://flexium.hu/dokumentacio/tudasbazis/esettanulmanyok/erp-kereskedoknek/">ERP for traders (retail &amp; wholesale)</a></h3><p class="fx-ip-p">Multiple sites, fast stock turnover, B2B pricing, EDI support, high-bay warehouse management.</p></article></li>
+<li><article class="fx-ip-card"><span class="fx-ip-arr" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span><div class="fx-ip-hd"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="19" r="3"></circle><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path><circle cx="18" cy="5" r="3"></circle></svg></span><span class="fx-ip-badge">LOGISTICS</span></div><h3 class="fx-h3 fx-h3--compact"><a class="fx-ip-a" href="https://flexium.hu/dokumentacio/tudasbazis/esettanulmanyok/mg-cargo-automatizalt-logisztika/">ERP for logistics companies</a></h3><p class="fx-ip-p">Inter-site goods movement, transit-warehouse management, EKÁER integration, freight scheduling.</p></article></li>
+<li><article class="fx-ip-card"><span class="fx-ip-arr" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span><div class="fx-ip-hd"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg></span><span class="fx-ip-badge">SERVICES</span></div><h3 class="fx-h3 fx-h3--compact"><a class="fx-ip-a" href="https://flexium.hu/dokumentacio/tudasbazis/esettanulmanyok/erp-projektalapu-szolgaltatoknak/">ERP for project-based service providers</a></h3><p class="fx-ip-p">9-level project controlling, time tracking, plan-vs-actual analysis, project-level stock reservation.</p></article></li>
+<li><article class="fx-ip-card"><span class="fx-ip-arr" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span><div class="fx-ip-hd"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v2z"></path><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"></path><path d="M4 15v-3a6 6 0 0 1 6-6"></path><path d="M14 6a6 6 0 0 1 6 6v3"></path></svg></span><span class="fx-ip-badge">CONSTRUCTION</span></div><h3 class="fx-h3 fx-h3--compact"><a class="fx-ip-a" href="https://flexium.hu/dokumentacio/tudasbazis/esettanulmanyok/erp-epitoipari-es-szakipari-cegeknek/">ERP for construction &amp; trade contractors</a></h3><p class="fx-ip-p">Site-based material management, subcontractor coordination, project-based invoicing, equipment management.</p></article></li>
+<li><article class="fx-ip-card"><span class="fx-ip-arr" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span><div class="fx-ip-hd"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 22 16 8"></path><path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"></path><path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"></path><path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"></path><path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z"></path><path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"></path><path d="M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"></path><path d="M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"></path></svg></span><span class="fx-ip-badge">AGRICULTURE / FOOD</span></div><h3 class="fx-h3 fx-h3--compact"><a class="fx-ip-a" href="https://flexium.hu/dokumentacio/tudasbazis/esettanulmanyok/erp-agrar-es-elelmiszeripari-cegeknek/">ERP for agriculture &amp; food companies</a></h3><p class="fx-ip-p">Batch and LOT tracking, shelf-life management, FEFO logic, excise goods, livestock/crop records.</p></article></li>
+</ul>
+</div>
+</section>
+<!-- ===== s06-arazas-finanszirozas · PRICING & FINANCING ===== -->
+<section id="s06-arazas-finanszirozas" class="fx-sec">
+<div class="fx-rl2-inner">
+<div class="fx-rl2-head fx-rv fx-head fx-head--center">
+<p class="fx-rl2-chip fx-rl2-chip--ar fx-eyebrow">PRICING &amp; FINANCING</p>
+<h2 class="fx-rl2-h2 fx-h2">Transparent pricing with up to 70% grant support</h2>
+<p class="fx-lead">Deployment doesn’t have to mean paying the full price, as savings of several million HUF are achievable through grants.</p>
+</div>
+<div class="fx-ar-grid fx-rv">
+<div class="fx-ar-f">
+<h3 class="fx-md-h3 fx-h3"><span class="fx-md-n fx-badge" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="M7 21h10"></path><path d="M12 3v18"></path><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path></svg></span><span>What does the Flexium price depend on?</span></h3>
+<ul class="fx-ar-list">
+<li><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span><p><strong>Number of users</strong><span>How many colleagues use it concurrently.</span></p></li>
+<li><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"></path></svg></span><p><strong>Selected modules</strong><span>Beyond the core modules, you only pay for what you actually use.</span></p></li>
+<li><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="21" x2="14" y1="4" y2="4"></line><line x1="10" x2="3" y1="4" y2="4"></line><line x1="21" x2="12" y1="12" y2="12"></line><line x1="8" x2="3" y1="12" y2="12"></line><line x1="21" x2="16" y1="20" y2="20"></line><line x1="12" x2="3" y1="20" y2="20"></line><line x1="14" x2="14" y1="2" y2="6"></line><line x1="8" x2="8" y1="10" y2="14"></line><line x1="16" x2="16" y1="18" y2="22"></line></svg></span><p><strong>Depth of customization</strong><span>From standard parameterization to bespoke development.</span></p></li>
+<li><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22v-5"></path><path d="M9 8V2"></path><path d="M15 8V2"></path><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"></path></svg></span><p><strong>Number of integrations</strong><span>Webshop, bank, machine, external system.</span></p></li>
+</ul>
+<a class="fx-ph-link" href="https://flexium.hu/en/prices/">Detailed pricing <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+</div>
+<div class="fx-ar-g">
+<div class="fx-tex" aria-hidden="true"></div>
+<p class="fx-ar-rib"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="19" x2="5" y1="5" y2="19"></line><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg></span>Up to 70% off</p>
+<h3 class="fx-ar-g-h3">Grant support of up to 70%</h3>
+<ul class="fx-ar-prog">
+<li>DIMOP Plusz grants</li>
+<li>GINOP Plusz grants</li>
+<li>Demján Sándor Programme</li>
+<li>Modern Enterprises Programme</li>
+</ul>
+<p class="fx-ar-g-p">We are an accredited IT supplier under the Modern Enterprises Programme. We support you through the entire grant process, from application to final report.</p>
+<a class="fx-cta-btn" href="https://flexium.hu/en/contact/">Request grant consultation <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+</div>
+</div>
+</div>
+</section>
+<!-- ===== s08-bevezetes · IMPLEMENTATION IN 6 STEPS ===== -->
+<section id="s08-bevezetes" class="fx-sec fx-sec--t">
+<div class="fx-rl2-inner">
+<div class="fx-rl2-head fx-rv fx-head fx-head--center">
+<p class="fx-rl2-chip fx-rl2-chip--ar fx-eyebrow">WHAT TO EXPECT DURING IMPLEMENTATION</p>
+<h2 class="fx-rl2-h2 fx-h2" id="bv-title">ERP implementation in 6 steps, in 3–6 months</h2>
+<p class="fx-lead">You’ll know exactly what happens next, when, and who’s responsible.</p>
+</div>
+<div class="fx-vc" data-vc="">
+<span class="fx-vc-line" aria-hidden="true"><span class="fx-vc-fill"></span></span>
+<ol class="fx-vc-list" aria-labelledby="bv-title">
+<li class="fx-vc-row"><div class="fx-vc-dur"><span class="fx-ph-stat"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span><b>~1 week</b></span></div><span class="fx-vc-node" aria-hidden="true">01</span><article class="fx-vc-card"><h3 class="fx-vc-h3 fx-h3">Needs assessment &amp; migration plan</h3><p>Free consultation. Whether you currently use Excel, off-the-shelf software, or another ERP, we’ll map out your transition options.</p></article></li>
+<li class="fx-vc-row fx-vc-row--rev"><div class="fx-vc-dur"><span class="fx-ph-stat"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span><b>2–4 weeks</b></span></div><span class="fx-vc-node" aria-hidden="true">02</span><article class="fx-vc-card"><h3 class="fx-vc-h3 fx-h3">Process mapping &amp; system design</h3><p>We analyze your company’s workflows and design the optimal way to map them into the new system.</p></article></li>
+<li class="fx-vc-row"><div class="fx-vc-dur"><span class="fx-ph-stat"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span><b>4–8 weeks</b></span></div><span class="fx-vc-node" aria-hidden="true">03</span><article class="fx-vc-card"><h3 class="fx-vc-h3 fx-h3">Configuration &amp; customization</h3><p>We tailor the system to your workflows through built-in settings, adding custom development only where strictly necessary.</p></article></li>
+<li class="fx-vc-row fx-vc-row--rev"><div class="fx-vc-dur"><span class="fx-ph-stat"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span><b>2–4 weeks</b></span></div><span class="fx-vc-node" aria-hidden="true">04</span><article class="fx-vc-card"><h3 class="fx-vc-h3 fx-h3">Data migration &amp; integration</h3><p>Importing your master data (products, clients, and open items) and connecting your e-commerce platforms, banking, and NAV.</p></article></li>
+<li class="fx-vc-row"><div class="fx-vc-dur"><span class="fx-ph-stat"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span><b>2–3 weeks</b></span></div><span class="fx-vc-node" aria-hidden="true">05</span><article class="fx-vc-card"><h3 class="fx-vc-h3 fx-h3">User training &amp; testing</h3><p>Small-group training for your key users, followed by a hands-on testing period using live data.</p></article></li>
+<li class="fx-vc-row fx-vc-row--rev"><div class="fx-vc-dur"><span class="fx-ph-stat"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z"></path></svg></span><b>Ongoing</b></span></div><span class="fx-vc-node" aria-hidden="true">06</span><article class="fx-vc-card"><h3 class="fx-vc-h3 fx-h3">Go-live &amp; post-launch support</h3><p>On-site assistance during the first weeks, a free post-implementation audit, and reliable long-term support.</p></article></li>
+</ol>
+</div>
+<div class="fx-bv-sum fx-rv">
+<div class="fx-tex" aria-hidden="true"></div>
+<span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M16 2v4"></path><path d="M3 10h18"></path><path d="M8 2v4"></path><path d="M17 14h-6"></path><path d="M13 18H7"></path><path d="M7 14h.01"></path><path d="M17 18h.01"></path></svg></span>
+<div class="fx-bv-sum-t"><h3 class="fx-bv-sum-h3">Typical implementation timeline: 3–6 months</h3><p>May vary depending on project complexity and the number of integrations.</p></div>
+<a class="fx-cta-btn" href="https://flexium.hu/en/contact/">Book a free consultation <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+</div>
+</div>
+</section>
+<!-- ===== s09-esettanulmanyok · CASE STUDIES ===== -->
+<section id="s09-esettanulmanyok" class="fx-sec">
+<div class="fx-rl2-inner">
+<div class="fx-rl2-head fx-rv fx-head fx-head--center">
+<p class="fx-rl2-chip fx-rl2-chip--ar fx-eyebrow">PROVEN IN PRACTICE</p>
+<h2 class="fx-rl2-h2 fx-h2">Successful rollouts with tangible results</h2>
+<p class="fx-lead">Real clients, real numbers.</p>
+</div>
+<ul class="fx-cs-grid fx-rv">
+<li><article class="fx-cs-card">
+<div class="fx-cs-hd"><span class="fx-cs-tag">Manufacturing</span><h3 class="fx-h3">Ami Italia</h3></div>
+<div class="fx-st"><span class="fx-st-num">−50<em>%</em></span><span class="fx-st-top"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="10" x2="14" y1="2" y2="2"></line><line x1="12" x2="15" y1="14" y2="11"></line><circle cx="12" cy="14" r="8"></circle></svg></span><span>Reduction in admin time</span></span></div>
+<p class="fx-cs-p">We implemented multi-level production planning and real-time tracking to ensure complete vertical traceability. As a result, the company easily meets the strictest quality assurance standards and effortlessly generates the specialized compliance documentation required in its sector.</p>
+<a class="fx-ph-link" href="https://flexium.hu/dokumentacio/tudasbazis/esettanulmanyok/ami-italia/">Read full case study <span aria-hidden="true">→</span></a>
+</article></li>
+<li><article class="fx-cs-card">
+<div class="fx-cs-hd"><span class="fx-cs-tag">Commerce &amp; Distribution</span><h3 class="fx-h3">Energofish Kft.</h3></div>
+<div class="fx-st"><span class="fx-st-num">+220<em>%</em></span><span class="fx-st-top"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg></span><span>Increase in order processing capacity</span></span></div>
+<p class="fx-cs-p">Following the core ERP rollout, we integrated the company’s online store in phase two. Today, executive decisions are driven by a powerful BI system, warehouse logistics are managed via handheld terminals, and internal workflows are governed by granular access permissions.</p>
+<a class="fx-ph-link" href="https://flexium.hu/dokumentacio/tudasbazis/esettanulmanyok/energofish-kft/">Read full case study <span aria-hidden="true">→</span></a>
+</article></li>
+<li><article class="fx-cs-card">
+<div class="fx-cs-hd"><span class="fx-cs-tag">Logistics &amp; Freight Forwarding</span><h3 class="fx-h3">MG Cargo</h3></div>
+<div class="fx-st"><span class="fx-st-num">6 <em>months</em></span><span class="fx-st-top"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="m9 16 2 2 4-4"></path></svg></span><span>Total implementation time</span></span></div>
+<p class="fx-cs-p">Simultaneously with the core rollout, we set up automated EDI connections with parcel carriers. Package handling is now optimized via mobile handheld scanners, while an integrated web tracking portal delivers real-time transparency.</p>
+<a class="fx-ph-link" href="https://flexium.hu/dokumentacio/tudasbazis/esettanulmanyok/mg-cargo-automatizalt-logisztika/">Read full case study <span aria-hidden="true">→</span></a>
+</article></li>
+</ul>
+<div class="fx-cs-more fx-rv"><a class="fx-pill" href="https://flexium.hu/dokumentacio/tudasbazis/esettanulmanyok/">View all case studies <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a></div>
+</div>
+</section>
+<!-- ===== s10-cta · CTA ===== -->
+<section id="s10-cta">
+<div class="fx-rl2-inner fx-rv">
+<div class="fx-cta-panel">
+<div class="fx-tex" aria-hidden="true" style="position:absolute;right:-10%;bottom:-30%;width:70%;height:130%;pointer-events:none"></div>
+<p class="fx-cta-chip">→ Next step</p>
+<h2 class="fx-cta-h2">Book a free consultation</h2>
+<p class="fx-cta-p">If you’d like to see how all this would work in practice at your company, get in touch with us.</p>
+<div class="fx-cta-actions">
+<a class="fx-cta-btn" href="https://flexium.hu/en/contact/">Get in Touch <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+<a class="fx-cta-link" href="https://flexium.hu/en/prices/">Open &amp; transparent pricing →</a>
+</div>
+</div>
+</div>
+</section>
+</div>
+<script>
+/* Flexium ERP page script: sub-nav active state + progress bar, timeline, logo sizing, reveal on scroll. Base64-packed so the WordPress editor cannot rewrite its characters. Vanilla JS, IIFE, works only inside #fx-erp-en; all content is visible without JS. */
+(function(){var c="KGZ1bmN0aW9uKCl7CiJ1c2Ugc3RyaWN0IjsKZnVuY3Rpb24gaW5pdCgpewp2YXIgcm9vdD1kb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnZngtZXJwLWVuJyk7aWYoIXJvb3R8fHJvb3QuZ2V0QXR0cmlidXRlKCdkYXRhLWZ4LWpzJykpcmV0dXJuO3Jvb3Quc2V0QXR0cmlidXRlKCdkYXRhLWZ4LWpzJywnaW5pdCcpOwp2YXIgcmVkdWNlPXdpbmRvdy5tYXRjaE1lZGlhJiZ3aW5kb3cubWF0Y2hNZWRpYSgnKHByZWZlcnMtcmVkdWNlZC1tb3Rpb246IHJlZHVjZSknKS5tYXRjaGVzOwpmdW5jdGlvbiB2aCgpe3JldHVybiB3aW5kb3cuaW5uZXJIZWlnaHR8fGRvY3VtZW50LmRvY3VtZW50RWxlbWVudC5jbGllbnRIZWlnaHR8fDB9CmZ1bmN0aW9uIGNsYW1wKHYpe3JldHVybiBNYXRoLm1heCgwLE1hdGgubWluKDEsdikpfQpmdW5jdGlvbiBzYWZlKGYpe3RyeXtmKCl9Y2F0Y2goZSl7aWYod2luZG93LmNvbnNvbGUpY29uc29sZS53YXJuKCdbZmxleGl1bV0nLGUpfX0KZnVuY3Rpb24gYnlJZChpZCl7dmFyIGFsbD1yb290LnF1ZXJ5U2VsZWN0b3JBbGwoJ1tpZF0nKTtmb3IodmFyIGk9MDtpPGFsbC5sZW5ndGg7aSsrKXtpZihhbGxbaV0uaWQ9PT1pZClyZXR1cm4gYWxsW2ldfXJldHVybiBudWxsfQpmdW5jdGlvbiBzYncoKXt2YXIgdz13aW5kb3cuaW5uZXJXaWR0aC1kb2N1bWVudC5kb2N1bWVudEVsZW1lbnQuY2xpZW50V2lkdGg7cm9vdC5zdHlsZS5zZXRQcm9wZXJ0eSgnLS1meC1zYncnLCh3PjAmJnc8NDA/dzowKSsncHgnKX0KZnVuY3Rpb24gaGRySCgpe2lmKCFkb2N1bWVudC5lbGVtZW50c0Zyb21Qb2ludClyZXR1cm4gMDt2YXIgdz13aW5kb3cuaW5uZXJXaWR0aCxIPXZoKCksYj0wLHByZXY9LTEsbj0wOwp3aGlsZShiIT09cHJldiYmbisrPDQpe3ByZXY9Yjt2YXIgbmI9YjtbOCx3LzIsdy04XS5mb3JFYWNoKGZ1bmN0aW9uKHgpe3ZhciBzdD1kb2N1bWVudC5lbGVtZW50c0Zyb21Qb2ludCh4LHByZXYrMSk7Zm9yKHZhciBrPTA7azxzdC5sZW5ndGg7aysrKXt2YXIgZWw9c3Rba107aWYoZWw9PT1kb2N1bWVudC5kb2N1bWVudEVsZW1lbnR8fGVsPT09ZG9jdW1lbnQuYm9keXx8cm9vdC5jb250YWlucyhlbCkpY29udGludWU7Zm9yKHZhciBwPWVsO3AmJnAhPT1kb2N1bWVudC5ib2R5JiZwIT09ZG9jdW1lbnQuZG9jdW1lbnRFbGVtZW50O3A9cC5wYXJlbnRFbGVtZW50KXt2YXIgcHM9Z2V0Q29tcHV0ZWRTdHlsZShwKS5wb3NpdGlvbjtpZihwcz09PSdmaXhlZCd8fHBzPT09J3N0aWNreScpe3ZhciByPXAuZ2V0Qm91bmRpbmdDbGllbnRSZWN0KCk7aWYoci50b3A8PXByZXYrMiYmci5ib3R0b20+bmImJnIuYm90dG9tPEgqMC40KW5iPXIuYm90dG9tO2JyZWFrfX19fSk7Yj1NYXRoLmNlaWwobmIpfQpyZXR1cm4gYn0KdmFyIGhkcj0wO2Z1bmN0aW9uIGhkclVwZCgpe3ZhciBoPTA7dHJ5e2g9aGRySCgpfWNhdGNoKGUpe31pZihoIT09aGRyKXtoZHI9aDtyb290LnN0eWxlLnNldFByb3BlcnR5KCctLWZ4LWhkcicsaCsncHgnKX19CnZhciBsaW5rcz1bXS5zbGljZS5jYWxsKHJvb3QucXVlcnlTZWxlY3RvckFsbCgnLmZ4LXNuLWEnKSk7CnZhciBibG9ja3M9bGlua3MubWFwKGZ1bmN0aW9uKGEpe3JldHVybiBieUlkKGEuZ2V0QXR0cmlidXRlKCdocmVmJykuc2xpY2UoMSkpfSk7CnZhciBwZz1yb290LnF1ZXJ5U2VsZWN0b3IoJy5meC1zbi1wZyBzcGFuJyksY3VyPS0xOwpmdW5jdGlvbiBzZXRBY3RpdmUoaSl7aWYoaT09PWN1cnx8IWxpbmtzW2ldKXJldHVybjtjdXI9aTtsaW5rcy5mb3JFYWNoKGZ1bmN0aW9uKGEsail7aWYoaj09PWkpYS5zZXRBdHRyaWJ1dGUoJ2FyaWEtY3VycmVudCcsJ3RydWUnKTtlbHNlIGEucmVtb3ZlQXR0cmlidXRlKCdhcmlhLWN1cnJlbnQnKX0pfQpmdW5jdGlvbiBzcHkoKXtpZighbGlua3MubGVuZ3RofHwhYmxvY2tzWzBdKXJldHVybjt2YXIgSD12aCgpLHk9TWF0aC5tYXgoSCowLjM1LGhkcisxNjApLGk9MDsKYmxvY2tzLmZvckVhY2goZnVuY3Rpb24oYixqKXtpZihiJiZiLmdldEJvdW5kaW5nQ2xpZW50UmVjdCgpLnRvcDw9eSlpPWp9KTtzZXRBY3RpdmUoaSk7CmlmKHBnKXt2YXIgZj1ibG9ja3NbMF0uZ2V0Qm91bmRpbmdDbGllbnRSZWN0KCksbD1ibG9ja3NbYmxvY2tzLmxlbmd0aC0xXS5nZXRCb3VuZGluZ0NsaWVudFJlY3QoKSx0b3Q9bC5ib3R0b20tZi50b3A7cGcuc3R5bGUudHJhbnNmb3JtPSdzY2FsZVgoJytjbGFtcCgoSCowLjUtZi50b3ApLygodG90LUgqMC41KXx8MSkpKycpJ319CnZhciB2Yz1yb290LnF1ZXJ5U2VsZWN0b3IoJ1tkYXRhLXZjXScpLHZjTGlzdD12YyYmdmMucXVlcnlTZWxlY3RvcignLmZ4LXZjLWxpc3QnKSx2Y0ZpbGw9dmMmJnZjLnF1ZXJ5U2VsZWN0b3IoJy5meC12Yy1maWxsJykscm93cz12Yz9bXS5zbGljZS5jYWxsKHZjLnF1ZXJ5U2VsZWN0b3JBbGwoJy5meC12Yy1yb3cnKSk6W107CmZ1bmN0aW9uIHZjVXBkKCl7aWYoIXZjTGlzdClyZXR1cm47dmFyIGE9dmgoKSowLjYscj12Y0xpc3QuZ2V0Qm91bmRpbmdDbGllbnRSZWN0KCk7aWYodmNGaWxsKXZjRmlsbC5zdHlsZS50cmFuc2Zvcm09J3NjYWxlWSgnK2NsYW1wKChhLXIudG9wKS8oci5oZWlnaHR8fDEpKSsnKSc7CnJvd3MuZm9yRWFjaChmdW5jdGlvbihyb3cpe3ZhciBuZD1yb3cucXVlcnlTZWxlY3RvcignLmZ4LXZjLW5vZGUnKTtpZighbmQpcmV0dXJuO3ZhciBuPW5kLmdldEJvdW5kaW5nQ2xpZW50UmVjdCgpO2lmKG4udG9wK24uaGVpZ2h0LzI8PWEpcm93LmNsYXNzTGlzdC5hZGQoJ2Z4LWlzLW9uJyk7ZWxzZSByb3cuY2xhc3NMaXN0LnJlbW92ZSgnZngtaXMtb24nKX0pfQpmdW5jdGlvbiBydW4oKXtzYWZlKHNweSk7c2FmZSh2Y1VwZCl9CnZhciBsdD1udWxsLGxoPTAsbHc9MDsKZnVuY3Rpb24gbG9vcCgpe3JlcXVlc3RBbmltYXRpb25GcmFtZShsb29wKTt2YXIgdD1yb290LmdldEJvdW5kaW5nQ2xpZW50UmVjdCgpLnRvcCxIPXZoKCksVz13aW5kb3cuaW5uZXJXaWR0aDtpZih0IT09bHR8fEghPT1saHx8VyE9PWx3KXtsdD10O2xoPUg7bHc9VztydW4oKX19CmZ1bmN0aW9uIGFsbCgpe3NidygpO2hkclVwZCgpO3J1bigpfQphbGwoKTtpZih3aW5kb3cucmVxdWVzdEFuaW1hdGlvbkZyYW1lKXJlcXVlc3RBbmltYXRpb25GcmFtZShsb29wKTsKZG9jdW1lbnQuYWRkRXZlbnRMaXN0ZW5lcignc2Nyb2xsJyxydW4sdHJ1ZSk7d2luZG93LmFkZEV2ZW50TGlzdGVuZXIoJ3Jlc2l6ZScsYWxsKTt3aW5kb3cuYWRkRXZlbnRMaXN0ZW5lcignbG9hZCcsYWxsKTsKc2V0SW50ZXJ2YWwoZnVuY3Rpb24oKXtpZighZG9jdW1lbnQuaGlkZGVuKXtoZHJVcGQoKTtydW4oKX19LDUwMCk7CmZ1bmN0aW9uIG5vcm0oKXtbXS5mb3JFYWNoLmNhbGwocm9vdC5xdWVyeVNlbGVjdG9yQWxsKCdbZGF0YS1ub3JtXScpLGZ1bmN0aW9uKHVsKXt2YXIgY3M9Z2V0Q29tcHV0ZWRTdHlsZSh1bCksQT1wYXJzZUZsb2F0KGNzLmdldFByb3BlcnR5VmFsdWUoJy0tbGEnKSl8fDI2MDAsTVc9cGFyc2VGbG9hdChjcy5nZXRQcm9wZXJ0eVZhbHVlKCctLWx3JykpfHwxMDgsTUg9cGFyc2VGbG9hdChjcy5nZXRQcm9wZXJ0eVZhbHVlKCctLWxoJykpfHw0NDsKW10uZm9yRWFjaC5jYWxsKHVsLnF1ZXJ5U2VsZWN0b3JBbGwoJ2ltZycpLGZ1bmN0aW9uKGltZyl7ZnVuY3Rpb24gZ28oKXt2YXIgbnc9aW1nLm5hdHVyYWxXaWR0aCxuaD1pbWcubmF0dXJhbEhlaWdodDtpZighbnd8fCFuaClyZXR1cm47dmFyIGxpPWltZy5jbG9zZXN0KCdsaScpLHI9bncvbmgsYj1wYXJzZUZsb2F0KGxpLmdldEF0dHJpYnV0ZSgnZGF0YS1ib29zdCcpKXx8MSx3PU1hdGguc3FydChBKnIpLGhoPXcvcjsKaWYoaGg+TUgpe2hoPU1IO3c9aGgqcn1pZih3Pk1XKXt3PU1XO2hoPXcvcn13Kj1iO2hoKj1iO2ltZy5zdHlsZS53aWR0aD1NYXRoLnJvdW5kKHcpKydweCc7aW1nLnN0eWxlLmhlaWdodD1NYXRoLnJvdW5kKGhoKSsncHgnfQppZihpbWcuY29tcGxldGUmJmltZy5uYXR1cmFsV2lkdGgpZ28oKTtlbHNlIGltZy5hZGRFdmVudExpc3RlbmVyKCdsb2FkJyxnbyx7b25jZTp0cnVlfSl9KX0pfQpzYWZlKG5vcm0pO3ZhciBudDt3aW5kb3cuYWRkRXZlbnRMaXN0ZW5lcigncmVzaXplJyxmdW5jdGlvbigpe2NsZWFyVGltZW91dChudCk7bnQ9c2V0VGltZW91dChmdW5jdGlvbigpe3NhZmUobm9ybSl9LDEyMCl9KTsKZnVuY3Rpb24gaXNXaW4ocCl7cmV0dXJuICFwfHxwPT09ZG9jdW1lbnQuYm9keXx8cD09PWRvY3VtZW50LmRvY3VtZW50RWxlbWVudHx8cD09PWRvY3VtZW50LnNjcm9sbGluZ0VsZW1lbnR9CmZ1bmN0aW9uIHNjcm9sbGVyKGVsKXtmb3IodmFyIHA9ZWwucGFyZW50RWxlbWVudDtwJiYhaXNXaW4ocCk7cD1wLnBhcmVudEVsZW1lbnQpe3ZhciBvdj1nZXRDb21wdXRlZFN0eWxlKHApLm92ZXJmbG93WTtpZigob3Y9PT0nYXV0byd8fG92PT09J3Njcm9sbCd8fG92PT09J292ZXJsYXknKSYmcC5zY3JvbGxIZWlnaHQ+cC5jbGllbnRIZWlnaHQrMSlyZXR1cm4gcH1yZXR1cm4gbnVsbH0KZnVuY3Rpb24gd2luWSgpe3ZhciBzZT1kb2N1bWVudC5zY3JvbGxpbmdFbGVtZW50fHxkb2N1bWVudC5kb2N1bWVudEVsZW1lbnQ7cmV0dXJuIHdpbmRvdy5wYWdlWU9mZnNldHx8c2Uuc2Nyb2xsVG9wfHxkb2N1bWVudC5ib2R5LnNjcm9sbFRvcHx8MH0KZnVuY3Rpb24gcG9zKGMpe3JldHVybiBjP2Muc2Nyb2xsVG9wOndpblkoKX0KZnVuY3Rpb24gb2ZmVG9wKCl7cmV0dXJuIGhkcisyNH0KZnVuY3Rpb24gYnkoYyxkLGIpe2lmKGMpe3RyeXtjLnNjcm9sbEJ5KHt0b3A6ZCxiZWhhdmlvcjpifSl9Y2F0Y2goZSl7Yy5zY3JvbGxUb3ArPWR9cmV0dXJufQppZih3aW5kb3cubGVuaXMmJnR5cGVvZiB3aW5kb3cubGVuaXMuc2Nyb2xsVG89PT0nZnVuY3Rpb24nKXt0cnl7d2luZG93LmxlbmlzLnNjcm9sbFRvKHdpblkoKStkLHtpbW1lZGlhdGU6Yj09PSdhdXRvJ30pO3JldHVybn1jYXRjaChlKXt9fQp0cnl7d2luZG93LnNjcm9sbEJ5KHt0b3A6ZCxiZWhhdmlvcjpifSl9Y2F0Y2goZSl7d2luZG93LnNjcm9sbEJ5KDAsZCl9fQpmdW5jdGlvbiBoYXJkKGMsZCl7aWYoYyl7Yy5zY3JvbGxUb3ArPWQ7cmV0dXJufXZhciBzZT1kb2N1bWVudC5zY3JvbGxpbmdFbGVtZW50fHxkb2N1bWVudC5kb2N1bWVudEVsZW1lbnQseT13aW5ZKCk7d2luZG93LnNjcm9sbFRvKDAseStkKTtpZihNYXRoLmFicyh3aW5ZKCkteSk8MSl7c2Uuc2Nyb2xsVG9wPXkrZDtkb2N1bWVudC5ib2R5LnNjcm9sbFRvcD15K2R9fQp2YXIgbmF2VG9rPTAsdXNlck1vdmU9ZmFsc2U7Clsnd2hlZWwnLCd0b3VjaHN0YXJ0Jywna2V5ZG93biddLmZvckVhY2goZnVuY3Rpb24oZXYpe3dpbmRvdy5hZGRFdmVudExpc3RlbmVyKGV2LGZ1bmN0aW9uKCl7dXNlck1vdmU9dHJ1ZX0se3Bhc3NpdmU6dHJ1ZX0pfSk7CmZ1bmN0aW9uIGdvVG8odCxpbnN0KXtoZHJVcGQoKTt2YXIgdG9rPSsrbmF2VG9rO3VzZXJNb3ZlPWZhbHNlO3ZhciBjPXNjcm9sbGVyKHQpLGQ9dC5nZXRCb3VuZGluZ0NsaWVudFJlY3QoKS50b3Atb2ZmVG9wKCk7aWYoTWF0aC5hYnMoZCk8MilyZXR1cm47dmFyIHkwPXBvcyhjKSxiPShyZWR1Y2V8fGluc3QpPydhdXRvJzonc21vb3RoJztieShjLGQsYik7CnNldFRpbWVvdXQoZnVuY3Rpb24oKXtpZih0b2shPT1uYXZUb2t8fHVzZXJNb3ZlKXJldHVybjtpZihNYXRoLmFicyhwb3MoYykteTApPDEpe3ZhciBkMj10LmdldEJvdW5kaW5nQ2xpZW50UmVjdCgpLnRvcC1vZmZUb3AoKTtpZihNYXRoLmFicyhkMik+MiloYXJkKGMsZDIpfX0sMTUwKTsKc2V0VGltZW91dChmdW5jdGlvbigpe2lmKHRvayE9PW5hdlRva3x8dXNlck1vdmUpcmV0dXJuO3ZhciBkMz10LmdldEJvdW5kaW5nQ2xpZW50UmVjdCgpLnRvcC1vZmZUb3AoKTtpZihNYXRoLmFicyhkMyk+OCloYXJkKGMsZDMpfSxiPT09J2F1dG8nPzI1MDoxMTAwKX0KZnVuY3Rpb24gb25DbGljayhlKXtpZihlLmJ1dHRvbnx8ZS5tZXRhS2V5fHxlLmN0cmxLZXl8fGUuc2hpZnRLZXl8fGUuYWx0S2V5KXJldHVybjt2YXIgYT1lLnRhcmdldCYmZS50YXJnZXQuY2xvc2VzdD9lLnRhcmdldC5jbG9zZXN0KCdhW2hyZWZePSIjIl0nKTpudWxsO2lmKCFhfHwhcm9vdC5jb250YWlucyhhKSlyZXR1cm47dmFyIGlkPWEuZ2V0QXR0cmlidXRlKCdocmVmJykuc2xpY2UoMSk7aWYoIWlkKXJldHVybjt2YXIgdD1udWxsO3RyeXt0PWJ5SWQoZGVjb2RlVVJJQ29tcG9uZW50KGlkKSl9Y2F0Y2goeCl7fWlmKCF0KXJldHVybjsKZS5wcmV2ZW50RGVmYXVsdCgpO2Uuc3RvcFByb3BhZ2F0aW9uKCk7aWYoZS5zdG9wSW1tZWRpYXRlUHJvcGFnYXRpb24pZS5zdG9wSW1tZWRpYXRlUHJvcGFnYXRpb24oKTsKdmFyIGo9bGlua3MuaW5kZXhPZihhKTtpZihqPi0xKXNldEFjdGl2ZShqKTtnb1RvKHQpO2lmKGhpc3RvcnkucmVwbGFjZVN0YXRlKWhpc3RvcnkucmVwbGFjZVN0YXRlKG51bGwsJycsJyMnK2lkKTtpZighdC5oYXNBdHRyaWJ1dGUoJ3RhYmluZGV4JykpdC5zZXRBdHRyaWJ1dGUoJ3RhYmluZGV4JywnLTEnKTt0cnl7dC5mb2N1cyh7cHJldmVudFNjcm9sbDp0cnVlfSl9Y2F0Y2goeCl7fX0Kd2luZG93LmFkZEV2ZW50TGlzdGVuZXIoJ2NsaWNrJyxvbkNsaWNrLHRydWUpOwppZihsb2NhdGlvbi5oYXNoKXt2YXIgdDA9bnVsbDt0cnl7dDA9YnlJZChkZWNvZGVVUklDb21wb25lbnQobG9jYXRpb24uaGFzaC5zbGljZSgxKSkpfWNhdGNoKHgpe31pZih0MClzZXRUaW1lb3V0KGZ1bmN0aW9uKCl7Z29Ubyh0MCx0cnVlKX0sODApfQpyb290LnNldEF0dHJpYnV0ZSgnZGF0YS1meC1qcycsJ29rJyk7CmlmKHJlZHVjZXx8ISgnSW50ZXJzZWN0aW9uT2JzZXJ2ZXInIGluIHdpbmRvdykpe3Jvd3MuZm9yRWFjaChmdW5jdGlvbihyKXtyLmNsYXNzTGlzdC5hZGQoJ2Z4LXZjLWluJyl9KTtyZXR1cm59CnZhciBlbHM9cm9vdC5xdWVyeVNlbGVjdG9yQWxsKCcuZngtcnYnKTsKcm9vdC5jbGFzc0xpc3QuYWRkKCdmeC1ydi1yZWFkeScpOwp2YXIgaW89bmV3IEludGVyc2VjdGlvbk9ic2VydmVyKGZ1bmN0aW9uKGVzKXtlcy5mb3JFYWNoKGZ1bmN0aW9uKGUpe2lmKGUuaXNJbnRlcnNlY3Rpbmcpe2UudGFyZ2V0LmNsYXNzTGlzdC5hZGQoJ2Z4LWlzLWluJyk7aW8udW5vYnNlcnZlKGUudGFyZ2V0KX19KX0se3RocmVzaG9sZDowLHJvb3RNYXJnaW46JzBweCAwcHggLTQwcHggMHB4J30pOwpbXS5mb3JFYWNoLmNhbGwoZWxzLGZ1bmN0aW9uKGUpe2lvLm9ic2VydmUoZSl9KTsKdmFyIGlvMj1uZXcgSW50ZXJzZWN0aW9uT2JzZXJ2ZXIoZnVuY3Rpb24oZXMpe2VzLmZvckVhY2goZnVuY3Rpb24oZSl7aWYoZS5pc0ludGVyc2VjdGluZyl7ZS50YXJnZXQuY2xhc3NMaXN0LmFkZCgnZngtdmMtaW4nKTtpbzIudW5vYnNlcnZlKGUudGFyZ2V0KX19KX0se3RocmVzaG9sZDowLjE1fSk7CnJvd3MuZm9yRWFjaChmdW5jdGlvbihyKXtpbzIub2JzZXJ2ZShyKX0pOwpmdW5jdGlvbiBudWRnZSgpe3ZhciBIPXZoKCk7W10uZm9yRWFjaC5jYWxsKHJvb3QucXVlcnlTZWxlY3RvckFsbCgnLmZ4LXJ2Om5vdCguZngtaXMtaW4pJyksZnVuY3Rpb24oZSl7dmFyIHI9ZS5nZXRCb3VuZGluZ0NsaWVudFJlY3QoKTtpZihyLnRvcDxIJiZyLmJvdHRvbT4wKWUuY2xhc3NMaXN0LmFkZCgnZngtaXMtaW4nKX0pOwpyb3dzLmZvckVhY2goZnVuY3Rpb24oZSl7aWYoZS5jbGFzc0xpc3QuY29udGFpbnMoJ2Z4LXZjLWluJykpcmV0dXJuO3ZhciByPWUuZ2V0Qm91bmRpbmdDbGllbnRSZWN0KCk7aWYoci50b3A8SCowLjg1JiZyLmJvdHRvbT4wKWUuY2xhc3NMaXN0LmFkZCgnZngtdmMtaW4nKX0pfQpkb2N1bWVudC5hZGRFdmVudExpc3RlbmVyKCdzY3JvbGwnLG51ZGdlLHRydWUpO3dpbmRvdy5hZGRFdmVudExpc3RlbmVyKCdsb2FkJyxudWRnZSk7bnVkZ2UoKTtzZXRUaW1lb3V0KG51ZGdlLDMwMCk7CnNldFRpbWVvdXQoZnVuY3Rpb24oKXtbXS5mb3JFYWNoLmNhbGwoZWxzLGZ1bmN0aW9uKGUpe2UuY2xhc3NMaXN0LmFkZCgnZngtaXMtaW4nKX0pfSwxNTAwKTsKfQppZihkb2N1bWVudC5yZWFkeVN0YXRlPT09J2xvYWRpbmcnKWRvY3VtZW50LmFkZEV2ZW50TGlzdGVuZXIoJ0RPTUNvbnRlbnRMb2FkZWQnLGluaXQpO2Vsc2UgaW5pdCgpOwp9KSgpOw==";var src;try{src=decodeURIComponent(escape(window.atob(c)))}catch(x){return}try{(new Function(src))()}catch(err){if(err&&err.name==="EvalError"){var el=document.createElement("script");el.src="data:text/javascript;base64,"+c;(document.body||document.documentElement).appendChild(el)}if(window.console)console.warn("[flexium] JS:",err)}})();
+</script>

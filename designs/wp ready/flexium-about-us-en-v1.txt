@@ -1,0 +1,350 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap');
+/* ==========================================================================
+   Flexium · About us (EN): WordPress export (Gutenberg "Custom HTML" block)
+   Every selector is scoped under the #fx-about ID: ID specificity beats theme rules
+   like .entry-content h2 / p / ul / a / img, so the theme cannot override them.
+   ========================================================================== */
+/* ===== wrapper: base typography (replaces the theme body styles) ===== */
+#fx-about{display:block;position:relative;container:fx-about/inline-size;width:100%;max-width:none!important;margin-top:0!important;margin-bottom:0!important;padding:0;font-family:'Inter','Roboto',system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;font-weight:400;font-style:normal;line-height:1.5;letter-spacing:normal;text-transform:none;text-align:left;color:#1a1a2e;background:#fff;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+/* max-width/margin !important: WP block layout (.is-layout-constrained > *) would shrink it to content width and push it with margins */
+@supports not (overflow-x:clip){#fx-about{overflow-x:hidden}}
+/* ===== FULL-BLEED (opt-in) ===================================================
+   The fx-about--bleed class stretches the page to full browser width even if the
+   theme content column is narrower. --fx-sbw = scrollbar width (measured by JS),
+   so 100vw never causes horizontal scroll; overflow-x:clip on the wrapper.
+   !important beats the WP block-layout margin-left/right:auto!important rule.
+   To turn it off: remove the class from the wrapper.
+   ========================================================================== */
+#fx-about.fx-about--bleed{width:calc(100vw - var(--fx-sbw,0px))!important;max-width:none!important;margin-left:calc(50% - 50vw + var(--fx-sbw,0px) / 2)!important;margin-right:calc(50% - 50vw + var(--fx-sbw,0px) / 2)!important}
+/* ===== scoped reset: neutralises typical theme styles ===== */
+#fx-about,#fx-about *,#fx-about *::before,#fx-about *::after{box-sizing:border-box}
+#fx-about h1,#fx-about h2,#fx-about h3,#fx-about h4,#fx-about p,#fx-about ul,#fx-about ol,#fx-about li,#fx-about figure,#fx-about figcaption,#fx-about blockquote,#fx-about section,#fx-about article,#fx-about nav,#fx-about header{margin:0;padding:0;border:0;background:none;box-shadow:none;float:none;max-width:none;min-height:0}
+#fx-about h1,#fx-about h2,#fx-about h3,#fx-about h4{font-family:inherit;font-style:normal;text-transform:none;text-shadow:none;clear:none}
+#fx-about h1::before,#fx-about h1::after,#fx-about h2::before,#fx-about h2::after,#fx-about h3::before,#fx-about h3::after,#fx-about blockquote::before,#fx-about blockquote::after{content:none}
+#fx-about p,#fx-about li,#fx-about blockquote,#fx-about figcaption{font:inherit;color:inherit;letter-spacing:inherit;text-transform:none;text-indent:0}
+#fx-about blockquote{quotes:none;font-style:normal}
+#fx-about span,#fx-about a,#fx-about b,#fx-about strong,#fx-about em{font-family:inherit}
+/* list-style !important: many themes force bullets on lists with !important */
+#fx-about ul,#fx-about ol,#fx-about li{list-style:none!important}
+#fx-about li::before{content:none}
+#fx-about li::marker{content:none}
+/* text-decoration !important: themes often force underlines on content links with !important */
+#fx-about a{color:#662D91;text-decoration:none!important;background-image:none;box-shadow:none;border-bottom:0}
+#fx-about a:hover{color:#4e2270}
+#fx-about img{max-width:100%;height:auto;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:none}
+/* inline SVG icons: stroke icons stay unfilled even if the theme sets svg{fill:currentColor} */
+#fx-about svg{fill:none}
+#fx-about button{-webkit-appearance:none;appearance:none;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;cursor:pointer}
+#fx-about.fx-about{--brand:#662D91;--brand-dark:#4e2270;--brand-deep:#3B1857;--pink:#F163A3;--ink:#1a1a2e;--sub:#6B7280;--body:#4B5563;--tint:#FAF6FA;--tint-2:#F5EBF5;--line:#E5E7EB;--lav:#E3CDF4;--edge:#EFE2F3;overflow-wrap:break-word}
+#fx-about .fx-rl2-inner{max-width:1240px;margin:0 auto}
+#fx-about .fx-rl2-chip{display:block;font-size:13px;font-weight:600;color:#662D91;letter-spacing:2px;text-transform:uppercase;margin:0}
+#fx-about .fx-rl2-ico{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:var(--tint-2);color:#662D91;flex:0 0 48px;transition:background-color .25s ease,color .25s ease,transform .35s cubic-bezier(.22,.7,.24,1)}
+#fx-about .fx-rl2-ico svg{width:24px;height:24px;stroke-width:1.6}
+#fx-about.fx-about :focus-visible{outline:3px solid #662D91;outline-offset:3px;border-radius:8px}
+#fx-about.fx-about figure{margin:0}
+#fx-about .fx-tex{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjAwJyBoZWlnaHQ9JzgwMCcgdmlld0JveD0nMCAwIDEyMDAgODAwJyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSd4TWlkWU1pZCBzbGljZSc+PGcgZmlsbD0nbm9uZScgc3Ryb2tlPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTQpJyBzdHJva2Utd2lkdGg9JzEuNic+PHBhdGggZD0nTS02MCwyNTAgQzI1MCwxMzAgNTIwLDUyMCAxMjgwLDI5MCcvPjxwYXRoIGQ9J00tNjAsMzk1IEMyNjAsMjk1IDU0MCw2OTAgMTI4MCw0MzUnLz48cGF0aCBkPSdNLTYwLDU0MCBDMjQwLDQ0MCA1NjAsODMwIDEyODAsNTgwJy8+PHBhdGggZD0nTS02MCw2ODUgQzI4MCw2MDAgNTIwLDk3MCAxMjgwLDcyNScvPjwvZz48L3N2Zz4=");background-size:cover;background-position:center}
+#fx-about .fx-sec{position:relative;background:#fff;padding:clamp(80px,10vh,140px) 80px}
+#fx-about .fx-sec--t{background:var(--tint)}
+#fx-about .fx-sec>.fx-rl2-inner{position:relative;z-index:1;display:flex;flex-direction:column;gap:clamp(40px,5vh,56px)}
+/* ===== s01-hero · HERO + STORY ===== */
+#fx-about .fx-pg-top{position:relative;overflow:hidden;background:var(--tint)}
+#fx-about .fx-pg-top::before{content:"";position:absolute;top:-180px;left:50%;transform:translateX(-50%);width:min(980px,96vw);height:560px;background:radial-gradient(ellipse at center,rgba(102,45,145,.12),rgba(102,45,145,0) 70%);pointer-events:none}
+#fx-about #s01-hero{position:relative;padding:clamp(40px,6vh,64px) 80px clamp(80px,10vh,128px)}
+#fx-about .fx-hero-inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center}
+#fx-about.fx-root.fx-about .fx-hero-eb{display:inline-flex;align-items:center;gap:14px;font-size:12px;font-weight:700;letter-spacing:2.5px;margin-top:24px}
+#fx-about .fx-hero-eb::before,#fx-about .fx-hero-eb::after{content:"";width:24px;height:2px;border-radius:2px;background:#662D91}
+#fx-about.fx-root.fx-about .fx-hero-h1.fx-h1{max-width:23ch;font-size:clamp(34px,4.4vw,58px);line-height:1.1}
+#fx-about .fx-tm{position:relative;width:100%;margin-top:clamp(28px,4vh,44px);padding:0 0 22px 22px}
+#fx-about .fx-tm-plate{position:absolute;left:0;bottom:0;width:58%;height:70%;background:var(--brand);border-radius:28px;overflow:hidden}
+#fx-about .fx-tm-plate .fx-tex{position:absolute;inset:0}
+#fx-about .fx-tm-ph{position:relative;z-index:1;aspect-ratio:2/1;border-radius:28px;overflow:hidden;background:#EFE6F3;box-shadow:0 30px 70px rgba(46,14,70,.18)}
+#fx-about .fx-tm-ph img{position:absolute;left:0;top:-6%;width:100%!important;height:112%!important;object-fit:cover;object-position:50% 40%;will-change:transform}
+#fx-about .fx-tm-ph::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);background:linear-gradient(0deg,rgba(74,21,96,.22) 0%,rgba(74,21,96,0) 32%);pointer-events:none}
+#fx-about .fx-st{position:relative;z-index:2;width:calc(100% - 48px);max-width:880px;margin:-112px auto 0;padding:clamp(30px,4vw,52px) clamp(24px,4.4vw,60px);background:#fff;border:1px solid var(--edge);border-radius:24px;box-shadow:0 26px 60px rgba(46,14,70,.10);text-align:left}
+#fx-about .fx-st::before{content:"";display:block;width:40px;height:4px;margin-bottom:22px;border-radius:4px;background:linear-gradient(90deg,var(--brand),var(--pink))}
+#fx-about .fx-st p{margin:0;font-size:clamp(17px,1.5vw,18.5px);line-height:1.85;color:var(--body);text-wrap:pretty}
+#fx-about .fx-st-lede{display:block;margin-bottom:.7em;font-size:clamp(20px,2vw,24px);font-weight:600;line-height:1.5;letter-spacing:-0.01em;color:var(--ink)}
+/* ===== s02-kuldetes · MISSION, VISION, VALUES ===== */
+#fx-about #s02-kuldetes{padding-top:clamp(56px,7vh,96px)}
+#fx-about .fx-mv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch}
+#fx-about .fx-mv>li{display:flex}
+#fx-about .fx-mv-c{position:relative;overflow:hidden;flex:1;display:flex;flex-direction:column;gap:18px;padding:clamp(26px,3vw,40px);border-radius:24px;background:#fff;border:1px solid var(--edge);box-shadow:0 18px 44px rgba(46,14,70,.06);transition:transform .25s ease,box-shadow .25s ease}
+#fx-about .fx-mv-c:hover{transform:translateY(-3px);box-shadow:0 24px 52px rgba(102,45,145,.12)}
+#fx-about .fx-mv-c:hover .fx-rl2-ico{transform:rotate(-8deg) scale(1.06)}
+#fx-about .fx-mv-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#fx-about .fx-mv-n{font-size:13px;font-weight:800;letter-spacing:.12em;color:#B98ADB;font-variant-numeric:tabular-nums}
+#fx-about .fx-mv-c p{margin:0;font-size:16.5px;line-height:1.75;color:var(--body);text-wrap:pretty}
+#fx-about .fx-mv-c--lead{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 30px 70px rgba(102,45,145,.26)}
+#fx-about .fx-mv-c--lead>.fx-tex{position:absolute;right:-10%;bottom:-30%;width:70%;height:130%;pointer-events:none}
+#fx-about .fx-mv-c--lead>*:not(.fx-tex){position:relative;z-index:1}
+#fx-about .fx-mv-c--lead .fx-rl2-ico{background:rgba(255,255,255,.16);color:#fff}
+#fx-about .fx-mv-c--lead .fx-mv-n{color:var(--lav)}
+#fx-about.fx-root.fx-about .fx-mv-c--lead .fx-h3{color:#fff}
+#fx-about .fx-mv-c--lead p{font-size:17.5px;color:rgba(255,255,255,.92)}
+#fx-about .fx-mv-c--lead:hover{box-shadow:0 30px 64px rgba(102,45,145,.3)}
+#fx-about .fx-mv-c .fx-mv-big{font-size:clamp(20px,1.9vw,23px);font-weight:600;line-height:1.5;letter-spacing:-0.01em;color:var(--ink)}
+#fx-about .fx-mv-chips{list-style:none;margin:auto 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+#fx-about .fx-mv-chips li{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:100px;background:var(--tint);border:1px solid var(--lav);font-size:14px;font-weight:600;line-height:1.3;color:#4e2270}
+#fx-about .fx-mv-chips li::before{content:"";flex:0 0 6px;height:6px;border-radius:1px;background:#662D91;transform:rotate(45deg)}
+/* ===== s03-partner · WHAT KIND OF PARTNER WE ARE ===== */
+#fx-about .fx-pa{background:linear-gradient(180deg,#fff 0%,#FBF8FC 22%,#FBF8FC 78%,#fff 100%);overflow:hidden}
+#fx-about .fx-pa-aurora{position:absolute;left:50%;top:58%;width:min(1180px,96%);height:min(760px,80%);transform:translate(-50%,-50%);pointer-events:none;background:radial-gradient(50% 50% at 50% 50%,rgba(102,45,145,.18) 0%,rgba(102,45,145,.10) 36%,rgba(102,45,145,.03) 58%,rgba(102,45,145,0) 74%),radial-gradient(22% 28% at 62% 46%,rgba(241,99,163,.09) 0%,rgba(241,99,163,0) 70%);animation:fxAboutPaBreathe 16s ease-in-out infinite alternate}
+@keyframes fxAboutPaBreathe{0%{transform:translate(-50%,-50%) scale(1);opacity:.88}100%{transform:translate(-50%,-50%) scale(1.05);opacity:1}}
+#fx-about .fx-pa-usp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:28px;overflow:hidden;background:rgba(255,255,255,.38);-webkit-backdrop-filter:blur(24px) saturate(1.15);backdrop-filter:blur(24px) saturate(1.15);border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 1px rgba(102,45,145,.07),0 30px 70px -10px rgba(102,45,145,.16)}
+#fx-about .fx-pa-usp>li{display:flex}
+#fx-about .fx-pa-u{flex:1;display:flex;flex-direction:column;gap:14px;padding:36px 32px 38px;background:rgba(255,255,255,.48);box-shadow:1px 0 0 rgba(102,45,145,.10),0 1px 0 rgba(102,45,145,.10);transition:background-color .25s ease}
+#fx-about .fx-pa-u:hover{background:rgba(255,255,255,.95)}
+#fx-about .fx-pa-u:hover .fx-rl2-ico{background:var(--brand);color:#fff;transform:rotate(-8deg) scale(1.08)}
+#fx-about .fx-pa-u .fx-h3{margin-top:4px}
+#fx-about .fx-pa-p{margin:0;font-size:15.5px;line-height:1.68;color:var(--body);text-wrap:pretty}
+/* ===== s04-csapat · OUR TEAM ===== */
+#fx-about .fx-tc{list-style:none;margin:0 auto;padding:0;width:100%;max-width:1240px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.4vw,32px)}
+#fx-about .fx-tc>li{display:flex}
+#fx-about .fx-tc-c{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;transition:transform .3s cubic-bezier(.22,.7,.24,1)}
+#fx-about .fx-tc-c:hover{transform:translateY(-4px)}
+#fx-about .fx-tc-fig{position:relative;width:100%;padding:0 14px 14px 0;margin-bottom:18px}
+#fx-about .fx-tc-plate{position:absolute;right:0;bottom:0;width:82%;height:82%;border-radius:24px;background:var(--brand);overflow:hidden;opacity:.9;transition:transform .3s cubic-bezier(.22,.7,.24,1)}
+#fx-about .fx-tc-plate .fx-tex{position:absolute;inset:0}
+#fx-about .fx-tc-c:nth-child(1) .fx-tc-plate{background:var(--brand)}
+#fx-about .fx-tc-c:hover .fx-tc-plate{transform:translate(4px,4px)}
+#fx-about .fx-tc-ph{position:relative;z-index:1;aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:#EFE6F3;box-shadow:0 22px 50px rgba(46,14,70,.16)}
+#fx-about .fx-tc-ph img{display:block;width:100%!important;height:100%!important;object-fit:cover;object-position:50% 28%}
+#fx-about .fx-tc-ph::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);pointer-events:none}
+#fx-about .fx-tc-c .fx-h3{font-size:clamp(21px,2vw,24px)}
+#fx-about .fx-tc-role{margin:0;font-size:15.5px;font-weight:600;line-height:1.4;color:var(--brand)}
+/* ===== s05-cta · CTA ===== */
+#fx-about #s05-cta{background:#fff;padding:clamp(80px,10vh,140px) 80px clamp(96px,11vh,150px)}
+#fx-about .fx-cta-panel{position:relative;overflow:hidden;max-width:960px;margin:0 auto;background:var(--brand);color:#fff;border-radius:24px;padding:clamp(40px,5vw,68px) clamp(24px,4vw,56px);text-align:center;box-shadow:0 30px 70px rgba(102,45,145,.26);clip-path:polygon(0 0,100% 0,100% calc(100% - 64px),calc(100% - 64px) 100%,0 100%)}
+#fx-about .fx-cta-panel>*{position:relative;z-index:1}
+#fx-about .fx-cta-chip{display:block;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--lav);margin:0 0 16px}
+#fx-about .fx-cta-h2{margin:0 0 14px;font-size:clamp(26px,3vw,38px);font-weight:700;line-height:1.2;letter-spacing:-0.02em;color:#fff}
+#fx-about .fx-cta-p{max-width:54ch;margin:0 auto 30px;font-size:17px;line-height:1.7;color:rgba(255,255,255,.9)}
+#fx-about .fx-cta-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px}
+#fx-about .fx-cta-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;background:#fff;color:#4e2270;border-radius:14px;font-size:15px;font-weight:600;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
+#fx-about .fx-cta-btn:hover{color:#3B1857;transform:translateY(-2px);box-shadow:0 14px 30px rgba(20,6,32,.28)}
+#fx-about .fx-cta-btn span{transition:transform .2s ease}
+#fx-about .fx-cta-btn:hover span{transform:translateX(3px)}
+#fx-about .fx-cta-link{color:#fff;font-weight:600;font-size:15px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45);padding-bottom:2px;transition:border-color .2s ease}
+#fx-about .fx-cta-link:hover{color:#fff;border-bottom-color:#fff}
+#fx-about .fx-cta-panel :focus-visible{outline-color:#fff}
+/* ===== reveal animation + responsive breakpoints ===== */
+#fx-about .fx-rv{opacity:1}
+#fx-about.fx-rv-ready .fx-rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+#fx-about.fx-rv-ready .fx-rv.fx-is-in{opacity:1;transform:none}
+@media (hover:none){
+#fx-about .fx-mv-c:hover,#fx-about .fx-tc-c:hover,#fx-about .fx-cta-btn:hover{transform:none}
+#fx-about .fx-mv-c:hover .fx-rl2-ico,#fx-about .fx-pa-u:hover .fx-rl2-ico{transform:none}
+#fx-about .fx-tc-c:hover .fx-tc-plate{transform:none}
+}
+@media (max-width:1024px){
+#fx-about #s01-hero,#fx-about .fx-sec,#fx-about #s05-cta{padding-left:32px;padding-right:32px}
+#fx-about .fx-sec{padding-top:clamp(72px,9vw,96px);padding-bottom:clamp(72px,9vw,96px)}
+#fx-about .fx-st{margin-top:-72px}
+#fx-about .fx-mv{grid-template-columns:repeat(2,minmax(0,1fr))}
+#fx-about .fx-mv>li:first-child{grid-column:1/-1}
+#fx-about .fx-pa-usp{grid-template-columns:repeat(2,minmax(0,1fr))}
+#fx-about .fx-tc{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px;gap:28px 20px}
+#fx-about .fx-cta-panel{clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),calc(100% - 44px) 100%,0 100%)}
+}
+@container fx-about (max-width:1024px){
+#fx-about #s01-hero,#fx-about .fx-sec,#fx-about #s05-cta{padding-left:32px;padding-right:32px}
+#fx-about .fx-sec{padding-top:clamp(72px,9vw,96px);padding-bottom:clamp(72px,9vw,96px)}
+#fx-about .fx-st{margin-top:-72px}
+#fx-about .fx-mv{grid-template-columns:repeat(2,minmax(0,1fr))}
+#fx-about .fx-mv>li:first-child{grid-column:1/-1}
+#fx-about .fx-pa-usp{grid-template-columns:repeat(2,minmax(0,1fr))}
+#fx-about .fx-tc{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px;gap:28px 20px}
+#fx-about .fx-cta-panel{clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),calc(100% - 44px) 100%,0 100%)}
+}
+@media (max-width:820px){
+#fx-about #s01-hero{padding:32px 20px 72px}
+#fx-about .fx-sec{padding:72px 20px}
+#fx-about #s05-cta{padding:72px 20px 88px}
+#fx-about .fx-tm{padding:0 0 14px 14px}
+#fx-about .fx-tm-ph{aspect-ratio:4/3}
+#fx-about .fx-st{width:100%;margin-top:24px}
+}
+@container fx-about (max-width:820px){
+#fx-about #s01-hero{padding:32px 20px 72px}
+#fx-about .fx-sec{padding:72px 20px}
+#fx-about #s05-cta{padding:72px 20px 88px}
+#fx-about .fx-tm{padding:0 0 14px 14px}
+#fx-about .fx-tm-ph{aspect-ratio:4/3}
+#fx-about .fx-st{width:100%;margin-top:24px}
+}
+@media (max-width:560px){
+#fx-about .fx-tc{grid-template-columns:minmax(0,1fr);max-width:420px}
+}
+@container fx-about (max-width:560px){
+#fx-about .fx-tc{grid-template-columns:minmax(0,1fr);max-width:420px}
+}
+@media (max-width:560px){
+#fx-about .fx-mv,#fx-about .fx-pa-usp{grid-template-columns:minmax(0,1fr)}
+#fx-about .fx-mv{gap:16px}
+#fx-about .fx-pa-u{padding:28px 24px 30px}
+#fx-about .fx-st{padding:26px 22px}
+#fx-about .fx-cta-btn{width:100%;justify-content:center}
+}
+@container fx-about (max-width:560px){
+#fx-about .fx-mv,#fx-about .fx-pa-usp{grid-template-columns:minmax(0,1fr)}
+#fx-about .fx-mv{gap:16px}
+#fx-about .fx-pa-u{padding:28px 24px 30px}
+#fx-about .fx-st{padding:26px 22px}
+#fx-about .fx-cta-btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+#fx-about.fx-about *,#fx-about.fx-about *::before,#fx-about.fx-about *::after{animation:none!important;transition:none!important}
+#fx-about .fx-rv{opacity:1;transform:none}
+#fx-about .fx-tm-ph img{transform:none!important}
+}
+#fx-about.fx-about ul,#fx-about.fx-about ol{list-style:none!important;margin-left:0!important;margin-right:0!important;padding:0!important;padding-inline-start:0!important;margin-inline-start:0!important}
+#fx-about.fx-about ul.fx-tc{margin-left:auto!important;margin-right:auto!important}
+#fx-about.fx-about .fx-mv>li,#fx-about.fx-about .fx-pa-usp>li,#fx-about.fx-about .fx-tc>li,#fx-about.fx-about .fx-mv-chips>li{margin:0!important;list-style:none!important}
+#fx-about.fx-about .fx-mv>li,#fx-about.fx-about .fx-pa-usp>li,#fx-about.fx-about .fx-tc>li{padding:0!important}
+#fx-about.fx-about .fx-mv>li::before,#fx-about.fx-about .fx-pa-usp>li::before,#fx-about.fx-about .fx-tc>li::before{content:none!important;display:none!important}
+#fx-about.fx-about li::marker{content:none}
+#fx-about.fx-about figure{margin:0!important}
+#fx-about.fx-about figure.fx-tm{margin:clamp(28px,4vh,44px) 0 0!important}
+#fx-about.fx-about figure.fx-tc-fig{margin:0 0 18px!important}
+#fx-about.fx-about .fx-head--center{margin-left:auto!important;margin-right:auto!important}
+#fx-about.fx-about .fx-pa-usp,#fx-about.fx-about .fx-tc{width:100%!important;box-sizing:border-box!important}
+@media (max-width:560px){
+#fx-about.fx-about .fx-tc{max-width:420px}
+#fx-about.fx-about .fx-tc-fig{padding:0 14px 14px 14px}
+}
+@container fx-about (max-width:560px){
+#fx-about.fx-about .fx-tc{max-width:420px}
+#fx-about.fx-about .fx-tc-fig{padding:0 14px 14px 14px}
+}
+/* ===== Flexium heading system (fx-eyebrow, fx-h1/h2/h3, fx-lead) ===== */
+#fx-about.fx-root{--fx-brand:#662D91;--fx-brand-dark:#4e2270;--fx-ink:#1A1A2E;--fx-ink-strong:#150a22;--fx-sub:#6B7280;--fx-font:'Inter','Roboto',system-ui,-apple-system,"Segoe UI",sans-serif;--fx-gap-eyebrow:16px;--fx-gap-lead:16px;--fx-gap-body:20px;--fx-gap-content:clamp(40px,5vh,56px);--fx-head-w:760px}
+#fx-about.fx-root .fx-eyebrow{display:block;margin:0;padding:0;background:none;font-family:var(--fx-font);font-size:13px;font-weight:600;line-height:1.4;letter-spacing:2px;text-transform:uppercase;color:var(--fx-brand)}
+#fx-about.fx-root .fx-h1{margin:0;font-family:var(--fx-font);font-size:clamp(40px,5.5vw,72px);font-weight:800;line-height:1.06;letter-spacing:-0.03em;color:var(--fx-ink-strong);text-wrap:balance}
+#fx-about.fx-root .fx-h2{margin:0;font-family:var(--fx-font);font-size:clamp(30px,3.5vw,44px);font-weight:700;line-height:1.2;letter-spacing:-0.01em;color:var(--fx-ink);text-wrap:balance}
+#fx-about.fx-root .fx-h3{margin:0;font-family:var(--fx-font);font-size:clamp(22px,2.4vw,28px);font-weight:700;line-height:1.2;letter-spacing:-0.01em;color:var(--fx-ink);text-wrap:balance}
+#fx-about.fx-root .fx-h3.fx-h3--compact{font-size:20px;line-height:1.3;letter-spacing:0;color:var(--fx-brand);text-wrap:pretty}
+#fx-about.fx-root .fx-lead{margin:0;font-family:var(--fx-font);font-size:clamp(16px,1.5vw,17px);font-weight:400;line-height:1.6;letter-spacing:0;color:var(--fx-sub);text-wrap:pretty}
+#fx-about.fx-root .fx-head{display:flex;flex-direction:column;gap:var(--fx-gap-eyebrow)}
+#fx-about.fx-root .fx-head--center{align-items:center;text-align:center;width:100%;max-width:var(--fx-head-w);margin-left:auto;margin-right:auto}
+#fx-about.fx-root .fx-head--center>.fx-h2{max-width:26ch}
+#fx-about.fx-root .fx-head--center>.fx-lead,#fx-about.fx-root .fx-head--left>.fx-lead{max-width:60ch}
+#fx-about.fx-root .fx-head--left{align-items:flex-start;text-align:left}
+#fx-about.fx-root .fx-badge{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:46px;padding:0 10px;border-radius:12px;background:var(--fx-brand);color:#fff;font-size:18px;font-weight:800;line-height:1;letter-spacing:-0.02em;box-shadow:0 10px 24px rgba(102,45,145,.22)}
+@media (max-width:600px){
+#fx-about.fx-root .fx-h1{font-size:clamp(32px,8.5vw,40px)}
+#fx-about.fx-root.fx-about .fx-hero-h1.fx-h1{font-size:clamp(30px,8vw,38px)}
+}
+@container fx-about (max-width:600px){
+#fx-about.fx-root .fx-h1{font-size:clamp(32px,8.5vw,40px)}
+#fx-about.fx-root.fx-about .fx-hero-h1.fx-h1{font-size:clamp(30px,8vw,38px)}
+}
+</style>
+<div class="fx-root fx-about fx-about--bleed" id="fx-about" lang="en">
+<div class="fx-pg-top" id="scrollup">
+<!-- ===== s01-hero · HERO + STORY ===== -->
+<section id="s01-hero">
+<div class="fx-rl2-inner fx-hero-inner">
+<p class="fx-rl2-chip fx-eyebrow fx-hero-eb">About us</p>
+<h1 class="fx-hero-h1 fx-h1">Get to know our team, the corporate philosophy of Flexium, and our history.</h1>
+<figure class="fx-tm fx-rv">
+<div class="fx-tm-plate" aria-hidden="true"><div class="fx-tex"></div></div>
+<div class="fx-tm-ph"><img class="fx-tm-img" src="https://flexium.hu/wp-content/uploads/2024/02/csoportsmall.webp" alt="The Flexium team – group photo" width="1516" height="1010" loading="eager" fetchpriority="high" decoding="async"></div>
+</figure>
+<div class="fx-st fx-rv">
+<p><span class="fx-st-lede">We began developing the Flexium ERP nearly twenty years ago, building on prior experience with several major international ERP manufacturers.</span> During this time, we realized that the needs of small and medium-sized enterprises (SMEs) differed somewhat from what manufacturers could or were willing to offer at the time. Our goal was to create an extremely flexible architecture capable of precisely mapping the intricacies of client processes without requiring development, relying primarily on configuration. After initial successes, experienced consultants joined the company, bringing expertise in typical processes across various industries, making them specialists in their respective fields.</p>
+</div>
+</div>
+</section>
+</div>
+<!-- ===== s02-kuldetes · MISSION, VISION, VALUES ===== -->
+<section id="s02-kuldetes" class="fx-sec">
+<div class="fx-rl2-inner">
+<ul class="fx-mv fx-rv">
+<li><article class="fx-mv-c fx-mv-c--lead">
+<div class="fx-tex" aria-hidden="true"></div>
+<div class="fx-mv-top"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span><span class="fx-mv-n" aria-hidden="true">01</span></div>
+<h3 class="fx-h3">Mission</h3>
+<p>With Flexium ERP and its related solutions, we significantly enhance our clients' efficiency, profitability, responsiveness to economic changes, and the speed and reliability of their leaders' decisions, all in the most flexible and cost-effective manner possible.</p>
+</article></li>
+<li><article class="fx-mv-c">
+<div class="fx-mv-top"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m10.065 12.493-6.18 1.318a.934.934 0 0 1-1.108-.702l-.537-2.15a1.07 1.07 0 0 1 .691-1.265l13.504-4.44"></path><path d="m13.56 11.747 4.332-.924"></path><path d="m16 21-3.105-6.21"></path><path d="M16.485 5.94a2 2 0 0 1 1.455-2.425l1.09-.272a1 1 0 0 1 1.212.727l1.515 6.06a1 1 0 0 1-.727 1.213l-1.09.272a2 2 0 0 1-2.425-1.455z"></path><path d="m6.158 8.633 1.114 4.456"></path><path d="m8 21 3.105-6.21"></path><circle cx="12" cy="13" r="2"></circle></svg></span><span class="fx-mv-n" aria-hidden="true">02</span></div>
+<h3 class="fx-h3">Vision</h3>
+<p class="fx-mv-big">To become a recognized provider of high-quality ERP solutions in Hungary's small and medium-sized enterprise sector.</p>
+</article></li>
+<li><article class="fx-mv-c">
+<div class="fx-mv-top"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"></path><path d="m18 15-2-2"></path><path d="m15 18-2-2"></path></svg></span><span class="fx-mv-n" aria-hidden="true">03</span></div>
+<h3 class="fx-h3">Values</h3>
+<p>Customer focus, flexibility, credibility.</p>
+<ul class="fx-mv-chips" aria-hidden="true"><li>Customer focus</li><li>flexibility</li><li>credibility</li></ul>
+</article></li>
+</ul>
+</div>
+</section>
+<!-- ===== s03-partner · WHAT KIND OF PARTNER WE ARE ===== -->
+<section id="s03-partner" class="fx-sec fx-pa">
+<span class="fx-pa-aurora" aria-hidden="true"></span>
+<div class="fx-rl2-inner">
+<div class="fx-rv fx-head fx-head--center">
+<h2 class="fx-h2">How will we partner with your business?</h2>
+</div>
+<ul class="fx-pa-usp fx-rv">
+<li><article class="fx-pa-u"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="21" x2="14" y1="4" y2="4"></line><line x1="10" x2="3" y1="4" y2="4"></line><line x1="21" x2="12" y1="12" y2="12"></line><line x1="8" x2="3" y1="12" y2="12"></line><line x1="21" x2="16" y1="20" y2="20"></line><line x1="12" x2="3" y1="20" y2="20"></line><line x1="14" x2="14" y1="2" y2="6"></line><line x1="8" x2="8" y1="10" y2="14"></line><line x1="16" x2="16" y1="18" y2="22"></line></svg></span><h3 class="fx-h3 fx-h3--compact">Flexible</h3><p class="fx-pa-p">Since Flexium is our own product, we are able to quickly and efficiently resolve any issues that arise.</p></article></li>
+<li><article class="fx-pa-u"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"></path><path d="M21 16v2a4 4 0 0 1-4 4h-5"></path></svg></span><h3 class="fx-h3 fx-h3--compact">Support</h3><p class="fx-pa-p">We maintain a close relationship with our clients both during and after implementation to meet all their unique needs and build a long-term partnership.</p></article></li>
+<li><article class="fx-pa-u"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="16" r="1"></circle><rect x="3" y="10" width="18" height="12" rx="2"></rect><path d="M7 10V7a5 5 0 0 1 10 0v3"></path></svg></span><h3 class="fx-h3 fx-h3--compact">Safety</h3><p class="fx-pa-p">We handle our clients' data with discretion and confidentiality.</p></article></li>
+<li><article class="fx-pa-u"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg></span><h3 class="fx-h3 fx-h3--compact">Quick Implementation</h3><p class="fx-pa-p">Our company works based on a methodology that introduces the client to the system's functionality early in the implementation process, thereby minimizing the need for training at the end of the implementation.</p></article></li>
+<li><article class="fx-pa-u"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path><circle cx="12" cy="8" r="6"></circle></svg></span><h3 class="fx-h3 fx-h3--compact">Expertise</h3><p class="fx-pa-p">We have over 20 years of experience in the development and implementation of ERP systems.</p></article></li>
+<li><article class="fx-pa-u"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="8" x="3" y="3" rx="2"></rect><path d="M7 11v4a2 2 0 0 0 2 2h4"></path><rect width="8" height="8" x="13" y="13" rx="2"></rect></svg></span><h3 class="fx-h3 fx-h3--compact">Knowledge of Business Processes</h3><p class="fx-pa-p">Our consultants are industry veterans and experts in the processes of various business sectors. They do not familiarize themselves with industry specifics during the implementation; instead, they "speak the same language" as the client.</p></article></li>
+</ul>
+</div>
+</section>
+<!-- ===== s04-csapat · OUR TEAM ===== -->
+<section id="s04-csapat" class="fx-sec fx-sec--t">
+<div class="fx-rl2-inner">
+<div class="fx-rv fx-head fx-head--center">
+<h2 class="fx-h2">Our Team</h2>
+</div>
+<ul class="fx-tc fx-rv">
+<li class="fx-tc-c">
+<figure class="fx-tc-fig"><div class="fx-tc-plate" aria-hidden="true"><div class="fx-tex"></div></div><div class="fx-tc-ph"><img src="https://flexium.hu/wp-content/uploads/2024/02/DSC7619.webp" alt="Csilla Katona, Customer Support Manager" width="814" height="1224" loading="lazy" decoding="async"></div></figure>
+<h3 class="fx-h3">Csilla Katona</h3>
+<p class="fx-tc-role">Customer Support Manager</p>
+</li>
+<li class="fx-tc-c">
+<figure class="fx-tc-fig"><div class="fx-tc-plate" aria-hidden="true"><div class="fx-tex"></div></div><div class="fx-tc-ph"><img src="https://flexium.hu/wp-content/uploads/2024/02/DSC7609.webp" alt="Tamás Steinmetz, CEO" width="814" height="1224" loading="lazy" decoding="async"></div></figure>
+<h3 class="fx-h3">Tamás Steinmetz</h3>
+<p class="fx-tc-role">CEO</p>
+</li>
+<li class="fx-tc-c">
+<figure class="fx-tc-fig"><div class="fx-tc-plate" aria-hidden="true"><div class="fx-tex"></div></div><div class="fx-tc-ph"><img src="https://flexium.hu/wp-content/uploads/2026/11/DSC7640.webp" alt="Zoltán Dancs, Senior Consultant" width="814" height="1224" loading="lazy" decoding="async"></div></figure>
+<h3 class="fx-h3">Zoltán Dancs</h3>
+<p class="fx-tc-role">Senior Consultant</p>
+</li>
+<li class="fx-tc-c">
+<figure class="fx-tc-fig"><div class="fx-tc-plate" aria-hidden="true"><div class="fx-tex"></div></div><div class="fx-tc-ph"><img src="https://flexium.hu/wp-content/uploads/2026/11/K4A1873.webp" alt="Marianna Bokor, Senior Consultant" width="1000" height="1000" loading="lazy" decoding="async"></div></figure>
+<h3 class="fx-h3">Marianna Bokor</h3>
+<p class="fx-tc-role">Senior Consultant</p>
+</li>
+</ul>
+</div>
+</section>
+<!-- ===== s05-cta · CTA ===== -->
+<section id="s05-cta">
+<div class="fx-rl2-inner fx-rv">
+<div class="fx-cta-panel">
+<div class="fx-tex" aria-hidden="true" style="position:absolute;right:-10%;bottom:-30%;width:70%;height:130%;pointer-events:none"></div>
+<p class="fx-cta-chip">→ Next step</p>
+<h2 class="fx-cta-h2">Discover Flexium ERP</h2>
+<p class="fx-cta-p">If you’d like to see how all this works in practice in a Hungarian-developed system, visit the Flexium ERP product page.</p>
+<div class="fx-cta-actions">
+<a class="fx-cta-btn" href="https://flexium.hu/en/">Explore Flexium ERP <span>→</span></a>
+<a class="fx-cta-link" href="https://flexium.hu/en/">Or get in touch with us →</a>
+</div>
+</div>
+</div>
+</section>
+</div>
+<script>
+/* Flexium About us page script: parallax on the group photo, reveal on scroll, full-bleed scrollbar measurement. Base64-packed so the WordPress editor cannot rewrite its characters. Vanilla JS, IIFE, works only inside #fx-about; all content is visible without JS. */
+(function(){var c="KGZ1bmN0aW9uKCl7CiJ1c2Ugc3RyaWN0IjsKZnVuY3Rpb24gaW5pdCgpewp2YXIgcm9vdD1kb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnZngtYWJvdXQnKTtpZighcm9vdHx8cm9vdC5nZXRBdHRyaWJ1dGUoJ2RhdGEtZngtanMnKSlyZXR1cm47cm9vdC5zZXRBdHRyaWJ1dGUoJ2RhdGEtZngtanMnLCdpbml0Jyk7CnZhciByZWR1Y2U9d2luZG93Lm1hdGNoTWVkaWEmJndpbmRvdy5tYXRjaE1lZGlhKCcocHJlZmVycy1yZWR1Y2VkLW1vdGlvbjogcmVkdWNlKScpLm1hdGNoZXM7CmZ1bmN0aW9uIHZoKCl7cmV0dXJuIHdpbmRvdy5pbm5lckhlaWdodHx8ZG9jdW1lbnQuZG9jdW1lbnRFbGVtZW50LmNsaWVudEhlaWdodHx8MH0KZnVuY3Rpb24gc2J3KCl7dmFyIHc9d2luZG93LmlubmVyV2lkdGgtZG9jdW1lbnQuZG9jdW1lbnRFbGVtZW50LmNsaWVudFdpZHRoO3Jvb3Quc3R5bGUuc2V0UHJvcGVydHkoJy0tZngtc2J3Jywodz4wJiZ3PDQwP3c6MCkrJ3B4Jyl9CnNidygpO3dpbmRvdy5hZGRFdmVudExpc3RlbmVyKCdyZXNpemUnLHNidyk7d2luZG93LmFkZEV2ZW50TGlzdGVuZXIoJ2xvYWQnLHNidyk7c2V0VGltZW91dChzYncsNjAwKTsKdmFyIHRJbWc9cm9vdC5xdWVyeVNlbGVjdG9yKCcuZngtdG0taW1nJyk7CmZ1bmN0aW9uIHB4KCl7aWYoIXRJbWd8fHJlZHVjZSlyZXR1cm47dmFyIHI9dEltZy5wYXJlbnRFbGVtZW50LmdldEJvdW5kaW5nQ2xpZW50UmVjdCgpLEg9dmgoKXx8MTtpZihyLmJvdHRvbTwwfHxyLnRvcD5IKXJldHVybjsKdmFyIHA9KHIudG9wK3IuaGVpZ2h0LzItSC8yKS8oSC8yK3IuaGVpZ2h0LzIpO3A9TWF0aC5tYXgoLTEsTWF0aC5taW4oMSxwKSk7dEltZy5zdHlsZS50cmFuc2Zvcm09J3RyYW5zbGF0ZTNkKDAsJysocCotNCkudG9GaXhlZCgyKSsnJSwwKSd9CmlmKHRJbWcmJiFyZWR1Y2UmJndpbmRvdy5yZXF1ZXN0QW5pbWF0aW9uRnJhbWUpe3ZhciBsdD1udWxsLGxoPTA7CihmdW5jdGlvbiBsb29wKCl7cmVxdWVzdEFuaW1hdGlvbkZyYW1lKGxvb3ApO3ZhciBhPXRJbWcucGFyZW50RWxlbWVudC5nZXRCb3VuZGluZ0NsaWVudFJlY3QoKS50b3AsSD12aCgpO2lmKGEhPT1sdHx8SCE9PWxoKXtsdD1hO2xoPUg7dHJ5e3B4KCl9Y2F0Y2goZSl7fX19KSgpOwpkb2N1bWVudC5hZGRFdmVudExpc3RlbmVyKCdzY3JvbGwnLHB4LHRydWUpO3dpbmRvdy5hZGRFdmVudExpc3RlbmVyKCdyZXNpemUnLHB4KTtweCgpfQpyb290LnNldEF0dHJpYnV0ZSgnZGF0YS1meC1qcycsJ29rJyk7CmlmKHJlZHVjZXx8ISgnSW50ZXJzZWN0aW9uT2JzZXJ2ZXInIGluIHdpbmRvdykpcmV0dXJuOwp2YXIgZWxzPXJvb3QucXVlcnlTZWxlY3RvckFsbCgnLmZ4LXJ2Jyk7CnJvb3QuY2xhc3NMaXN0LmFkZCgnZngtcnYtcmVhZHknKTsKdmFyIGlvPW5ldyBJbnRlcnNlY3Rpb25PYnNlcnZlcihmdW5jdGlvbihlcyl7ZXMuZm9yRWFjaChmdW5jdGlvbihlKXtpZihlLmlzSW50ZXJzZWN0aW5nKXtlLnRhcmdldC5jbGFzc0xpc3QuYWRkKCdmeC1pcy1pbicpO2lvLnVub2JzZXJ2ZShlLnRhcmdldCl9fSl9LHt0aHJlc2hvbGQ6MCxyb290TWFyZ2luOicwcHggMHB4IC00MHB4IDBweCd9KTsKW10uZm9yRWFjaC5jYWxsKGVscyxmdW5jdGlvbihlKXtpby5vYnNlcnZlKGUpfSk7CmZ1bmN0aW9uIG51ZGdlKCl7dmFyIEg9dmgoKTtbXS5mb3JFYWNoLmNhbGwocm9vdC5xdWVyeVNlbGVjdG9yQWxsKCcuZngtcnY6bm90KC5meC1pcy1pbiknKSxmdW5jdGlvbihlKXt2YXIgcj1lLmdldEJvdW5kaW5nQ2xpZW50UmVjdCgpO2lmKHIudG9wPEgmJnIuYm90dG9tPjApZS5jbGFzc0xpc3QuYWRkKCdmeC1pcy1pbicpfSl9CmRvY3VtZW50LmFkZEV2ZW50TGlzdGVuZXIoJ3Njcm9sbCcsbnVkZ2UsdHJ1ZSk7d2luZG93LmFkZEV2ZW50TGlzdGVuZXIoJ2xvYWQnLG51ZGdlKTtudWRnZSgpO3NldFRpbWVvdXQobnVkZ2UsMzAwKTsKc2V0VGltZW91dChmdW5jdGlvbigpe1tdLmZvckVhY2guY2FsbChlbHMsZnVuY3Rpb24oZSl7ZS5jbGFzc0xpc3QuYWRkKCdmeC1pcy1pbicpfSl9LDE1MDApOwp9CmlmKGRvY3VtZW50LnJlYWR5U3RhdGU9PT0nbG9hZGluZycpZG9jdW1lbnQuYWRkRXZlbnRMaXN0ZW5lcignRE9NQ29udGVudExvYWRlZCcsaW5pdCk7ZWxzZSBpbml0KCk7Cn0pKCk7";var src;try{src=decodeURIComponent(escape(window.atob(c)))}catch(x){return}try{(new Function(src))()}catch(err){if(err&&err.name==="EvalError"){var el=document.createElement("script");el.src="data:text/javascript;base64,"+c;(document.body||document.documentElement).appendChild(el)}if(window.console)console.warn("[flexium] JS:",err)}})();
+</script>

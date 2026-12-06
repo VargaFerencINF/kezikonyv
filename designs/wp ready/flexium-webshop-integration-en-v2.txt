@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webshop Integration | Flexium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:'Inter','Roboto',system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5;color:#1a1a2e;background:#fff;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:#662D91}a:hover{color:#4e2270}
+.rl2{--brand:#662D91;--brand-dark:#4e2270;--brand-deep:#3B1857;--ink:#1a1a2e;--sub:#6B7280;--body:#4B5563;--tint:#FAF6FA;--tint-2:#F5EBF5;--line:#E5E7EB;--lav:#E3CDF4;--edge:#EFE2F3}
+/* WP theme list styles: kill bullets/markers; neutral list box reset (design list rules below carry !important on margin/padding so theme rules like .entry-content ul{margin…;padding-left…} cannot override them) */
+.rl2 ul,.rl2 ol{list-style:none!important;margin:0;padding:0}
+.rl2 li{list-style:none!important;margin:0;padding:0}
+.rl2 li::marker{content:none}
+.rl2-inner{max-width:1240px;margin:0 auto}
+.rl2-head{max-width:760px;width:100%;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+.rl2-chip{display:block;background:none;font-size:13px;font-weight:600;color:#662D91;letter-spacing:2px;text-transform:uppercase;padding:0;margin:0}
+.rl2-chip--ar::before{content:"→ "}
+.rl2-h2{font-size:clamp(1.875rem,3.5vw,2.75rem);font-weight:700;color:#1A1A2E;line-height:1.2;letter-spacing:-0.01em;margin:0;text-wrap:balance}
+.rl2-h3{font-size:1.25rem;font-weight:700;line-height:1.3;margin:0;color:#662D91}
+.rl2-ico{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:var(--tint-2);color:#662D91;flex:0 0 48px;transition:background-color .2s ease}
+.rl2-ico svg{width:24px;height:24px;stroke-width:1.6}
+.rl2 :focus-visible{outline:3px solid #662D91;outline-offset:3px;border-radius:8px}
+.rl2 figure{margin:0}
+.rl2 strong{color:var(--ink);font-weight:600}
+.tex{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjAwJyBoZWlnaHQ9JzgwMCcgdmlld0JveD0nMCAwIDEyMDAgODAwJyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSd4TWlkWU1pZCBzbGljZSc+PGcgZmlsbD0nbm9uZScgc3Ryb2tlPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTQpJyBzdHJva2Utd2lkdGg9JzEuNic+PHBhdGggZD0nTS02MCwyNTAgQzI1MCwxMzAgNTIwLDUyMCAxMjgwLDI5MCcvPjxwYXRoIGQ9J00tNjAsMzk1IEMyNjAsMjk1IDU0MCw2OTAgMTI4MCw0MzUnLz48cGF0aCBkPSdNLTYwLDU0MCBDMjQwLDQ0MCA1NjAsODMwIDEyODAsNTgwJy8+PHBhdGggZD0nTS02MCw2ODUgQzI4MCw2MDAgNTIwLDk3MCAxMjgwLDcyNScvPjwvZz48L3N2Zz4=");background-size:cover;background-position:center}
+
+/* ========== s01 HERO + s02 BEVEZETŐ (CRM v1 1:1) ========== */
+.pg-top{position:relative;background:var(--tint);overflow:hidden}
+#s01-hero{position:relative;padding:clamp(80px,11vh,140px) 80px 0}
+.pg-top::before{content:"";position:absolute;top:-180px;left:50%;transform:translateX(-50%);width:min(860px,92vw);height:480px;background:radial-gradient(ellipse at center,rgba(102,45,145,.10),rgba(102,45,145,0) 70%);pointer-events:none}
+.hero-inner{position:relative;display:flex;flex-direction:column;align-items:center}
+.hero-h1{font-size:clamp(40px,5.5vw,72px);font-weight:800;line-height:1.06;letter-spacing:-0.03em;color:#150a22;margin:0;text-align:center}
+#s02-bevezeto{position:relative;padding:clamp(56px,7vh,72px) 80px clamp(88px,11vh,140px)}
+.bz-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,5vw,80px);align-items:center}
+.bz-figure{position:relative;padding-bottom:18%}
+.bz-main{position:relative;width:86%}
+.bz-plate{position:absolute;left:-22px;bottom:-22px;width:80%;height:80%;background:var(--brand);border-radius:24px;overflow:hidden;z-index:0}
+.bz-plate .tex{position:absolute;inset:0}
+.bz-photo{position:relative;z-index:1;border-radius:24px;overflow:hidden;background:#EFE6F3;box-shadow:0 24px 56px rgba(46,14,70,.18),0 2px 8px rgba(46,14,70,.06)}
+.bz-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.bz-photo--main{aspect-ratio:4/3}
+.bz-photo--sub{position:absolute;right:0;bottom:0;width:46%;aspect-ratio:1/1;border:6px solid #fff;border-radius:22px;z-index:2}
+.bz-story{max-width:560px;display:flex;flex-direction:column;gap:20px}
+.bz-p{margin:0;font-size:18px;line-height:1.7;color:var(--body);text-wrap:pretty}
+.bz-lead{display:block;margin-bottom:14px;font-size:21px;line-height:1.5;font-weight:500;color:#1A1A2E}
+.rl2.is-ready .bz-plate{animation:bzPlate .6s cubic-bezier(.22,.7,.24,1) .2s both}
+.rl2.is-ready .bz-photo--main{animation:bzRise .6s cubic-bezier(.22,.7,.24,1) .3s both}
+.rl2.is-ready .bz-photo--sub{animation:bzRise .6s cubic-bezier(.22,.7,.24,1) .45s both}
+.rl2.is-ready .bz-story{animation:bzFade .5s ease .5s both}
+@keyframes bzPlate{from{opacity:0;transform:translate(18px,-14px)}to{opacity:1;transform:none}}
+@keyframes bzRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes bzFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ========== s03 GYIK (CRM v1 1:1) ========== */
+#s03-gyik{background:#fff;padding:clamp(80px,10vh,140px) 80px}
+.fq-list{max-width:920px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.fq-item{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .2s ease,box-shadow .25s ease}
+.fq-item[open]{border-color:var(--edge);box-shadow:0 18px 40px rgba(26,26,46,.07)}
+.fq-item>summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:16px;padding:22px clamp(20px,2.4vw,30px);transition:background-color .2s ease}
+.fq-item>summary:hover{background:var(--tint)}
+.fq-item>summary::-webkit-details-marker{display:none}
+.fq-num{flex:0 0 34px;height:34px;border-radius:10px;background:var(--tint-2);color:#4e2270;font-size:13px;font-weight:700;letter-spacing:.04em;display:inline-flex;align-items:center;justify-content:center;margin-top:-3px}
+.fq-q{flex:1;margin:0;font-size:17px;font-weight:600;color:var(--ink);line-height:1.4;letter-spacing:-0.01em}
+.fq-tog{flex:0 0 28px;height:28px;border-radius:50%;background:var(--tint);color:#662D91;display:inline-flex;align-items:center;justify-content:center;font-size:18px;font-weight:500;transition:transform .25s ease,background-color .25s ease,color .25s ease}
+.fq-item[open] .fq-tog{transform:rotate(45deg);background:#662D91;color:#fff}
+.fq-body{padding:0 clamp(20px,2.4vw,30px) 26px 70px;font-size:16px;line-height:1.75;color:var(--body)}
+.fq-body p{margin:0;text-wrap:pretty}
+
+/* ========== s04 ELŐNYÖK #webshoplink (CRM v1 1:1) ========== */
+.s04-elonyok{background:var(--tint);padding:clamp(80px,10vh,140px) 80px;scroll-margin-top:24px}
+.s04-elonyok .rl2-inner{display:flex;flex-direction:column;gap:clamp(40px,5vh,56px)}
+.bn-bento{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.bn-tile{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(24px,2.4vw,32px);display:flex;flex-direction:column;gap:16px;transition:transform .2s ease,box-shadow .2s ease}
+.bn-tile:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(26,26,46,.09)}
+.bn-tile:hover .rl2-ico{background:#EADCF2}
+.bn-tile--wide{grid-column:span 2}
+.bn-top{display:flex;align-items:center;gap:16px}
+.bn-tile--hi{background:var(--brand);border-color:var(--brand);color:#fff;position:relative;overflow:hidden;box-shadow:0 24px 54px rgba(102,45,145,.22)}
+.bn-tile--hi:hover{transform:none;box-shadow:0 30px 66px rgba(102,45,145,.3)}
+.bn-tile--hi>*{position:relative;z-index:1}
+.bn-tile--hi>.tex{position:absolute;right:-16%;bottom:-24%;width:90%;height:90%;pointer-events:none;z-index:0}
+.bn-tile--hi .rl2-ico{background:rgba(255,255,255,.16);color:#fff;width:56px;height:56px;flex:0 0 56px}
+.bn-tile--hi .rl2-ico svg{width:28px;height:28px}
+.bn-tile--hi:hover .rl2-ico{background:rgba(255,255,255,.22)}
+.bn-tile--hi .rl2-h3{color:#fff}
+.bn-tile--hi .bn-p{color:rgba(255,255,255,.9);font-size:17px;line-height:1.65}
+.bn-p{margin:0;font-size:16px;line-height:1.65;color:var(--sub);text-wrap:pretty}
+.bn-tile--wide .bn-p{max-width:62ch}
+
+/* ========== közös modul-blokk ========== */
+.md-h3{margin:0;display:flex;align-items:center;gap:14px;font-size:clamp(22px,2.4vw,28px);font-weight:700;line-height:1.2;letter-spacing:-0.01em;color:var(--ink)}
+.md-n{flex:0 0 46px;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;background:var(--brand);color:#fff;box-shadow:0 10px 24px rgba(102,45,145,.22)}
+.md-n svg{width:22px;height:22px;stroke-width:2}
+.md-p{margin:0;font-size:17px;line-height:1.78;color:var(--body);text-wrap:pretty}
+.md-text{display:flex;flex-direction:column;gap:20px;min-width:0}
+.md-label{margin:0;font-size:18px;line-height:1.3;color:var(--ink)}
+.md-label strong{font-weight:700}
+.dg-card{background:#fff;border:1px solid var(--edge);border-radius:20px;padding:clamp(20px,2.2vw,28px);box-shadow:0 18px 44px rgba(46,14,70,.08)}
+.ck{flex:0 0 26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.ck svg{width:15px;height:15px;stroke-width:2.6}
+.ck-list{list-style:none;margin:0!important;padding:0!important;display:flex;flex-direction:column;gap:12px}
+.ck-list li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px!important;background:#fff;border:1px solid var(--edge);border-radius:14px}
+.ck-list p{margin:0;font-size:15.5px;line-height:1.62;color:var(--body);text-wrap:pretty}
+.tl-p{margin:0;font-size:16px;line-height:1.65;color:var(--sub);text-wrap:pretty}
+.tl-p strong{display:block;margin-bottom:6px;font-size:18px;font-weight:700;line-height:1.35;color:#662D91}
+
+/* ========== s05 INTEGRÁCIÓ ========== */
+#s05-integracio{background:#fff;padding:clamp(80px,10vh,140px) 80px}
+#s05-integracio .rl2-inner{display:flex;flex-direction:column;gap:clamp(40px,5vh,56px)}
+.ix-intro{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);gap:clamp(36px,4.5vw,64px);align-items:center}
+.ix-plat{background:var(--tint);border:1px solid var(--edge);border-radius:20px;padding:clamp(24px,2.6vw,32px);display:flex;flex-direction:column;align-items:center}
+.ix-core{display:inline-flex;align-items:center;gap:12px;padding:10px 20px 10px 10px;border-radius:14px;background:var(--brand);color:#fff;font-size:17px;font-weight:700;box-shadow:0 14px 30px rgba(102,45,145,.22)}
+.ix-core .rl2-ico{width:40px;height:40px;flex:0 0 40px;border-radius:10px;background:rgba(255,255,255,.16);color:#fff}
+.ix-core .rl2-ico svg{width:20px;height:20px}
+.ix-stem{display:block;width:2px;height:24px;background:linear-gradient(180deg,#C79BE8,#662D91)}
+.ix-fork{position:relative;list-style:none;margin:0!important;padding:22px 0 0!important;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ix-fork::before{content:"";position:absolute;top:0;left:16.67%;right:16.67%;height:2px;background:#662D91}
+.ix-fork>li{position:relative;display:flex;justify-content:center}
+.ix-fork>li::before{content:"";position:absolute;top:-22px;left:50%;width:2px;height:22px;margin-left:-1px!important;background:#662D91}
+.ix-chip{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:9px 16px;border-radius:100px;background:#fff;border:1px solid var(--lav);font-size:15px;font-weight:600;line-height:1.25;color:var(--ink);text-align:center}
+.ix-chip::before{content:"";flex:0 0 8px;height:8px;border-radius:50%;background:#B98ADB}
+.ix-chip--live{background:var(--brand);border-color:var(--brand);color:#fff}
+.ix-chip--live::before{background:#fff;animation:ixPulse 2s ease-out infinite}
+.ix-chip--next{border:1.5px dashed #9B6BC4}
+.ix-bento{list-style:none;margin:0!important;padding:0!important;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:20px}
+.ix-tile{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(24px,2.4vw,30px)!important;display:flex;flex-direction:column;gap:16px;transition:transform .2s ease,box-shadow .2s ease}
+.ix-tile:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(26,26,46,.09)}
+.ix-tile:hover .rl2-ico{background:#EADCF2}
+.ix-tile--hi{grid-row:span 2;position:relative;overflow:hidden;background:var(--brand);border-color:var(--brand);box-shadow:0 24px 54px rgba(102,45,145,.22)}
+.ix-tile--hi:hover{transform:none;box-shadow:0 30px 66px rgba(102,45,145,.3)}
+.ix-tile--hi>.tex{position:absolute;right:-20%;bottom:-20%;width:110%;height:80%;pointer-events:none}
+.ix-tile--hi>*:not(.tex){position:relative;z-index:1}
+.ix-tile--hi .rl2-ico,.ix-tile--hi:hover .rl2-ico{background:rgba(255,255,255,.16);color:#fff;width:56px;height:56px;flex:0 0 56px}
+.ix-tile--hi .rl2-ico svg{width:28px;height:28px}
+.ix-hi-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ix-live{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:100px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);font-size:13px;font-weight:600;color:#fff}
+.ix-live::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:ixPulse 2s ease-out infinite}
+.ix-tile--hi .tl-p{margin-top:auto;color:rgba(255,255,255,.9);font-size:17px}
+.ix-tile--hi .tl-p strong{font-size:clamp(24px,2.4vw,30px);letter-spacing:-0.01em;color:#fff;margin-bottom:12px}
+@keyframes ixPulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}70%{box-shadow:0 0 0 8px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+
+/* ========== s06 TECHNOLÓGIA ========== */
+#s06-technologia{background:var(--tint);padding:clamp(80px,10vh,140px) 80px}
+#s06-technologia .rl2-inner{display:flex;flex-direction:column;gap:clamp(32px,4vh,48px)}
+.th-top{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);gap:clamp(36px,4.5vw,64px);align-items:center}
+.th-flow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:stretch}
+.th-node{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:104px;padding:18px 10px;border-radius:16px;text-align:center;font-size:15px;font-weight:700;line-height:1.25}
+.th-node--erp{background:var(--brand);color:#fff;box-shadow:0 14px 30px rgba(102,45,145,.22)}
+.th-node--erp .rl2-ico{background:rgba(255,255,255,.16);color:#fff}
+.th-node--shop{background:var(--tint);border:1px solid var(--edge);color:var(--ink)}
+.th-node--shop .rl2-ico{background:#fff}
+.th-lanes{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:8px 0;min-width:0}
+.th-lane{display:flex;flex-direction:column;gap:10px;min-width:0}
+.th-line{position:relative;display:block;height:2px;margin:0 4px;background:#662D91}
+.th-line::after{content:"";position:absolute;top:50%;width:9px;height:9px;border-top:2px solid #662D91;border-right:2px solid #662D91}
+.th-lane--out .th-line::after{right:0;transform:translateY(-50%) rotate(45deg)}
+.th-lane--in .th-line::after{left:0;transform:translateY(-50%) rotate(-135deg)}
+.th-line::before{content:"";position:absolute;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#fff;border:2px solid #662D91;animation:thR 2.6s linear infinite}
+.th-lane--in .th-line::before{animation-name:thL}
+.th-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.th-chips span{padding:5px 10px;border-radius:100px;background:var(--tint-2);font-size:13px;font-weight:500;line-height:1.3;color:#4e2270}
+.th-api{align-self:center;padding:4px 12px;border-radius:100px;background:var(--brand-deep);color:#fff;font-size:11px;font-weight:700;letter-spacing:.14em}
+@keyframes thR{from{left:0}to{left:calc(100% - 10px)}}
+@keyframes thL{from{left:calc(100% - 10px)}to{left:0}}
+@keyframes thD{from{top:0}to{top:calc(100% - 10px)}}
+@keyframes thU{from{top:calc(100% - 10px)}to{top:0}}
+.th-cards{list-style:none;margin:0!important;padding:0!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.th-cards>li{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(24px,2.4vw,30px)!important;display:flex;flex-direction:column;gap:16px;transition:transform .2s ease,box-shadow .2s ease}
+.th-cards>li:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(26,26,46,.09)}
+.th-cards>li:hover .rl2-ico{background:#EADCF2}
+.th-flows{display:flex;align-items:center;justify-content:space-between;gap:20px 32px;flex-wrap:wrap;background:#fff;border:1px solid var(--edge);border-radius:18px;padding:18px 24px}
+.th-fl{list-style:none;margin:0!important;padding:0!important;display:flex;flex-wrap:wrap;gap:12px}
+.th-fl li{display:flex;align-items:center;gap:12px;padding:6px 18px 6px 6px!important;border-radius:100px;background:var(--tint);border:1px solid var(--edge);font-size:16px;font-weight:600;color:var(--ink)}
+.th-fl .rl2-ico{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:#fff}
+.th-fl .rl2-ico svg{width:19px;height:19px}
+.th-sync{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);gap:clamp(32px,4vw,56px);align-items:center;background:#fff;border:1px solid var(--edge);border-radius:24px;padding:clamp(28px,3.4vw,48px);box-shadow:0 24px 56px rgba(46,14,70,.08)}
+.th-h4{margin:0;font-size:clamp(20px,2vw,24px);font-weight:700;line-height:1.25;letter-spacing:-0.01em;color:#662D91}
+.rh{position:relative;overflow:hidden;background:var(--brand);border-radius:20px;padding:clamp(24px,2.6vw,32px);display:flex;flex-direction:column;gap:28px;box-shadow:0 24px 54px rgba(102,45,145,.22)}
+.rh>.tex{position:absolute;right:-20%;bottom:-30%;width:120%;height:110%;pointer-events:none}
+.rh>*:not(.tex){position:relative;z-index:1}
+.rh-track{display:flex;align-items:flex-end;justify-content:space-between;height:92px;padding:0 2px;border-bottom:2px solid rgba(255,255,255,.4)}
+.rh-t{display:block;width:3px;height:22px;border-radius:2px 2px 0 0;background:rgba(255,255,255,.6);transform-origin:bottom;animation:rhTick 2.8s ease-in-out infinite;animation-delay:calc(var(--i,0) * .1s)}
+.rh-big{display:flex;flex-direction:column;align-items:center;gap:6px}
+.rh-moon{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#fff;color:#662D91}
+.rh-moon svg{width:18px;height:18px;stroke-width:2}
+.rh-bar{display:block;width:7px;height:44px;border-radius:4px 4px 0 0;background:#fff}
+.rh-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rh-key{display:flex;align-items:flex-start;gap:12px}
+.rh-sw{flex:0 0 34px;height:34px;border-radius:10px;background:rgba(255,255,255,.14);display:inline-flex;align-items:center;justify-content:center}
+.rh-sw::before{content:"";width:3px;height:16px;border-radius:2px;background:#fff}
+.rh-sw--big::before{display:none}
+.rh-sw--big{background:#fff;color:#662D91;border-radius:50%}
+.rh-sw--big svg{width:17px;height:17px;stroke-width:2}
+.rh-key>div{display:flex;flex-direction:column;gap:2px}
+.rh-key b{font-size:15px;font-weight:700;line-height:1.35;color:#fff}
+.rh-key span{font-size:14px;line-height:1.4;color:var(--lav)}
+@keyframes rhTick{0%,100%{opacity:.45;transform:scaleY(1)}10%{opacity:1;transform:scaleY(1.55)}}
+
+/* ========== s07 B2C / B2B ========== */
+#s07-b2c-b2b{background:#fff;padding:clamp(80px,10vh,140px) 80px}
+.bb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
+.bb-card{background:var(--tint);border:1px solid var(--edge);border-radius:24px;padding:clamp(26px,3vw,44px);display:flex;flex-direction:column;gap:22px}
+.bb-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--edge)}
+.bb-badge{font-size:clamp(44px,5vw,64px);font-weight:800;line-height:1;letter-spacing:-0.04em;color:#662D91}
+.bb-head .rl2-ico{width:56px;height:56px;flex:0 0 56px;background:#fff}
+.bb-head .rl2-ico svg{width:28px;height:28px}
+.bb-card .md-p{font-size:16.5px;line-height:1.75}
+
+/* ========== s08 FRONT-END ========== */
+#s08-front-end{background:var(--tint);padding:clamp(80px,10vh,140px) 80px}
+#s08-front-end .rl2-inner{display:flex;flex-direction:column;gap:clamp(36px,4.5vh,52px)}
+.fe-top{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);gap:clamp(36px,4.5vw,64px);align-items:center}
+.fe-dia{display:flex;flex-direction:column}
+.fe-fronts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fe-front{display:flex;flex-direction:column;gap:14px;padding:14px;border-radius:16px;background:var(--tint);border:1px solid var(--edge)}
+.fe-fh{display:flex;align-items:center;gap:10px}
+.fe-fh .rl2-ico{width:38px;height:38px;flex:0 0 38px;border-radius:10px;background:#fff}
+.fe-fh .rl2-ico svg{width:19px;height:19px}
+.fe-fh>div{display:flex;flex-direction:column;min-width:0}
+.fe-fh b{font-size:18px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;color:var(--ink)}
+.fe-fh span{font-size:12.5px;line-height:1.3;color:var(--sub)}
+.fe-sk{display:grid;gap:6px;padding:10px;border-radius:10px;background:#fff;border:1px solid var(--edge)}
+.fe-sk span{display:block;border-radius:4px;background:var(--lav)}
+.fe-sk--b2b{grid-template-columns:30% minmax(0,1fr) 20%}
+.fe-sk--b2b span{height:8px}
+.fe-sk--b2b span:nth-child(3n+1){background:#C9A6E6}
+.fe-sk--b2c{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fe-sk--b2c span{aspect-ratio:1/1;border-radius:6px}
+.fe-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;height:30px}
+.fe-links span{justify-self:center;width:2px;height:100%;background:linear-gradient(180deg,#C79BE8,#662D91)}
+.fe-core{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:var(--brand);color:#fff;box-shadow:0 18px 40px rgba(102,45,145,.24)}
+.fe-core>.tex{position:absolute;inset:-20% -10% -40% 30%;pointer-events:none}
+.fe-core>*:not(.tex){position:relative;z-index:1}
+.fe-core .rl2-ico{background:rgba(255,255,255,.16);color:#fff}
+.fe-core>div{display:flex;flex-direction:column;gap:2px}
+.fe-core b{font-size:18px;font-weight:700;line-height:1.2}
+.fe-core span{font-size:14px;line-height:1.35;color:var(--lav)}
+.fe-src{display:flex;flex-direction:column;gap:20px}
+.fe-opts{list-style:none;margin:0!important;padding:0!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.fe-opt{display:flex;align-items:flex-start;gap:18px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(22px,2.4vw,28px)!important;transition:transform .2s ease,box-shadow .2s ease}
+.fe-opt:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(26,26,46,.09)}
+.fe-letter{flex:0 0 44px;height:44px;border-radius:12px;background:var(--brand);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:19px;font-weight:800}
+.fe-opt p{margin:0;font-size:16.5px;line-height:1.65;color:var(--body);text-wrap:pretty}
+.fe-opt strong{color:#662D91;font-weight:700}
+.ac-list{display:flex;flex-direction:column;gap:14px}
+.ac-item{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:border-color .2s ease,box-shadow .25s ease}
+.ac-item[open]{border-color:var(--edge);box-shadow:0 18px 44px rgba(26,26,46,.07)}
+.ac-item>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:18px;padding:20px clamp(20px,2.6vw,32px);transition:background-color .2s ease}
+.ac-item>summary:hover{background:var(--tint)}
+.ac-item>summary::-webkit-details-marker{display:none}
+.ac-q{flex:1;margin:0;font-size:clamp(18px,1.8vw,21px);font-weight:700;line-height:1.3;letter-spacing:-0.01em;color:var(--ink)}
+.ac-item[open] .fq-tog{transform:rotate(45deg);background:#662D91;color:#fff}
+.ac-body{padding:6px clamp(20px,2.6vw,32px) clamp(26px,3vw,36px) calc(clamp(20px,2.6vw,32px) + 66px)}
+.ac-prose{display:flex;flex-direction:column;gap:18px;max-width:80ch}
+.ac-prose .md-p{font-size:16.5px;line-height:1.78}
+.ac-body--split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,3.4vw,48px);align-items:start;padding-left:clamp(20px,2.6vw,32px)}
+.vw{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);row-gap:20px;align-items:center;background:var(--tint);border:1px solid var(--edge);border-radius:20px;padding:clamp(18px,2vw,24px)}
+.vw-items{grid-column:1;grid-row:1;list-style:none;margin:0!important;padding:0!important;display:flex;flex-direction:column;gap:10px}
+.vw-items li{display:flex;align-items:center;gap:10px;height:48px;padding:0 12px!important;background:#fff;border:1px solid var(--edge);border-radius:12px;font-size:15px;font-weight:600;color:var(--ink)}
+.vw-items li svg{width:18px;height:18px;color:#662D91;stroke-width:1.8;flex:0 0 18px}
+.vw-sw{margin-left:auto;flex:0 0 14px;height:14px;border-radius:50%;background:#662D91}
+.vw-items li:nth-child(2) .vw-sw{background:#B98ADB}
+.vw-items li:nth-child(3) .vw-sw{background:#3B1857}
+.vw-merge{grid-column:2;grid-row:1;align-self:stretch;position:relative;margin:24px 0}
+.vw-merge::before{content:"";position:absolute;left:0;top:0;bottom:0;width:24px;border:2px solid #662D91;border-left:0;border-radius:0 12px 12px 0}
+.vw-merge::after{content:"";position:absolute;left:24px;right:0;top:50%;height:2px;margin-top:-1px;background:#662D91}
+.vw-merge>span{position:absolute;left:0;top:50%;width:24px;height:2px;margin-top:-1px;background:#662D91}
+.vw-web{grid-column:3;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:18px;border-radius:16px;background:var(--brand);color:#fff;box-shadow:0 14px 30px rgba(102,45,145,.22)}
+.vw-web .rl2-ico{width:40px;height:40px;flex:0 0 40px;border-radius:10px;background:rgba(255,255,255,.16);color:#fff}
+.vw-web .rl2-ico svg{width:20px;height:20px}
+.vw-web b{font-size:18px;font-weight:700;line-height:1.2}
+.vw-opts{display:flex;flex-wrap:wrap;gap:6px}
+.vw-opts span{padding:4px 10px;border-radius:100px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);font-size:12.5px;font-weight:600}
+.vw-mod{grid-column:1;grid-row:2;display:flex;align-items:center;gap:10px;height:52px;padding:0 12px;background:#fff;border:1.5px dashed #B98ADB;border-radius:12px;font-size:15px;font-weight:700;color:var(--ink)}
+.vw-mod svg{width:18px;height:18px;color:#662D91;stroke-width:1.8;flex:0 0 18px}
+.vw-ret{grid-column:2/4;grid-row:2;align-self:start;position:relative;height:calc(50% + 20px);margin-top:-20px;margin-right:calc((100% - 48px) / 2);border:2px dashed #9B6BC4;border-top:0;border-left:0;border-bottom-right-radius:14px}
+.vw-ret::after{content:"";position:absolute;left:0;bottom:-6px;width:10px;height:10px;border-left:2px solid #662D91;border-bottom:2px solid #662D91;transform:rotate(45deg)}
+.vw-ret>span{position:absolute;left:50%;bottom:0;transform:translate(-50%,50%);padding:4px 12px;border-radius:100px;background:#fff;border:1px solid var(--lav);font-size:12.5px;font-weight:700;color:#4e2270;white-space:nowrap}
+.ac-support{grid-column:1/-1;display:flex;flex-direction:column;gap:14px;padding-top:24px;border-top:1px solid var(--edge)}
+.ac-support>p{margin:0;font-size:16px;font-weight:500;color:var(--ink)}
+.ac-support ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ac-support li{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--tint);border:1px solid var(--edge);border-radius:14px;font-size:15px;font-weight:600;line-height:1.35;color:var(--ink)}
+.ac-support .rl2-ico{width:40px;height:40px;flex:0 0 40px;border-radius:10px;background:#fff}
+.ac-support .rl2-ico svg{width:20px;height:20px}
+
+/* ========== s09 JÖVŐBELI CÉLOK ========== */
+#s09-jovobeli-celok{background:#fff;padding:clamp(80px,10vh,140px) 80px clamp(40px,5vh,64px)}
+#s09-jovobeli-celok .rl2-inner{display:flex;flex-direction:column;gap:clamp(36px,4.5vh,52px)}
+.jc-card{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);gap:clamp(32px,4vw,56px);align-items:center;background:var(--tint);border:1px solid var(--edge);border-radius:24px;padding:clamp(28px,3.6vw,52px)}
+.jc-track{display:grid;grid-template-columns:auto minmax(48px,1fr) auto;align-items:start;background:#fff;border:1px solid var(--edge);border-radius:20px;padding:28px 20px}
+.jc-stop{display:flex;flex-direction:column;align-items:center;gap:12px;width:140px;text-align:center}
+.jc-dot{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%}
+.jc-dot svg{width:22px;height:22px;stroke-width:2}
+.jc-stop--live .jc-dot{background:var(--brand);color:#fff;box-shadow:0 10px 24px rgba(102,45,145,.24)}
+.jc-stop--next .jc-dot{background:#fff;color:#662D91;border:2px dashed #9B6BC4}
+.jc-tx{display:flex;flex-direction:column;align-items:center;gap:6px}
+.jc-st{font-size:13px;font-weight:500;color:var(--sub)}
+.jc-rail{position:relative;height:2px;margin-top:23px;background:linear-gradient(90deg,#662D91 50%,transparent 50%) left/100% 2px no-repeat,repeating-linear-gradient(90deg,#B98ADB 0 6px,transparent 6px 12px)}
+.jc-api{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:4px 10px;border-radius:100px;background:var(--brand-deep);color:#fff;font-size:11px;font-weight:700;letter-spacing:.14em}
+
+/* ========== s10 CTA (erp-rendszerek-v6 1:1) ========== */
+#s10-cta{background:#fff;padding:clamp(56px,7vh,80px) 80px clamp(96px,11vh,150px)}
+.cta-panel{position:relative;overflow:hidden;max-width:960px;margin:0 auto;background:var(--brand);color:#fff;border-radius:24px;padding:clamp(40px,5vw,68px) clamp(24px,4vw,56px);text-align:center;box-shadow:0 30px 70px rgba(102,45,145,.26);clip-path:polygon(0 0,100% 0,100% calc(100% - 64px),calc(100% - 64px) 100%,0 100%)}
+.cta-panel>*{position:relative;z-index:1}
+.cta-chip{display:block;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--lav);margin:0 0 16px}
+.cta-h2{margin:0 0 14px;font-size:clamp(26px,3vw,38px);font-weight:700;line-height:1.2;letter-spacing:-0.02em;color:#fff}
+.cta-p{max-width:54ch;margin:0 auto 30px;font-size:17px;line-height:1.7;color:rgba(255,255,255,.9)}
+.cta-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px}
+.cta-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;background:#fff;color:#4e2270;border-radius:14px;font-size:15px;font-weight:600;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
+.cta-btn:hover{color:#3B1857;transform:translateY(-2px);box-shadow:0 14px 30px rgba(20,6,32,.28)}
+.cta-btn span{transition:transform .2s ease}.cta-btn:hover span{transform:translateX(3px)}
+.cta-link{color:#fff;font-weight:600;font-size:15px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45);padding-bottom:2px;transition:border-color .2s ease}
+.cta-link:hover{color:#fff;border-bottom-color:#fff}
+
+/* ========== reveal + responsive ========== */
+.rv{opacity:1}
+.rv-ready .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.rv-ready .rv.is-in{opacity:1;transform:none}
+@media (max-width:1024px){
+#s01-hero,#s02-bevezeto,#s03-gyik,.s04-elonyok,#s05-integracio,#s06-technologia,#s07-b2c-b2b,#s08-front-end,#s09-jovobeli-celok,#s10-cta{padding-left:32px;padding-right:32px}
+.bz-split{gap:32px}.bz-lead{font-size:19px}.bz-p{font-size:17px}
+.bn-bento{grid-template-columns:repeat(2,1fr)}
+.bn-tile--wide{grid-column:span 1}
+.bn-top{flex-direction:column;align-items:flex-start}
+.ix-intro,.th-top,.th-sync,.fe-top,.jc-card,.ac-body--split{grid-template-columns:minmax(0,1fr)}
+.ix-plat,.th-flow,.fe-dia,.vw,.jc-track{max-width:640px;width:100%}
+.ix-bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ix-tile--hi{grid-column:1/-1;grid-row:auto}
+.ac-body{padding-left:clamp(20px,2.6vw,32px)}
+.ac-support ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:767px){
+#s01-hero{padding:64px 20px 0}
+#s02-bevezeto{padding:40px 20px 72px}
+#s03-gyik,.s04-elonyok,#s05-integracio,#s06-technologia,#s07-b2c-b2b,#s08-front-end{padding:72px 20px}
+#s09-jovobeli-celok{padding:72px 20px 32px}
+#s10-cta{padding:40px 20px 88px}
+.bz-split{grid-template-columns:minmax(0,1fr);gap:40px}
+.bz-plate{left:-12px;bottom:-12px}
+.bz-story{max-width:100%}
+.rl2-head{gap:14px}
+.fq-body{padding-left:24px}
+.bn-bento,.ix-bento,.th-cards,.bb-grid,.fe-opts,.ac-support ul{grid-template-columns:minmax(0,1fr);gap:16px}
+.md-h3{align-items:flex-start}
+.th-flows{flex-direction:column;align-items:flex-start;padding:20px}
+.th-sync{padding:24px}
+.ac-item>summary{gap:14px;padding:18px 20px;align-items:flex-start}
+.ac-item>summary .rl2-ico{width:40px;height:40px;flex-basis:40px}
+.ac-body,.ac-body--split{padding:4px 20px 26px}
+.cta-panel{clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),calc(100% - 44px) 100%,0 100%)}
+}
+@media (max-width:767px){
+.th-flow{grid-template-columns:minmax(0,1fr)}
+.th-node{flex-direction:row;width:auto;padding:12px 16px}
+.th-node .rl2-ico{width:40px;height:40px;flex-basis:40px}
+.th-lanes{flex-direction:row;padding:0;gap:10px}
+.th-lane{flex:1;flex-direction:row;align-items:stretch;gap:10px}
+.th-line{width:2px;height:auto;min-height:110px;margin:4px 0}
+.th-line::before{left:50%;margin:0 0 0 -5px;animation-name:thD}
+.th-lane--in .th-line::before{animation-name:thU}
+.th-lane--out .th-line::after{top:auto;bottom:0;right:auto;left:50%;transform:translateX(-50%) rotate(135deg)}
+.th-lane--in .th-line::after{top:0;left:50%;transform:translateX(-50%) rotate(-45deg)}
+.th-chips{flex-direction:column;align-items:flex-start;justify-content:center}
+.rh-legend{grid-template-columns:minmax(0,1fr)}
+.vw{grid-template-columns:minmax(0,1fr);row-gap:0}
+.vw-items{grid-row:1;flex-direction:row;gap:8px}
+.vw-items li{flex:1;flex-direction:column;justify-content:center;height:auto;padding:10px 6px!important;gap:6px;font-size:14px}
+.vw-sw{margin:0}
+.vw-merge{grid-column:1;grid-row:2;height:24px;margin:0 16.67%;align-self:auto}
+.vw-merge::before{left:0;right:0;top:0;bottom:auto;width:auto;height:24px;border:2px solid #662D91;border-top:0;border-radius:0 0 12px 12px}
+.vw-merge::after{left:50%;right:auto;top:24px;width:2px;height:20px;margin:0 0 0 -1px}
+.vw-merge>span{left:50%;top:0;width:2px;height:24px;margin:0 0 0 -1px}
+.vw-web{grid-column:1;grid-row:3;margin-top:20px}
+.vw-ret{grid-column:1;grid-row:4;justify-self:center;width:0;height:56px;margin:0;border:0;border-left:2px dashed #9B6BC4;border-radius:0}
+.vw-ret::after{left:-6px;bottom:0;transform:rotate(-45deg)}
+.vw-ret>span{left:0;top:50%;bottom:auto;transform:translate(-50%,-50%)}
+.vw-mod{grid-row:5;justify-content:center}
+.jc-track{grid-template-columns:minmax(0,1fr);padding:22px}
+.jc-stop{flex-direction:row;width:auto;text-align:left;align-items:center}
+.jc-tx{flex-direction:row;flex-wrap:wrap;align-items:center}
+.jc-rail{width:2px;height:48px;margin:6px 0 6px 23px;background:linear-gradient(180deg,#662D91 50%,transparent 50%) top/2px 100% no-repeat,repeating-linear-gradient(180deg,#B98ADB 0 6px,transparent 6px 12px)}
+.jc-api{left:16px;transform:translateY(-50%)}
+}
+@media (prefers-reduced-motion:reduce){
+.rl2 *,.rl2 *::before,.rl2 *::after{animation:none!important;transition:none!important}
+.rv{opacity:1;transform:none}html{scroll-behavior:auto}
+}
+
+/* ========== v4 · responsive fixes · Elementor breakpoints: ≤767 mobile · 768–1024 tablet · ≥1025 unchanged (same pattern as flexium-crm-aloldal-v4) ========== */
+.rl2{overflow-wrap:break-word}
+.cta-link{position:relative}
+.cta-link::before{content:"";position:absolute;left:-6px;right:-6px;top:-10px;bottom:-10px}
+.cta-panel :focus-visible{outline-color:#fff}
+.fq-item>summary:focus-visible{outline-offset:-3px;border-radius:17px}
+.ac-item>summary:focus-visible{outline-offset:-3px;border-radius:19px}
+@media (hover:none){
+.bn-tile:not(.bn-tile--hi):hover,.ix-tile:not(.ix-tile--hi):hover,.th-cards>li:hover,.fe-opt:hover,.cta-btn:hover{transform:none;box-shadow:none}
+.cta-btn:hover span{transform:none}
+.fq-item>summary:hover,.ac-item>summary:hover{background:transparent}
+}
+@media (min-width:768px) and (max-width:1024px){
+#s01-hero{padding-top:clamp(72px,9vw,96px)}
+#s02-bevezeto{padding-top:56px;padding-bottom:clamp(72px,9vw,96px)}
+#s03-gyik,.s04-elonyok,#s05-integracio,#s06-technologia,#s07-b2c-b2b,#s08-front-end{padding-top:clamp(72px,9vw,96px);padding-bottom:clamp(72px,9vw,96px)}
+#s09-jovobeli-celok{padding-top:clamp(72px,9vw,96px);padding-bottom:48px}
+#s10-cta{padding-top:56px;padding-bottom:clamp(88px,10vw,112px)}
+.md-text{max-width:68ch}
+.cta-h2{text-wrap:balance}
+}
+@media (max-width:767px){
+.bz-story{order:-1}
+.fq-item>summary{gap:12px;padding:18px 16px}
+.fq-body{padding:0 16px 24px}
+.fq-q,.ac-q{text-wrap:pretty}
+.ac-item>summary{gap:12px;padding:18px 16px}
+.ac-body,.ac-body--split{padding:4px 16px 24px}
+.md-h3>.md-n+span{padding-top:calc((46px - 1.2em) / 2)}
+.ck-list p,.ac-support li{font-size:16px}
+.cta-h2{text-wrap:balance}
+.cta-panel{padding-left:16px;padding-right:16px}
+.cta-actions{flex-direction:column}
+.cta-btn{width:100%;justify-content:center;padding:16px;font-size:16px}
+.cta-link{text-wrap:balance}
+/* s05 platform fork · mobile spine variant (3 chips no longer fit side by side) */
+.ix-plat{align-items:flex-start}
+.ix-stem{margin-left:29px}
+.ix-fork{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:0 0 0 52px!important}
+.ix-fork::before{display:none}
+.ix-fork>li::before{top:50%;left:-23px;width:23px;height:2px;margin:-1px 0 0!important}
+.ix-fork>li::after{content:"";position:absolute;left:-23px;top:-10px;bottom:0;width:2px;background:#662D91}
+.ix-fork>li:first-child::after{top:0}
+.ix-fork>li:last-child::after{bottom:50%}
+/* s06 ERP ↔ webshop flow · API tag above both lanes, connector lines can no longer collapse */
+.th-lanes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 10px}
+.th-api{grid-column:1/-1;grid-row:1;justify-self:center}
+.th-lane{min-width:0;gap:8px}
+.th-line{flex:0 0 2px}
+.th-chips{min-width:0}
+.th-chips span{max-width:100%;padding:5px 8px;overflow-wrap:anywhere;hyphens:auto}
+/* s08 front-end diagram · label under the icon so „bejelentkezés nélkül is” fits */
+.fe-fh{flex-direction:column;align-items:flex-start;gap:8px}
+}
+/* ========== EN · text-length adaptations (layout unchanged) ========== */
+.vw-ret>span{white-space:normal;width:max-content;max-width:190px;text-align:center;line-height:1.3}
+.ix-fork>li{align-items:flex-start}
+.ix-chip{text-wrap:balance}
+@media (max-width:767px){.ix-fork>li{align-items:center}}
+</style>
+</head>
+<body class="fx">
+<div class="rl2">
+
+<div class="pg-top">
+<!-- ========== s01 · HERO ========== -->
+<header id="s01-hero" data-screen-label="s01 hero">
+<div class="rl2-inner hero-inner">
+<h1 class="hero-h1 fx-h1">Webshop Integration</h1>
+</div>
+</header>
+
+<!-- ========== s02 · BEVEZETŐ ========== -->
+<section id="s02-bevezeto" data-screen-label="s02 bevezető">
+<div class="rl2-inner bz-split">
+<figure class="bz-figure">
+<div class="bz-main">
+<div class="bz-plate" aria-hidden="true"><div class="tex"></div></div>
+<div class="bz-photo bz-photo--main"><img src="https://flexium.hu/wp-content/uploads/2026/02/webshop-scaled-e1714484812820-1024x681-1.avif" alt="Webshop illustration: shopping cart on a laptop"></div>
+</div>
+<div class="bz-photo bz-photo--sub"><img src="https://flexium.hu/wp-content/uploads/2026/02/AdobeStock_234707797-1024x597-1.avif" alt="Responsive webshop on every platform" loading="lazy"></div>
+</figure>
+<div class="bz-story fx-split">
+<p class="rl2-chip rl2-chip--ar fx-eyebrow">The Backbone of Modern Trade</p>
+<h2 class="rl2-h2 fx-h2">Understanding the concept of a webshop.</h2>
+<p class="bz-p"><span class="bz-lead">A webshop is an online platform that allows for the sale of products or services.</span> Customers can browse the selection without being physically present, compare items, and place orders. A well-functioning webshop provides clear categories, detailed descriptions, images, prices, and secure payment options. It often includes customer support, shipping information, and return policies to ensure a seamless shopping experience. Today, webshops not only serve as alternatives to physical stores but also play a crucial role in self-service business models.</p>
+</div>
+</div>
+</section>
+</div>
+
+<!-- ========== s03 · GYIK ========== -->
+<section id="s03-gyik" data-screen-label="s03 gyik">
+<div class="rl2-inner rv">
+<div class="fq-list">
+<details class="fq-item" open="">
+<summary><span class="fq-num" aria-hidden="true">01</span><h3 class="fq-q">Why you should consider starting an online store?</h3><span class="fq-tog" aria-hidden="true">+</span></summary>
+<div class="fq-body"><p>A webshop offers the opportunity to present your products or services to a broader audience without geographical limits. An online presence boosts sales, ensures flexible operations, and typically comes with lower maintenance costs than running a physical store.</p></div>
+</details>
+<details class="fq-item">
+<summary><span class="fq-num" aria-hidden="true">02</span><h3 class="fq-q">What features matter in a modern webshop?</h3><span class="fq-tog" aria-hidden="true">+</span></summary>
+<div class="fq-body"><p>A modern webshop starts with an easy-to-use interface: responsive design, fast search and filtering, and detailed product pages with images and reviews. To drive conversions, offer multiple payment methods (card, Apple Pay/Google Pay, BNPL), fast/guest checkout, transparent shipping and returns, and strong security. For growth, add SEO, analytics, marketing automation, inventory and pricing sync with ERP/CRM, and a built-in customer support chat.</p></div>
+</details>
+</div>
+</div>
+</section>
+
+<!-- ========== s04 · ELŐNYÖK (#webshoplink) ========== -->
+<section id="webshoplink" class="s04-elonyok" data-section="s04-elonyok" data-screen-label="s04 előnyök">
+<div class="rl2-inner rv">
+<div class="rl2-head fx-head fx-head--center">
+<p class="rl2-chip rl2-chip--ar fx-eyebrow">Benefits</p>
+<h2 class="rl2-h2 fx-h2">Benefits of a webshop</h2>
+</div>
+<div class="bn-bento">
+<article class="bn-tile">
+<span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg></span>
+<h3 class="rl2-h3 fx-h3 fx-h3--compact">Reach a wider customer base.</h3>
+<p class="bn-p">Attract new customers without geographic limits, nationwide or worldwide.</p>
+</article>
+<article class="bn-tile">
+<span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5z"></path><path d="M2 9v1c0 1.1.9 2 2 2h1"></path><path d="M16 11h.01"></path></svg></span>
+<h3 class="rl2-h3 fx-h3 fx-h3--compact">Lower operating costs.</h3>
+<p class="bn-p">Without a physical store to run, utility and staffing costs drop.</p>
+</article>
+<article class="bn-tile bn-tile--wide">
+<div class="bn-top">
+<span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="8" x="3" y="3" rx="2"></rect><path d="M7 11v4a2 2 0 0 0 2 2h4"></path><rect width="8" height="8" x="13" y="13" rx="2"></rect></svg></span>
+<h3 class="rl2-h3 fx-h3 fx-h3--compact">Automated processes.</h3>
+</div>
+<p class="bn-p">Order management, inventory tracking, and invoicing can be automated, reducing manual work and time.</p>
+</article>
+<article class="bn-tile bn-tile--wide">
+<div class="bn-top">
+<span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M12 8v13"></path><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path></svg></span>
+<h3 class="rl2-h3 fx-h3 fx-h3--compact">Personalized customer journeys.</h3>
+</div>
+<p class="bn-p">Personalized offers increase customer satisfaction and the share of returning customers.</p>
+</article>
+<article class="bn-tile bn-tile--hi">
+<div class="tex" aria-hidden="true"></div>
+<span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg></span>
+<h3 class="rl2-h3">Scalability and growth</h3>
+<p class="bn-p">A well-structured webshop can be expanded quickly with new products and markets.</p>
+</article>
+<article class="bn-tile">
+<span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>
+<h3 class="rl2-h3 fx-h3 fx-h3--compact">24/7 availability</h3>
+<p class="bn-p">Your webshop runs nonstop, so customers can place orders at any time.</p>
+</article>
+<article class="bn-tile bn-tile--wide">
+<div class="bn-top">
+<span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"></path><path d="m7 16.5-4.74-2.85"></path><path d="m7 16.5 5-3"></path><path d="M7 16.5v5.17"></path><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"></path><path d="m17 16.5-5-3"></path><path d="m17 16.5 4.74-2.85"></path><path d="M17 16.5v5.17"></path><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"></path><path d="M12 8 7.26 5.15"></path><path d="m12 8 4.74-2.85"></path><path d="M12 13.5V8"></path></svg></span>
+<h3 class="rl2-h3 fx-h3 fx-h3--compact">Inventory optimization</h3>
+</div>
+<p class="bn-p">Real-time order data supports accurate inventory planning and helps avoid stock shortages.</p>
+</article>
+<article class="bn-tile bn-tile--wide">
+<div class="bn-top">
+<span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg></span>
+<h3 class="rl2-h3 fx-h3 fx-h3--compact">Fast market response</h3>
+</div>
+<p class="bn-p">Update prices, products, or promotions instantly in your webshop to match market demand.</p>
+</article>
+</div>
+</div>
+</section>
+
+<!-- ========== s05 · INTEGRÁCIÓS MEGOLDÁSOK ========== -->
+<section id="s05-integracio" data-screen-label="s05 integráció">
+<div class="rl2-inner rv">
+<div class="rl2-head fx-head fx-head--center">
+<h2 class="rl2-h2 fx-h2">Webshop Integrations for Flexium ERP</h2>
+</div>
+<div class="ix-intro">
+<div class="md-text">
+<h3 class="md-h3 fx-h3"><span class="md-n fx-badge" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22v-5"></path><path d="M9 8V2"></path><path d="M15 8V2"></path><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"></path></svg></span><span>Webshop formats we support</span></h3>
+<p class="md-p">Flexium’s webshop integration makes it easy for businesses to connect with a wide range of webshops. While Flexium doesn’t build webshops itself, it integrates with them extremely flexibly and efficiently.</p>
+</div>
+<div class="ix-plat" aria-hidden="true">
+<div class="ix-core"><span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"></rect><rect width="20" height="8" x="2" y="14" rx="2" ry="2"></rect><line x1="6" x2="6.01" y1="6" y2="6"></line><line x1="6" x2="6.01" y1="18" y2="18"></line></svg></span><span>Flexium ERP</span></div>
+<span class="ix-stem"></span>
+<ul class="ix-fork">
+<li><span class="ix-chip ix-chip--live">UNAS</span></li>
+<li><span class="ix-chip">OpenCart</span></li>
+<li><span class="ix-chip">custom-built webshops</span></li>
+</ul>
+</div>
+</div>
+<ul class="ix-bento">
+<li class="ix-tile ix-tile--hi">
+<div class="tex" aria-hidden="true"></div>
+<div class="ix-hi-top"><span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z"></path><path d="m2 22 3-3"></path><path d="M7.5 13.5 10 11"></path><path d="M10.5 16.5 13 14"></path><path d="m18 3-4 4h6l-4 4"></path></svg></span><span class="ix-live" aria-hidden="true">already live in production</span></div>
+<p class="tl-p"><strong>Unas integration:</strong> Full, stable API connection to UNAS. Development is complete and already live in production.</p>
+</li>
+<li class="ix-tile">
+<span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"></path></svg></span>
+<p class="tl-p"><strong>Broad compatibility:</strong> Flexium ERP can connect to custom-built webshops as well as platforms like UNAS and OpenCart.</p>
+</li>
+<li class="ix-tile">
+<span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></span>
+<p class="tl-p"><strong>Integrate your existing webshop:</strong> No need to replace what you have: custom development can link your current store to Flexium.</p>
+</li>
+<li class="ix-tile">
+<span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg></span>
+<p class="tl-p"><strong>Manage multiple webshops:</strong> Run several webshops independently, each with its own menu structure and product categories.</p>
+</li>
+<li class="ix-tile">
+<span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5 6.3 6.3a2.4 2.4 0 0 1 0 3.4L17 19"></path><path d="M9.586 5.586A2 2 0 0 0 8.172 5H3a1 1 0 0 0-1 1v5.172a2 2 0 0 0 .586 1.414L8.29 18.29a2.426 2.426 0 0 0 3.42 0l3.58-3.58a2.426 2.426 0 0 0 0-3.42z"></path><circle cx="6.5" cy="9.5" r=".5" fill="currentColor"></circle></svg></span>
+<p class="tl-p"><strong>Separate brands and product groups:</strong> Create distinct webshops by brand or business unit, all managed centrally in the ERP.</p>
+</li>
+</ul>
+</div>
+</section>
+
+<!-- ========== s06 · TECHNOLÓGIAI HÁTTÉR ========== -->
+<section id="s06-technologia" data-screen-label="s06 technológia">
+<div class="rl2-inner rv">
+<div class="th-top">
+<div class="md-text">
+<h3 class="md-h3 fx-h3"><span class="md-n fx-badge" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="16" x="4" y="4" rx="2"></rect><rect width="6" height="6" x="9" y="9" rx="1"></rect><path d="M15 2v2"></path><path d="M15 20v2"></path><path d="M2 15h2"></path><path d="M2 9h2"></path><path d="M20 15h2"></path><path d="M20 9h2"></path><path d="M9 2v2"></path><path d="M9 20v2"></path></svg></span><span>Technical Architecture</span></h3>
+<p class="md-p">From a system perspective, the technical implementation of the integration is critical. An <strong>API</strong> connection enables scheduled or real-time synchronization and data exchange between the webshop and the ERP. The integration approach is heavily shaped by industry specifics: what the webshop is expected to handle and which data must be aligned between the two platforms.</p>
+</div>
+<div class="th-flow dg-card" aria-hidden="true">
+<div class="th-node th-node--erp"><span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"></rect><rect width="20" height="8" x="2" y="14" rx="2" ry="2"></rect><line x1="6" x2="6.01" y1="6" y2="6"></line><line x1="6" x2="6.01" y1="18" y2="18"></line></svg></span><span>Flexium ERP</span></div>
+<div class="th-lanes">
+<div class="th-lane th-lane--out"><span class="th-line"></span><div class="th-chips"><span>products</span><span>prices</span><span>partners</span><span>addresses</span></div></div>
+<span class="th-api">API</span>
+<div class="th-lane th-lane--in"><span class="th-line"></span><div class="th-chips"><span>orders</span><span>quote requests</span><span>contact details</span></div></div>
+</div>
+<div class="th-node th-node--shop"><span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg></span><span>Webshop</span></div>
+</div>
+</div>
+<ul class="th-cards">
+<li><span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="m16 21 4-4-4-4"></path><path d="M20 17H4"></path></svg></span><p class="tl-p"><strong>Two-way communication:</strong> The webshop and the ERP continuously exchange data. The ERP sends products, prices, partners and addresses; the webshop returns orders, quote requests, and contact details.</p></li>
+<li><span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M17 18h1"></path><path d="M12 18h1"></path><path d="M7 18h1"></path></svg></span><p class="tl-p"><strong>Industry-specific operation support:</strong> Some industries don’t allow immediate purchases in the webshop: only quote requests. Flexium provides the appropriate synchronization for these cases.</p></li>
+<li><span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg></span><p class="tl-p"><strong>Multiple webshops, complex pricing:</strong> If a company runs several webshops, Flexium can handle overlaps, different prices, and display rules; each webshop can be configured separately.</p></li>
+</ul>
+<div class="th-flows">
+<p class="md-label"><strong>Key data flows in the integration:</strong></p>
+<ul class="th-fl">
+<li><span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></svg></span><span>Master data</span></li>
+<li><span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"></path><path d="m7 16.5-4.74-2.85"></path><path d="m7 16.5 5-3"></path><path d="M7 16.5v5.17"></path><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"></path><path d="m17 16.5-5-3"></path><path d="m17 16.5 4.74-2.85"></path><path d="M17 16.5v5.17"></path><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"></path><path d="M12 8 7.26 5.15"></path><path d="m12 8 4.74-2.85"></path><path d="M12 13.5V8"></path></svg></span><span>Inventory information</span></li>
+<li><span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"></path><path d="M12 17.5v-11"></path></svg></span><span>Orders</span></li>
+</ul>
+</div>
+<div class="th-sync">
+<div class="md-text">
+<h4 class="th-h4 fx-h3 fx-h3--compact">Scheduled sync in practice</h4>
+<p class="md-p">Data between the ERP and the <strong>webshop is refreshed at scheduled intervals</strong> (e.g., every 5, 10, or 15 minutes). <strong>Only changes are sent</strong> (delta updates): if just 30 items’ stock changed in the last quarter hour, only those are pushed.</p>
+<p class="md-p">Each night a <strong>full refresh runs</strong> to reconcile any issues or discrepancies (e.g., deactivated items, stocktakes, stock zeroing), keeping the webshop fully aligned with the ERP and maintaining data integrity.</p>
+</div>
+<div class="rh" aria-hidden="true">
+<div class="tex"></div>
+<div class="rh-track"><span class="rh-t" style="--i:0"></span><span class="rh-t" style="--i:1"></span><span class="rh-t" style="--i:2"></span><span class="rh-t" style="--i:3"></span><span class="rh-t" style="--i:4"></span><span class="rh-t" style="--i:5"></span><span class="rh-t" style="--i:6"></span><span class="rh-t" style="--i:7"></span><span class="rh-t" style="--i:8"></span><span class="rh-t" style="--i:9"></span><span class="rh-t" style="--i:10"></span><span class="rh-t" style="--i:11"></span><span class="rh-t" style="--i:12"></span><span class="rh-t" style="--i:13"></span><span class="rh-t" style="--i:14"></span><span class="rh-t" style="--i:15"></span><span class="rh-t" style="--i:16"></span><span class="rh-t" style="--i:17"></span><span class="rh-t" style="--i:18"></span><span class="rh-t" style="--i:19"></span><span class="rh-big"><span class="rh-moon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></span><span class="rh-bar"></span></span><span class="rh-t"></span><span class="rh-t"></span><span class="rh-t"></span><span class="rh-t"></span></div>
+<div class="rh-legend">
+<div class="rh-key"><span class="rh-sw"></span><div><b>every 5, 10, or 15 minutes</b><span>Only changes are sent</span></div></div>
+<div class="rh-key"><span class="rh-sw rh-sw--big"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></span><div><b>Each night</b><span>a full refresh runs</span></div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ========== s07 · B2C ÉS B2B ========== -->
+<section id="s07-b2c-b2b" data-screen-label="s07 b2c b2b">
+<div class="rl2-inner rv">
+<div class="bb-grid">
+<article class="bb-card">
+<div class="bb-head" aria-hidden="true"><span class="bb-badge">B2C</span><span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg></span></div>
+<h3 class="md-h3 fx-h3">Key B2C Features</h3>
+<p class="md-p">In B2C webshops the default expectation is a fully automated, user-friendly buying experience with a well-structured product range. Flexium ERP supports this model by automating order, payment, and shipping processing; enabling multiple webshops to run in parallel with different structures; and showing stock by store or warehouse, all managed from a central system.</p>
+<ul class="ck-list">
+<li><span class="ck" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"></path></svg></span><p><strong>Automatic ordering and payment:</strong> end-to-end processing of orders, payments, and shipping data without human intervention.</p></li>
+<li><span class="ck" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"></path></svg></span><p><strong>Multiple webshops for different target groups:</strong> launch separate stores (e.g., paper products vs. cleaning supplies) with different domains and structures, managed together in Flexium.</p></li>
+<li><span class="ck" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"></path></svg></span><p><strong>Centralized data, business-unit operation:</strong> products live in a central master, while each webshop has its own structure and assortment.</p></li>
+<li><span class="ck" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"></path></svg></span><p><strong>Location-based stock visibility:</strong> display whether an item is available in a specific store or warehouse, especially useful for B2C buyers.</p></li>
+</ul>
+</article>
+<article class="bb-card">
+<div class="bb-head" aria-hidden="true"><span class="bb-badge">B2B</span><span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"></path><path d="M10 6h4"></path><path d="M10 10h4"></path><path d="M10 14h4"></path><path d="M10 18h4"></path></svg></span></div>
+<h3 class="md-h3 fx-h3">Key B2B Features</h3>
+<p class="md-p">B2B webshops are far more complex than B2C. Buyers usually know exactly what they need, often order by SKU, and frequently purchase large quantities or entire assortments. Prices aren’t uniform: they can vary by customer, be tied to price lists, tiers, or discount schemes, and in some cases depend on daily or exchange rates. Sometimes direct ordering isn’t available: only quote requests. Flexium ERP supports all these needs, with a storefront that is tailored, clean, and function-oriented.</p>
+<ul class="ck-list">
+<li><span class="ck" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"></path></svg></span><p><strong>SKU-based, high-volume ordering:</strong> partners often place large or full-assortment orders by item number.</p></li>
+<li><span class="ck" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"></path></svg></span><p><strong>Flexible, customer-specific pricing:</strong> different prices, price lists, and discounts, up to daily or FX-linked pricing.</p></li>
+<li><span class="ck" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"></path></svg></span><p><strong>Quote request when ordering isn’t possible:</strong> if pricing is too complex, the webshop enables RFQs instead of direct checkout.</p></li>
+<li><span class="ck" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"></path></svg></span><p><strong>Partner-specific content:</strong> each partner sees only the products, prices, and terms relevant to them.</p></li>
+<li><span class="ck" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"></path></svg></span><p><strong>Function over flash:</strong> the goal is fast, precise ordering and efficient customer service, not visual effects.</p></li>
+</ul>
+</article>
+</div>
+</div>
+</section>
+
+<!-- ========== s08 · UGYANAZ AZ ERP, ELTÉRŐ FRONT-END ========== -->
+<section id="s08-front-end" data-screen-label="s08 front-end">
+<div class="rl2-inner rv">
+<div class="fe-top">
+<div class="md-text">
+<h3 class="md-h3 fx-h3"><span class="md-n fx-badge" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 3h5v5"></path><path d="M8 3H3v5"></path><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"></path><path d="m15 9 6-6"></path></svg></span><span>One ERP, Multiple Front Ends</span></h3>
+<p class="md-p">It’s important to note that while B2B and B2C webshops require different design approaches and functionalities, <strong>the same ERP system operates in the background</strong>. Different webshop types display the same product inventory and prices, but may present them differently. B2B webshops often require a login and are mainly used for quotation requests, while B2C webshops <strong>can typically be used without logging in</strong>, offering a fully automated, fast, and user-friendly purchasing process.</p>
+</div>
+<div class="fe-dia dg-card" aria-hidden="true">
+<div class="fe-fronts">
+<div class="fe-front">
+<div class="fe-fh"><span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"></path><path d="M10 6h4"></path><path d="M10 10h4"></path><path d="M10 14h4"></path><path d="M10 18h4"></path></svg></span><div><b>B2B</b><span>require a login</span></div></div>
+<div class="fe-sk fe-sk--b2b"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+</div>
+<div class="fe-front">
+<div class="fe-fh"><span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path><path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path></svg></span><div><b>B2C</b><span>without logging in</span></div></div>
+<div class="fe-sk fe-sk--b2c"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+</div>
+</div>
+<div class="fe-links"><span></span><span></span></div>
+<div class="fe-core"><div class="tex"></div><span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"></rect><rect width="20" height="8" x="2" y="14" rx="2" ry="2"></rect><line x1="6" x2="6.01" y1="6" y2="6"></line><line x1="6" x2="6.01" y1="18" y2="18"></line></svg></span><div><b>Flexium ERP</b><span>the same ERP system operates in the background</span></div></div>
+</div>
+</div>
+<div class="fe-src">
+<p class="md-p">Content data (e.g., categories, attributes, images, SEO metadata) can originate from:</p>
+<ul class="fe-opts">
+<li class="fe-opt"><span class="fe-letter" aria-hidden="true">A</span><p><strong>Flexium</strong>, if the product master data is synchronized together with these elements,</p></li>
+<li class="fe-opt"><span class="fe-letter" aria-hidden="true">B</span><p><strong>or directly from the webshop</strong>, if only the core product data is transferred from the ERP side.</p></li>
+</ul>
+</div>
+<div class="ac-list">
+<details class="ac-item" open="">
+<summary><span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></svg></span><h3 class="ac-q">ERP Master Data Configuration Based on Business Requirements</h3><span class="fq-tog" aria-hidden="true">+</span></summary>
+<div class="ac-body">
+<div class="ac-prose">
+<p class="md-p">In general, much of the master data originates from the Flexium ERP system, but the extent of data flow depends on the specific implementation. Some clients request that <strong>all product records, including every detail, be managed exclusively in Flexium</strong>, and the webshop is built from that data.</p>
+<p class="md-p">In other cases, companies choose to keep only the <strong>logistics and order management–related data</strong> in Flexium, such as units of measure, prices, shipping terms, and weights. Everything else (like product descriptions, categorizations, and images) is <strong>stored and maintained within the webshop system</strong>. This approach can be beneficial when a single, standalone webshop is in place and central ERP data synchronization is unnecessary.</p>
+<p class="md-p">Master data management follows different logic for each model. For <strong>B2B webshops</strong>, the ERP contains real customer partners along with their data and contract discounts. For <strong>B2C webshops</strong>, however, every new buyer is treated as a unique customer, and due to GDPR compliance, they are <strong>not stored as real ERP partners</strong>.</p>
+</div>
+</div>
+</details>
+<details class="ac-item">
+<summary><span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8"></path><path d="M10 19v-3.96 3.15"></path><path d="M7 19h5"></path><rect width="6" height="10" x="16" y="12" rx="2"></rect></svg></span><h3 class="ac-q">Webshop-Optimized Module in Flexium</h3><span class="fq-tog" aria-hidden="true">+</span></summary>
+<div class="ac-body ac-body--split">
+<div class="ac-prose">
+<p class="md-p">The Flexium system includes a <strong>dedicated, webshop-specific product master</strong> designed for purposes different from the traditional item master. While the standard product master covers production, inventory, logistics, and accounting needs, the <strong>web product master</strong> is specifically tailored for online sales requirements.</p>
+<p class="md-p">In the webshop, a single product (such as a pair of shoes) may have <strong>multiple size and color variations</strong>. These appear in the ERP as <strong>separate item codes</strong>, but in the webshop, they are displayed under <strong>one product with selectable options</strong> (e.g., size, color). Each variation in Flexium is a <strong>unique, stock-tracked item</strong> that connects to a shared “web product” for display online.</p>
+<p class="md-p">To ensure that <strong>logistics and controlling reports</strong> (built on the standard item module) reflect accurate data (such as product locations and online categories), the system <strong>links webshop data back to the ERP items</strong>. This guarantees that logistics, financial, and operational reports are <strong>fully synchronized with the webshop view</strong>, providing a complete picture of each product’s status.</p>
+<p class="md-p">Flexium can supply inventory data to the webshop, whether shown as exact quantities, statuses, or visual indicators. The solution adapts flexibly to unique business and communication needs.</p>
+</div>
+<div class="vw" aria-hidden="true">
+<ul class="vw-items">
+<li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg><span>item</span><span class="vw-sw"></span></li>
+<li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg><span>item</span><span class="vw-sw"></span></li>
+<li><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg><span>item</span><span class="vw-sw"></span></li>
+</ul>
+<span class="vw-merge"><span></span></span>
+<div class="vw-web"><span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"></rect><line x1="8" x2="16" y1="21" y2="21"></line><line x1="12" x2="12" y1="17" y2="21"></line></svg></span><b>web product</b><span class="vw-opts"><span>size</span><span>color</span></span></div>
+<div class="vw-mod"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"></path><path d="M12 22V12"></path><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"></path><path d="m7.5 4.27 9 5.15"></path></svg><span>item module</span></div>
+<span class="vw-ret"><span>links webshop data back to the ERP items</span></span>
+</div>
+<div class="ac-support">
+<p><strong>ERP-provided support:</strong></p>
+<ul>
+<li><span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"></path><path d="m7 16.5-4.74-2.85"></path><path d="m7 16.5 5-3"></path><path d="M7 16.5v5.17"></path><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"></path><path d="m17 16.5-5-3"></path><path d="m17 16.5 4.74-2.85"></path><path d="M17 16.5v5.17"></path><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"></path><path d="M12 8 7.26 5.15"></path><path d="m12 8 4.74-2.85"></path><path d="M12 13.5V8"></path></svg></span><span>inventory data management</span></li>
+<li><span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"></path><path d="M6 18h12"></path><path d="M6 14h12"></path><rect width="12" height="12" x="6" y="10"></rect></svg></span><span>site- and warehouse-level stock information</span></li>
+<li><span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 9a3 3 0 1 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 1 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M9 9h.01"></path><path d="m15 9-6 6"></path><path d="M15 15h.01"></path></svg></span><span>coupon system</span></li>
+<li><span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 21a8 8 0 0 1 13.292-6"></path><circle cx="10" cy="8" r="5"></circle><path d="m16 19 2 2 4-4"></path></svg></span><span>loyalty customer identification</span></li>
+</ul>
+</div>
+</div>
+</details>
+</div>
+</div>
+</section>
+
+<!-- ========== s09 · JÖVŐBELI CÉLOK ========== -->
+<section id="s09-jovobeli-celok" data-screen-label="s09 jövőbeli célok">
+<div class="rl2-inner rv">
+<div class="rl2-head fx-head fx-head--center">
+<h2 class="rl2-h2 fx-h2">Future Goals</h2>
+</div>
+<div class="jc-card">
+<div class="md-text">
+<h3 class="md-h3 fx-h3"><span class="md-n fx-badge" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><line x1="22" x2="18" y1="12" y2="12"></line><line x1="6" x2="2" y1="12" y2="12"></line><line x1="12" x2="12" y1="6" y2="2"></line><line x1="12" x2="12" y1="22" y2="18"></line></svg></span><span>Targeting ShopRenter &amp; Shopify Integration</span></h3>
+<p class="md-p">Our next step is integrating <strong>ShopRenter and Shopify</strong>, opening the door to standard webshop platforms. Initial discussions are underway, and the current API implementation already provides a stable foundation for projects. As new versions roll out, the aim is to evolve the Flexium ERP–ShopRenter/Shopify connection into a <strong>full-featured, reliable integration</strong>.</p>
+</div>
+<div class="jc-track" aria-hidden="true">
+<div class="jc-stop jc-stop--live"><span class="jc-dot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z"></path><path d="m2 22 3-3"></path><path d="M7.5 13.5 10 11"></path><path d="M10.5 16.5 13 14"></path><path d="m18 3-4 4h6l-4 4"></path></svg></span><div class="jc-tx"><span class="ix-chip ix-chip--live">UNAS</span><span class="jc-st">already live in production</span></div></div>
+<div class="jc-rail"><span class="jc-api">API</span></div>
+<div class="jc-stop jc-stop--next"><span class="jc-dot"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><line x1="22" x2="18" y1="12" y2="12"></line><line x1="6" x2="2" y1="12" y2="12"></line><line x1="12" x2="12" y1="6" y2="2"></line><line x1="12" x2="12" y1="22" y2="18"></line></svg></span><div class="jc-tx"><span class="ix-chip ix-chip--next">ShopRenter</span><span class="ix-chip ix-chip--next">Shopify</span><span class="jc-st">underway</span></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ========== s10 · CTA (erp-rendszerek-v6) ========== -->
+<section id="s10-cta" data-screen-label="s10 cta">
+<div class="rl2-inner rv">
+<div class="cta-panel">
+<div class="tex" aria-hidden="true" style="position:absolute;right:-10%;bottom:-30%;width:70%;height:130%;pointer-events:none"></div>
+<p class="cta-chip">→ Next step</p>
+<h2 class="cta-h2">Discover Flexium ERP</h2>
+<p class="cta-p">If you’d like to see how all this works in practice in a Hungarian-developed system, visit the Flexium ERP product page.</p>
+<div class="cta-actions">
+<a class="cta-btn" href="https://flexium.hu/en/">Explore Flexium ERP <span>→</span></a>
+<a class="cta-link" href="https://flexium.hu/en/">Or get in touch with us →</a>
+</div>
+</div>
+</div>
+</section>
+
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why you should consider starting an online store?","acceptedAnswer":{"@type":"Answer","text":"A webshop offers the opportunity to present your products or services to a broader audience without geographical limits. An online presence boosts sales, ensures flexible operations, and typically comes with lower maintenance costs than running a physical store."}},{"@type":"Question","name":"What features matter in a modern webshop?","acceptedAnswer":{"@type":"Answer","text":"A modern webshop starts with an easy-to-use interface: responsive design, fast search and filtering, and detailed product pages with images and reviews. To drive conversions, offer multiple payment methods (card, Apple Pay/Google Pay, BNPL), fast/guest checkout, transparent shipping and returns, and strong security. For growth, add SEO, analytics, marketing automation, inventory and pricing sync with ERP/CRM, and a built-in customer support chat."}}]}
+</script>
+<script>
+/* Flexium webshop page script: animations, reveal on scroll. Base64-packed so the WordPress editor cannot rewrite its characters. */
+(function(){var c="KGZ1bmN0aW9uKCl7CmlmKHdpbmRvdy5sdWNpZGUmJndpbmRvdy5sdWNpZGUuY3JlYXRlSWNvbnMpe3RyeXt3aW5kb3cubHVjaWRlLmNyZWF0ZUljb25zKCl9Y2F0Y2goZSl7fX0KZnVuY3Rpb24gaW5pdFJvb3Qocm9vdCl7CmlmKHJvb3QuZ2V0QXR0cmlidXRlKCdkYXRhLWpzJykpcmV0dXJuO3Jvb3Quc2V0QXR0cmlidXRlKCdkYXRhLWpzJywnMScpOwpbXS5mb3JFYWNoLmNhbGwocm9vdC5xdWVyeVNlbGVjdG9yQWxsKCcucmgtdHJhY2snKSxmdW5jdGlvbih0cil7W10uZm9yRWFjaC5jYWxsKHRyLnF1ZXJ5U2VsZWN0b3JBbGwoJy5yaC10JyksZnVuY3Rpb24odCxpKXtpZighdC5zdHlsZS5nZXRQcm9wZXJ0eVZhbHVlKCctLWknKSl0LnN0eWxlLnNldFByb3BlcnR5KCctLWknLGkpfSl9KTsKdmFyIHJlZHVjZT13aW5kb3cubWF0Y2hNZWRpYSYmd2luZG93Lm1hdGNoTWVkaWEoJyhwcmVmZXJzLXJlZHVjZWQtbW90aW9uOiByZWR1Y2UpJykubWF0Y2hlczsKcm9vdC5zZXRBdHRyaWJ1dGUoJ2RhdGEtZngtanMnLCdvaycpOwppZihyZWR1Y2V8fCEoJ0ludGVyc2VjdGlvbk9ic2VydmVyJyBpbiB3aW5kb3cpKXJldHVybjsKdmFyIHRyaWVzPTA7CihmdW5jdGlvbiB0aWNrKCl7dmFyIHQ9ZG9jdW1lbnQudGltZWxpbmUmJmRvY3VtZW50LnRpbWVsaW5lLmN1cnJlbnRUaW1lO2lmKHQ+MCl7cm9vdC5jbGFzc0xpc3QuYWRkKCdpcy1yZWFkeScpO3JldHVybn1pZigrK3RyaWVzPDYpcmVxdWVzdEFuaW1hdGlvbkZyYW1lKHRpY2spfSkoKTsKdmFyIGVscz1yb290LnF1ZXJ5U2VsZWN0b3JBbGwoJy5ydicpOwpkb2N1bWVudC5kb2N1bWVudEVsZW1lbnQuY2xhc3NMaXN0LmFkZCgncnYtcmVhZHknKTsKdmFyIGlvPW5ldyBJbnRlcnNlY3Rpb25PYnNlcnZlcihmdW5jdGlvbihlcyl7ZXMuZm9yRWFjaChmdW5jdGlvbihlKXtpZihlLmlzSW50ZXJzZWN0aW5nKXtlLnRhcmdldC5jbGFzc0xpc3QuYWRkKCdpcy1pbicpO2lvLnVub2JzZXJ2ZShlLnRhcmdldCl9fSl9LHt0aHJlc2hvbGQ6MCxyb290TWFyZ2luOicwcHggMHB4IC00MHB4IDBweCd9KTsKW10uZm9yRWFjaC5jYWxsKGVscyxmdW5jdGlvbihlKXtpby5vYnNlcnZlKGUpfSk7CmZ1bmN0aW9uIHZoKCl7cmV0dXJuIHdpbmRvdy5pbm5lckhlaWdodHx8ZG9jdW1lbnQuZG9jdW1lbnRFbGVtZW50LmNsaWVudEhlaWdodHx8MH0KZnVuY3Rpb24gbnVkZ2UoKXtbXS5mb3JFYWNoLmNhbGwocm9vdC5xdWVyeVNlbGVjdG9yQWxsKCcucnY6bm90KC5pcy1pbiknKSxmdW5jdGlvbihlKXt2YXIgcj1lLmdldEJvdW5kaW5nQ2xpZW50UmVjdCgpO2lmKHIudG9wPHZoKCkmJnIuYm90dG9tPjApZS5jbGFzc0xpc3QuYWRkKCdpcy1pbicpfSl9CmRvY3VtZW50LmFkZEV2ZW50TGlzdGVuZXIoJ3Njcm9sbCcsbnVkZ2UsdHJ1ZSk7d2luZG93LmFkZEV2ZW50TGlzdGVuZXIoJ3Jlc2l6ZScsbnVkZ2UpO3dpbmRvdy5hZGRFdmVudExpc3RlbmVyKCdsb2FkJyxudWRnZSk7bnVkZ2UoKTsKc2V0VGltZW91dChudWRnZSwzMDApOwpzZXRUaW1lb3V0KGZ1bmN0aW9uKCl7W10uZm9yRWFjaC5jYWxsKGVscyxmdW5jdGlvbihlKXtlLmNsYXNzTGlzdC5hZGQoJ2lzLWluJyl9KX0sMTUwMCk7Cn0KZnVuY3Rpb24gaW5pdCgpe1tdLmZvckVhY2guY2FsbChkb2N1bWVudC5xdWVyeVNlbGVjdG9yQWxsKCcucmwyJyksZnVuY3Rpb24ocil7dHJ5e2luaXRSb290KHIpfWNhdGNoKGUpe2lmKHdpbmRvdy5jb25zb2xlKWNvbnNvbGUud2FybignW2ZsZXhpdW1dJyxlKX19KX0KaWYoZG9jdW1lbnQucmVhZHlTdGF0ZT09PSdsb2FkaW5nJylkb2N1bWVudC5hZGRFdmVudExpc3RlbmVyKCdET01Db250ZW50TG9hZGVkJyxpbml0KTtlbHNlIGluaXQoKTsKfSkoKTs=";var src;try{src=decodeURIComponent(escape(window.atob(c)))}catch(x){return}try{(new Function(src))()}catch(err){if(err){if(err.name==="EvalError"){var el=document.createElement("script");el.src="data:text/javascript;base64,"+c;(document.body||document.documentElement).appendChild(el)}}if(window.console)console.warn("[flexium] JS:",err)}})();
+</script>
+
+
+<style id="fx-heading-system">
+/* ===== Flexium heading system v1 (fx-) · see flexium-heading-system-v1.html ===== */
+.fx{--fx-brand:#662D91;--fx-brand-dark:#4e2270;--fx-ink:#1A1A2E;--fx-ink-strong:#150a22;--fx-sub:#6B7280;--fx-font:'Inter','Roboto',system-ui,-apple-system,"Segoe UI",sans-serif;--fx-gap-eyebrow:16px;--fx-gap-lead:16px;--fx-gap-body:20px;--fx-gap-content:clamp(40px,5vh,56px);--fx-head-w:760px}
+.fx .fx-eyebrow{display:block;margin:0;padding:0;background:none;font-family:var(--fx-font);font-size:13px;font-weight:600;line-height:1.4;letter-spacing:2px;text-transform:uppercase;color:var(--fx-brand)}
+.fx .fx-h1{margin:0;font-family:var(--fx-font);font-size:clamp(40px,5.5vw,72px);font-weight:800;line-height:1.06;letter-spacing:-0.03em;color:var(--fx-ink-strong);text-wrap:balance}
+.fx .fx-h2{margin:0;font-family:var(--fx-font);font-size:clamp(30px,3.5vw,44px);font-weight:700;line-height:1.2;letter-spacing:-0.01em;color:var(--fx-ink);text-wrap:balance}
+.fx .fx-h3{margin:0;font-family:var(--fx-font);font-size:clamp(22px,2.4vw,28px);font-weight:700;line-height:1.2;letter-spacing:-0.01em;color:var(--fx-ink);text-wrap:balance}
+.fx .fx-h3.fx-h3--compact{font-size:1.25rem;line-height:1.3;letter-spacing:0;color:var(--fx-brand);text-wrap:pretty}
+.fx .fx-lead{margin:0;font-family:var(--fx-font);font-size:clamp(16px,1.5vw,17px);font-weight:400;line-height:1.6;letter-spacing:0;color:var(--fx-sub);text-wrap:pretty}
+.fx .fx-head{display:flex;flex-direction:column;gap:var(--fx-gap-eyebrow)}
+.fx .fx-head--center{align-items:center;text-align:center;width:100%;max-width:var(--fx-head-w);margin-left:auto;margin-right:auto}
+.fx .fx-head--center>.fx-h2{max-width:26ch}
+.fx .fx-head--center>.fx-lead,.fx .fx-head--left>.fx-lead{max-width:60ch}
+.fx .fx-head--left{align-items:flex-start;text-align:left}
+.fx .fx-split{gap:var(--fx-gap-body)}
+.fx .fx-split>.fx-eyebrow{margin-bottom:calc(var(--fx-gap-eyebrow) - var(--fx-gap-body))}
+.fx .fx-flow>.fx-h3{margin:36px 0 12px}.fx .fx-flow>.fx-h3:first-child{margin-top:0}
+.fx .fx-badge{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:46px;padding:0 10px;border-radius:12px;background:var(--fx-brand);color:#fff;font-size:18px;font-weight:800;line-height:1;letter-spacing:-0.02em;box-shadow:0 10px 24px rgba(102,45,145,.22)}
+.fx .fx-badge svg{width:22px;height:22px;stroke-width:2}
+@media (max-width:600px){.fx .fx-h1{font-size:clamp(32px,8.5vw,40px)}}
+</style></body></html>

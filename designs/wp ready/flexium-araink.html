@@ -1,0 +1,719 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap');
+/* ==========================================================================
+   Flexium · Áraink aloldal (HU): WordPress export (Gutenberg "Custom HTML" block)
+   Every selector is scoped under the #fx-araink ID: ID specificity beats theme rules
+   like .entry-content h2 / p / ul / a / img / table, so the theme cannot override them.
+   Prices: price_text shortcodes inside the .flx-price wrappers (field name = data-price-field).
+   ========================================================================== */
+/* ===== wrapper: base typography (replaces the theme body styles) ===== */
+#fx-araink{display:block;position:relative;container:fx-araink/inline-size;width:100%;max-width:none!important;margin-top:0!important;margin-bottom:0!important;padding:0;font-family:'Inter','Roboto',system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;font-weight:400;font-style:normal;line-height:1.5;letter-spacing:normal;text-transform:none;text-align:left;color:#1a1a2e;background:#fff;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+/* max-width/margin !important: WP block layout (.is-layout-constrained > *) would shrink it to content width and push it with margins */
+@supports not (overflow-x:clip){#fx-araink{overflow-x:hidden}}
+/* ===== FULL-BLEED (opt-in) ===================================================
+   The fx-araink--bleed class stretches the page to full browser width even if the
+   theme content column is narrower. --fx-sbw = scrollbar width (measured by JS),
+   so 100vw never causes horizontal scroll; overflow-x:clip on the wrapper.
+   !important beats the WP block-layout margin-left/right:auto!important rule.
+   To turn it off: remove the class from the wrapper.
+   ========================================================================== */
+#fx-araink.fx-araink--bleed{width:calc(100vw - var(--fx-sbw,0px))!important;max-width:none!important;margin-left:calc(50% - 50vw + var(--fx-sbw,0px) / 2)!important;margin-right:calc(50% - 50vw + var(--fx-sbw,0px) / 2)!important}
+/* ===== scoped reset: neutralises typical theme styles ===== */
+#fx-araink,#fx-araink *,#fx-araink *::before,#fx-araink *::after{box-sizing:border-box}
+#fx-araink h1,#fx-araink h2,#fx-araink h3,#fx-araink h4,#fx-araink p,#fx-araink ul,#fx-araink ol,#fx-araink li,#fx-araink figure,#fx-araink figcaption,#fx-araink blockquote,#fx-araink section,#fx-araink article,#fx-araink nav,#fx-araink header{margin:0;padding:0;border:0;background:none;box-shadow:none;float:none;max-width:none;min-height:0}
+#fx-araink h1,#fx-araink h2,#fx-araink h3,#fx-araink h4{font-family:inherit;font-style:normal;text-transform:none;text-shadow:none;clear:none}
+#fx-araink h1::before,#fx-araink h1::after,#fx-araink h2::before,#fx-araink h2::after,#fx-araink h3::before,#fx-araink h3::after,#fx-araink blockquote::before,#fx-araink blockquote::after{content:none}
+#fx-araink p,#fx-araink li,#fx-araink blockquote,#fx-araink figcaption{font:inherit;color:inherit;letter-spacing:inherit;text-transform:none;text-indent:0}
+#fx-araink span,#fx-araink a,#fx-araink b,#fx-araink strong,#fx-araink em{font-family:inherit}
+/* tables: themes add borders, zebra stripes, cell padding and margins */
+#fx-araink table,#fx-araink thead,#fx-araink tbody,#fx-araink tfoot,#fx-araink tr,#fx-araink th,#fx-araink td,#fx-araink caption{margin:0;padding:0;border:0;background:none;box-shadow:none;font:inherit;color:inherit;text-align:inherit;vertical-align:inherit;text-transform:none;letter-spacing:inherit}
+#fx-araink table{width:auto;max-width:none;table-layout:auto}
+/* list-style !important: many themes force bullets on lists with !important */
+#fx-araink ul,#fx-araink ol,#fx-araink li{list-style:none!important}
+#fx-araink li::before{content:none}
+#fx-araink li::marker{content:none}
+/* text-decoration !important: themes often force underlines on content links with !important */
+#fx-araink a{color:#662D91;text-decoration:none!important;background-image:none;box-shadow:none;border-bottom:0}
+#fx-araink a:hover{color:#4e2270}
+#fx-araink img{max-width:100%;height:auto;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:none}
+/* inline SVG icons: stroke icons stay unfilled even if the theme sets svg{fill:currentColor} */
+#fx-araink svg{fill:none}
+/* ===== page styles ===== */
+#fx-araink.fx-araink{--brand:#662D91;--brand-dark:#4e2270;--brand-darker:#471D62;--brand-deep:#3B1857;--pink:#F163A3;--pink-dk:#B5447B;--ink:#1a1a2e;--sub:#6B7280;--body:#4B5563;--tint:#FAF6FA;--tint-2:#F5EBF5;--line:#E5E7EB;--lav:#E3CDF4;--edge:#EFE2F3;--sec-y:clamp(80px,10vh,140px);overflow-wrap:break-word}
+#fx-araink .fx-rl2-inner{max-width:1240px;margin:0 auto}
+#fx-araink .fx-rl2-h2{font-size:clamp(1.875rem,3.5vw,2.75rem);font-weight:700;color:#1A1A2E;line-height:1.2;letter-spacing:-0.01em;margin:0}
+#fx-araink .fx-rl2-ico{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:var(--tint-2);color:#662D91;flex:0 0 48px;transition:background-color .2s ease,color .2s ease}
+#fx-araink .fx-rl2-ico svg{width:24px;height:24px;stroke-width:1.6}
+#fx-araink.fx-araink :focus-visible{outline:3px solid #662D91;outline-offset:3px;border-radius:8px}
+#fx-araink.fx-araink figure{margin:0}
+#fx-araink.fx-araink strong{color:var(--ink);font-weight:600}
+#fx-araink.fx-araink p{text-wrap:pretty}
+#fx-araink .fx-tex{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjAwJyBoZWlnaHQ9JzgwMCcgdmlld0JveD0nMCAwIDEyMDAgODAwJyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSd4TWlkWU1pZCBzbGljZSc+PGcgZmlsbD0nbm9uZScgc3Ryb2tlPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTQpJyBzdHJva2Utd2lkdGg9JzEuNic+PHBhdGggZD0nTS02MCwyNTAgQzI1MCwxMzAgNTIwLDUyMCAxMjgwLDI5MCcvPjxwYXRoIGQ9J00tNjAsMzk1IEMyNjAsMjk1IDU0MCw2OTAgMTI4MCw0MzUnLz48cGF0aCBkPSdNLTYwLDU0MCBDMjQwLDQ0MCA1NjAsODMwIDEyODAsNTgwJy8+PHBhdGggZD0nTS02MCw2ODUgQzI4MCw2MDAgNTIwLDk3MCAxMjgwLDcyNScvPjwvZz48L3N2Zz4=");background-size:cover;background-position:center}
+#fx-araink .fx-md-n{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:46px;padding:0 10px;border-radius:12px;background:var(--brand);color:#fff;box-shadow:0 10px 24px rgba(102,45,145,.22)}
+#fx-araink .fx-md-n svg{width:22px;height:22px;stroke-width:2}
+#fx-araink .fx-sh{display:flex;flex-direction:column;gap:18px}
+#fx-araink .fx-sh-t{display:flex;align-items:center;gap:16px}
+#fx-araink .fx-sp{margin:0;font-size:17px;line-height:1.75;color:var(--body)}
+/* ---------- price markup (re-bindable via the price_text shortcode) ---------- */
+#fx-araink .flx-price{display:inline-flex;flex-direction:column;align-items:flex-end;gap:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#fx-araink .flx-price__eur{font-weight:700;color:var(--ink)}
+#fx-araink .flx-price__huf{font-size:.8em;font-weight:500;color:var(--sub)}
+#fx-araink .flx-price--static{display:inline;font-variant-numeric:tabular-nums;white-space:nowrap}
+#fx-araink .flx-price--static:has(.flx-price__eur){display:inline-flex}
+/* ========== s01 ÁRKÉPZÉSÜNK (#scrollup) ========== */
+#fx-araink .fx-pg-top{position:relative;background:var(--tint);overflow:hidden}
+#fx-araink .fx-pg-top::before{content:"";position:absolute;top:-200px;left:12%;width:min(900px,92vw);height:520px;background:radial-gradient(ellipse at center,rgba(102,45,145,.10),rgba(102,45,145,0) 70%);pointer-events:none}
+#fx-araink #scrollup{position:relative;padding:clamp(64px,9vh,112px) 80px clamp(72px,9vh,112px)}
+#fx-araink .fx-ah-grid{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(36px,5vh,52px)}
+#fx-araink.fx-araink .fx-ah-top{gap:22px}
+#fx-araink .fx-hero-h1{text-align:center}
+#fx-araink .fx-kf{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+#fx-araink .fx-kf li{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:100px;background:#fff;border:1px solid var(--edge);font-size:15px;font-weight:600;color:#4e2270;box-shadow:0 8px 20px rgba(46,14,70,.05)}
+#fx-araink .fx-kf .fx-rl2-ico{width:32px;height:32px;flex:0 0 32px;border-radius:50%}
+#fx-araink .fx-kf .fx-rl2-ico svg{width:16px;height:16px;stroke-width:2}
+#fx-araink .fx-ah-card-wrap{position:relative;width:100%;max-width:920px;padding:0 0 20px}
+#fx-araink .fx-ah-plate{position:absolute;left:44px;right:44px;bottom:0;height:60%;background:linear-gradient(164deg,#662D91 0%,#471D62 100%);border-radius:24px;overflow:hidden}
+#fx-araink .fx-ah-plate .fx-tex{position:absolute;inset:0}
+#fx-araink .fx-ah-card{position:relative;display:flex;flex-direction:column;gap:18px;background:#fff;border:1px solid var(--edge);border-radius:24px;padding:clamp(26px,3vw,40px);box-shadow:0 24px 56px rgba(46,14,70,.12)}
+#fx-araink .fx-ah-card .fx-sp{font-size:16.5px;line-height:1.75}
+#fx-araink .fx-ah-note{display:flex;gap:12px;align-items:flex-start;margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--tint-2);border-left:3px solid var(--brand);color:#3B1857!important;font-weight:600!important;line-height:1.6}
+#fx-araink .fx-ah-note-i{flex:0 0 22px;display:inline-flex;margin-top:2px;color:var(--brand)}
+#fx-araink .fx-ah-note-i svg{width:20px;height:20px;stroke-width:2}
+/* ========== tartalomjegyzék (rail ≥1280 · sticky bar alatta) ========== */
+#fx-araink .fx-art{position:relative}
+#fx-araink .fx-as{position:relative;background:#fff;padding:var(--sec-y) 80px;scroll-margin-top:var(--hdr,0px)}
+#fx-araink .fx-as--tint{background:var(--tint)}
+#fx-araink .fx-as>.fx-rl2-inner{position:relative;z-index:1;display:flex;flex-direction:column;gap:clamp(40px,5vh,56px)}
+/* ========== s02 LICENC ÁRTÁBLÁZAT ========== */
+#fx-araink .fx-ed{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(24px,3vw,40px);align-items:start}
+#fx-araink .fx-ed-text{display:flex;flex-direction:column;gap:16px}
+#fx-araink .fx-ed-note{display:flex;flex-direction:column;gap:14px;padding:clamp(22px,2.4vw,28px);background:var(--tint);border:1px solid var(--edge);border-radius:20px}
+#fx-araink .fx-ed-note .fx-rl2-ico{width:44px;height:44px;flex:0 0 44px;border-radius:10px;background:#fff}
+#fx-araink .fx-ed-note .fx-rl2-ico svg{width:22px;height:22px}
+#fx-araink .fx-ed-note .fx-sp{font-size:15.5px;line-height:1.7}
+#fx-araink .fx-lt{width:100%;border-collapse:separate;border-spacing:0;display:flex;flex-direction:column}
+#fx-araink .fx-lt thead,#fx-araink .fx-lt tbody,#fx-araink .fx-lt tr{display:block}
+#fx-araink .fx-lt tr{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,2fr) minmax(0,.95fr) minmax(0,.95fr);column-gap:24px;align-items:start}
+#fx-araink .fx-lt th,#fx-araink .fx-lt td{display:block;padding:0;text-align:left;font-weight:400}
+#fx-araink .fx-lt-lbl{display:none}
+/* featured: Flexium Alap */
+#fx-araink .fx-lt-feat{order:-1;margin-bottom:28px}
+#fx-araink .fx-lt-feat tr{position:relative;overflow:hidden;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);grid-template-areas:"n p1 p2" "d p1 p2";column-gap:16px;row-gap:16px;align-items:stretch;padding:clamp(26px,3vw,40px);border-radius:24px;background:linear-gradient(164deg,#662D91 0%,#471D62 100%);color:#fff;box-shadow:0 24px 54px rgba(102,45,145,.22)}
+#fx-araink .fx-lt-feat tr::after{content:"";position:absolute;top:-90px;right:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(241,99,163,.28) 0%,rgba(241,99,163,0) 65%);pointer-events:none}
+#fx-araink .fx-lt-feat th{grid-area:n;position:static;display:flex;align-items:center;gap:14px}
+#fx-araink .fx-lt-feat th>.fx-tex{position:absolute;right:-18%;bottom:-40%;width:90%;height:150%;pointer-events:none}
+#fx-araink .fx-lt-feat th strong{position:relative;z-index:1;color:#fff;font-size:clamp(24px,2.6vw,32px);font-weight:700;letter-spacing:-0.02em;line-height:1.15}
+#fx-araink .fx-lt-feat-i{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;flex:0 0 52px;border-radius:14px;background:rgba(255,255,255,.16);color:#fff}
+#fx-araink .fx-lt-feat-i svg{width:26px;height:26px;stroke-width:1.8}
+#fx-araink .fx-lt-feat .fx-lt-d{grid-area:d;position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:14px;font-size:16px;line-height:1.6;color:rgba(255,255,255,.92)}
+#fx-araink .fx-lt-feat .fx-lt-d br{display:none}
+#fx-araink .fx-lt-lead{font-weight:600;color:#fff}
+#fx-araink .fx-lt-mods{display:flex;flex-wrap:wrap;gap:8px}
+#fx-araink .fx-lt-m{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 10px;border-radius:100px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);font-size:14px;font-weight:600;line-height:1.3;color:#fff}
+#fx-araink .fx-lt-m::before{content:"";flex:0 0 6px;height:6px;border-radius:1px;background:#fff;transform:rotate(45deg)}
+#fx-araink .fx-lt-cm{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+#fx-araink .fx-lt-req{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:100px;background:#fff;color:#4e2270;font-size:14px;font-weight:700}
+#fx-araink .fx-lt-req-i{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--tint-2);color:var(--brand)}
+#fx-araink .fx-lt-req-i svg{width:15px;height:15px;stroke-width:2.4}
+#fx-araink .fx-lt-feat .fx-lt-p{position:relative;z-index:1;align-self:end;display:flex;flex-direction:column;justify-content:flex-start;gap:12px;padding:22px;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24)}
+#fx-araink .fx-lt-feat .fx-lt-p1{grid-area:p1}
+#fx-araink .fx-lt-feat .fx-lt-p2{grid-area:p2}
+#fx-araink .fx-lt-feat .fx-lt-lbl{display:block;font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.78)}
+#fx-araink .fx-lt-feat .flx-price{align-items:flex-start}
+#fx-araink .fx-lt-feat .flx-price__eur{font-size:clamp(28px,3vw,38px);font-weight:800;letter-spacing:-0.03em;line-height:1.05;color:#fff}
+#fx-araink .fx-lt-feat .flx-price__huf{font-size:15px;color:rgba(255,255,255,.78)}
+/* module rows */
+#fx-araink .fx-lt thead tr{padding:14px 24px;background:var(--tint-2);border:1px solid var(--edge);border-bottom:0;border-radius:20px 20px 0 0}
+#fx-araink .fx-lt thead th{font-size:13px;font-weight:700;letter-spacing:.04em;color:#4e2270}
+#fx-araink .fx-lt thead th:nth-child(n+3){text-align:right}
+#fx-araink .fx-lt-rows{background:#fff;border:1px solid var(--edge);border-radius:0 0 20px 20px;overflow:hidden}
+#fx-araink .fx-lt-rows tr{padding:18px 24px;transition:background-color .2s ease}
+#fx-araink .fx-lt-rows tr+tr{border-top:1px solid var(--edge)}
+#fx-araink .fx-lt-rows tr:hover{background:var(--tint)}
+#fx-araink .fx-lt-rows th strong{display:inline-flex;gap:10px;font-size:16px;font-weight:700;line-height:1.4}
+#fx-araink .fx-lt-rows th strong::before{content:"";flex:0 0 7px;width:7px;height:7px;margin-top:8px;background:var(--brand);border-radius:2px;transform:rotate(45deg)}
+#fx-araink .fx-lt-rows .fx-lt-d{font-size:15px;line-height:1.6;color:var(--body)}
+#fx-araink .fx-lt-rows .fx-lt-p{text-align:right}
+#fx-araink .fx-lt-rows .flx-price__eur{font-size:17px}
+#fx-araink .fx-lt-rows .flx-price__huf{font-size:13px}
+/* ========== s03 MUNKADÍJ ========== */
+#fx-araink .fx-wt{width:100%;border-collapse:separate;border-spacing:0;display:block}
+#fx-araink .fx-wt thead,#fx-araink .fx-wt tbody{display:block}
+#fx-araink .fx-wt tbody{display:flex;flex-direction:column;gap:12px}
+#fx-araink .fx-wt tr{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1.5fr) minmax(0,.8fr);column-gap:24px;align-items:center}
+#fx-araink .fx-wt th,#fx-araink .fx-wt td{display:block;padding:0;text-align:left;font-weight:400}
+#fx-araink .fx-wt thead tr{padding:0 24px 10px}
+#fx-araink .fx-wt thead th{font-size:13px;font-weight:700;letter-spacing:.04em;color:#4e2270}
+#fx-araink .fx-wt thead th:last-child{text-align:right}
+#fx-araink .fx-wt-r{padding:18px 24px;background:#fff;border:1px solid var(--edge);border-radius:18px;transition:transform .2s ease,box-shadow .2s ease}
+#fx-araink .fx-wt-r:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(102,45,145,.09)}
+#fx-araink .fx-wt-r th{display:flex;align-items:center;gap:14px}
+#fx-araink .fx-wt-r th .fx-rl2-ico{width:44px;height:44px;flex:0 0 44px;border-radius:10px}
+#fx-araink .fx-wt-r th .fx-rl2-ico svg{width:22px;height:22px}
+#fx-araink .fx-wt-r th strong{font-size:16.5px;font-weight:700;line-height:1.4}
+#fx-araink .fx-wt-d{font-size:15.5px;line-height:1.6;color:var(--body)}
+#fx-araink .fx-wt .fx-wt-p{text-align:right}
+#fx-araink .fx-wt-p .flx-price__eur{font-size:clamp(22px,2.2vw,28px);font-weight:800;letter-spacing:-0.02em;color:#3B1857}
+#fx-araink .fx-wt-p .flx-price__huf{font-size:13.5px}
+#fx-araink .fx-wt-free{background:linear-gradient(90deg,rgba(241,99,163,.08),rgba(241,99,163,0) 60%),#fff;border-color:rgba(241,99,163,.35)}
+#fx-araink .fx-wt-free th .fx-rl2-ico{background:rgba(241,99,163,.14);color:var(--pink-dk)}
+#fx-araink .fx-wt-free .flx-price__eur{color:var(--pink-dk)}
+/* ========== s04 FELHASZNÁLÓK SZÁMA ========== */
+#fx-araink .fx-us{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:center}
+#fx-araink .fx-ut{width:100%;border-collapse:separate;border-spacing:0;display:block;padding:clamp(22px,2.4vw,30px);background:var(--tint);border:1px solid var(--edge);border-radius:24px}
+#fx-araink .fx-ut thead,#fx-araink .fx-ut tbody{display:block}
+#fx-araink .fx-ut thead tr{display:flex;flex-wrap:wrap;gap:8px 20px;margin-bottom:22px}
+#fx-araink .fx-ut thead th{display:inline-flex;align-items:center;gap:8px;padding:0;font-size:13.5px;font-weight:600;line-height:1.35;color:var(--body);text-align:left}
+#fx-araink .fx-ut-sw{flex:0 0 12px;width:12px;height:12px;border-radius:4px}
+#fx-araink .fx-ut-sw--u{background:#fff;border:2px solid var(--brand)}
+#fx-araink .fx-ut-sw--p{background:var(--brand)}
+#fx-araink .fx-ut tbody{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;border-bottom:2px solid var(--lav);padding-bottom:0}
+#fx-araink .fx-ut-r{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:16px;border-radius:16px 16px 0 0;transition:transform .2s ease}
+#fx-araink .fx-ut-r1{min-height:150px;background:#fff;border:1px solid var(--edge);border-bottom:0}
+#fx-araink .fx-ut-r2{min-height:200px;background:var(--lav)}
+#fx-araink .fx-ut-r3{min-height:250px;background:linear-gradient(164deg,#662D91 0%,#471D62 100%);box-shadow:0 18px 40px rgba(102,45,145,.22)}
+#fx-araink .fx-ut-r th,#fx-araink .fx-ut-r td{display:block;padding:0;text-align:left}
+#fx-araink .fx-ut-r th strong{display:inline-block;padding:4px 10px;border-radius:8px;background:#fff;border:1.5px solid var(--brand);font-size:14px;font-weight:700;line-height:1.3;color:#3B1857;font-variant-numeric:tabular-nums}
+#fx-araink .fx-ut-r td .flx-price{font-size:clamp(26px,2.6vw,38px);font-weight:800;letter-spacing:-0.03em;line-height:1;color:#3B1857}
+#fx-araink .fx-ut-r3 td .flx-price{color:#fff}
+#fx-araink .fx-us-text{display:flex;flex-direction:column;gap:16px}
+#fx-araink .fx-co{display:flex;gap:18px;align-items:flex-start;padding:clamp(22px,2.6vw,32px);background:#fff;border:1px solid var(--edge);border-radius:20px;box-shadow:0 18px 44px rgba(46,14,70,.05)}
+#fx-araink .fx-co .fx-rl2-ico{width:48px;height:48px}
+#fx-araink .fx-co .fx-sp{font-size:16px;line-height:1.75}
+/* ========== s05 SZOFTVER FRISSÍTÉS ========== */
+#fx-araink .fx-sf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#fx-araink .fx-sf-b{display:flex;flex-direction:column;gap:16px;padding:clamp(22px,2.6vw,32px);background:#fff;border:1px solid var(--edge);border-radius:20px;transition:transform .2s ease,box-shadow .2s ease}
+#fx-araink .fx-sf-b:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(102,45,145,.09)}
+#fx-araink .fx-sf-b .fx-sp,#fx-araink .fx-sf-wide .fx-sp{font-size:15.5px;line-height:1.75}
+#fx-araink .fx-sf-b .fx-sp>strong:first-child,#fx-araink .fx-sf-wide .fx-sp>strong:first-child{display:block;margin-bottom:8px;font-size:18px;font-weight:700;line-height:1.35;letter-spacing:-0.01em}
+#fx-araink .fx-sf-wide{position:relative;overflow:hidden;display:flex;gap:18px;align-items:flex-start;padding:clamp(22px,2.6vw,32px);background:var(--tint-2);border:1px solid #E6D3EF;border-radius:20px}
+#fx-araink .fx-sf-wide .fx-md-n{min-width:48px;height:48px}
+#fx-araink .fx-sf-notes{display:flex;flex-direction:column;gap:8px;padding-top:24px;border-top:1px solid var(--lav)}
+#fx-araink .fx-sf-notes h3{margin:0 0 4px;font-size:15px;font-weight:700;letter-spacing:.02em;color:#4e2270}
+#fx-araink .fx-sf-notes p{margin:0;font-size:14px;line-height:1.6;color:var(--sub)}
+/* ========== s06 PÉNZÜGYI KONSTRUKCIÓK ========== */
+#fx-araink .fx-fk-intro{display:flex;flex-direction:column;gap:12px;max-width:72ch}
+#fx-araink .fx-fk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:stretch}
+#fx-araink .fx-fk-c{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:18px;padding:clamp(26px,3vw,40px);background:#fff;border:1px solid var(--edge);border-radius:24px;box-shadow:0 18px 44px rgba(46,14,70,.05)}
+#fx-araink .fx-fk-c::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#662D91,#471D62)}
+#fx-araink .fx-fk-c--r::before{background:linear-gradient(90deg,#F163A3,#B5447B)}
+#fx-araink .fx-fk-c .fx-fk-i{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#662D91,#471D62);color:#fff}
+#fx-araink .fx-fk-c--r .fx-fk-i{background:linear-gradient(135deg,#F163A3,#B5447B)}
+#fx-araink .fx-fk-i svg{width:28px;height:28px;stroke-width:1.8}
+#fx-araink .fx-fk-c .fx-sp{font-size:16px;line-height:1.75}
+#fx-araink .fx-fk-c .fx-fk-d>strong:first-child{display:block;margin-bottom:6px;font-size:clamp(22px,2.2vw,26px);font-weight:700;line-height:1.2;letter-spacing:-0.015em}
+#fx-araink .fx-fk-adv{padding-top:18px;border-top:1px solid var(--edge);display:flex;flex-direction:column;gap:12px}
+#fx-araink .fx-fk-adv>.fx-sp{font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+#fx-araink .fx-fk-adv>.fx-sp strong{color:#4e2270;font-weight:700}
+#fx-araink .fx-fk-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+#fx-araink .fx-fk-list li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.6;color:var(--body)}
+#fx-araink .fx-fk-list li>span{flex:0 0 24px;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-top:1px;border-radius:50%;background:var(--tint-2);color:var(--brand)}
+#fx-araink .fx-fk-c--r .fx-fk-list li>span{background:rgba(241,99,163,.14);color:var(--pink-dk)}
+#fx-araink .fx-fk-list li>span svg{width:14px;height:14px;stroke-width:3}
+/* ========== s07 KÖLTSÉG SZÁMÍTÁSI PÉLDÁK ========== */
+#fx-araink .fx-kp{display:flex;flex-direction:column;gap:24px;scroll-margin-top:var(--hdr,0px)}
+#fx-araink .fx-kp+.fx-kp{padding-top:clamp(48px,6vh,64px);border-top:1px solid var(--lav)}
+#fx-araink .fx-kp-h{display:flex;align-items:center;gap:16px}
+#fx-araink .fx-kp-scn{max-width:76ch}
+#fx-araink .fx-kp-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+#fx-araink .fx-kp-card{background:#fff;border:1px solid var(--edge);border-radius:20px;overflow:hidden;box-shadow:0 18px 44px rgba(46,14,70,.06)}
+#fx-araink .fx-kp-t{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#fx-araink .fx-kp-t th,#fx-araink .fx-kp-t td{padding:11px 16px;text-align:left;vertical-align:top;font-weight:400}
+#fx-araink .fx-kp-t thead th{padding-top:18px;padding-bottom:14px;background:var(--tint-2);font-size:12.5px;font-weight:700;letter-spacing:.03em;line-height:1.35;color:#4e2270;text-align:right;vertical-align:bottom}
+#fx-araink .fx-kp-t thead th.fx-kp-title{text-align:left;font-size:15.5px;letter-spacing:-0.005em;color:var(--ink)}
+#fx-araink .fx-kp-title{display:table-cell}
+#fx-araink .fx-kp-title>span:last-child{display:inline}
+#fx-araink .fx-kp-ti{display:inline-flex;vertical-align:-6px;align-items:center;justify-content:center;width:28px;height:28px;margin-right:10px;border-radius:8px;background:var(--brand);color:#fff}
+#fx-araink .fx-kp-ti svg{width:15px;height:15px;stroke-width:2.2}
+#fx-araink .fx-kp-t tbody tr+tr th,#fx-araink .fx-kp-t tbody tr+tr td{border-top:1px solid var(--edge)}
+#fx-araink .fx-kp-t tbody th{overflow-wrap:anywhere}
+#fx-araink .fx-kp-t tbody th strong{font-size:14.5px;font-weight:500;line-height:1.45;color:var(--body)}
+#fx-araink .fx-kp-v{width:24%;text-align:right!important;white-space:nowrap}
+#fx-araink .fx-kp-v .flx-price{font-size:15px;font-weight:600;color:var(--ink)}
+#fx-araink .fx-kp-sub th,#fx-araink .fx-kp-sub td{background:var(--tint)}
+#fx-araink .fx-kp-t tbody .fx-kp-sub th strong{color:var(--ink);font-weight:700}
+#fx-araink .fx-kp-sub .flx-price{font-weight:800;color:#3B1857}
+#fx-araink .fx-kp-tot th,#fx-araink .fx-kp-tot td{background:#5A2683;border-top:0!important;padding-top:14px;padding-bottom:14px}
+#fx-araink .fx-kp-t tbody .fx-kp-tot th strong{font-size:16px;font-weight:800;color:#fff}
+#fx-araink .fx-kp-tot .flx-price{font-size:17px;font-weight:800;color:#fff}
+#fx-araink .fx-kp-foot{display:flex;gap:12px;align-items:flex-start;margin:0;padding:16px 18px;border-radius:14px;background:#fff;border:1px dashed var(--lav);font-size:14.5px;line-height:1.6;color:var(--sub)}
+#fx-araink .fx-kp-foot>span:first-child{flex:0 0 20px;display:inline-flex;color:var(--brand);margin-top:2px}
+#fx-araink .fx-kp-foot svg{width:18px;height:18px;stroke-width:2}
+/* ========== s08 MODERN VÁLLALKOZÁSOK PROGRAMJA ========== */
+#fx-araink .fx-mv-head{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px}
+#fx-araink .fx-mv-logo{display:inline-flex;align-items:center;padding:14px 20px;background:#fff;border:1px solid var(--edge);border-radius:16px;box-shadow:0 10px 26px rgba(46,14,70,.06);transition:transform .2s ease,box-shadow .2s ease}
+#fx-araink .fx-mv-logo:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(102,45,145,.12)}
+#fx-araink .fx-mv-logo img{display:block;width:auto;height:58px}
+#fx-araink .fx-mv-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:stretch}
+#fx-araink .fx-mv-text{display:flex;flex-direction:column;gap:16px;padding:clamp(26px,3vw,40px);background:var(--tint);border:1px solid var(--edge);border-radius:24px}
+#fx-araink .fx-mv-text .fx-sp{font-size:16px}
+#fx-araink .fx-mv-g{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:18px;padding:clamp(26px,3vw,40px);background:linear-gradient(164deg,#662D91 0%,#471D62 100%);color:#fff;border-radius:24px;box-shadow:0 24px 54px rgba(102,45,145,.22)}
+#fx-araink .fx-mv-g>.fx-tex{position:absolute;right:-20%;bottom:-30%;width:110%;height:130%;pointer-events:none}
+#fx-araink .fx-mv-g::after{content:"";position:absolute;top:-80px;right:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(241,99,163,.28) 0%,rgba(241,99,163,0) 65%);pointer-events:none}
+#fx-araink .fx-mv-g>*:not(.fx-tex){position:relative;z-index:1}
+#fx-araink .fx-mv-g .fx-fk-i{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.16);color:#fff}
+#fx-araink .fx-mv-call{margin:0;font-size:clamp(19px,1.9vw,23px);font-weight:500;line-height:1.5;color:#fff}
+#fx-araink.fx-araink .fx-mv-call strong{color:#fff;font-weight:800}
+#fx-araink .fx-mv-g .fx-sp{font-size:15.5px;line-height:1.7;color:rgba(255,255,255,.9)}
+#fx-araink .fx-mv-g .fx-sp:last-child{padding-top:16px;border-top:1px solid rgba(255,255,255,.22);font-weight:600;color:#fff}
+#fx-araink .fx-mv-banner{display:block;border-radius:24px;overflow:hidden;border:1px solid var(--edge);box-shadow:0 18px 44px rgba(46,14,70,.08);transition:transform .25s ease,box-shadow .25s ease}
+#fx-araink .fx-mv-banner:hover{transform:translateY(-2px);box-shadow:0 24px 56px rgba(102,45,145,.14)}
+#fx-araink .fx-mv-banner img{display:block;width:100%;height:auto}
+/* ========== s09 CTA (oldalcsalád közös blokk) ========== */
+#fx-araink #s09-cta{background:var(--tint);padding:clamp(80px,10vh,140px) 80px clamp(96px,11vh,150px)}
+#fx-araink .fx-cta-panel{position:relative;overflow:hidden;max-width:960px;margin:0 auto;background:var(--brand);color:#fff;border-radius:24px;padding:clamp(40px,5vw,68px) clamp(24px,4vw,56px);text-align:center;box-shadow:0 30px 70px rgba(102,45,145,.26);clip-path:polygon(0 0,100% 0,100% calc(100% - 64px),calc(100% - 64px) 100%,0 100%)}
+#fx-araink .fx-cta-panel>*{position:relative;z-index:1}
+#fx-araink .fx-cta-chip{display:block;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--lav);margin:0 0 16px}
+#fx-araink .fx-cta-h2{margin:0 0 14px;font-size:clamp(26px,3vw,38px);font-weight:700;line-height:1.2;letter-spacing:-0.02em;color:#fff;text-wrap:balance}
+#fx-araink .fx-cta-p{max-width:54ch;margin:0 auto 30px;font-size:17px;line-height:1.7;color:rgba(255,255,255,.9)}
+#fx-araink .fx-cta-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px}
+#fx-araink .fx-cta-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;background:#fff;color:#4e2270;border-radius:14px;font-size:15px;font-weight:600;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
+#fx-araink .fx-cta-btn:hover{color:#3B1857;transform:translateY(-2px);box-shadow:0 14px 30px rgba(20,6,32,.28)}
+#fx-araink .fx-cta-btn span{transition:transform .2s ease}
+#fx-araink .fx-cta-btn:hover span{transform:translateX(3px)}
+#fx-araink .fx-cta-link{position:relative;color:#fff;font-weight:600;font-size:15px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45);padding-bottom:2px;transition:border-color .2s ease}
+#fx-araink .fx-cta-link::before{content:"";position:absolute;left:-6px;right:-6px;top:-10px;bottom:-10px}
+#fx-araink .fx-cta-link:hover{color:#fff;border-bottom-color:#fff}
+#fx-araink .fx-cta-panel :focus-visible{outline-color:#fff}
+/* ========== reveal ========== */
+#fx-araink .fx-rv{opacity:1}
+#fx-araink.fx-rv-ready .fx-rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+#fx-araink.fx-rv-ready .fx-rv.fx-is-in{opacity:1;transform:none}
+#fx-araink.fx-is-ready .fx-ah-plate{animation:fxArainkAhPlate .6s cubic-bezier(.22,.7,.24,1) .2s both}
+#fx-araink.fx-is-ready .fx-ah-card{animation:fxArainkAhRise .6s cubic-bezier(.22,.7,.24,1) .3s both}
+@keyframes fxArainkAhPlate{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes fxArainkAhRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+/* ========== responsive ========== */
+@media (max-width:1024px){
+#fx-araink #scrollup,#fx-araink .fx-as,#fx-araink #s09-cta{padding-left:32px;padding-right:32px}
+#fx-araink #scrollup{padding-top:clamp(56px,8vw,88px);padding-bottom:clamp(64px,8vw,96px)}
+#fx-araink .fx-as{padding-top:clamp(72px,9vw,96px);padding-bottom:clamp(72px,9vw,96px)}
+#fx-araink .fx-ed,#fx-araink .fx-us,#fx-araink .fx-mv-grid{grid-template-columns:minmax(0,1fr)}
+#fx-araink .fx-lt tr{grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,.9fr) minmax(0,.9fr);column-gap:18px}
+#fx-araink .fx-lt-feat tr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"n n" "d d" "p1 p2"}
+#fx-araink .fx-kp-pair{grid-template-columns:minmax(0,1fr)}
+#fx-araink .fx-us-text{max-width:72ch}
+}
+@container fx-araink (max-width:1024px){
+#fx-araink #scrollup,#fx-araink .fx-as,#fx-araink #s09-cta{padding-left:32px;padding-right:32px}
+#fx-araink #scrollup{padding-top:clamp(56px,8vw,88px);padding-bottom:clamp(64px,8vw,96px)}
+#fx-araink .fx-as{padding-top:clamp(72px,9vw,96px);padding-bottom:clamp(72px,9vw,96px)}
+#fx-araink .fx-ed,#fx-araink .fx-us,#fx-araink .fx-mv-grid{grid-template-columns:minmax(0,1fr)}
+#fx-araink .fx-lt tr{grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,.9fr) minmax(0,.9fr);column-gap:18px}
+#fx-araink .fx-lt-feat tr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"n n" "d d" "p1 p2"}
+#fx-araink .fx-kp-pair{grid-template-columns:minmax(0,1fr)}
+#fx-araink .fx-us-text{max-width:72ch}
+}
+@media (max-width:767px){
+#fx-araink #scrollup{padding:48px 20px 64px}
+#fx-araink .fx-as{padding:64px 20px 72px}
+#fx-araink #s09-cta{padding:72px 20px 88px}
+#fx-araink .fx-ah-card-wrap{padding:0 0 14px}
+#fx-araink .fx-ah-plate{left:20px;right:20px}
+#fx-araink .fx-kf li{font-size:14px}
+#fx-araink .fx-sh-t,#fx-araink .fx-kp-h{align-items:flex-start}
+#fx-araink .fx-sh-t>.fx-md-n+.fx-rl2-h2{padding-top:2px}
+#fx-araink .fx-sp{font-size:16px}
+/* licence table → stacked cards (same markup) */
+#fx-araink .fx-lt thead{display:none}
+#fx-araink .fx-lt-feat{margin-bottom:20px}
+#fx-araink .fx-lt-feat tr{padding:24px 20px;row-gap:14px}
+#fx-araink .fx-lt-feat .fx-lt-p{padding:16px}
+#fx-araink .fx-lt-rows{border-radius:20px;background:transparent;border:0;overflow:visible;display:flex;flex-direction:column;gap:12px}
+#fx-araink .fx-lt-rows tr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"n n" "d d" "p1 p2";row-gap:12px;column-gap:10px;padding:18px;background:#fff;border:1px solid var(--edge);border-radius:18px}
+#fx-araink .fx-lt-rows tr+tr{border-top:1px solid var(--edge)}
+#fx-araink .fx-lt-rows th{grid-area:n}
+#fx-araink .fx-lt-rows .fx-lt-d{grid-area:d}
+#fx-araink .fx-lt-rows .fx-lt-p:nth-child(3){grid-area:p1}
+#fx-araink .fx-lt-rows .fx-lt-p:nth-child(4){grid-area:p2}
+#fx-araink .fx-lt-rows .fx-lt-p{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:12px;background:var(--tint);text-align:left}
+#fx-araink .fx-lt-rows .fx-lt-lbl{display:block;font-size:12px;font-weight:700;letter-spacing:.03em;color:#4e2270}
+#fx-araink .fx-lt-rows .flx-price{align-items:flex-start}
+/* work table → cards */
+#fx-araink .fx-wt thead{display:none}
+#fx-araink .fx-wt tr{grid-template-columns:minmax(0,1fr);row-gap:12px}
+#fx-araink .fx-wt-r{padding:18px}
+#fx-araink .fx-wt .fx-wt-p{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;background:var(--tint);text-align:left}
+#fx-araink .fx-wt-free .fx-wt-p{background:rgba(241,99,163,.08)}
+#fx-araink .fx-wt .fx-lt-lbl{display:block;font-size:12px;font-weight:700;letter-spacing:.03em;color:#4e2270}
+#fx-araink .fx-wt-p .flx-price{align-items:flex-end}
+/* tiers */
+#fx-araink .fx-ut{padding:18px 14px}
+#fx-araink .fx-ut tbody{gap:8px}
+#fx-araink .fx-ut-r{padding:12px 10px}
+#fx-araink .fx-ut-r1{min-height:120px}
+#fx-araink .fx-ut-r2{min-height:160px}
+#fx-araink .fx-ut-r3{min-height:200px}
+#fx-araink .fx-ut-r th strong{font-size:12.5px;padding:4px 7px}
+#fx-araink .fx-co{flex-direction:column;gap:14px}
+#fx-araink .fx-sf-grid,#fx-araink .fx-fk-grid{grid-template-columns:minmax(0,1fr)}
+#fx-araink .fx-sf-wide{flex-direction:column;gap:14px}
+/* invoice cards keep 3 columns, tighter */
+#fx-araink .fx-kp-t th,#fx-araink .fx-kp-t td{padding:10px 12px}
+#fx-araink .fx-kp-t thead th{font-size:11.5px}
+#fx-araink .fx-kp-t thead th.fx-kp-title{font-size:14.5px}
+#fx-araink .fx-kp-ti{display:flex;margin:0 0 8px}
+#fx-araink .fx-kp-t tbody th strong{font-size:13.5px}
+#fx-araink .fx-kp-v .flx-price{font-size:14px}
+#fx-araink .fx-kp-tot .flx-price{font-size:15px}
+#fx-araink .fx-mv-logo img{height:48px}
+#fx-araink .fx-mv-call{font-size:18px}
+#fx-araink .fx-cta-panel{clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),calc(100% - 44px) 100%,0 100%);padding-left:16px;padding-right:16px}
+#fx-araink .fx-cta-actions{flex-direction:column}
+#fx-araink .fx-cta-btn{width:100%;justify-content:center;padding:16px;font-size:16px}
+#fx-araink .fx-cta-link{text-wrap:balance}
+}
+@container fx-araink (max-width:767px){
+#fx-araink #scrollup{padding:48px 20px 64px}
+#fx-araink .fx-as{padding:64px 20px 72px}
+#fx-araink #s09-cta{padding:72px 20px 88px}
+#fx-araink .fx-ah-card-wrap{padding:0 0 14px}
+#fx-araink .fx-ah-plate{left:20px;right:20px}
+#fx-araink .fx-kf li{font-size:14px}
+#fx-araink .fx-sh-t,#fx-araink .fx-kp-h{align-items:flex-start}
+#fx-araink .fx-sh-t>.fx-md-n+.fx-rl2-h2{padding-top:2px}
+#fx-araink .fx-sp{font-size:16px}
+/* licence table → stacked cards (same markup) */
+#fx-araink .fx-lt thead{display:none}
+#fx-araink .fx-lt-feat{margin-bottom:20px}
+#fx-araink .fx-lt-feat tr{padding:24px 20px;row-gap:14px}
+#fx-araink .fx-lt-feat .fx-lt-p{padding:16px}
+#fx-araink .fx-lt-rows{border-radius:20px;background:transparent;border:0;overflow:visible;display:flex;flex-direction:column;gap:12px}
+#fx-araink .fx-lt-rows tr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"n n" "d d" "p1 p2";row-gap:12px;column-gap:10px;padding:18px;background:#fff;border:1px solid var(--edge);border-radius:18px}
+#fx-araink .fx-lt-rows tr+tr{border-top:1px solid var(--edge)}
+#fx-araink .fx-lt-rows th{grid-area:n}
+#fx-araink .fx-lt-rows .fx-lt-d{grid-area:d}
+#fx-araink .fx-lt-rows .fx-lt-p:nth-child(3){grid-area:p1}
+#fx-araink .fx-lt-rows .fx-lt-p:nth-child(4){grid-area:p2}
+#fx-araink .fx-lt-rows .fx-lt-p{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:12px;background:var(--tint);text-align:left}
+#fx-araink .fx-lt-rows .fx-lt-lbl{display:block;font-size:12px;font-weight:700;letter-spacing:.03em;color:#4e2270}
+#fx-araink .fx-lt-rows .flx-price{align-items:flex-start}
+/* work table → cards */
+#fx-araink .fx-wt thead{display:none}
+#fx-araink .fx-wt tr{grid-template-columns:minmax(0,1fr);row-gap:12px}
+#fx-araink .fx-wt-r{padding:18px}
+#fx-araink .fx-wt .fx-wt-p{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;background:var(--tint);text-align:left}
+#fx-araink .fx-wt-free .fx-wt-p{background:rgba(241,99,163,.08)}
+#fx-araink .fx-wt .fx-lt-lbl{display:block;font-size:12px;font-weight:700;letter-spacing:.03em;color:#4e2270}
+#fx-araink .fx-wt-p .flx-price{align-items:flex-end}
+/* tiers */
+#fx-araink .fx-ut{padding:18px 14px}
+#fx-araink .fx-ut tbody{gap:8px}
+#fx-araink .fx-ut-r{padding:12px 10px}
+#fx-araink .fx-ut-r1{min-height:120px}
+#fx-araink .fx-ut-r2{min-height:160px}
+#fx-araink .fx-ut-r3{min-height:200px}
+#fx-araink .fx-ut-r th strong{font-size:12.5px;padding:4px 7px}
+#fx-araink .fx-co{flex-direction:column;gap:14px}
+#fx-araink .fx-sf-grid,#fx-araink .fx-fk-grid{grid-template-columns:minmax(0,1fr)}
+#fx-araink .fx-sf-wide{flex-direction:column;gap:14px}
+/* invoice cards keep 3 columns, tighter */
+#fx-araink .fx-kp-t th,#fx-araink .fx-kp-t td{padding:10px 12px}
+#fx-araink .fx-kp-t thead th{font-size:11.5px}
+#fx-araink .fx-kp-t thead th.fx-kp-title{font-size:14.5px}
+#fx-araink .fx-kp-ti{display:flex;margin:0 0 8px}
+#fx-araink .fx-kp-t tbody th strong{font-size:13.5px}
+#fx-araink .fx-kp-v .flx-price{font-size:14px}
+#fx-araink .fx-kp-tot .flx-price{font-size:15px}
+#fx-araink .fx-mv-logo img{height:48px}
+#fx-araink .fx-mv-call{font-size:18px}
+#fx-araink .fx-cta-panel{clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),calc(100% - 44px) 100%,0 100%);padding-left:16px;padding-right:16px}
+#fx-araink .fx-cta-actions{flex-direction:column}
+#fx-araink .fx-cta-btn{width:100%;justify-content:center;padding:16px;font-size:16px}
+#fx-araink .fx-cta-link{text-wrap:balance}
+}
+@media (max-width:480px){
+#fx-araink .fx-sh-t,#fx-araink .fx-kp-h{flex-direction:column;align-items:flex-start;gap:14px}
+#fx-araink.fx-araink .fx-sh-t .fx-h2{font-size:clamp(26px,7.4vw,30px)}
+#fx-araink .fx-ut tbody{grid-template-columns:minmax(0,1fr);gap:8px;border-bottom:0}
+#fx-araink .fx-ut-r{flex-direction:row;align-items:center;min-height:0!important;padding:12px 14px;border-radius:12px;border:1px solid var(--edge)}
+#fx-araink .fx-ut-r1{width:74%}
+#fx-araink .fx-ut-r2{width:87%;border-color:var(--lav)}
+#fx-araink .fx-ut-r3{width:100%;border-color:transparent}
+#fx-araink .fx-ut-r th strong{white-space:nowrap;font-size:13.5px}
+#fx-araink .fx-ut-r td .flx-price{font-size:28px}
+#fx-araink .fx-kp-v{width:1%}
+#fx-araink .fx-kp-t th,#fx-araink .fx-kp-t td{padding:9px 10px}
+}
+@container fx-araink (max-width:480px){
+#fx-araink .fx-sh-t,#fx-araink .fx-kp-h{flex-direction:column;align-items:flex-start;gap:14px}
+#fx-araink.fx-araink .fx-sh-t .fx-h2{font-size:clamp(26px,7.4vw,30px)}
+#fx-araink .fx-ut tbody{grid-template-columns:minmax(0,1fr);gap:8px;border-bottom:0}
+#fx-araink .fx-ut-r{flex-direction:row;align-items:center;min-height:0!important;padding:12px 14px;border-radius:12px;border:1px solid var(--edge)}
+#fx-araink .fx-ut-r1{width:74%}
+#fx-araink .fx-ut-r2{width:87%;border-color:var(--lav)}
+#fx-araink .fx-ut-r3{width:100%;border-color:transparent}
+#fx-araink .fx-ut-r th strong{white-space:nowrap;font-size:13.5px}
+#fx-araink .fx-ut-r td .flx-price{font-size:28px}
+#fx-araink .fx-kp-v{width:1%}
+#fx-araink .fx-kp-t th,#fx-araink .fx-kp-t td{padding:9px 10px}
+}
+@media (max-width:420px){
+#fx-araink .fx-lt-feat tr{grid-template-columns:minmax(0,1fr);grid-template-areas:"n" "d" "p1" "p2"}
+#fx-araink .fx-lt-rows tr{grid-template-columns:minmax(0,1fr);grid-template-areas:"n" "d" "p1" "p2"}
+#fx-araink .fx-lt-rows .fx-lt-p{flex-direction:row;align-items:center;justify-content:space-between}
+#fx-araink .fx-lt-rows .fx-lt-p .flx-price{align-items:flex-end}
+}
+@container fx-araink (max-width:420px){
+#fx-araink .fx-lt-feat tr{grid-template-columns:minmax(0,1fr);grid-template-areas:"n" "d" "p1" "p2"}
+#fx-araink .fx-lt-rows tr{grid-template-columns:minmax(0,1fr);grid-template-areas:"n" "d" "p1" "p2"}
+#fx-araink .fx-lt-rows .fx-lt-p{flex-direction:row;align-items:center;justify-content:space-between}
+#fx-araink .fx-lt-rows .fx-lt-p .flx-price{align-items:flex-end}
+}
+@media (hover:none){
+#fx-araink .fx-lt-rows tr:hover{background:transparent}
+}
+@media (prefers-reduced-motion:reduce){
+#fx-araink.fx-araink *,#fx-araink.fx-araink *::before,#fx-araink.fx-araink *::after{animation:none!important;transition:none!important}
+#fx-araink .fx-rv{opacity:1!important;transform:none!important}
+}
+#fx-araink .flx-price--sc{display:block;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13px;font-weight:500;line-height:1.5;color:var(--sub)}
+#fx-araink .flx-price--sc::first-line{font-size:17px;font-weight:700;color:var(--ink)}
+#fx-araink .fx-lt-feat .flx-price--sc{font-size:15px;line-height:1.35;color:rgba(255,255,255,.78)}
+#fx-araink .fx-lt-feat .flx-price--sc::first-line{font-size:clamp(28px,3vw,38px);font-weight:800;letter-spacing:-0.03em;color:#fff}
+#fx-araink .fx-wt .fx-wt-p .flx-price--sc{font-size:13.5px;text-align:right}
+#fx-araink .fx-wt .fx-wt-p .flx-price--sc::first-line{font-size:clamp(22px,2.2vw,28px);font-weight:800;letter-spacing:-0.02em;color:#3B1857}
+@media (max-width:420px){
+#fx-araink .fx-lt-rows .fx-lt-p .flx-price--sc{text-align:right}
+}
+@container fx-araink (max-width:420px){
+#fx-araink .fx-lt-rows .fx-lt-p .flx-price--sc{text-align:right}
+}
+#fx-araink.fx-araink ul,#fx-araink.fx-araink ol{list-style:none!important;margin-left:0!important;margin-right:0!important;padding:0!important;padding-inline-start:0!important;margin-inline-start:0!important}
+#fx-araink.fx-araink li{margin-left:0!important;list-style:none!important}
+#fx-araink.fx-araink li::before{content:none!important}
+#fx-araink.fx-araink li::marker{content:none}
+#fx-araink.fx-araink figure{margin:0!important}
+#fx-araink.fx-araink .fx-head--center{margin-left:auto!important;margin-right:auto!important}
+/* ===== Flexium heading system (fx-eyebrow, fx-h1/h2/h3, fx-lead) ===== */
+/* ===== Flexium heading system v1 (fx-) · see flexium-heading-system-v1.html ===== */
+#fx-araink.fx-root{--fx-brand:#662D91;--fx-brand-dark:#4e2270;--fx-ink:#1A1A2E;--fx-ink-strong:#150a22;--fx-sub:#6B7280;--fx-font:'Inter','Roboto',system-ui,-apple-system,"Segoe UI",sans-serif;--fx-gap-eyebrow:16px;--fx-gap-lead:16px;--fx-gap-body:20px;--fx-gap-content:clamp(40px,5vh,56px);--fx-head-w:760px}
+#fx-araink.fx-root .fx-eyebrow{display:block;margin:0;padding:0;background:none;font-family:var(--fx-font);font-size:13px;font-weight:600;line-height:1.4;letter-spacing:2px;text-transform:uppercase;color:var(--fx-brand)}
+#fx-araink.fx-root .fx-h1{margin:0;font-family:var(--fx-font);font-size:clamp(40px,5.5vw,72px);font-weight:800;line-height:1.06;letter-spacing:-0.03em;color:var(--fx-ink-strong);text-wrap:balance}
+#fx-araink.fx-root .fx-h2{margin:0;font-family:var(--fx-font);font-size:clamp(30px,3.5vw,44px);font-weight:700;line-height:1.2;letter-spacing:-0.01em;color:var(--fx-ink);text-wrap:balance}
+#fx-araink.fx-root .fx-h3{margin:0;font-family:var(--fx-font);font-size:clamp(22px,2.4vw,28px);font-weight:700;line-height:1.2;letter-spacing:-0.01em;color:var(--fx-ink);text-wrap:balance}
+#fx-araink.fx-root .fx-h3.fx-h3--compact{font-size:1.25rem;line-height:1.3;letter-spacing:0;color:var(--fx-brand);text-wrap:pretty}
+#fx-araink.fx-root .fx-lead{margin:0;font-family:var(--fx-font);font-size:clamp(16px,1.5vw,17px);font-weight:400;line-height:1.6;letter-spacing:0;color:var(--fx-sub);text-wrap:pretty}
+#fx-araink.fx-root .fx-head{display:flex;flex-direction:column;gap:var(--fx-gap-eyebrow)}
+#fx-araink.fx-root .fx-head--center{align-items:center;text-align:center;width:100%;max-width:var(--fx-head-w);margin-left:auto;margin-right:auto}
+#fx-araink.fx-root .fx-head--center>.fx-h2{max-width:26ch}
+#fx-araink.fx-root .fx-head--center>.fx-lead,#fx-araink.fx-root .fx-head--left>.fx-lead{max-width:60ch}
+#fx-araink.fx-root .fx-head--left{align-items:flex-start;text-align:left}
+#fx-araink.fx-root .fx-split{gap:var(--fx-gap-body)}
+#fx-araink.fx-root .fx-split>.fx-eyebrow{margin-bottom:calc(var(--fx-gap-eyebrow) - var(--fx-gap-body))}
+#fx-araink.fx-root .fx-flow>.fx-h3{margin:36px 0 12px}
+#fx-araink.fx-root .fx-flow>.fx-h3:first-child{margin-top:0}
+#fx-araink.fx-root .fx-badge{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:46px;padding:0 10px;border-radius:12px;background:var(--fx-brand);color:#fff;font-size:18px;font-weight:800;line-height:1;letter-spacing:-0.02em;box-shadow:0 10px 24px rgba(102,45,145,.22)}
+#fx-araink.fx-root .fx-badge svg{width:22px;height:22px;stroke-width:2}
+@media (max-width:600px){
+#fx-araink.fx-root .fx-h1{font-size:clamp(32px,8.5vw,40px)}
+}
+@container fx-araink (max-width:600px){
+#fx-araink.fx-root .fx-h1{font-size:clamp(32px,8.5vw,40px)}
+}
+</style>
+<div class="fx-root fx-araink fx-araink--bleed" id="fx-araink" lang="hu">
+<div class="fx-pg-top">
+<!-- ========== s01 · ÁRKÉPZÉSÜNK (#scrollup) ========== -->
+<header id="scrollup" class="fx-s01-arkepzes">
+<div class="fx-rl2-inner fx-ah-grid">
+<div class="fx-ah-top fx-head fx-head--center">
+<h1 class="fx-hero-h1 fx-h1" id="h1-title">Árképzésünk</h1>
+<ul class="fx-kf" aria-hidden="true">
+<li><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path><path d="M14 8H8"></path><path d="M16 12H8"></path><path d="M13 16H8"></path></svg></span>ÁFA nélkül</li>
+<li><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 10h12"></path><path d="M4 14h9"></path><path d="M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"></path></svg></span>Euro-ban</li>
+<li><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>5 felhasználóra</li>
+</ul>
+</div>
+<div class="fx-ah-card-wrap">
+<div class="fx-ah-plate" aria-hidden="true"><div class="fx-tex"></div></div>
+<div class="fx-ah-card">
+<p class="fx-sp">Úgy gondoljuk, egy vállalat irányítási rendszer, és az azt bevezető cég kiválasztásában csak egy tényező a licenc és a fajlagos munkadíjak, mivel a bevezetés egy komplex folyamat. Azonban áraink kiemelkedően versenyképesek, és az iparágban szinte egyedülállóan publikusak, melyeket az alábbiakban ismertetünk.<br>Árainkat ÁFA nélkül, Euro-ban közöljük, és vagy Euro-ban, vagy forintban mindig az aktuális deviza középárfolyamon számlázunk. (A feltüntetett forintos értékek éppen ezért csak tájékoztató jellegűek.)</p>
+<p class="fx-sp">Az ár táblázat értelmezése: A felhasználószám ismeretében bárki közelítő képet kaphat várható költségeiről. Pontos – a tanácsadási és fejlesztési költségeket is tartalmazó – árajánlat kialakításához részletes igényfelmérés vagy koncepció terv készítése szükséges. Ennek hiányában a tanácsadási és fejlesztési költségekről csak tájékoztató jellegű előzetes árajánlatot tudunk készíteni. <strong class="fx-ah-note"><span class="fx-ah-note-i" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg></span>Az alábbi táblázatban feltüntetett árak 5 felhasználóra érvényes szoftver licencet tartalmaznak.</strong></p>
+</div>
+</div>
+</div>
+</header>
+</div>
+
+<div class="fx-art">
+
+<!-- ========== s02 · LICENC ÁRTÁBLÁZAT ========== -->
+<section id="s02-licenc-artablazat" class="fx-as">
+<div class="fx-rl2-inner">
+<div class="fx-sh fx-rv">
+<div class="fx-sh-t"><span class="fx-md-n" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"></path><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"></circle></svg></span><h2 class="fx-rl2-h2 fx-h2" id="t-licenc">Licenc ártáblázat</h2></div>
+<div class="fx-ed">
+<div class="fx-ed-text">
+<p class="fx-sp">A Flexium ERP nyílt platformú szoftver, vagyis üzemeltetéséhez nincs szükség más gyártó szoftver licencének megvásárlására. Ez igen nagy fokú mozgásteret ad ügyfeleinknek a legmegfelelőbb konstrukció kialakítása. Harmadlagos, informatikai hátteret érintő szoftverköltséggel az esetek legnagyobb részében nem kell számolni, mivel rendszerünk az összes jelentős platformon (Linux, Mac, Windows) futtatható.</p>
+<p class="fx-sp">A Flexium vállalatirányítási rendszer bekerülési költsége csak a rendszer licenc-költségéből és a bevezetési költségből (fejlesztés, tanácsadás) áll. A <strong>megvásárolt</strong> szoftver minden egyéb díj fizetése nélkül korlátlan ideig használható, de ajánjuk, hogy az első év után vásároljanak szoftver követést, amivel naprakészen tudják tartani a licenszeket és az új fejlesztéseket is megkapják vele.</p>
+</div>
+<div class="fx-ed-note">
+<span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg></span>
+<p class="fx-sp">A feltüntetett szoftver licenc díjaink nem tartalmaznak semmi nemű munkadíjat, tanácsadást, bevezetési segítséget vagy ügyfélszolgálatot. Telefonon vagy interneten keresztül végzett ügyfél támogatásunk is munkadíjas.</p>
+</div>
+</div>
+</div>
+<table class="fx-lt fx-rv" role="table" aria-labelledby="t-licenc"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Szoftver licenc díjak</th><th scope="col" role="columnheader">Leírás</th><th scope="col" role="columnheader">Teljes ár (5 felh.)</th><th scope="col" role="columnheader">Havi bérlet (5 felh.)</th></tr></thead><tbody class="fx-lt-feat" role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><span class="fx-tex" aria-hidden="true"></span><span class="fx-lt-feat-i" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg></span><strong>Flexium Alap</strong></th><td class="fx-lt-d" role="cell"><span class="fx-lt-lead">Alapvető moduljainkat tartalmazza:</span> <span class="fx-lt-mods"><span class="fx-lt-m">Értékesítés</span><span class="fx-lt-cm">, </span><span class="fx-lt-m">beszerzés</span><span class="fx-lt-cm">, </span><span class="fx-lt-m">készlet</span><span class="fx-lt-cm">, </span><span class="fx-lt-m">logisztika</span><span class="fx-lt-cm">,</span><br><span class="fx-lt-m">pénzügy</span><span class="fx-lt-cm">, </span><span class="fx-lt-m">számvitel</span><span class="fx-lt-cm">, </span><span class="fx-lt-m">bank</span><span class="fx-lt-cm">, </span><span class="fx-lt-m">házipénztár</span><span class="fx-lt-cm">, </span><span class="fx-lt-m">ár-kezelés</span><span class="fx-lt-cm">, </span><span class="fx-lt-m">kontrolling</span></span><br><span class="fx-lt-req"><span class="fx-lt-req-i" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path><path d="m9 12 2 2 4-4"></path></svg></span>Szükséges a rendszer használatához.</span></td><td class="fx-lt-p fx-lt-p1" role="cell"><span class="fx-lt-lbl" aria-hidden="true">Teljes ár (5 felh.)</span><span class="flx-price flx-price--sc" data-price-field="basic">[price_text field="basic"]</span></td><td class="fx-lt-p fx-lt-p2" role="cell"><span class="fx-lt-lbl" aria-hidden="true">Havi bérlet (5 felh.)</span><span class="flx-price flx-price--sc" data-price-field="basic_monthly">[price_text field="basic_monthly"]</span></td></tr></tbody><tbody class="fx-lt-rows" role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><strong>Projekt modul</strong></th><td class="fx-lt-d" role="cell">Projekt alapú pénzügyi és logisztikai kontrolling.<br>Elengedhetetlen kellék a projekt szemléletű vállalatoknak.</td><td class="fx-lt-p" role="cell"><span class="fx-lt-lbl" aria-hidden="true">Teljes ár (5 felh.)</span><span class="flx-price flx-price--sc" data-price-field="project">[price_text field="project"]</span></td><td class="fx-lt-p" role="cell"><span class="fx-lt-lbl" aria-hidden="true">Havi bérlet (5 felh.)</span><span class="flx-price flx-price--sc" data-price-field="project_monthly">[price_text field="project_monthly"]</span></td></tr><tr role="row"><th scope="row" role="rowheader"><strong>Tárgyi eszköz modul</strong></th><td class="fx-lt-d" role="cell">Integrált tárgyi eszköz modul, számviteli és adó törvény szerinti nyilvántartás.</td><td class="fx-lt-p" role="cell"><span class="fx-lt-lbl" aria-hidden="true">Teljes ár (5 felh.)</span><span class="flx-price flx-price--sc" data-price-field="fixedasset">[price_text field="fixedasset"]</span></td><td class="fx-lt-p" role="cell"><span class="fx-lt-lbl" aria-hidden="true">Havi bérlet (5 felh.)</span><span class="flx-price flx-price--sc" data-price-field="fixedasset_monthly">[price_text field="fixedasset_monthly"]</span></td></tr><tr role="row"><th scope="row" role="rowheader"><strong>CRM modul</strong></th><td class="fx-lt-d" role="cell">Ügyfél-kapcsolat menedzsment alap funkcionalitással.</td><td class="fx-lt-p" role="cell"><span class="fx-lt-lbl" aria-hidden="true">Teljes ár (5 felh.)</span><span class="flx-price flx-price--sc" data-price-field="crm">[price_text field="crm"]</span></td><td class="fx-lt-p" role="cell"><span class="fx-lt-lbl" aria-hidden="true">Havi bérlet (5 felh.)</span><span class="flx-price flx-price--sc" data-price-field="crm_monthly">[price_text field="crm_monthly"]</span></td></tr><tr role="row"><th scope="row" role="rowheader"><strong>Gyártás modul (alap)</strong></th><td class="fx-lt-d" role="cell">Receptúra alapú gyártás követés.</td><td class="fx-lt-p" role="cell"><span class="fx-lt-lbl" aria-hidden="true">Teljes ár (5 felh.)</span><span class="flx-price flx-price--sc" data-price-field="production">[price_text field="production"]</span></td><td class="fx-lt-p" role="cell"><span class="fx-lt-lbl" aria-hidden="true">Havi bérlet (5 felh.)</span><span class="flx-price flx-price--sc" data-price-field="production_monthly">[price_text field="production_monthly"]</span></td></tr><tr role="row"><th scope="row" role="rowheader"><strong>Gyártás Pro modul</strong></th><td class="fx-lt-d" role="cell">Komplex termelés-irányítási modul. Technológia (műveletterv), műszakok, komplex folyamatok támogatása.<br>Egyéni igények esetén lényeges áreltérés lehetséges.</td><td class="fx-lt-p" role="cell"><span class="fx-lt-lbl" aria-hidden="true">Teljes ár (5 felh.)</span><span class="flx-price flx-price--sc" data-price-field="prodext">[price_text field="prodext"]</span></td><td class="fx-lt-p" role="cell"><span class="fx-lt-lbl" aria-hidden="true">Havi bérlet (5 felh.)</span><span class="flx-price flx-price--sc" data-price-field="prodext_monthly">[price_text field="prodext_monthly"]</span></td></tr><tr role="row"><th scope="row" role="rowheader"><strong>Naptár modul</strong></th><td class="fx-lt-d" role="cell">Feladatok és események kezelése, integrálható naptárszerverrel és számos naptár kezelő programmal.</td><td class="fx-lt-p" role="cell"><span class="fx-lt-lbl" aria-hidden="true">Teljes ár (5 felh.)</span><span class="flx-price flx-price--sc" data-price-field="task">[price_text field="task"]</span></td><td class="fx-lt-p" role="cell"><span class="fx-lt-lbl" aria-hidden="true">Havi bérlet (5 felh.)</span><span class="flx-price flx-price--sc" data-price-field="task_monthly">[price_text field="task_monthly"]</span></td></tr><tr role="row"><th scope="row" role="rowheader"><strong>EKÁER modul</strong></th><td class="fx-lt-d" role="cell">Elektronikus Közúti Áruforgalom Ellenőrző Rendszerhez (EKÁER) kapcsolódó modul</td><td class="fx-lt-p" role="cell"><span class="fx-lt-lbl" aria-hidden="true">Teljes ár (5 felh.)</span><span class="flx-price flx-price--sc" data-price-field="ekaer">[price_text field="ekaer"]</span></td><td class="fx-lt-p" role="cell"><span class="fx-lt-lbl" aria-hidden="true">Havi bérlet (5 felh.)</span><span class="flx-price flx-price--sc" data-price-field="ekaer_monthly">[price_text field="ekaer_monthly"]</span></td></tr><tr role="row"><th scope="row" role="rowheader"><strong>Email modul</strong></th><td class="fx-lt-d" role="cell">Lehetővé teszi elektronikus üzenetek küldését az alkalmazás különböző funkcióiból</td><td class="fx-lt-p" role="cell"><span class="fx-lt-lbl" aria-hidden="true">Teljes ár (5 felh.)</span><span class="flx-price flx-price--sc" data-price-field="email">[price_text field="email"]</span></td><td class="fx-lt-p" role="cell"><span class="fx-lt-lbl" aria-hidden="true">Havi bérlet (5 felh.)</span><span class="flx-price flx-price--sc" data-price-field="email_monthly">[price_text field="email_monthly"]</span></td></tr><tr role="row"><th scope="row" role="rowheader"><strong>Telephelyközi modul</strong></th><td class="fx-lt-d" role="cell">Több telephely esetén a cégen belüli logisztikát segítő modul</td><td class="fx-lt-p" role="cell"><span class="fx-lt-lbl" aria-hidden="true">Teljes ár (5 felh.)</span><span class="flx-price flx-price--sc" data-price-field="sitetransf">[price_text field="sitetransf"]</span></td><td class="fx-lt-p" role="cell"><span class="fx-lt-lbl" aria-hidden="true">Havi bérlet (5 felh.)</span><span class="flx-price flx-price--sc" data-price-field="sitetransf_monthly">[price_text field="sitetransf_monthly"]</span></td></tr><tr role="row"><th scope="row" role="rowheader"><strong>Termék modul</strong></th><td class="fx-lt-d" role="cell">Termék elő- és utókalkuláció, termék jellegű árajánlat kezelés.</td><td class="fx-lt-p" role="cell"><span class="fx-lt-lbl" aria-hidden="true">Teljes ár (5 felh.)</span><span class="flx-price flx-price--sc" data-price-field="product">[price_text field="product"]</span></td><td class="fx-lt-p" role="cell"><span class="fx-lt-lbl" aria-hidden="true">Havi bérlet (5 felh.)</span><span class="flx-price flx-price--sc" data-price-field="product_monthly">[price_text field="product_monthly"]</span></td></tr><tr role="row"><th scope="row" role="rowheader"><strong>Webshop integrációs API</strong></th><td class="fx-lt-d" role="cell">Webshop illetve mobil alkalmazásokhoz</td><td class="fx-lt-p" role="cell"><span class="fx-lt-lbl" aria-hidden="true">Teljes ár (5 felh.)</span><span class="flx-price flx-price--sc" data-price-field="webshop">[price_text field="webshop"]</span></td><td class="fx-lt-p" role="cell"><span class="fx-lt-lbl" aria-hidden="true">Havi bérlet (5 felh.)</span><span class="flx-price flx-price--sc" data-price-field="webshop_monthly">[price_text field="webshop_monthly"]</span></td></tr><tr role="row"><th scope="row" role="rowheader"><strong>Banki interfész</strong></th><td class="fx-lt-d" role="cell">Interfész banki kapcsolat kialakításához</td><td class="fx-lt-p" role="cell"><span class="fx-lt-lbl" aria-hidden="true">Teljes ár (5 felh.)</span><span class="flx-price flx-price--sc" data-price-field="bankbust">[price_text field="bankbust"]</span></td><td class="fx-lt-p" role="cell"><span class="fx-lt-lbl" aria-hidden="true">Havi bérlet (5 felh.)</span><span class="flx-price flx-price--sc" data-price-field="bankbust_monthly">[price_text field="bankbust_monthly"]</span></td></tr></tbody></table>
+</div>
+</section>
+
+<!-- ========== s03 · MUNKADÍJ TÁBLÁZAT ========== -->
+<section id="s03-munkadij-tablazat" class="fx-as fx-as--tint">
+<div class="fx-rl2-inner">
+<div class="fx-sh fx-rv">
+<div class="fx-sh-t"><span class="fx-md-n" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span><h2 class="fx-rl2-h2 fx-h2" id="t-munkadij">Munkadíj táblázat</h2></div>
+<p class="fx-sp" style="max-width:76ch">A vállalatirányítási rendszerek tanácsadási, oktatási, paraméterezési és fejlesztési munkái komplex tudást követelnek, és kiemelten fontos a munka minősége. Rendszerünk úgy van tervezve, hogy hatékonyan lehessen paraméterezni és gyorsan fejleszteni.</p>
+</div>
+<table class="fx-wt fx-rv" role="table" aria-labelledby="t-munkadij"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Munkadíjak</th><th scope="col" role="columnheader">Leírás</th><th scope="col" role="columnheader">Ár / óra</th></tr></thead><tbody role="rowgroup"><tr class="fx-wt-r" role="row"><th scope="row" role="rowheader"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg></span><strong>Helyszíni tanácsadás</strong></th><td class="fx-wt-d" role="cell">Minimum 4 munkaóra, nem tartalmazza a kiszállási díjat</td><td class="fx-wt-p" role="cell"><span class="fx-lt-lbl" aria-hidden="true">Ár / óra</span><span class="flx-price flx-price--sc" data-price-field="onsite_work">[price_text field="onsite_work"]</span></td></tr><tr class="fx-wt-r" role="row"><th scope="row" role="rowheader"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"></path><path d="M21 16v2a4 4 0 0 1-4 4h-5"></path></svg></span><strong>Telefonos, Email vagy távoli internetes tanácsadás / Fejlesztés</strong></th><td class="fx-wt-d" role="cell">Nem helyszíni munka; óra alapú elszámolásban</td><td class="fx-wt-p" role="cell"><span class="fx-lt-lbl" aria-hidden="true">Ár / óra</span><span class="flx-price flx-price--sc" data-price-field="offsite_work">[price_text field="offsite_work"]</span></td></tr><tr class="fx-wt-r fx-wt-free" role="row"><th scope="row" role="rowheader"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path><path d="m9 12 2 2 4-4"></path></svg></span><strong>Hiba bejelentés</strong></th><td class="fx-wt-d" role="cell">Ingyenes, ha a hibáért nem az ügyfél okolható.</td><td class="fx-wt-p" role="cell"><span class="fx-lt-lbl" aria-hidden="true">Ár / óra</span><span class="flx-price flx-price--static"><span class="flx-price__eur">0&nbsp;EUR</span> <span class="flx-price__huf">(0&nbsp;Ft)</span></span></td></tr></tbody></table>
+</div>
+</section>
+
+<!-- ========== s04 · FELHASZNÁLÓK SZÁMA ========== -->
+<section id="s04-felhasznalok-szama" class="fx-as">
+<div class="fx-rl2-inner">
+<div class="fx-sh fx-rv">
+<div class="fx-sh-t"><span class="fx-md-n" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span><h2 class="fx-rl2-h2 fx-h2" id="t-felhasznalok">Felhasználók száma, több-vállalatos konstrukció</h2></div>
+</div>
+<div class="fx-us fx-rv">
+<div class="fx-us-text">
+<p class="fx-sp">A fenti táblázatban feltüntetett szoftver licenc díjak <strong>maximum 5 felhasználó számára</strong> szólnak. <strong>Ezen felüli felhasználó szám esetén</strong> további felhasználói díjat számolunk fel a megvásárolt vagy bérelt alap – és kiegészítő modulok licenc díjának százalékos arányában, az alábbi táblázat alapján:</p>
+</div>
+<table class="fx-ut" role="table" aria-labelledby="t-felhasznalok"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"><span class="fx-ut-sw fx-ut-sw--u" aria-hidden="true"></span>Kiegészítő felhasználók száma</th><th scope="col" role="columnheader"><span class="fx-ut-sw fx-ut-sw--p" aria-hidden="true"></span>Felár kiegészítő felhasználónként</th></tr></thead><tbody role="rowgroup"><tr class="fx-ut-r fx-ut-r1" role="row"><th scope="row" role="rowheader"><strong>1-10 (6-15.)</strong></th><td role="cell"><span class="flx-price flx-price--static">10%</span></td></tr><tr class="fx-ut-r fx-ut-r2" role="row"><th scope="row" role="rowheader"><strong>11-20 (16-25.)</strong></th><td role="cell"><span class="flx-price flx-price--static">7%</span></td></tr><tr class="fx-ut-r fx-ut-r3" role="row"><th scope="row" role="rowheader"><strong>21- (26-)</strong></th><td role="cell"><span class="flx-price flx-price--static">5%</span></td></tr></tbody></table>
+</div>
+<div class="fx-co fx-rv">
+<span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"></path><path d="M10 6h4"></path><path d="M10 10h4"></path><path d="M10 14h4"></path><path d="M10 18h4"></path></svg></span>
+<p class="fx-sp">A további felhasználói licencek modulonként is vásárolhatók vagy bérelhetők. A fenti licenc árak egy vállalat felhasználóira értendők. Azonos tulajdonosi körben szereplő és/vagy közös adminisztrációval rendelkező cégcsoport esetén az alábbi séma szerint történik a licenc díjak számítása: a figyelembe veendő felhasználószám a bevont vállalatok összesített egyedi felhasználószáma (vagyis ha két cégben ugyanaz a természetes személy végez tevékenységet, az nem növeli az összesített egyedi felhasználószámot).</p>
+</div>
+</div>
+</section>
+
+<!-- ========== s05 · SZOFTVER FRISSÍTÉS ========== -->
+<section id="s05-szoftver-frissites" class="fx-as fx-as--tint">
+<div class="fx-rl2-inner">
+<div class="fx-sh fx-rv">
+<div class="fx-sh-t"><span class="fx-md-n" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path><path d="M8 16H3v5"></path></svg></span><h2 class="fx-rl2-h2 fx-h2">Szoftver frissítés / Mit is tartalmaz a szoftver követési díj?</h2></div>
+</div>
+<div class="fx-sf-grid fx-rv">
+<div class="fx-sf-b"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="M7 21h10"></path><path d="M12 3v18"></path><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path></svg></span><p class="fx-sp"><strong>Törvényi változások folyamatos követése a Flexium ERP rendszerben:</strong> Tudjuk, hogy törvényeink változnak, csak azt nem tudjuk, hogy a változás mikor fog megtörténni és az milyen mértékű lesz. Egy vállalatirányítási rendszer akkor tud hatékonyan működni, ha az aktuális törvényi előírásokat időben és pontosan tükrözi. Ezért folyamatosan figyeljük a jogszabályi változásokat, és biztosítjuk azok leképezését rendszerünkben.</p></div>
+<div class="fx-sf-b"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path><path d="M20 3v4"></path><path d="M22 5h-4"></path><path d="M4 17v2"></path><path d="M5 18H3"></path></svg></span><p class="fx-sp"><strong>A Flexium ERP rendszer újdonságaira vonatkozó használati jog:</strong> Informatikai termékről lévén szó, ügyfeleink és a piac is kiemelten várja el tőlünk, hogy termékünk folyamatosan feleljen meg a kor funkcionális és technológiai kihívásainak. Ezt szem előtt tartva folyamatosan fejlesztünk. Generikus fejlesztéseinket elérhetővé tesszük a szoftver frissítést megvásárló ügyfeleink számára.</p></div>
+<div class="fx-sf-b"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg></span><p class="fx-sp"><strong>A szoftver javított verzióinak elérése:</strong> A rendszerünkben fejlesztett kódok nagyon komoly, három szintű tesztelésen esnek át. Minden esetben megtörténik a fejlesztői, tesztelői és konzulensi ellenőrzés, illetve annak dokumentálása is. Ennek ellenére előfordulhat, hogy valamelyik szoftver algoritmus nem az elvárásoknak megfelelően működik. Függetlenül attól, hogy a probléma nálunk vagy ügyfelünknél jelentkezik, a szükséges szoftverjavítást beépítjük rendszerünkbe.</p></div>
+<div class="fx-sf-b"><span class="fx-rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg></span><p class="fx-sp"><strong>Megvásárolt szoftverek esetén:</strong> Vásárláskor a rendszer telepítésétől számítva 1 évig ingyenes frissítési jogot adunk vevőinknek. Természetesen a szoftver elvileg korlátlan ideig használható frissítés nélkül is, azonban nem fogja tartalmazni a fent felsorolt nélkülözhetetlen elemeket. A szoftverek frissítési díja éves alapú, a <strong>teljes licenc ár <span class="flx-price flx-price--static">17%</span>-a</strong>, ezért a vevő 1 évig jogosult a megvásárolt szoftver komponensek és modulok legfrissebb verzióinak használatára. A frissítési díjat előre, az éves ciklus elején kell megfizetni. Bérlet esetén: A bérlő mindig jogosult a frissítésekre, külön díj fizetése nélkül, a bérlet során mindig az aktuális legfrissebb verziót használja.</p></div>
+</div>
+<div class="fx-sf-wide fx-rv"><span class="fx-md-n" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m17 2 4 4-4 4"></path><path d="M3 11v-1a4 4 0 0 1 4-4h14"></path><path d="m7 22-4-4 4-4"></path><path d="M21 13v1a4 4 0 0 1-4 4H3"></path></svg></span><p class="fx-sp"><strong>Bérlet esetén:</strong> A bérlő mindig jogosult a frissítésekre, külön díj fizetése nélkül, a bérlet során mindig az aktuális legfrissebb verziót használja.</p></div>
+<div class="fx-sf-notes fx-rv">
+<h3>Megjegyzések</h3>
+<p>Különálló modulok vagy komponensek frissítése csak akkor lehetséges, ha annak nincsen műszaki akadálya.</p>
+<p>Az árváltoztatás jogát fenntartjuk.</p>
+</div>
+</div>
+</section>
+
+<!-- ========== s06 · PÉNZÜGYI KONSTRUKCIÓK ========== -->
+<section id="s06-penzugyi-konstrukciok" class="fx-as">
+<div class="fx-rl2-inner">
+<div class="fx-sh fx-rv">
+<div class="fx-sh-t"><span class="fx-md-n" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg></span><h2 class="fx-rl2-h2 fx-h2">Pénzügyi konstrukciók</h2></div>
+<div class="fx-fk-intro">
+<p class="fx-sp">Ügyfeleink számára alapvetően két különböző finanszírozási konstrukciót is felkínálunk, alkalmazkodva a különböző igényekhez és lehetőségekhez. Ezek a <strong>licenc vásárlás és bérlet.</strong></p>
+<p class="fx-sp">Ezekben a konstrukcióinkban a bevezetési tanácsadás, szoftver licenc, és az üzemeltetés költségei eltérő módon jelennek meg.</p>
+</div>
+</div>
+<div class="fx-fk-grid fx-rv">
+<article class="fx-fk-c">
+<span class="fx-fk-i" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"></path><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"></circle></svg></span>
+<p class="fx-sp fx-fk-d"><strong>Tradicionális bevezetés</strong> (licenc vásárlással) – egyszeri beruházással minden funkcionalitás már a kezdetektől fogva elérhető. Kompromisszum mentes megoldás a megfelelő pénzügyi forrásokkal rendelkező vállalat számára.</p>
+<div class="fx-fk-adv">
+<p class="fx-sp"><strong>Tradicionális bevezetés előnyei</strong></p>
+<ul class="fx-fk-list">
+<li><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"></path></svg></span>a szoftver licenc véglegesen a vevő birtokába kerül, szabadon eldöntheti igényel-e frissítéseket vagy sem</li>
+<li><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"></path></svg></span>pályázati források igénybevételével csökkenthető a beruházási költség</li>
+<li><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"></path></svg></span>nincsenek havi részletek</li>
+<li><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"></path></svg></span>hosszú távon alacsonyabb teljes birtoklási költség (TCO)</li>
+</ul>
+</div>
+</article>
+<article class="fx-fk-c fx-fk-c--r">
+<span class="fx-fk-i" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m17 2 4 4-4 4"></path><path d="M3 11v-1a4 4 0 0 1 4-4h14"></path><path d="m7 22-4-4 4-4"></path><path d="M21 13v1a4 4 0 0 1-4 4H3"></path></svg></span>
+<p class="fx-sp fx-fk-d"><strong>Bérleti konstrukció</strong> – kisebb beruházás (nem kell megvásárolni a licenceket), folyamatosan alacsony költségekkel. Alacsony beruházási költséggel elindítható a rendszer, majd jól tervezhető havi költségekkel kényelmesen üzemeltethető.</p>
+<div class="fx-fk-adv">
+<p class="fx-sp"><strong>Előnyei:</strong></p>
+<ul class="fx-fk-list">
+<li><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"></path></svg></span>a szoftver licenc ára nem terheli egy összegben a beruházási költségeket</li>
+<li><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"></path></svg></span>jól tervezhető, alacsony fix költség</li>
+<li><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"></path></svg></span>a bérleti díjak tartalmazzák a folyamatos verzió frissítéseket</li>
+</ul>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<!-- ========== s07 · KÖLTSÉG SZÁMÍTÁSI PÉLDÁK ========== -->
+<section id="s07-koltseg-peldak" class="fx-as fx-as--tint">
+<div class="fx-rl2-inner">
+<div class="fx-kp" id="s07a-koltseg-pelda-1">
+<div class="fx-kp-h fx-rv"><span class="fx-md-n" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2"></rect><line x1="8" x2="16" y1="6" y2="6"></line><line x1="16" x2="16" y1="14" y2="18"></line><path d="M16 10h.01"></path><path d="M12 10h.01"></path><path d="M8 10h.01"></path><path d="M12 14h.01"></path><path d="M8 14h.01"></path><path d="M12 18h.01"></path><path d="M8 18h.01"></path></svg></span><h3 class="fx-h3">Költség számítási példa 1.</h3></div>
+<p class="fx-sp fx-kp-scn fx-rv">Egy képzeletbeli projekt alapú szolgáltató és kereskedő cég, 15 felhasználóval, átlagos rendszer kialakítás esetén. Átlagos egyedi üzleti, egyszerű projektes folyamatokkal, ügyfél-kapcsolat menedzsmenttel (CRM), folyamatos szoftver frissítésekkel a következő költségekkel számolhat:</p>
+<div class="fx-kp-pair fx-rv">
+<div class="fx-kp-card"><table class="fx-kp-t"><thead><tr><th scope="col" class="fx-kp-title"><span class="fx-kp-ti" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"></path><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"></circle></svg></span><span>15 felhasználó, tradicionális bevezetés</span></th><th scope="col">Beruházás</th><th scope="col">Éves frissítési díj (<span class="flx-price flx-price--static">17%</span>)</th></tr></thead><tbody><tr><th scope="row"><strong>Flexium Alap (5 felhasználó)</strong></th><td class="fx-kp-v"><span class="flx-price flx-price--static">4&nbsp;200&nbsp;€</span></td><td class="fx-kp-v"><span class="flx-price flx-price--static">714&nbsp;€</span></td></tr><tr><th scope="row"><strong>Projekt modul (5 felhasználó)</strong></th><td class="fx-kp-v"><span class="flx-price flx-price--static">1&nbsp;050&nbsp;€</span></td><td class="fx-kp-v"><span class="flx-price flx-price--static">179&nbsp;€</span></td></tr><tr><th scope="row"><strong>CRM modul (5 felhasználó)</strong></th><td class="fx-kp-v"><span class="flx-price flx-price--static">600&nbsp;€</span></td><td class="fx-kp-v"><span class="flx-price flx-price--static">102&nbsp;€</span></td></tr><tr><th scope="row"><strong>Plusz (6-15.) felhasználói licencek (10 * 10%)</strong></th><td class="fx-kp-v"><span class="flx-price flx-price--static">5&nbsp;850&nbsp;€</span></td><td class="fx-kp-v"><span class="flx-price flx-price--static">995&nbsp;€</span></td></tr><tr class="fx-kp-sub"><th scope="row"><strong>Licenc díjak összesen</strong></th><td class="fx-kp-v"><span class="flx-price flx-price--static">11&nbsp;700&nbsp;€</span></td><td class="fx-kp-v"><span class="flx-price flx-price--static">1&nbsp;990&nbsp;€</span></td></tr><tr><th scope="row"><strong>Helyszíni bevezetési tanácsadás (10 munkanap)</strong></th><td class="fx-kp-v"><span class="flx-price flx-price--static">5&nbsp;200&nbsp;€</span></td><td class="fx-kp-v fx-kp-e"></td></tr><tr><th scope="row"><strong>Távoli tanácsadás / fejlesztés (5 munkanap)</strong></th><td class="fx-kp-v"><span class="flx-price flx-price--static">2&nbsp;200&nbsp;€</span></td><td class="fx-kp-v fx-kp-e"></td></tr><tr class="fx-kp-tot"><th scope="row"><strong>Összesen</strong></th><td class="fx-kp-v"><span class="flx-price flx-price--static">19&nbsp;100&nbsp;€</span></td><td class="fx-kp-v"><span class="flx-price flx-price--static">1&nbsp;990&nbsp;€</span></td></tr></tbody></table></div>
+<div class="fx-kp-card"><table class="fx-kp-t"><thead><tr><th scope="col" class="fx-kp-title"><span class="fx-kp-ti" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m17 2 4 4-4 4"></path><path d="M3 11v-1a4 4 0 0 1 4-4h14"></path><path d="m7 22-4-4 4-4"></path><path d="M21 13v1a4 4 0 0 1-4 4H3"></path></svg></span><span>15 felhasználó, bérleti konstrukció</span></th><th scope="col">Beruházás</th><th scope="col">Havi bérleti díj</th></tr></thead><tbody><tr><th scope="row"><strong>Flexium Alap</strong></th><td class="fx-kp-v fx-kp-e"></td><td class="fx-kp-v"><span class="flx-price flx-price--static">168&nbsp;€</span></td></tr><tr><th scope="row"><strong>Projekt modul (alap konfiguráció)</strong></th><td class="fx-kp-v fx-kp-e"></td><td class="fx-kp-v"><span class="flx-price flx-price--static">42&nbsp;€</span></td></tr><tr><th scope="row"><strong>CRM modul</strong></th><td class="fx-kp-v fx-kp-e"></td><td class="fx-kp-v"><span class="flx-price flx-price--static">26&nbsp;€</span></td></tr><tr><th scope="row"><strong>Plusz (6-15.) felhasználói licencek (10 * 10%)</strong></th><td class="fx-kp-v fx-kp-e"></td><td class="fx-kp-v"><span class="flx-price flx-price--static">236&nbsp;€</span></td></tr><tr class="fx-kp-sub"><th scope="row"><strong>Licenc bérleti díj összesen</strong></th><td class="fx-kp-v fx-kp-e"></td><td class="fx-kp-v"><span class="flx-price flx-price--static">472&nbsp;€</span></td></tr><tr><th scope="row"><strong>Helyszíni bevezetési tanácsadás (10 munkanap)</strong></th><td class="fx-kp-v"><span class="flx-price flx-price--static">5&nbsp;200&nbsp;€</span></td><td class="fx-kp-v fx-kp-e"></td></tr><tr><th scope="row"><strong>Távoli tanácsadás / fejlesztés (5 munkanap)</strong></th><td class="fx-kp-v"><span class="flx-price flx-price--static">2&nbsp;200&nbsp;€</span></td><td class="fx-kp-v fx-kp-e"></td></tr><tr class="fx-kp-tot"><th scope="row"><strong>Összesen</strong></th><td class="fx-kp-v"><span class="flx-price flx-price--static">7&nbsp;400&nbsp;€</span></td><td class="fx-kp-v"><span class="flx-price flx-price--static">472&nbsp;€</span></td></tr></tbody></table></div>
+</div>
+</div>
+<div class="fx-kp" id="s07b-koltseg-pelda-2">
+<div class="fx-kp-h fx-rv"><span class="fx-md-n" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2"></rect><line x1="8" x2="16" y1="6" y2="6"></line><line x1="16" x2="16" y1="14" y2="18"></line><path d="M16 10h.01"></path><path d="M12 10h.01"></path><path d="M8 10h.01"></path><path d="M12 14h.01"></path><path d="M8 14h.01"></path><path d="M12 18h.01"></path><path d="M8 18h.01"></path></svg></span><h3 class="fx-h3">Költség számítási példa 2.</h3></div>
+<p class="fx-sp fx-kp-scn fx-rv">Egy másik képzeletbeli, jelen esetben kereskedő cég 5 felhasználóval üzemeltetett átlagos rendszerének költsége, minden különleges igénytől mentesen, folyamatos szoftver frissítésekkel:</p>
+<div class="fx-kp-pair fx-rv">
+<div class="fx-kp-card"><table class="fx-kp-t"><thead><tr><th scope="col" class="fx-kp-title"><span class="fx-kp-ti" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"></path><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"></circle></svg></span><span>5 felhasználó, tradicionális bevezetés</span></th><th scope="col">Beruházás</th><th scope="col">Éves frissítési díj (<span class="flx-price flx-price--static">17%</span>)</th></tr></thead><tbody><tr><th scope="row"><strong>Flexium Alap</strong></th><td class="fx-kp-v"><span class="flx-price flx-price--static">4&nbsp;200&nbsp;€</span></td><td class="fx-kp-v"><span class="flx-price flx-price--static">714&nbsp;€</span></td></tr><tr><th scope="row"><strong>Helyszíni bevezetési tanácsadás (5 munkanap)</strong></th><td class="fx-kp-v"><span class="flx-price flx-price--static">2&nbsp;600&nbsp;€</span></td><td class="fx-kp-v fx-kp-e"></td></tr><tr class="fx-kp-tot"><th scope="row"><strong>Összesen</strong></th><td class="fx-kp-v"><span class="flx-price flx-price--static">6&nbsp;800&nbsp;€</span></td><td class="fx-kp-v"><span class="flx-price flx-price--static">714&nbsp;€</span></td></tr></tbody></table></div>
+<div class="fx-kp-card"><table class="fx-kp-t"><thead><tr><th scope="col" class="fx-kp-title"><span class="fx-kp-ti" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m17 2 4 4-4 4"></path><path d="M3 11v-1a4 4 0 0 1 4-4h14"></path><path d="m7 22-4-4 4-4"></path><path d="M21 13v1a4 4 0 0 1-4 4H3"></path></svg></span><span>5 felhasználó, bérleti konstrukció</span></th><th scope="col">Beruházás</th><th scope="col">Havi bérleti díj</th></tr></thead><tbody><tr><th scope="row"><strong>Flexium Alap</strong></th><td class="fx-kp-v fx-kp-e"></td><td class="fx-kp-v"><span class="flx-price flx-price--static">168&nbsp;€</span></td></tr><tr><th scope="row"><strong>Helyszíni bevezetési tanácsadás (5 munkanap)</strong></th><td class="fx-kp-v"><span class="flx-price flx-price--static">2&nbsp;600&nbsp;€</span></td><td class="fx-kp-v fx-kp-e"></td></tr><tr class="fx-kp-tot"><th scope="row"><strong>Összesen</strong></th><td class="fx-kp-v"><span class="flx-price flx-price--static">2&nbsp;600&nbsp;€</span></td><td class="fx-kp-v"><span class="flx-price flx-price--static">168&nbsp;€</span></td></tr></tbody></table></div>
+</div>
+<p class="fx-kp-foot fx-rv"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg></span><span class="fx-kp-foot-t">Feltüntetett áraink az ÁFA-t nem tartalmazzák. A megvásárolt szoftverek frissítési díja éves alapú, <strong>a teljes licenc ár <span class="flx-price flx-price--static">17%</span>-a</strong>.</span></p>
+</div>
+</div>
+</section>
+
+<!-- ========== s08 · MODERN VÁLLALKOZÁSOK PROGRAMJA ========== -->
+<section id="s08-modern-vallalkozasok" class="fx-as">
+<div class="fx-rl2-inner">
+<div class="fx-mv-head fx-rv">
+<a class="fx-mv-logo" href="https://vallalkozzdigitalisan.hu/termek.html?id=145" target="_blank" rel="noopener"><img src="https://flexium.hu/wp-content/uploads/2023/10/palyazat_modern_vall_prog.webp" alt="Modern vállalkozások programja logó" width="404" height="129"></a>
+<h2 class="fx-rl2-h2 fx-h2">Modern Vállalkozások Programja</h2>
+</div>
+<div class="fx-mv-grid fx-rv">
+<div class="fx-mv-text">
+<p class="fx-sp">A TTC-Soft Kft. a Flexium ERP termékeivel részt vesz a Magyar Kereskedelmi és Iparkamara által felügyelt <strong>Modern Vállalkozások programban (továbbiakban „Program”).</strong> A Program azzal a céllal jött létre, hogy a kis- és középvállalkozások szemléletformálásával segítse az informatikai eszközök és módszerek bevezetését.</p>
+<p class="fx-sp">A Program számos pályázati lehetőséget biztosított már informatikai fejlesztésre, ilyen volt a GINOP 3.2.1., vagy a GINOP 3.2.2. – „Vállalati komplex infokommunikációs és mobilfejlesztések, felhőalapú online üzleti szolgáltatások terjesztésének támogatása” c. programok, ezek már nem aktívak.<br><strong>Jelenleg még aktív programok: DIMOP Plusz 1.2.6.B és 1.2.6.C, GINOP Plusz 1.2.4-25.</strong></p>
+</div>
+<div class="fx-mv-g">
+<div class="fx-tex" aria-hidden="true"></div>
+<span class="fx-fk-i" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path><path d="m15 9-6 6"></path><path d="M9 9h.01"></path><path d="M15 15h.01"></path></svg></span>
+<p class="fx-mv-call"><strong>A Programban</strong> résztvevők számára a mindenkori teljes licencdíjból <strong><span class="flx-price flx-price--static">5%</span> kedvezményt</strong> adtunk, és adunk! Listaárainkról további információkat az Áraink oldalon olvashatnak.</p>
+<p class="fx-sp">A Programban résztvevő vállalkozások pályázattól függően általában <span class="flx-price flx-price--static">35-40%</span>-os maximális támogatást tudtak/tudnak elérni.</p>
+<p class="fx-sp">A Modern vállalkozások program honlapja: vallalkozzdigitalisan.mkik.hu</p>
+</div>
+</div>
+<a class="fx-mv-banner fx-rv" href="https://vallalkozzdigitalisan.mkik.hu/" target="_blank" rel="noopener"><img src="https://flexium.hu/wp-content/uploads/2023/10/214920702_1588671271338739_1137818013257675620_n.webp" alt="modern vállalkozások programja áraink" width="1709" height="750" loading="lazy"></a>
+</div>
+</section>
+</div>
+
+<!-- ========== s09 · CTA (oldalcsalád közös blokk) ========== -->
+<section id="s09-cta">
+<div class="fx-rl2-inner fx-rv">
+<div class="fx-cta-panel">
+<div class="fx-tex" aria-hidden="true" style="position:absolute;right:-10%;bottom:-30%;width:70%;height:130%;pointer-events:none"></div>
+<p class="fx-cta-chip">→ Következő lépés</p>
+<h2 class="fx-cta-h2">Ismerje meg a Flexium ERP-t</h2>
+<p class="fx-cta-p">Ha érdekli, hogyan működik mindez a gyakorlatban egy magyar fejlesztésű rendszerben, tekintse meg a Flexium ERP termékoldalt.</p>
+<div class="fx-cta-actions">
+<a class="fx-cta-btn" href="/flexium-erp/">Flexium ERP megismerése <span>→</span></a>
+<a class="fx-cta-link" href="/kapcsolat/">Vagy vegye fel velünk a kapcsolatot →</a>
+</div>
+</div>
+</div>
+</section>
+</div>
+<script>
+/* Flexium Áraink aloldal (HU) page script: reveal on scroll, full-bleed scrollbar measurement. Base64-packed so the WordPress editor cannot rewrite its characters. Vanilla JS, IIFE, works only inside #fx-araink; all content is visible without JS. */
+(function(){var c="KGZ1bmN0aW9uKCl7CiJ1c2Ugc3RyaWN0IjsKZnVuY3Rpb24gaW5pdCgpewp2YXIgcm9vdD1kb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnZngtYXJhaW5rJyk7aWYoIXJvb3R8fHJvb3QuZ2V0QXR0cmlidXRlKCdkYXRhLWZ4LWpzJykpcmV0dXJuO3Jvb3Quc2V0QXR0cmlidXRlKCdkYXRhLWZ4LWpzJywnaW5pdCcpOwp2YXIgcmVkdWNlPXdpbmRvdy5tYXRjaE1lZGlhJiZ3aW5kb3cubWF0Y2hNZWRpYSgnKHByZWZlcnMtcmVkdWNlZC1tb3Rpb246IHJlZHVjZSknKS5tYXRjaGVzOwpmdW5jdGlvbiB2aCgpe3JldHVybiB3aW5kb3cuaW5uZXJIZWlnaHR8fGRvY3VtZW50LmRvY3VtZW50RWxlbWVudC5jbGllbnRIZWlnaHR8fDB9CmZ1bmN0aW9uIHNidygpe3ZhciB3PXdpbmRvdy5pbm5lcldpZHRoLWRvY3VtZW50LmRvY3VtZW50RWxlbWVudC5jbGllbnRXaWR0aDtyb290LnN0eWxlLnNldFByb3BlcnR5KCctLWZ4LXNidycsKHc+MCYmdzw0MD93OjApKydweCcpfQpzYncoKTt3aW5kb3cuYWRkRXZlbnRMaXN0ZW5lcigncmVzaXplJyxzYncpO3dpbmRvdy5hZGRFdmVudExpc3RlbmVyKCdsb2FkJyxzYncpO3NldFRpbWVvdXQoc2J3LDYwMCk7CnJvb3Quc2V0QXR0cmlidXRlKCdkYXRhLWZ4LWpzJywnb2snKTsKaWYocmVkdWNlfHwhKCdJbnRlcnNlY3Rpb25PYnNlcnZlcicgaW4gd2luZG93KSlyZXR1cm47CnJvb3QuY2xhc3NMaXN0LmFkZCgnZngtaXMtcmVhZHknKTsKdmFyIGVscz1yb290LnF1ZXJ5U2VsZWN0b3JBbGwoJy5meC1ydicpOwpyb290LmNsYXNzTGlzdC5hZGQoJ2Z4LXJ2LXJlYWR5Jyk7CnZhciBpbz1uZXcgSW50ZXJzZWN0aW9uT2JzZXJ2ZXIoZnVuY3Rpb24oZXMpe2VzLmZvckVhY2goZnVuY3Rpb24oZSl7aWYoZS5pc0ludGVyc2VjdGluZyl7ZS50YXJnZXQuY2xhc3NMaXN0LmFkZCgnZngtaXMtaW4nKTtpby51bm9ic2VydmUoZS50YXJnZXQpfX0pfSx7dGhyZXNob2xkOjAscm9vdE1hcmdpbjonMHB4IDBweCAtNDBweCAwcHgnfSk7CltdLmZvckVhY2guY2FsbChlbHMsZnVuY3Rpb24oZSl7aW8ub2JzZXJ2ZShlKX0pOwpmdW5jdGlvbiBudWRnZSgpe3ZhciBIPXZoKCk7W10uZm9yRWFjaC5jYWxsKHJvb3QucXVlcnlTZWxlY3RvckFsbCgnLmZ4LXJ2Om5vdCguZngtaXMtaW4pJyksZnVuY3Rpb24oZSl7dmFyIHI9ZS5nZXRCb3VuZGluZ0NsaWVudFJlY3QoKTtpZihyLnRvcDxIJiZyLmJvdHRvbT4wKWUuY2xhc3NMaXN0LmFkZCgnZngtaXMtaW4nKX0pfQpkb2N1bWVudC5hZGRFdmVudExpc3RlbmVyKCdzY3JvbGwnLG51ZGdlLHRydWUpO3dpbmRvdy5hZGRFdmVudExpc3RlbmVyKCdsb2FkJyxudWRnZSk7bnVkZ2UoKTtzZXRUaW1lb3V0KG51ZGdlLDMwMCk7CnNldFRpbWVvdXQoZnVuY3Rpb24oKXtbXS5mb3JFYWNoLmNhbGwoZWxzLGZ1bmN0aW9uKGUpe2UuY2xhc3NMaXN0LmFkZCgnZngtaXMtaW4nKX0pfSwxNTAwKTsKfQppZihkb2N1bWVudC5yZWFkeVN0YXRlPT09J2xvYWRpbmcnKWRvY3VtZW50LmFkZEV2ZW50TGlzdGVuZXIoJ0RPTUNvbnRlbnRMb2FkZWQnLGluaXQpO2Vsc2UgaW5pdCgpOwp9KSgpOw==";var src;try{src=decodeURIComponent(escape(window.atob(c)))}catch(x){return}try{(new Function(src))()}catch(err){if(err&&err.name==="EvalError"){var el=document.createElement("script");el.src="data:text/javascript;base64,"+c;(document.body||document.documentElement).appendChild(el)}if(window.console)console.warn("[flexium] JS:",err)}})();
+</script>

@@ -1,0 +1,1099 @@
+<style>
+/* Remove this @import if the theme already loads Inter (it would load twice). */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+/* ==========================================================================
+   Flexium · Főoldal v17 (HU): WordPress export (Gutenberg "Custom HTML" block)
+   Every selector is scoped under the #fx-home / #fx-home-fl IDs: ID specificity beats theme rules
+   like .entry-content h2 / p / ul / a / img / button, so the theme cannot override them.
+   ========================================================================== */
+/* ===== wrapper: base typography (replaces the theme body styles) ===== */
+#fx-home{display:block;position:relative;container:fx-home/inline-size;width:100%;max-width:none!important;margin-top:0!important;margin-bottom:0!important;padding:0;font-family:'Inter','Roboto',system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;font-weight:400;font-style:normal;line-height:1.5;letter-spacing:normal;text-transform:none;text-align:left;color:#1a1a2e;background:#fff;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+/* max-width/margin !important: WP block layout (.is-layout-constrained > *) would shrink it to content width and push it with margins */
+@supports not (overflow-x:clip){#fx-home{overflow-x:hidden}}
+/* ===== FULL-BLEED (opt-in) ===================================================
+   The fx-home--bleed class stretches the page to full browser width even if the
+   theme content column is narrower. --fx-sbw = scrollbar width (measured by JS),
+   so 100vw never causes horizontal scroll; overflow-x:clip on the wrapper.
+   !important beats the WP block-layout margin-left/right:auto!important rule.
+   To turn it off: remove the class from the wrapper.
+   ========================================================================== */
+#fx-home.fx-home--bleed{width:calc(100vw - var(--fx-sbw,0px))!important;max-width:none!important;margin-left:calc(50% - 50vw + var(--fx-sbw,0px) / 2)!important;margin-right:calc(50% - 50vw + var(--fx-sbw,0px) / 2)!important}
+/* ===== scoped reset: neutralises typical theme styles ===== */
+#fx-home,#fx-home *,#fx-home *::before,#fx-home *::after{box-sizing:border-box}
+#fx-home h1,#fx-home h2,#fx-home h3,#fx-home h4,#fx-home p,#fx-home ul,#fx-home ol,#fx-home li,#fx-home figure,#fx-home figcaption,#fx-home blockquote,#fx-home section,#fx-home article,#fx-home nav,#fx-home header{margin:0;padding:0;border:0;background:none;box-shadow:none;float:none;max-width:none;min-height:0}
+#fx-home h1,#fx-home h2,#fx-home h3,#fx-home h4{font-family:inherit;font-style:normal;text-transform:none;text-shadow:none;clear:none}
+#fx-home h1::before,#fx-home h1::after,#fx-home h2::before,#fx-home h2::after,#fx-home h3::before,#fx-home h3::after,#fx-home blockquote::before,#fx-home blockquote::after{content:none}
+#fx-home p,#fx-home li,#fx-home blockquote,#fx-home figcaption{font:inherit;color:inherit;letter-spacing:inherit;text-transform:none;text-indent:0}
+#fx-home span,#fx-home a,#fx-home b,#fx-home strong,#fx-home em{font-family:inherit}
+/* tables: themes add borders, zebra stripes, cell padding and margins */
+#fx-home table,#fx-home thead,#fx-home tbody,#fx-home tfoot,#fx-home tr,#fx-home th,#fx-home td,#fx-home caption{margin:0;padding:0;border:0;background:none;box-shadow:none;font:inherit;color:inherit;text-align:inherit;vertical-align:inherit;text-transform:none;letter-spacing:inherit}
+#fx-home table{width:auto;max-width:none;table-layout:auto}
+/* list-style !important: many themes force bullets on lists with !important */
+#fx-home ul,#fx-home ol,#fx-home li{list-style:none!important}
+#fx-home li::before{content:none}
+#fx-home li::marker{content:none}
+/* text-decoration !important: themes often force underlines on content links with !important */
+#fx-home a{color:inherit;text-decoration:none!important;background-image:none;box-shadow:none;border-bottom:0}
+#fx-home img{max-width:100%;height:auto;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:none}
+/* inline SVG icons: stroke icons stay unfilled even if the theme sets svg{fill:currentColor} */
+#fx-home svg{fill:none}
+#fx-home button{margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font:inherit;color:inherit;text-transform:none;letter-spacing:inherit;line-height:inherit;text-shadow:none;min-width:0;min-height:0;width:auto;height:auto;-webkit-appearance:none;appearance:none;cursor:pointer}
+#fx-home aside{margin:0;padding:0;border:0;background:none;box-shadow:none;float:none;width:auto;max-width:none}
+#fx-home div{line-height:inherit}
+#fx-home h1,#fx-home h2,#fx-home h3,#fx-home h4{font-weight:700;line-height:inherit;letter-spacing:normal;word-spacing:normal;color:inherit}
+/* ===== page styles ===== */
+/* ============================================================
+   s01 HERO SLIDER : változatlan (hero-slider.html)
+   ============================================================ */
+#fx-home{
+  --brand-primary: #662D91;
+  --brand-dark:    #4A1560;
+  --brand-light:   #F3E5F5;
+}
+#fx-home button{ font-family: 'Inter', inherit; cursor: pointer; border: none; background: none; }
+#fx-home a{ text-decoration: none; color: inherit; }
+#fx-home :focus-visible{
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+/* ============ s01 · HERO SLIDER (v16) ============ */
+#fx-home .fx-h12{position:relative;font-family:'Inter',system-ui,-apple-system,sans-serif}
+#fx-home .fx-h12-stage{position:relative;display:grid;min-height:inherit}
+#fx-home .fx-h12-slide{position:relative;grid-area:1/1;display:flex;min-height:inherit;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s}
+#fx-home .fx-h12-slide.fx-is-active{opacity:1;visibility:visible;transition:opacity .9s ease,visibility 0s}
+#fx-home .fx-h12-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.07);transition:transform 9s cubic-bezier(.2,.6,.3,1)}
+#fx-home .fx-h12-slide.fx-is-active .fx-h12-img{transform:scale(1)}
+#fx-home .fx-h12-con{--px:80px;position:relative;width:100%;max-width:1400px;margin:0 auto;padding-left:max(var(--px),env(safe-area-inset-left));padding-right:max(var(--px),env(safe-area-inset-right))}
+#fx-home .fx-h12-copy{position:relative;max-width:780px}
+#fx-home .fx-h12-copy>*{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+#fx-home .fx-h12-slide.fx-is-active .fx-h12-copy>*{opacity:1;transform:none;transition-delay:.15s}
+#fx-home .fx-h12-slide.fx-is-active .fx-h12-copy>*:nth-child(2){transition-delay:.27s}
+#fx-home .fx-h12-slide.fx-is-active .fx-h12-copy>*:nth-child(3){transition-delay:.39s}
+#fx-home .fx-h12-title{text-shadow:0 1px 2px rgba(20,6,32,.18);margin:0;font-size:clamp(34px,3.9vw,54px);font-weight:800;line-height:1.08;letter-spacing:-0.025em;color:#fff;white-space:pre-line;text-wrap:balance;overflow-wrap:break-word}
+#fx-home .fx-h12-p{overflow-wrap:break-word;text-shadow:0 1px 2px rgba(20,6,32,.22);margin:20px 0 0;max-width:560px;font-size:clamp(16px,1.2vw,18px);line-height:1.65;color:rgba(255,255,255,.86);text-wrap:pretty}
+#fx-home .fx-h12-cta{display:inline-flex;align-items:center;gap:10px;margin-top:32px;padding:15px 26px;border-radius:12px;background:#fff;color:#4e2270;font-size:15.5px;font-weight:600;line-height:1;text-decoration:none;box-shadow:0 10px 28px rgba(20,6,32,.22);transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease}
+#fx-home .fx-h12-cta:hover{background:#FAF6FD;color:#3B1857;transform:translateY(-2px);box-shadow:0 16px 36px rgba(20,6,32,.30)}
+#fx-home .fx-h12-cta svg{width:18px;height:18px;transition:transform .2s ease}
+#fx-home .fx-h12-cta:hover svg{transform:translateX(3px)}
+#fx-home .fx-h12-cta:focus-visible{outline:2px solid #fff;outline-offset:3px}
+/* vezérlők: számozott haladásjelző + nyilak */
+#fx-home .fx-h12-ui{display:flex;align-items:center;justify-content:space-between;gap:24px}
+#fx-home .fx-h12-tabs{display:flex;align-items:center;gap:20px}
+#fx-home .fx-h12-tab{display:flex;align-items:center;gap:10px;min-height:44px;padding:10px 0;border:0;background:none;font:600 13px/1 'Inter',sans-serif;letter-spacing:.06em;font-variant-numeric:tabular-nums;cursor:pointer;transition:color .25s ease}
+#fx-home .fx-h12-tab .fx-bar{position:relative;display:block;width:64px;height:2px;border-radius:2px;overflow:hidden}
+#fx-home .fx-h12-tab .fx-bar i{position:absolute;inset:0;transform:scaleX(0);transform-origin:left center}
+#fx-home .fx-h12-tab.fx-is-done .fx-bar i{transform:scaleX(1)}
+#fx-home .fx-h12-tab.fx-is-active .fx-bar i{animation:fxHomeH12Fill var(--h12-t,6500ms) linear forwards}
+#fx-home .fx-h12.fx-is-paused .fx-h12-tab.fx-is-active .fx-bar i{animation-play-state:paused}
+#fx-home .fx-h12.fx-is-static .fx-h12-tab.fx-is-active .fx-bar i{animation:none;transform:scaleX(1)}
+@keyframes fxHomeH12Fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#fx-home .fx-h12-nav{display:flex;gap:10px}
+#fx-home .fx-h12-nav button{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;cursor:pointer;transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
+#fx-home .fx-h12-nav button:active{transform:scale(.95)}
+#fx-home .fx-h12-nav svg{width:18px;height:18px}
+#fx-home .fx-h12-tab:focus-visible,#fx-home .fx-h12-nav button:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:8px}
+#fx-home .fx-h12-nav button:focus-visible{border-radius:50%}
+/* ---- B: keretezett kártya tinta háttéren, lila lap + fehér vezérlő-dokk ---- */
+/* ---- közös: a teljes slider-blokk alatti háttér = a következő szekció tintája (D íves alja miatt) ---- */
+#fx-home .fx-h12-wrapall{background:#FAF6FA}
+/* ---- középre zárt slider, számozott navigáció, íves alsó él ---- */
+#fx-home .fx-h12d{min-height:clamp(560px,76vh,780px);min-height:clamp(560px,76svh,780px);overflow:hidden;background:#1d0f2b;-webkit-mask-image:radial-gradient(150% 100% at 50% 0,#000 99.6%,transparent 100%);mask-image:radial-gradient(150% 100% at 50% 0,#000 99.6%,transparent 100%)}
+#fx-home .fx-h12d-shade{position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 44%,rgba(33,12,51,.28) 0%,rgba(33,12,51,0) 78%),linear-gradient(0deg,rgba(24,8,38,.30) 0%,rgba(24,8,38,0) 30%)}
+#fx-home .fx-h12d .fx-h12-slide>.fx-h12-con{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding-top:88px;padding-bottom:156px}
+#fx-home .fx-h12d .fx-h12-copy{max-width:900px;margin:0 auto;padding-bottom:0;display:flex;flex-direction:column;align-items:center}
+#fx-home .fx-h12d .fx-h12-title{font-size:clamp(34px,4.2vw,58px)}
+#fx-home .fx-h12d .fx-h12-p{max-width:640px}
+#fx-home .fx-h12d-ui{position:absolute;z-index:3;left:50%;bottom:52px;transform:translateX(-50%);gap:18px;padding:6px;border-radius:999px;background:rgba(20,6,32,.30);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+#fx-home .fx-h12d-ui .fx-h12-tab{color:rgba(255,255,255,.62)}
+#fx-home .fx-h12d-ui .fx-h12-tab.fx-is-active,#fx-home .fx-h12d-ui .fx-h12-tab:hover{color:#fff}
+#fx-home .fx-h12d-ui .fx-h12-tab .fx-bar{width:56px;background:rgba(255,255,255,.3)}
+#fx-home .fx-h12d-ui .fx-h12-tab .fx-bar i{background:#fff}
+#fx-home .fx-h12d-ui .fx-h12-tab.fx-is-done .fx-bar i{opacity:.55}
+#fx-home .fx-h12d-ui>button{display:grid;place-items:center;width:44px;height:44px;margin-bottom:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+#fx-home .fx-h12d-ui>button:hover{background:#fff;color:#4e2270;border-color:#fff}
+#fx-home .fx-h12d-ui>button svg{width:18px;height:18px}
+#fx-home .fx-h12d-ui>button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#fx-home .fx-h12d .fx-h12-cta{margin-top:30px}
+@media (max-width:768px){
+#fx-home .fx-h12d{min-height:max(620px,84svh);-webkit-mask-image:radial-gradient(190% 100% at 50% 0,#000 99.6%,transparent 100%);mask-image:radial-gradient(190% 100% at 50% 0,#000 99.6%,transparent 100%)}
+#fx-home .fx-h12d .fx-h12-slide>.fx-h12-con{align-items:flex-end;padding-top:72px;padding-bottom:132px}
+#fx-home .fx-h12d .fx-h12-title{font-size:clamp(27px,7.2vw,34px)}
+#fx-home .fx-h12d-ui{bottom:40px;gap:6px;padding:4px}
+#fx-home .fx-h12d-ui>button{width:38px;height:38px;margin-bottom:0}
+#fx-home .fx-h12d-ui .fx-h12-tab .fx-bar{width:30px}
+}
+@container fx-home (max-width:768px){
+#fx-home .fx-h12d{min-height:max(620px,84svh);-webkit-mask-image:radial-gradient(190% 100% at 50% 0,#000 99.6%,transparent 100%);mask-image:radial-gradient(190% 100% at 50% 0,#000 99.6%,transparent 100%)}
+#fx-home .fx-h12d .fx-h12-slide>.fx-h12-con{align-items:flex-end;padding-top:72px;padding-bottom:132px}
+#fx-home .fx-h12d .fx-h12-title{font-size:clamp(27px,7.2vw,34px)}
+#fx-home .fx-h12d-ui{bottom:40px;gap:6px;padding:4px}
+#fx-home .fx-h12d-ui>button{width:38px;height:38px;margin-bottom:0}
+#fx-home .fx-h12d-ui .fx-h12-tab .fx-bar{width:30px}
+}
+@media (max-width:380px){
+#fx-home .fx-h12d-ui>button{width:40px;height:40px}
+#fx-home .fx-h12d-ui .fx-h12-tab .fx-bar{width:20px}
+#fx-home .fx-h12d-ui .fx-h12-tabs{gap:10px}
+}
+@container fx-home (max-width:380px){
+#fx-home .fx-h12d-ui>button{width:40px;height:40px}
+#fx-home .fx-h12d-ui .fx-h12-tab .fx-bar{width:20px}
+#fx-home .fx-h12d-ui .fx-h12-tabs{gap:10px}
+}
+@media (max-width:1024px){
+#fx-home .fx-h12-con{--px:32px}
+}
+@container fx-home (max-width:1024px){
+#fx-home .fx-h12-con{--px:32px}
+}
+@media (max-width:768px){
+#fx-home .fx-h12-con{--px:20px}
+#fx-home .fx-h12-title{font-size:clamp(28px,7.4vw,34px);line-height:1.12}
+#fx-home .fx-h12-p{margin-top:14px;font-size:15px;line-height:1.6}
+#fx-home .fx-h12-cta{margin-top:24px;padding:14px 22px;font-size:15px}
+#fx-home .fx-h12-tabs{gap:14px}
+#fx-home .fx-h12-tab .fx-bar{width:36px}
+#fx-home .fx-h12-nav button{width:42px;height:42px}
+}
+@container fx-home (max-width:768px){
+#fx-home .fx-h12-con{--px:20px}
+#fx-home .fx-h12-title{font-size:clamp(28px,7.4vw,34px);line-height:1.12}
+#fx-home .fx-h12-p{margin-top:14px;font-size:15px;line-height:1.6}
+#fx-home .fx-h12-cta{margin-top:24px;padding:14px 22px;font-size:15px}
+#fx-home .fx-h12-tabs{gap:14px}
+#fx-home .fx-h12-tab .fx-bar{width:36px}
+#fx-home .fx-h12-nav button{width:42px;height:42px}
+}
+@media (max-width:380px){
+#fx-home .fx-h12-tabs{gap:10px}
+#fx-home .fx-h12-tab{gap:7px;font-size:12px}
+#fx-home .fx-h12-tab .fx-bar{width:26px}
+}
+@container fx-home (max-width:380px){
+#fx-home .fx-h12-tabs{gap:10px}
+#fx-home .fx-h12-tab{gap:7px;font-size:12px}
+#fx-home .fx-h12-tab .fx-bar{width:26px}
+}
+@media (prefers-reduced-motion:reduce){
+#fx-home .fx-h12-slide,#fx-home .fx-h12-slide.fx-is-active{transition:opacity .2s ease,visibility 0s}
+#fx-home .fx-h12-img,#fx-home .fx-h12-slide.fx-is-active .fx-h12-img{transform:none;transition:none}
+#fx-home .fx-h12-copy>*,#fx-home .fx-h12-slide.fx-is-active .fx-h12-copy>*{opacity:1;transform:none;transition:none}
+}
+/* ============================================================
+   FŐOLDAL s02–s10 : scope: .fp
+   ============================================================ */
+#fx-home .fx-fp{--brand:#662D91;--brand-dark:#4e2270;--brand-deep:#3B1857;--pink:#F163A3;--ink:#1a1a2e;--sub:#6B7280;--body:#4B5563;--tint:#FAF6FA;--tint-2:#F5EBF5;--line:#E5E7EB;--lav:#E3CDF4;--edge:#EFE2F3;font-family:'Inter','Roboto',system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5;color:var(--ink)}
+#fx-home .fx-fp a{color:var(--brand)}
+#fx-home .fx-fp a:hover{color:var(--brand-dark)}
+#fx-home .fx-fp :focus-visible{outline:3px solid #662D91;outline-offset:3px;border-radius:8px}
+#fx-home .fx-fp figure{margin:0}
+#fx-home .fx-fp-in{max-width:1240px;margin:0 auto}
+#fx-home .fx-fp-sec{position:relative;padding:clamp(88px,11vh,140px) 80px}
+#fx-home .fx-fp-h2{margin:0;font-size:clamp(32px,4vw,52px);font-weight:700;line-height:1.12;letter-spacing:-0.02em;color:var(--ink);text-wrap:balance}
+#fx-home .fx-fp-lead{margin:0;font-size:clamp(18px,1.6vw,21px);line-height:1.55;font-weight:500;color:var(--brand-dark);text-wrap:pretty}
+#fx-home .fx-fp-head{display:flex;flex-direction:column;gap:16px;margin:0 0 clamp(40px,5vw,64px)}
+#fx-home .fx-fp-head--c{align-items:center;text-align:center;max-width:800px;margin-left:auto;margin-right:auto}
+#fx-home .fx-fp-bar{display:block;width:36px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--brand),var(--pink))}
+#fx-home .fx-fp-ico{display:inline-flex;align-items:center;justify-content:center;flex:0 0 48px;width:48px;height:48px;border-radius:12px;background:var(--tint-2);color:var(--brand);transition:background-color .25s ease,color .25s ease,transform .35s cubic-bezier(.22,.7,.24,1)}
+#fx-home .fx-fp-ico svg{width:24px;height:24px;stroke-width:1.7}
+#fx-home .fx-fp-more{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--brand);text-decoration:none}
+#fx-home .fx-fp-more svg{width:16px;height:16px;stroke-width:2.2;transition:transform .2s ease}
+#fx-home .fx-tex{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjAwJyBoZWlnaHQ9JzgwMCcgdmlld0JveD0nMCAwIDEyMDAgODAwJyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSd4TWlkWU1pZCBzbGljZSc+PGcgZmlsbD0nbm9uZScgc3Ryb2tlPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTQpJyBzdHJva2Utd2lkdGg9JzEuNic+PHBhdGggZD0nTS02MCwyNTAgQzI1MCwxMzAgNTIwLDUyMCAxMjgwLDI5MCcvPjxwYXRoIGQ9J00tNjAsMzk1IEMyNjAsMjk1IDU0MCw2OTAgMTI4MCw0MzUnLz48cGF0aCBkPSdNLTYwLDU0MCBDMjQwLDQ0MCA1NjAsODMwIDEyODAsNTgwJy8+PHBhdGggZD0nTS02MCw2ODUgQzI4MCw2MDAgNTIwLDk3MCAxMjgwLDcyNScvPjwvZz48L3N2Zz4=");background-size:cover;background-position:center}
+/* ---------- s02 RÓLUNK + s03 CSOPORTKÉP (közös „people + experience" kompozíció) ---------- */
+#fx-home .fx-fp-people{position:relative;background:var(--tint);overflow:hidden}
+#fx-home .fx-fp-people::before{content:"";position:absolute;top:-220px;left:50%;transform:translateX(-50%);width:min(1100px,96vw);height:520px;background:radial-gradient(ellipse at center,rgba(102,45,145,.10),rgba(102,45,145,0) 70%);pointer-events:none}
+#fx-home #s02-rolunk{position:relative;padding:72px 80px 0}
+#fx-home .fx-fp-ab{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(48px,6vw,96px);align-items:center}
+#fx-home .fx-fp-ab-txt{display:flex;flex-direction:column;gap:22px;max-width:560px}
+#fx-home .fx-fp-ab-p{margin:0;font-size:18px;line-height:1.75;color:var(--body);text-wrap:pretty}
+#fx-home .fx-fp-ab-fig{position:relative;z-index:3;padding:0 22px 22px 0;margin-top:-168px}
+#fx-home .fx-fp-plate{position:absolute;width:78%;height:80%;background:var(--brand);border-radius:28px;overflow:hidden}
+#fx-home .fx-fp-plate .fx-tex{position:absolute;inset:0}
+#fx-home .fx-fp-ab-fig .fx-fp-plate{right:0;bottom:0}
+#fx-home .fx-fp-photo{position:relative;z-index:1;border-radius:28px;overflow:hidden;background:#EFE6F3;box-shadow:0 30px 70px rgba(46,14,70,.22),0 2px 8px rgba(46,14,70,.06)}
+#fx-home .fx-fp-ab-fig .fx-fp-photo{aspect-ratio:5/4}
+#fx-home .fx-fp-photo img{display:block;width:100%;height:100%;object-fit:cover}
+#fx-home .fx-fp-seal{position:absolute;z-index:4;left:-56px;bottom:64px;margin:0;width:176px;height:176px;border-radius:50%;background:#fff;box-shadow:0 26px 56px rgba(46,14,70,.24);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;color:var(--brand-dark)}
+#fx-home .fx-fp-seal::before{content:"";position:absolute;inset:9px;border-radius:50%;border:1.5px dashed #D7B9EC;animation:fxHomeFpSpin 48s linear infinite}
+#fx-home .fx-fp-seal svg{width:22px;height:22px;stroke-width:1.8;color:var(--pink);margin-bottom:2px}
+#fx-home .fx-fp-seal-a,#fx-home .fx-fp-seal-c{font-size:13px;font-weight:600;line-height:1.25;color:var(--brand-dark)}
+#fx-home .fx-fp-seal-b{font-size:46px;font-weight:800;line-height:1;letter-spacing:-0.03em;color:var(--brand)}
+@keyframes fxHomeFpSpin{to{transform:rotate(360deg)}}
+#fx-home #s03-csoportkep{position:relative;padding:clamp(72px,9vh,112px) 80px clamp(88px,11vh,140px)}
+#fx-home .fx-fp-team{position:relative;padding:0 0 22px 22px}
+#fx-home .fx-fp-team .fx-fp-plate{left:0;bottom:0;width:58%;height:70%}
+#fx-home .fx-fp-team-ph{position:relative;z-index:1;aspect-ratio:2/1;border-radius:28px;overflow:hidden;background:#EFE6F3;box-shadow:0 30px 70px rgba(46,14,70,.18)}
+#fx-home .fx-fp-team-ph img{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover;object-position:50% 40%;will-change:transform}
+#fx-home .fx-fp-team-ph::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);background:linear-gradient(0deg,rgba(74,21,96,.28) 0%,rgba(74,21,96,0) 32%),linear-gradient(90deg,rgba(102,45,145,.12),rgba(102,45,145,0) 30%,rgba(102,45,145,0) 70%,rgba(241,99,163,.10));pointer-events:none}
+/* ---------- s04 SZOLGÁLTATÁSOK (bento 2 + 3) ---------- */
+#fx-home #s04-szolgaltatasok{background:#fff}
+#fx-home .fx-fp-head--split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:end;gap:16px 48px}
+#fx-home .fx-fp-head--split .fx-fp-lead{max-width:34ch;padding-bottom:6px}
+#fx-home .fx-fp-sv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
+#fx-home .fx-fp-sv>li{grid-column:span 2;display:flex}
+#fx-home .fx-fp-sv>li.fx-lg{grid-column:span 3}
+#fx-home .fx-fp-svc{position:relative;flex:1;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 12px 32px rgba(46,14,70,.07);transition:transform .2s ease,box-shadow .25s ease,border-color .25s ease}
+#fx-home .fx-fp-svc:hover{transform:translateY(-3px);border-color:#D9BFEC;box-shadow:0 24px 52px rgba(46,14,70,.13)}
+#fx-home .fx-fp-svc-img{aspect-ratio:16/10;overflow:hidden;background:#EFE6F3}
+#fx-home .fx-fp-svc-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+#fx-home .fx-fp-svc:hover .fx-fp-svc-img img{transform:scale(1.05)}
+#fx-home .fx-fp-svc-b{flex:1;display:flex;flex-direction:column;gap:12px;padding:24px 26px 26px}
+#fx-home .fx-fp-svc-h3{margin:0;font-size:20px;font-weight:700;line-height:1.3;color:var(--brand)}
+#fx-home .fx-fp-svc-p{margin:0;font-size:15.5px;line-height:1.68;color:var(--body);text-wrap:pretty}
+#fx-home .fx-fp-svc .fx-fp-more{margin-top:auto;padding-top:6px;align-self:flex-start}
+#fx-home .fx-fp-svc .fx-fp-more::after{content:"";position:absolute;inset:0;border-radius:20px}
+#fx-home .fx-fp-svc:hover .fx-fp-more svg{transform:translateX(3px)}
+#fx-home .fx-fp-sv>li.fx-lg .fx-fp-svc{flex-direction:row}
+#fx-home .fx-fp-sv>li.fx-lg .fx-fp-svc-img{aspect-ratio:auto;flex:0 0 44%}
+#fx-home .fx-fp-sv>li.fx-lg .fx-fp-svc-b{padding:32px 30px}
+#fx-home .fx-fp-sv>li.fx-lg .fx-fp-svc-h3{font-size:clamp(22px,2vw,26px);letter-spacing:-0.01em}
+/* ---------- s05 8 ELŐNY (üveg-panel) ---------- */
+#fx-home .fx-fp-usp{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:28px;overflow:hidden;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.9);box-shadow:0 30px 70px rgba(46,14,70,.10),inset 0 1px 0 rgba(255,255,255,.9)}
+#fx-home .fx-fp-u{display:flex;flex-direction:column;gap:14px;padding:34px 30px 36px;background:rgba(255,255,255,.55);box-shadow:1px 0 0 rgba(102,45,145,.10),0 1px 0 rgba(102,45,145,.10);transition:background-color .25s ease}
+#fx-home .fx-fp-u:hover{background:#FDFBFD}
+#fx-home .fx-fp-u:hover .fx-fp-ico{background:var(--brand);color:#fff;transform:rotate(-8deg) scale(1.08)}
+#fx-home .fx-fp-u-h3{margin:4px 0 0;font-size:18px;font-weight:700;line-height:1.3;color:var(--ink)}
+#fx-home .fx-fp-u-p{margin:0;font-size:15px;line-height:1.65;color:var(--body);text-wrap:pretty}
+/* ---------- s06 MODULOK (bento 3 oszlop, 4 széles kártya) ---------- */
+#fx-home #s06-modulok{background:#fff}
+#fx-home .fx-fp-mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+#fx-home .fx-fp-md{position:relative;display:flex;flex-direction:column;gap:14px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(24px,2.4vw,30px);transition:transform .2s ease,box-shadow .25s ease,border-color .25s ease}
+#fx-home .fx-fp-md:hover{transform:translateY(-3px);border-color:#D9BFEC;box-shadow:0 20px 44px rgba(102,45,145,.12)}
+#fx-home .fx-fp-md:hover .fx-fp-ico{transform:rotate(-6deg) scale(1.06)}
+#fx-home .fx-fp-md:focus-within{outline:3px solid #662D91;outline-offset:3px}
+#fx-home .fx-fp-md-hd{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding-right:44px}
+#fx-home .fx-fp-md-h3{margin:0;font-size:20px;font-weight:700;line-height:1.3;color:var(--brand)}
+#fx-home .fx-fp-md-a{color:inherit!important;text-decoration:none}
+#fx-home .fx-fp-md-a:focus-visible{outline:none}
+#fx-home .fx-fp-md-a::after{content:"";position:absolute;inset:0;border-radius:20px;z-index:2}
+#fx-home .fx-fp-md-p{margin:0;font-size:15.5px;line-height:1.7;color:var(--body);text-wrap:pretty}
+#fx-home .fx-fp-md-arr{position:absolute;top:clamp(24px,2.4vw,30px);right:clamp(24px,2.4vw,30px);display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--tint-2);color:var(--brand);transition:background-color .2s ease,color .2s ease,transform .25s ease}
+#fx-home .fx-fp-md-arr svg{width:18px;height:18px;stroke-width:2}
+#fx-home .fx-fp-md:hover .fx-fp-md-arr{background:var(--brand);color:#fff;transform:translate(2px,-2px)}
+#fx-home .fx-fp-md--w{grid-column:span 2;background:var(--tint);border-color:var(--edge)}
+#fx-home .fx-fp-md--w .fx-fp-md-hd{flex-direction:row;align-items:center}
+#fx-home .fx-fp-md--w .fx-fp-md-p{max-width:68ch}
+#fx-home .fx-fp-md--hi{overflow:hidden;background:var(--brand);border-color:var(--brand);box-shadow:0 24px 54px rgba(102,45,145,.22)}
+#fx-home .fx-fp-md--hi:hover{border-color:var(--brand);box-shadow:0 30px 66px rgba(102,45,145,.3)}
+#fx-home .fx-fp-md--hi>.fx-tex{position:absolute;right:-14%;bottom:-30%;width:80%;height:130%;pointer-events:none}
+#fx-home .fx-fp-md--hi>*:not(.fx-tex){position:relative;z-index:1}
+#fx-home .fx-fp-md--hi>.fx-fp-md-arr{position:absolute;z-index:1}
+#fx-home .fx-fp-md--hi .fx-fp-ico{width:56px;height:56px;flex:0 0 56px;background:rgba(255,255,255,.16);color:#fff}
+#fx-home .fx-fp-md--hi .fx-fp-ico svg{width:28px;height:28px}
+#fx-home .fx-fp-md--hi .fx-fp-md-h3{color:#fff;font-size:clamp(22px,2.2vw,26px)}
+#fx-home .fx-fp-md--hi .fx-fp-md-p{color:rgba(255,255,255,.92);font-size:16.5px}
+#fx-home .fx-fp-md--hi .fx-fp-md-arr{background:#fff;color:var(--brand)}
+#fx-home .fx-fp-md--hi:hover .fx-fp-md-arr{background:var(--pink);color:#fff}
+@keyframes fxHomeFpFlow{to{stroke-dashoffset:-5.6}}
+@keyframes fxHomeFpPulse{0%{transform:scale(.92);opacity:.9}100%{transform:scale(1.32);opacity:0}}
+/* ---------- s09 PÁLYÁZAT: lásd a lebegő elemet (v11) ---------- */
+@keyframes fxHomeFpPing{0%,100%{box-shadow:0 0 0 0 rgba(241,99,163,.6)}60%{box-shadow:0 0 0 8px rgba(241,99,163,0)}}
+/* ---------- s10 CTA (erp-rendszerek-v6 1:1) ---------- */
+#fx-home #s10-cta{background:var(--tint);padding:clamp(80px,10vh,140px) 80px clamp(96px,11vh,150px)}
+#fx-home .fx-cta-panel{position:relative;overflow:hidden;max-width:960px;margin:0 auto;background:var(--brand);color:#fff;border-radius:24px;padding:clamp(40px,5vw,68px) clamp(24px,4vw,56px);text-align:center;box-shadow:0 30px 70px rgba(102,45,145,.26);clip-path:polygon(0 0,100% 0,100% calc(100% - 64px),calc(100% - 64px) 100%,0 100%)}
+#fx-home .fx-cta-panel>*{position:relative;z-index:1}
+#fx-home .fx-cta-chip{display:block;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--lav);margin:0 0 16px}
+#fx-home .fx-cta-h2{margin:0 0 14px;font-size:clamp(26px,3vw,38px);font-weight:700;line-height:1.2;letter-spacing:-0.02em;color:#fff}
+#fx-home .fx-cta-p{max-width:54ch;margin:0 auto 30px;font-size:17px;line-height:1.7;color:rgba(255,255,255,.9)}
+#fx-home .fx-cta-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px}
+#fx-home .fx-fp .fx-cta-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;background:#fff;color:#4e2270;border-radius:14px;font-size:15px;font-weight:600;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
+#fx-home .fx-fp .fx-cta-btn:hover{color:#3B1857;transform:translateY(-2px);box-shadow:0 14px 30px rgba(20,6,32,.28)}
+#fx-home .fx-cta-btn span{transition:transform .2s ease}
+#fx-home .fx-cta-btn:hover span{transform:translateX(3px)}
+#fx-home .fx-fp .fx-cta-link{color:#fff;font-weight:600;font-size:15px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45);padding-bottom:2px;transition:border-color .2s ease}
+#fx-home .fx-fp .fx-cta-link:hover{color:#fff;border-bottom-color:#fff}
+/* ---------- reveal ---------- */
+#fx-home .fx-rv{opacity:1}
+#fx-home.fx-rv-ready .fx-rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+#fx-home.fx-rv-ready .fx-rv.fx-is-in{opacity:1;transform:none}
+/* ---------- responsive ---------- */
+@media (max-width:1180px){
+#fx-home .fx-fp-sv>li.fx-lg .fx-fp-svc-img{flex-basis:40%}
+#fx-home .fx-fp-seal{left:-32px}
+}
+@container fx-home (max-width:1180px){
+#fx-home .fx-fp-sv>li.fx-lg .fx-fp-svc-img{flex-basis:40%}
+#fx-home .fx-fp-seal{left:-32px}
+}
+@media (max-width:1024px){
+#fx-home .fx-fp-sec,#fx-home #s02-rolunk,#fx-home #s03-csoportkep,#fx-home #s10-cta{padding-left:32px;padding-right:32px}
+#fx-home #s02-rolunk{padding-top:80px}
+#fx-home .fx-fp-ab{grid-template-columns:minmax(0,1fr);gap:56px}
+#fx-home .fx-fp-ab-txt{max-width:720px}
+#fx-home .fx-fp-ab-fig{margin-top:0;max-width:680px;width:100%;margin-left:auto}
+#fx-home .fx-fp-seal{left:-16px;bottom:48px}
+#fx-home .fx-fp-head--split{grid-template-columns:minmax(0,1fr);align-items:start}
+#fx-home .fx-fp-sv{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#fx-home .fx-fp-sv>li,#fx-home .fx-fp-sv>li.fx-lg{grid-column:span 1}
+#fx-home .fx-fp-sv>li.fx-lg .fx-fp-svc{flex-direction:column}
+#fx-home .fx-fp-sv>li.fx-lg .fx-fp-svc-img{aspect-ratio:16/10;flex:none}
+#fx-home .fx-fp-sv>li.fx-lg .fx-fp-svc-b{padding:24px 26px 26px}
+#fx-home .fx-fp-sv>li:last-child{grid-column:span 2}
+#fx-home .fx-fp-sv>li:last-child .fx-fp-svc{flex-direction:row}
+#fx-home .fx-fp-sv>li:last-child .fx-fp-svc-img{aspect-ratio:auto;flex:0 0 42%}
+#fx-home .fx-fp-usp{grid-template-columns:repeat(2,minmax(0,1fr))}
+#fx-home .fx-fp-mg{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#fx-home .fx-fp-md--w{grid-column:span 1}
+#fx-home .fx-fp-md--w .fx-fp-md-hd{flex-direction:column;align-items:flex-start}
+#fx-home .fx-fp-md--hi{grid-column:span 2}
+#fx-home .fx-fp-md--hi .fx-fp-md-hd{flex-direction:row;align-items:center}
+}
+@container fx-home (max-width:1024px){
+#fx-home .fx-fp-sec,#fx-home #s02-rolunk,#fx-home #s03-csoportkep,#fx-home #s10-cta{padding-left:32px;padding-right:32px}
+#fx-home #s02-rolunk{padding-top:80px}
+#fx-home .fx-fp-ab{grid-template-columns:minmax(0,1fr);gap:56px}
+#fx-home .fx-fp-ab-txt{max-width:720px}
+#fx-home .fx-fp-ab-fig{margin-top:0;max-width:680px;width:100%;margin-left:auto}
+#fx-home .fx-fp-seal{left:-16px;bottom:48px}
+#fx-home .fx-fp-head--split{grid-template-columns:minmax(0,1fr);align-items:start}
+#fx-home .fx-fp-sv{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#fx-home .fx-fp-sv>li,#fx-home .fx-fp-sv>li.fx-lg{grid-column:span 1}
+#fx-home .fx-fp-sv>li.fx-lg .fx-fp-svc{flex-direction:column}
+#fx-home .fx-fp-sv>li.fx-lg .fx-fp-svc-img{aspect-ratio:16/10;flex:none}
+#fx-home .fx-fp-sv>li.fx-lg .fx-fp-svc-b{padding:24px 26px 26px}
+#fx-home .fx-fp-sv>li:last-child{grid-column:span 2}
+#fx-home .fx-fp-sv>li:last-child .fx-fp-svc{flex-direction:row}
+#fx-home .fx-fp-sv>li:last-child .fx-fp-svc-img{aspect-ratio:auto;flex:0 0 42%}
+#fx-home .fx-fp-usp{grid-template-columns:repeat(2,minmax(0,1fr))}
+#fx-home .fx-fp-mg{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#fx-home .fx-fp-md--w{grid-column:span 1}
+#fx-home .fx-fp-md--w .fx-fp-md-hd{flex-direction:column;align-items:flex-start}
+#fx-home .fx-fp-md--hi{grid-column:span 2}
+#fx-home .fx-fp-md--hi .fx-fp-md-hd{flex-direction:row;align-items:center}
+}
+@media (max-width:820px){
+#fx-home .fx-fp-sec{padding:72px 20px}
+#fx-home #s02-rolunk{padding:64px 20px 0}
+#fx-home #s03-csoportkep{padding:56px 20px 72px}
+#fx-home #s10-cta{padding:72px 20px 88px}
+#fx-home .fx-fp-ab-p{font-size:17px}
+#fx-home .fx-fp-seal{width:144px;height:144px;left:10px;bottom:-14px}
+#fx-home .fx-fp-seal-b{font-size:35px}
+#fx-home .fx-fp-seal-a,#fx-home .fx-fp-seal-c{font-size:12.5px}
+#fx-home .fx-fp-seal svg{width:18px;height:18px}
+#fx-home .fx-fp-ab-fig{padding:0 14px 14px 0}
+#fx-home .fx-fp-team{padding:0 0 14px 14px}
+#fx-home .fx-fp-team-ph{aspect-ratio:4/3}
+#fx-home .fx-fp-sv,#fx-home .fx-fp-mg,#fx-home .fx-fp-usp{grid-template-columns:minmax(0,1fr)}
+#fx-home .fx-fp-sv>li:last-child{grid-column:span 1}
+#fx-home .fx-fp-sv>li:last-child .fx-fp-svc{flex-direction:column}
+#fx-home .fx-fp-sv>li:last-child .fx-fp-svc-img{aspect-ratio:16/10;flex:none}
+#fx-home .fx-fp-md--hi{grid-column:span 1}
+#fx-home .fx-fp-md--hi .fx-fp-md-hd{flex-direction:column;align-items:flex-start}
+#fx-home .fx-fp-u{padding:26px 22px 28px}
+#fx-home .fx-cta-panel{clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),calc(100% - 44px) 100%,0 100%)}
+}
+@container fx-home (max-width:820px){
+#fx-home .fx-fp-sec{padding:72px 20px}
+#fx-home #s02-rolunk{padding:64px 20px 0}
+#fx-home #s03-csoportkep{padding:56px 20px 72px}
+#fx-home #s10-cta{padding:72px 20px 88px}
+#fx-home .fx-fp-ab-p{font-size:17px}
+#fx-home .fx-fp-seal{width:144px;height:144px;left:10px;bottom:-14px}
+#fx-home .fx-fp-seal-b{font-size:35px}
+#fx-home .fx-fp-seal-a,#fx-home .fx-fp-seal-c{font-size:12.5px}
+#fx-home .fx-fp-seal svg{width:18px;height:18px}
+#fx-home .fx-fp-ab-fig{padding:0 14px 14px 0}
+#fx-home .fx-fp-team{padding:0 0 14px 14px}
+#fx-home .fx-fp-team-ph{aspect-ratio:4/3}
+#fx-home .fx-fp-sv,#fx-home .fx-fp-mg,#fx-home .fx-fp-usp{grid-template-columns:minmax(0,1fr)}
+#fx-home .fx-fp-sv>li:last-child{grid-column:span 1}
+#fx-home .fx-fp-sv>li:last-child .fx-fp-svc{flex-direction:column}
+#fx-home .fx-fp-sv>li:last-child .fx-fp-svc-img{aspect-ratio:16/10;flex:none}
+#fx-home .fx-fp-md--hi{grid-column:span 1}
+#fx-home .fx-fp-md--hi .fx-fp-md-hd{flex-direction:column;align-items:flex-start}
+#fx-home .fx-fp-u{padding:26px 22px 28px}
+#fx-home .fx-cta-panel{clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),calc(100% - 44px) 100%,0 100%)}
+}
+@media (prefers-reduced-motion:reduce){
+#fx-home .fx-fp *,#fx-home .fx-fp *::before,#fx-home .fx-fp *::after{animation:none!important;transition:none!important}
+#fx-home .fx-rv{opacity:1;transform:none}
+#fx-home .fx-fp-team-ph img{transform:none!important}
+}
+@keyframes fxHomeS7bGlint{0%{left:-15%}100%{left:105%}}
+@keyframes fxHomeS7bDrop{0%{transform:translateY(0);opacity:0}15%{opacity:1}70%{opacity:1}85%,100%{transform:translateY(40px);opacity:0}}
+/* ============ S08 · közös ============ */
+#fx-home [data-norm] img{display:block;max-width:100%;height:auto;object-fit:contain}
+/* ============ S07 · v8 B: útvonal-kártyák mini felület-ábrákkal + külső szoftver szalag ============ */
+#fx-home .fx-s7c{background:var(--tint);overflow:hidden}
+#fx-home .fx-s7c-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:1200px;margin:0 auto}
+#fx-home .fx-s7c-card{position:relative;display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #ECE4F0;border-radius:24px;padding:10px;box-shadow:none;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+#fx-home .fx-s7c-card:hover{transform:translateY(-2px);border-color:rgba(102,45,145,.25);box-shadow:0 14px 30px rgba(102,45,145,.07)}
+#fx-home .fx-s7c-card:focus-within{outline:3px solid #662D91;outline-offset:3px}
+#fx-home .fx-s7c-body{display:flex;flex-direction:column;gap:14px;flex:1;padding:22px 18px 18px}
+#fx-home .fx-s7c-hd{display:flex;align-items:center;gap:14px}
+#fx-home .fx-s7c-card:hover .fx-fp-ico{background:var(--brand);color:#fff;transform:rotate(-6deg) scale(1.06)}
+#fx-home .fx-s7c-h3{margin:0;font-size:20px;font-weight:700;line-height:1.3;color:var(--brand)}
+#fx-home .fx-s7c-p{margin:0;font-size:15.5px;line-height:1.7;color:var(--body);text-wrap:pretty}
+#fx-home .fx-s7c-more{margin-top:auto;padding-top:4px;align-self:flex-start}
+#fx-home .fx-s7c-more:focus-visible{outline:none}
+#fx-home .fx-s7c-more::after{content:"";position:absolute;inset:0;border-radius:24px;z-index:1}
+#fx-home .fx-s7c-card:hover .fx-s7c-more svg{transform:translateX(3px)}
+/* vizuális „ablak” a kártya tetején */
+#fx-home .fx-s7c-vis{position:relative;display:flex;align-items:center;justify-content:center;height:188px;padding:0 20px;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 1px 1px,rgba(102,45,145,.13) 1px,transparent 1.6px) 0 0/16px 16px,linear-gradient(160deg,#F8F0F9 0%,#F1E3F5 100%)}
+#fx-home .fx-s7c-vis::after{content:"";position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(102,45,145,.06);pointer-events:none}
+#fx-home .fx-s7c-vis i{display:block;font-style:normal}
+#fx-home .fx-s7c-ui{position:relative;width:150px;flex:0 1 150px;min-width:116px;background:#fff;border:1px solid #ECE4F0;border-radius:12px;box-shadow:0 1px 2px rgba(46,14,70,.04),0 6px 16px rgba(46,14,70,.05)}
+#fx-home .fx-s7c-mk{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;flex:0 0 52px;border-radius:14px;background:#fff;border:1px solid #ECE4F0;box-shadow:0 1px 2px rgba(46,14,70,.04),0 6px 16px rgba(102,45,145,.08)}
+#fx-home .fx-s7c-mk img{display:block;width:30px;height:30px;max-width:none;object-fit:contain}
+/* összekötő: szaggatott vonal, rajta futó pont */
+#fx-home .fx-s7c-wire{position:relative;width:38px;flex:0 1 38px;min-width:16px;height:1.5px;margin:0 8px;background:#DCC8EA}
+#fx-home .fx-s7c-wire i{position:absolute;top:50%;left:0;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#662D91;animation:fxHomeS7cRun 2.6s cubic-bezier(.55,0,.35,1) infinite}
+#fx-home .fx-s7c-card[data-k="webshop"] .fx-s7c-wire i{animation-delay:.8s}
+#fx-home .fx-s7c-wire--rt i{animation-duration:1.4s;animation-delay:1.2s}
+@keyframes fxHomeS7cRun{0%{left:0;opacity:0}12%{opacity:1}75%{left:100%;opacity:1}100%{left:100%;opacity:0}}
+/* CRM: partnerlista */
+#fx-home .fx-s7c-list{display:flex;flex-direction:column;gap:3px;padding:8px 8px 9px}
+#fx-home .fx-s7c-list .fx-r{display:flex;align-items:center;gap:9px;padding:6px 7px;border-radius:7px}
+#fx-home .fx-s7c-list .fx-r.fx-on{background:var(--tint-2)}
+#fx-home .fx-s7c-list .fx-av{width:20px;height:20px;flex:0 0 20px;border-radius:50%}
+#fx-home .fx-s7c-list .fx-hd{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 7px;margin-bottom:2px;border-bottom:1px solid #F1EAF4}
+#fx-home .fx-s7c-list .fx-hd .fx-t{width:44px;height:5px;border-radius:3px;background:#CDB6E0}
+#fx-home .fx-s7c-list .fx-hd .fx-bt{width:22px;height:9px;border-radius:5px;background:#662D91;opacity:.85}
+#fx-home .fx-s7c-list .fx-a1{background:#E3CDF4}
+#fx-home .fx-s7c-list .fx-a2{background:#F3C6DA}
+#fx-home .fx-s7c-list .fx-a3{background:#D4C1E6}
+#fx-home .fx-s7c-list .fx-bs{flex:1;display:flex;flex-direction:column;gap:5px}
+#fx-home .fx-s7c-list .fx-b1{height:5px;width:62%;border-radius:3px;background:#D5C0E6}
+#fx-home .fx-s7c-list .fx-b2{height:4px;width:88%;border-radius:3px;background:#EFE5F3}
+#fx-home .fx-s7c-list .fx-on .fx-b1{background:#A784C9}
+/* Webshop: termékrács böngészőablakban */
+#fx-home .fx-s7c-win{padding:0 0 10px;overflow:hidden}
+#fx-home .fx-s7c-win .fx-tb{display:flex;align-items:center;gap:4px;padding:8px 9px;border-bottom:1px solid #F1EAF4}
+#fx-home .fx-s7c-win .fx-tb i{width:5px;height:5px;flex:0 0 5px;border-radius:50%;background:#E6D6EF}
+#fx-home .fx-s7c-win .fx-tb i.fx-ur{flex:1;width:auto;height:8px;margin-left:5px;border-radius:4px;background:#F4EEF6}
+#fx-home .fx-s7c-win .fx-gr{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:10px 10px 0}
+#fx-home .fx-s7c-win .fx-pr{display:flex;flex-direction:column;gap:5px}
+#fx-home .fx-s7c-win .fx-im{aspect-ratio:1;border-radius:7px}
+#fx-home .fx-s7c-win .fx-i1{background:#EADCF3}
+#fx-home .fx-s7c-win .fx-i2{background:#F7DCE8}
+#fx-home .fx-s7c-win .fx-i3{background:#E2D6EF}
+#fx-home .fx-s7c-win .fx-b1{height:4px;width:80%;border-radius:3px;background:#E3D3EC}
+/* PDA: kézi vonalkódolvasó */
+#fx-home .fx-s7c-dev{position:relative;display:flex;flex-direction:column;gap:8px;width:84px;flex:0 0 84px;height:146px;padding:9px;border-radius:18px;background:#2F1844;box-shadow:0 10px 22px rgba(36,18,47,.20),inset 0 1px 0 rgba(255,255,255,.10)}
+#fx-home .fx-s7c-dev::before{content:"";position:absolute;left:50%;top:-6px;width:30px;height:8px;margin-left:-15px;border-radius:4px 4px 2px 2px;background:#D9568F}
+#fx-home .fx-s7c-dev .fx-sc{position:relative;flex:1;display:flex;align-items:center;justify-content:center;border-radius:9px;background:#fff;overflow:hidden}
+#fx-home .fx-s7c-dev .fx-bc{width:46px;height:34px;background:repeating-linear-gradient(90deg,#2A1540 0 2px,transparent 2px 4px,#2A1540 4px 5px,transparent 5px 8px,#2A1540 8px 11px,transparent 11px 12px)}
+#fx-home .fx-s7c-dev .fx-ln{position:absolute;left:8px;right:8px;top:22%;height:1.5px;border-radius:2px;background:#F163A3;box-shadow:0 0 5px rgba(241,99,163,.35);animation:fxHomeS7cScan 2.4s ease-in-out infinite alternate}
+@keyframes fxHomeS7cScan{to{top:74%}}
+#fx-home .fx-s7c-dev .fx-kb{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+#fx-home .fx-s7c-dev .fx-kb i{height:9px;border-radius:3px;background:rgba(255,255,255,.16)}
+/* szalag: külső szoftverek -> Flexium ERP */
+#fx-home .fx-s7c-band{position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(96px,240px) auto;justify-content:center;align-items:center;gap:28px;max-width:1200px;margin:24px auto 0;padding:22px 30px;background:#fff;border:1px solid #ECE4F0;border-radius:24px;box-shadow:none}
+#fx-home .fx-s7c-band::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 1px 1px,rgba(102,45,145,.14) 1px,transparent 1.6px) 0 0/16px 16px;-webkit-mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.5) 30%,transparent 55%);mask-image:linear-gradient(90deg,#000 0%,rgba(0,0,0,.5) 30%,transparent 55%);pointer-events:none}
+#fx-home .fx-s7c-band::after{content:"";position:absolute;right:-60px;top:50%;width:320px;height:220px;transform:translateY(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(241,99,163,.10),rgba(241,99,163,0));pointer-events:none}
+#fx-home .fx-s7c-band>*{position:relative;z-index:1}
+#fx-home .fx-s7c-ext{display:inline-flex;align-items:center;gap:16px;white-space:nowrap}
+#fx-home .fx-s7c-apps{display:inline-flex;align-items:center;gap:8px}
+#fx-home .fx-s7c-apps>i{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:#fff;border:1px dashed #C9A6E3;color:#8B5DB5;font-style:normal}
+#fx-home .fx-s7c-apps svg{width:19px;height:19px;stroke-width:1.8}
+#fx-home .fx-s7c-ext-t{font-size:17px;font-weight:600;line-height:1.3;color:var(--brand-dark)}
+#fx-home .fx-s7c-flow{position:relative;display:flex;align-items:center;justify-content:center;height:36px}
+#fx-home .fx-s7c-flow::before{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-.75px;background:repeating-linear-gradient(90deg,#CDB0E2 0 5px,transparent 5px 10px)}
+#fx-home .fx-s7c-flow::after{content:"";position:absolute;right:-2px;top:50%;width:8px;height:8px;margin-top:-4px;border-top:2px solid #B98ADB;border-right:2px solid #B98ADB;transform:rotate(45deg)}
+#fx-home .fx-s7c-plug{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#fff;border:1px solid #ECE4F0;color:var(--brand);box-shadow:0 0 0 4px #fff}
+#fx-home .fx-s7c-plug svg{width:17px;height:17px;stroke-width:2}
+#fx-home .fx-s7c-flow .fx-dt{position:absolute;top:50%;left:0;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#662D91;animation:fxHomeS7cRun 3.3s linear infinite}
+#fx-home .fx-s7c-flow .fx-dt:nth-of-type(2){animation-delay:1.1s}
+#fx-home .fx-s7c-flow .fx-dt:nth-of-type(3){animation-delay:2.2s}
+#fx-home .fx-s7c-brand{display:inline-flex;align-items:center;gap:14px;white-space:nowrap}
+#fx-home .fx-s7c-brand .fx-s7c-mk{border-color:#ECE4F0}
+#fx-home .fx-s7c-brand b{font-size:20px;font-weight:800;letter-spacing:-0.01em;color:var(--brand-dark)}
+@media (prefers-reduced-motion:reduce){
+#fx-home .fx-s7c-wire i,#fx-home .fx-s7c-flow .fx-dt,#fx-home .fx-s7c-dev .fx-ln{animation:none}
+#fx-home .fx-s7c-wire i{left:50%}
+#fx-home .fx-s7c-flow .fx-dt{display:none}
+}
+@media (max-width:1024px){
+#fx-home .fx-s7c-grid{grid-template-columns:minmax(0,1fr);gap:20px;max-width:720px}
+#fx-home .fx-s7c-card{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:stretch}
+#fx-home .fx-s7c-vis{height:auto;min-height:200px}
+#fx-home .fx-s7c-body{padding:20px 18px 18px 26px}
+#fx-home .fx-s7c-band{max-width:720px}
+}
+@container fx-home (max-width:1024px){
+#fx-home .fx-s7c-grid{grid-template-columns:minmax(0,1fr);gap:20px;max-width:720px}
+#fx-home .fx-s7c-card{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:stretch}
+#fx-home .fx-s7c-vis{height:auto;min-height:200px}
+#fx-home .fx-s7c-body{padding:20px 18px 18px 26px}
+#fx-home .fx-s7c-band{max-width:720px}
+}
+@media (max-width:760px){
+#fx-home .fx-s7c-band{grid-template-columns:minmax(0,1fr);justify-items:center;gap:12px;padding:28px 20px 26px;text-align:center}
+#fx-home .fx-s7c-band::before{-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.4) 35%,transparent 60%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.4) 35%,transparent 60%)}
+#fx-home .fx-s7c-band::after{right:50%;top:auto;bottom:-120px;transform:translateX(50%)}
+#fx-home .fx-s7c-ext{flex-direction:column;gap:14px;white-space:normal}
+#fx-home .fx-s7c-flow{width:36px;height:88px}
+#fx-home .fx-s7c-flow::before{left:50%;right:auto;top:0;bottom:0;width:1.5px;height:auto;margin:0 0 0 -.75px;background:repeating-linear-gradient(180deg,#CDB0E2 0 5px,transparent 5px 10px)}
+#fx-home .fx-s7c-flow::after{right:auto;left:50%;top:auto;bottom:-2px;margin:0 0 0 -4px;transform:rotate(135deg)}
+#fx-home .fx-s7c-flow .fx-dt{left:50%;animation-name:fxHomeS7cRunY}
+}
+@container fx-home (max-width:760px){
+#fx-home .fx-s7c-band{grid-template-columns:minmax(0,1fr);justify-items:center;gap:12px;padding:28px 20px 26px;text-align:center}
+#fx-home .fx-s7c-band::before{-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.4) 35%,transparent 60%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.4) 35%,transparent 60%)}
+#fx-home .fx-s7c-band::after{right:50%;top:auto;bottom:-120px;transform:translateX(50%)}
+#fx-home .fx-s7c-ext{flex-direction:column;gap:14px;white-space:normal}
+#fx-home .fx-s7c-flow{width:36px;height:88px}
+#fx-home .fx-s7c-flow::before{left:50%;right:auto;top:0;bottom:0;width:1.5px;height:auto;margin:0 0 0 -.75px;background:repeating-linear-gradient(180deg,#CDB0E2 0 5px,transparent 5px 10px)}
+#fx-home .fx-s7c-flow::after{right:auto;left:50%;top:auto;bottom:-2px;margin:0 0 0 -4px;transform:rotate(135deg)}
+#fx-home .fx-s7c-flow .fx-dt{left:50%;animation-name:fxHomeS7cRunY}
+}
+@keyframes fxHomeS7cRunY{0%{top:0;opacity:0}12%{opacity:1}75%{top:100%;opacity:1}100%{top:100%;opacity:0}}
+@media (max-width:640px){
+#fx-home .fx-s7c-card{display:flex}
+#fx-home .fx-s7c-vis{height:176px;min-height:0}
+#fx-home .fx-s7c-body{padding:20px 14px 16px}
+@keyframes fxHomeS7cRunY{0%{top:0;opacity:0}12%{opacity:1}75%{top:100%;opacity:1}100%{top:100%;opacity:0}}
+}
+@container fx-home (max-width:640px){
+#fx-home .fx-s7c-card{display:flex}
+#fx-home .fx-s7c-vis{height:176px;min-height:0}
+#fx-home .fx-s7c-body{padding:20px 14px 16px}
+@keyframes fxHomeS7cRunY{0%{top:0;opacity:0}12%{opacity:1}75%{top:100%;opacity:1}100%{top:100%;opacity:0}}
+}
+@media (max-width:360px){
+#fx-home .fx-s7c-ui{width:138px;flex-basis:138px;min-width:110px}
+#fx-home .fx-s7c-wire{width:26px;flex-basis:26px;margin:0 5px}
+#fx-home .fx-s7c-mk{width:44px;height:44px;flex-basis:44px;border-radius:13px}
+#fx-home .fx-s7c-mk img{width:26px;height:26px}
+}
+@container fx-home (max-width:360px){
+#fx-home .fx-s7c-ui{width:138px;flex-basis:138px;min-width:110px}
+#fx-home .fx-s7c-wire{width:26px;flex-basis:26px;margin:0 5px}
+#fx-home .fx-s7c-mk{width:44px;height:44px;flex-basis:44px;border-radius:13px}
+#fx-home .fx-s7c-mk img{width:26px;height:26px}
+}
+/* ============ S08 · v9 B: végtelen szalag (2 sor, ellentétes irány) ============ */
+#fx-home .fx-s8-defs{position:absolute;width:0;height:0;overflow:hidden}
+#fx-home .fx-s8m{background:#fff;overflow:hidden}
+#fx-home .fx-s8m-wrap{position:relative;display:flex;flex-direction:column;gap:6px;max-width:1440px;margin:0 auto;padding:8px 0}
+#fx-home .fx-s8m-row{position:relative;overflow:hidden;padding:14px 0 18px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
+#fx-home .fx-s8m-track{list-style:none;margin:0;padding:0;display:flex;width:max-content;--la:4000;--lw:150;--lh:54;animation:fxHomeS8mL 52s linear infinite}
+#fx-home .fx-s8m-row[data-dir="r"] .fx-s8m-track{animation-name:fxHomeS8mR;animation-duration:58s}
+#fx-home .fx-s8m-row:hover .fx-s8m-track,#fx-home .fx-s8m-row:focus-within .fx-s8m-track{animation-play-state:paused}
+@keyframes fxHomeS8mL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes fxHomeS8mR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+#fx-home .fx-s8m-track>li{display:flex;flex:0 0 auto;margin:0;padding-right:18px}
+#fx-home .fx-s8m-tile{display:flex;align-items:center;justify-content:center;width:212px;height:108px;padding:18px;overflow:hidden;container-type:inline-size;background:#fff;border:1px solid #ECE4F0;border-radius:18px;box-shadow:0 1px 2px rgba(46,14,70,.04),0 4px 12px rgba(46,14,70,.035);text-decoration:none;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+/* logo size: precomputed from each file (visible logo area without its empty margins, aspect ratio, visual weight),
+   then scaled with the tile (176px inner width = 1); no JS measuring, so lazy-load placeholders cannot shrink it */
+#fx-home .fx-s8m-tile img{--u:1px;display:block;flex:none;box-sizing:content-box;min-width:0;max-width:none;max-height:none;padding:0;border:0;border-radius:0;box-shadow:none;width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u));margin:calc(var(--mt)*var(--u)) calc(var(--mr)*var(--u)) calc(var(--mb)*var(--u)) calc(var(--ml)*var(--u));object-fit:contain;transition:transform .35s ease}
+@supports (width:1cqw){
+#fx-home .fx-s8m-tile img{--u:min(1px,100cqw/176)}
+}
+#fx-home .fx-s8m-track>li[data-tone="dark"] .fx-s8m-tile img{filter:url(#fxToneDark)}
+#fx-home a.fx-s8m-tile:hover,#fx-home a.fx-s8m-tile:focus-visible{transform:translateY(-2px);border-color:rgba(102,45,145,.25);box-shadow:0 1px 2px rgba(46,14,70,.04),0 12px 26px rgba(102,45,145,.09)}
+#fx-home a.fx-s8m-tile:hover img{transform:scale(1.03)}
+#fx-home a.fx-s8m-tile:focus-visible{outline:3px solid #662D91;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+#fx-home .fx-s8m-row{-webkit-mask-image:none;mask-image:none;padding:6px 0}
+#fx-home .fx-s8m-track{animation:none;width:auto;max-width:1200px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+#fx-home .fx-s8m-track>li{padding-right:0}
+#fx-home .fx-s8m-tile{width:100%}
+#fx-home .fx-s8m-track>li[aria-hidden="true"]{display:none}
+}
+@media (max-width:640px){
+#fx-home .fx-s8m-wrap{gap:0}
+#fx-home .fx-s8m-row{padding:10px 0 14px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%)}
+#fx-home .fx-s8m-track{--la:2800;--lw:112;--lh:44;animation-duration:40s}
+#fx-home .fx-s8m-row[data-dir="r"] .fx-s8m-track{animation-duration:44s}
+#fx-home .fx-s8m-track>li{padding-right:12px}
+#fx-home .fx-s8m-tile{width:156px;height:84px;padding:14px;border-radius:14px}
+#fx-home .fx-s8m-tile img{--u:.727px}
+@supports (width:1cqw){
+#fx-home .fx-s8m-tile img{--u:min(1px,100cqw/176)}
+}
+}
+@container fx-home (max-width:640px){
+#fx-home .fx-s8m-wrap{gap:0}
+#fx-home .fx-s8m-row{padding:10px 0 14px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%)}
+#fx-home .fx-s8m-track{--la:2800;--lw:112;--lh:44;animation-duration:40s}
+#fx-home .fx-s8m-row[data-dir="r"] .fx-s8m-track{animation-duration:44s}
+#fx-home .fx-s8m-track>li{padding-right:12px}
+#fx-home .fx-s8m-tile{width:156px;height:84px;padding:14px;border-radius:14px}
+#fx-home .fx-s8m-tile img{--u:.727px}
+@supports (width:1cqw){
+#fx-home .fx-s8m-tile img{--u:min(1px,100cqw/176)}
+}
+}
+@media (prefers-reduced-motion:reduce) and (max-width:900px){
+#fx-home .fx-s8m-tile{padding:12px}
+}
+@media (prefers-reduced-motion:reduce) and (max-width:640px){
+#fx-home .fx-s8m-track{gap:12px;padding:0}
+#fx-home .fx-s8m-track{grid-template-columns:repeat(2,minmax(0,1fr))}
+#fx-home .fx-s8m-track>li{padding-right:0}
+}
+/* ============ S09 · v11: lebegő pályázat-elem (jobb alsó sarok, jobbról úszik be) ============ */
+#fx-home .fx-fp-float-sp{display:none}
+#fx-home .fx-fp .fx-cta-link{position:relative}
+#fx-home .fx-fp .fx-cta-link::before{content:"";position:absolute;left:-6px;right:-6px;top:-12px;bottom:-12px}
+@media (max-width:767px){
+#fx-home .fx-fp-float-sp{display:block;height:76px}
+}
+@container fx-home (max-width:767px){
+#fx-home .fx-fp-float-sp{display:block;height:76px}
+}
+/* ============ v2 responsive ============ */
+#fx-home .fx-s5c .fx-fp-in{position:relative;z-index:1}
+/* ============ S05 · v10: egységes #FAF6FA háttér, tömör panel ============ */
+#fx-home .fx-s5c{background:var(--tint)}
+#fx-home .fx-s5c .fx-fp-usp{gap:1px;background:#ECE4F0;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid #ECE4F0;box-shadow:none}
+#fx-home .fx-s5c .fx-fp-u{background:#fff;box-shadow:none}
+#fx-home.fx-home ul,#fx-home.fx-home ol{list-style:none!important;margin-left:0!important;margin-right:0!important;padding:0!important;padding-inline-start:0!important;margin-inline-start:0!important}
+#fx-home.fx-home li{margin-left:0!important;list-style:none!important}
+#fx-home.fx-home li::before{content:none!important}
+#fx-home.fx-home li::marker{content:none}
+#fx-home.fx-home figure{margin:0!important}
+#fx-home.fx-home .fx-head--center{margin-left:auto!important;margin-right:auto!important}
+/* static logo grid (reduced motion): centred with side padding although the list guard zeroes ul margins */
+@media (prefers-reduced-motion:reduce){#fx-home.fx-home ul.fx-s8m-track{margin-left:auto!important;margin-right:auto!important;padding:0 20px!important}}
+@media (prefers-reduced-motion:reduce) and (max-width:640px){#fx-home.fx-home ul.fx-s8m-track{padding:0!important}}
+/* ===== Flexium heading system (fx-eyebrow, fx-h1/h2/h3, fx-lead) ===== */
+/* ===== Flexium heading system v1 (fx-) : see flexium-heading-system-v1.html ===== */
+#fx-home.fx-root{--fx-brand:#662D91;--fx-brand-dark:#4e2270;--fx-ink:#1A1A2E;--fx-ink-strong:#150a22;--fx-sub:#6B7280;--fx-font:'Inter','Roboto',system-ui,-apple-system,"Segoe UI",sans-serif;--fx-gap-eyebrow:16px;--fx-gap-lead:16px;--fx-gap-body:20px;--fx-gap-content:clamp(40px,5vh,56px);--fx-head-w:760px}
+#fx-home.fx-root .fx-eyebrow{display:block;margin:0;padding:0;background:none;font-family:var(--fx-font);font-size:13px;font-weight:600;line-height:1.4;letter-spacing:2px;text-transform:uppercase;color:var(--fx-brand)}
+#fx-home.fx-root .fx-h1{margin:0;font-family:var(--fx-font);font-size:clamp(40px,5.5vw,72px);font-weight:800;line-height:1.06;letter-spacing:-0.03em;color:var(--fx-ink-strong);text-wrap:balance}
+#fx-home.fx-root .fx-h2{margin:0;font-family:var(--fx-font);font-size:clamp(30px,3.5vw,44px);font-weight:700;line-height:1.2;letter-spacing:-0.01em;color:var(--fx-ink);text-wrap:balance}
+#fx-home.fx-root .fx-h3{margin:0;font-family:var(--fx-font);font-size:clamp(22px,2.4vw,28px);font-weight:700;line-height:1.2;letter-spacing:-0.01em;color:var(--fx-ink);text-wrap:balance}
+#fx-home.fx-root .fx-h3.fx-h3--compact{font-size:20px;line-height:1.3;letter-spacing:0;color:var(--fx-brand);text-wrap:pretty}
+#fx-home.fx-root .fx-lead{margin:0;font-family:var(--fx-font);font-size:clamp(16px,1.5vw,17px);font-weight:400;line-height:1.6;letter-spacing:0;color:var(--fx-sub);text-wrap:pretty}
+#fx-home.fx-root .fx-head{display:flex;flex-direction:column;gap:var(--fx-gap-eyebrow)}
+#fx-home.fx-root .fx-head--center{align-items:center;text-align:center;width:100%;max-width:var(--fx-head-w);margin-left:auto;margin-right:auto}
+#fx-home.fx-root .fx-head--center>.fx-h2{max-width:26ch}
+#fx-home.fx-root .fx-head--center>.fx-lead,#fx-home.fx-root .fx-head--left>.fx-lead{max-width:60ch}
+#fx-home.fx-root .fx-head--left{align-items:flex-start;text-align:left}
+#fx-home.fx-root .fx-split{gap:var(--fx-gap-body)}
+#fx-home.fx-root .fx-split>.fx-eyebrow{margin-bottom:calc(var(--fx-gap-eyebrow) - var(--fx-gap-body))}
+#fx-home.fx-root .fx-flow>.fx-h3{margin:36px 0 12px}
+#fx-home.fx-root .fx-flow>.fx-h3:first-child{margin-top:0}
+#fx-home.fx-root .fx-badge{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:46px;padding:0 10px;border-radius:12px;background:var(--fx-brand);color:#fff;font-size:18px;font-weight:800;line-height:1;letter-spacing:-0.02em;box-shadow:0 10px 24px rgba(102,45,145,.22)}
+#fx-home.fx-root .fx-badge svg{width:22px;height:22px;stroke-width:2}
+@media (max-width:600px){
+#fx-home.fx-root .fx-h1{font-size:clamp(32px,8.5vw,40px)}
+}
+@container fx-home (max-width:600px){
+#fx-home.fx-root .fx-h1{font-size:clamp(32px,8.5vw,40px)}
+}
+/* ===== floating grant bar: own wrapper outside the size container, so position:fixed works ===== */
+#fx-home-fl{display:block;position:static;height:0;margin:0!important;padding:0;max-width:none!important;overflow:visible;font-family:'Inter','Roboto',system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;font-weight:400;line-height:1.5;letter-spacing:normal;text-transform:none;text-align:left;color:#1a1a2e;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+#fx-home-fl,#fx-home-fl *,#fx-home-fl *::before,#fx-home-fl *::after{box-sizing:border-box}
+#fx-home-fl p,#fx-home-fl div{margin:0;padding:0;border:0;background:none;box-shadow:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:none;text-indent:0;max-width:none}
+#fx-home-fl a{color:inherit;text-decoration:none!important;background-image:none;box-shadow:none;border-bottom:0}
+#fx-home-fl svg{fill:none}
+#fx-home-fl button{margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font:inherit;color:inherit;text-transform:none;letter-spacing:inherit;line-height:inherit;text-shadow:none;min-width:0;min-height:0;width:auto;height:auto;-webkit-appearance:none;appearance:none;cursor:pointer}
+#fx-home-fl aside{margin:0;padding:0;border:0;background:none;box-shadow:none;float:none;width:auto;max-width:none}
+#fx-home-fl div{line-height:inherit}
+#fx-home-fl h1,#fx-home-fl h2,#fx-home-fl h3,#fx-home-fl h4{font-weight:700;line-height:inherit;letter-spacing:normal;word-spacing:normal;color:inherit}
+#fx-home-fl .fx-fp{--brand:#662D91;--brand-dark:#4e2270;--brand-deep:#3B1857;--pink:#F163A3;--ink:#1a1a2e;--sub:#6B7280;--body:#4B5563;--tint:#FAF6FA;--tint-2:#F5EBF5;--line:#E5E7EB;--lav:#E3CDF4;--edge:#EFE2F3;font-family:'Inter','Roboto',system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5;color:var(--ink)}
+#fx-home-fl .fx-fp-float{position:fixed;right:0;bottom:28px;z-index:9999;max-width:calc(100vw - 12px);font-family:'Inter','Roboto',system-ui,-apple-system,sans-serif;transform:translateX(105%);opacity:0;visibility:hidden;pointer-events:none;transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .35s ease,visibility 0s linear .6s}
+#fx-home-fl .fx-fp-float.fx-is-on{transform:none;opacity:1;visibility:visible;pointer-events:auto;transition:transform .6s cubic-bezier(.22,1,.36,1),opacity .35s ease,visibility 0s}
+#fx-home-fl .fx-fp-float-in{position:relative;display:flex;align-items:center;gap:14px;padding:10px 12px 10px 12px;border-radius:100px 0 0 100px;background:linear-gradient(115deg,#7233A6 0%,#662D91 45%,#55247D 100%);box-shadow:0 18px 40px rgba(102,45,145,.28),0 2px 6px rgba(46,14,70,.10),inset 0 1px 0 rgba(255,255,255,.14);color:#fff}
+#fx-home-fl .fx-fp-float-ic{position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);color:#fff}
+#fx-home-fl .fx-fp-float-ic svg{width:19px;height:19px;stroke-width:1.8}
+#fx-home-fl .fx-fp-float-ic::after{content:"";position:absolute;top:0;right:0;width:10px;height:10px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 2px #6A2E96}
+#fx-home-fl .fx-fp-float-t{margin:0;font-size:14.5px;font-weight:600;line-height:1.3;letter-spacing:-0.005em;color:#fff;white-space:nowrap}
+#fx-home-fl .fx-fp .fx-fp-float-btn,#fx-home-fl .fx-fp-float-btn{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;padding:9px 15px 9px 18px;border-radius:100px;background:#fff;color:#662D91;font-size:13.5px;font-weight:700;line-height:1.2;text-decoration:none;white-space:nowrap;transition:background-color .2s ease}
+#fx-home-fl .fx-fp .fx-fp-float-btn:hover,#fx-home-fl .fx-fp-float-btn:hover{background:#F5EBF5;color:#662D91}
+#fx-home-fl .fx-fp-float-btn svg{width:15px;height:15px;stroke-width:2.4;transition:transform .2s ease}
+#fx-home-fl .fx-fp-float-btn:hover svg{transform:translateX(2px)}
+#fx-home-fl .fx-fp-float-btn:focus-visible,#fx-home-fl .fx-fp-float-x:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#fx-home-fl .fx-fp-float-x{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;flex:0 0 30px;margin:0 2px 0 -4px;padding:0;border:0;border-radius:50%;background:transparent;color:rgba(255,255,255,.55);cursor:pointer;transition:color .2s ease,background-color .2s ease}
+#fx-home-fl .fx-fp-float-x:hover{color:#fff;background:rgba(255,255,255,.12)}
+#fx-home-fl .fx-fp-float-x svg{width:14px;height:14px}
+@media (pointer:coarse),(max-width:767px){
+#fx-home-fl .fx-fp-float-x{width:44px;height:44px;flex-basis:44px;margin:0 -4px 0 -6px}
+#fx-home-fl .fx-fp .fx-fp-float-btn,#fx-home-fl .fx-fp-float-btn{min-height:40px;padding-top:11px;padding-bottom:11px}
+#fx-home-fl .fx-fp-float-btn::before{content:"";position:absolute;inset:-4px -2px}
+#fx-home-fl .fx-fp-float-btn{position:relative}
+}
+@media (max-width:1024px){
+#fx-home-fl .fx-fp-float{bottom:20px}
+#fx-home-fl .fx-fp-float-in{gap:12px;padding:8px 10px 8px 10px}
+#fx-home-fl .fx-fp-float-ic{width:36px;height:36px;flex-basis:36px}
+#fx-home-fl .fx-fp-float-t{font-size:13.5px}
+#fx-home-fl .fx-fp-float-btn,#fx-home-fl .fx-fp .fx-fp-float-btn{font-size:12.5px;padding:8px 13px 8px 15px}
+}
+@media (max-width:767px){
+#fx-home-fl .fx-fp-float{left:0;right:0;bottom:0;max-width:none}
+#fx-home-fl .fx-fp-float-in{gap:10px;padding:12px 8px calc(12px + env(safe-area-inset-bottom)) 16px;border-radius:18px 18px 0 0;box-shadow:0 -10px 30px rgba(102,45,145,.22),inset 0 1px 0 rgba(255,255,255,.14)}
+#fx-home-fl .fx-fp-float-ic{display:none}
+#fx-home-fl .fx-fp-float-t{flex:1;min-width:0;font-size:13.5px;white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){
+#fx-home-fl .fx-fp-float,#fx-home-fl .fx-fp-float.fx-is-on{transform:none;transition:opacity .3s ease,visibility 0s linear .3s}
+#fx-home-fl .fx-fp-float.fx-is-on{transition:opacity .3s ease,visibility 0s}
+}
+</style>
+<div class="fx-root fx-home fx-home--bleed" id="fx-home" lang="hu">
+<!-- ============ s01 · HERO SLIDER (v16: középre zárt slider, számozott navigáció, íves alsó él) ============ -->
+<div id="s01-hero-slider" class="fx-h12-wrapall">
+
+<section class="fx-h12 fx-h12d" data-h12 data-interval="6500" aria-roledescription="carousel" aria-label="Flexium bemutató">
+<div class="fx-h12-stage">
+<article class="fx-h12-slide fx-is-active" aria-roledescription="slide" aria-label="1 / 3">
+<img class="fx-h12-img" src="https://flexium.hu/wp-content/uploads/2025/01/1_grey_s.avif" alt="" fetchpriority="high" decoding="async">
+<div class="fx-h12d-shade" aria-hidden="true"></div>
+<div class="fx-h12-con"><div class="fx-h12-copy">
+<h1 class="fx-h12-title">Rugalmas vállalatirányítási rendszer:
+Flexium ERP</h1>
+<p class="fx-h12-p">Vállalatirányítási rendszer-megoldásaink hatékonyabbá teszik céged mindennapjait, összekapcsolják, könnyen átláthatóvá teszik a látszólag független folyamatokat, és megalapozzák döntéseidet.</p>
+<a class="fx-h12-cta" href="https://flexium.hu/kapcsolat/">Kapcsolat <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div></div>
+</article>
+<article class="fx-h12-slide" aria-roledescription="slide" aria-label="2 / 3">
+<img class="fx-h12-img" src="https://flexium.hu/wp-content/uploads/2025/01/2_grey_s.avif" alt="" loading="lazy" decoding="async">
+<div class="fx-h12d-shade" aria-hidden="true"></div>
+<div class="fx-h12-con"><div class="fx-h12-copy">
+<p class="fx-h12-title">Közösen és együtt építünk!
+Tartós, hosszú távú megoldás</p>
+<p class="fx-h12-p">Vegye fel velünk a kapcsolatot és találjuk meg együtt a legjobb megoldást az Ön cégének! Majd váltsunk át tegezésre, dolgozzunk együtt és gyarapítsuk a céget tovább!</p>
+<a class="fx-h12-cta" href="https://flexium.hu/kapcsolat/">Kapcsolat <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div></div>
+</article>
+<article class="fx-h12-slide" aria-roledescription="slide" aria-label="3 / 3">
+<img class="fx-h12-img" src="https://flexium.hu/wp-content/uploads/2025/01/3_grey_s.avif" alt="" loading="lazy" decoding="async">
+<div class="fx-h12d-shade" aria-hidden="true"></div>
+<div class="fx-h12-con"><div class="fx-h12-copy">
+<p class="fx-h12-title">Flexium ökoszisztéma:
+ERP, CRM, Webshop, Mobil applikáció</p>
+<p class="fx-h12-p">A Flexium ERP ökoszisztémája egy komplex platform, amely integrálja az ERP-t, a CRM-t, a Webshopot és a mobil alkalmazásokat egyetlen rendszerben.</p>
+<a class="fx-h12-cta" href="https://flexium.hu/kapcsolat/">Kapcsolat <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div></div>
+</article>
+
+</div>
+<div class="fx-h12-ui fx-h12d-ui">
+<button type="button" data-h12-prev aria-label="Előző dia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg></button>
+<div class="fx-h12-tabs" role="tablist" aria-label="Diaválasztó"><button class="fx-h12-tab" type="button" role="tab" aria-label="Dia 1"><span class="fx-n">01</span><span class="fx-bar"><i></i></span></button><button class="fx-h12-tab" type="button" role="tab" aria-label="Dia 2"><span class="fx-n">02</span><span class="fx-bar"><i></i></span></button><button class="fx-h12-tab" type="button" role="tab" aria-label="Dia 3"><span class="fx-n">03</span><span class="fx-bar"><i></i></span></button></div>
+<button type="button" data-h12-next aria-label="Következő dia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button>
+</div>
+</section>
+
+</div>
+
+<div class="fx-fp">
+
+<div class="fx-fp-people">
+<!-- ========== s02 · RÓLUNK ========== -->
+<section id="s02-rolunk">
+<div class="fx-fp-in fx-fp-ab">
+<div class="fx-fp-ab-txt fx-rv fx-split">
+
+<h2 class="fx-fp-h2 fx-h2">Hazai fejlesztésű vállalatirányítási rendszer, ami automatizálja és egyszerűsíti üzleti folyamatait</h2>
+<p class="fx-fp-ab-p">Teljes kontrollt biztosítunk vállalkozása felett: rendszerünkkel optimalizálható az értékesítés és a számlázás, átláthatóvá válik a készletgazdálkodás, és szintet lép az ügyfélkapcsolat-kezelés (CRM). Mindez igény szerint teljesen integrált webes tranzakciókkal és mobil megoldásokkal is kiegészíthető.</p>
+</div>
+<figure class="fx-fp-ab-fig">
+<div class="fx-fp-plate" aria-hidden="true"><div class="fx-tex"></div></div>
+<div class="fx-fp-photo"><img src="https://flexium.hu/wp-content/uploads/2024/12/AdobeStock_279634992.avif" alt="Üzleti megbeszélés a Flexium ERP bevezetéséről"></div>
+<p class="fx-fp-seal" data-icon="flaticon-expertisefilled"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path><circle cx="12" cy="8" r="6"></circle></svg><span class="fx-fp-seal-a">Közel</span> <span class="fx-fp-seal-b">20 év</span> <span class="fx-fp-seal-c">ERP tapasztalat</span></p>
+</figure>
+</div>
+</section>
+
+<!-- ========== s03 · CSOPORTKÉP ========== -->
+<section id="s03-csoportkep">
+<div class="fx-fp-in fx-rv">
+<figure class="fx-fp-team">
+<div class="fx-fp-plate" aria-hidden="true"><div class="fx-tex"></div></div>
+<div class="fx-fp-team-ph"><img class="fx-fp-team-img" src="https://flexium.hu/wp-content/uploads/2024/12/cspkep.avif" alt="A Flexium ERP csapata" loading="lazy"></div>
+</figure>
+</div>
+</section>
+</div>
+
+<!-- ========== s04 · SZOLGÁLTATÁSOK ========== -->
+<section id="s04-szolgaltatasok" class="fx-fp-sec">
+<div class="fx-fp-in">
+<div class="fx-fp-head fx-fp-head--c fx-rv fx-head fx-head--center">
+<h2 class="fx-fp-h2 fx-h2">ERP bevezetés és szolgáltatások</h2>
+<p class="fx-fp-lead fx-lead">Rendszerfejlesztés és tanácsadás egy kézben.</p>
+</div>
+<ul class="fx-fp-sv fx-rv">
+<li class="fx-lg"><article class="fx-fp-svc">
+<div class="fx-fp-svc-img"><img src="https://flexium.hu/wp-content/uploads/2025/11/bevezetesi-tanacsadas-1.avif" alt="Bevezetési tanácsadás" loading="lazy"></div>
+<div class="fx-fp-svc-b">
+<h3 class="fx-fp-svc-h3 fx-h3 fx-h3--compact" id="sv-t1">Bevezetési tanácsadás</h3>
+<p class="fx-fp-svc-p">Az ERP bevezetési időtartama a vállalat méretétől és a folyamatok komplexitásától függ, néhány naptól akár fél-egy évig terjedhet. Kollégáink nemcsak az ügyviteli rendszert igazítják az igényekhez, hanem segítenek az üzleti folyamatok újragondolásában és újraszervezésében (BPR).</p>
+<a class="fx-fp-more" href="https://flexium.hu/szolgaltatasok/#bevezetesi-tanacsadas" aria-describedby="sv-t1">Részletek <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+</div>
+</article></li>
+<li class="fx-lg"><article class="fx-fp-svc">
+<div class="fx-fp-svc-img"><img src="https://flexium.hu/wp-content/uploads/2026/02/folyamatos-tamogatas.avif" alt="Folyamatos támogatás" loading="lazy"></div>
+<div class="fx-fp-svc-b">
+<h3 class="fx-fp-svc-h3 fx-h3 fx-h3--compact" id="sv-t2">Folyamatos támogatás</h3>
+<p class="fx-fp-svc-p">Az ERP bevezetése után a rendszeres tanácsadás és karbantartás elengedhetetlen. A piaci változások, jogszabályi módosítások és a vállalatok átalakulása miatt szükség van folyamatos támogatásra és fejlesztésekre, hogy az ERP rendszer hatékonyan megfeleljen az új igényeknek és kihívásoknak.</p>
+<a class="fx-fp-more" href="https://flexium.hu/szolgaltatasok/#folyamatos-tamogatas" aria-describedby="sv-t2">Részletek <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+</div>
+</article></li>
+<li><article class="fx-fp-svc">
+<div class="fx-fp-svc-img"><img src="https://flexium.hu/wp-content/uploads/2026/02/generalis_fejlesztesek-1.avif" alt="Generikus fejlesztések" loading="lazy"></div>
+<div class="fx-fp-svc-b">
+<h3 class="fx-fp-svc-h3 fx-h3 fx-h3--compact" id="sv-t3">Generikus fejlesztések</h3>
+<p class="fx-fp-svc-p">„Ugyanazt” a rendszert kapja meg mindenki. Az általános (ún. generikus) modulok mindenkinél futnak, és paraméterezhetőek az egyedi igények szerint. Ezt folyamatosan fejlesztjük, és mindig mindenki hozzáfér az aktuális verzióhoz, amely tartalmazza az összes megvásárolt modult és frissítést.</p>
+<a class="fx-fp-more" href="https://flexium.hu/szolgaltatasok/#generikus-fejlesztesek" aria-describedby="sv-t3">Részletek <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+</div>
+</article></li>
+<li><article class="fx-fp-svc">
+<div class="fx-fp-svc-img"><img src="https://flexium.hu/wp-content/uploads/2026/02/egyedi_fejlesztesek-1.avif" alt="Egyedi fejlesztések" loading="lazy"></div>
+<div class="fx-fp-svc-b">
+<h3 class="fx-fp-svc-h3 fx-h3 fx-h3--compact" id="sv-t4">Egyedi fejlesztések</h3>
+<p class="fx-fp-svc-p">Ügyfél-specifikus funkcionalitás: Vagy ráépül egy generikus modulra, amely módosítja a meglévő funkcionalitást vagy új funkciókat ad hozzá, testre szabva a rendszert az igényekhez, vagy teljesen egyedi fejlesztésként valósul meg, amely az ügyfél specifikus követelményeire és üzleti folyamataira van szabva.</p>
+<a class="fx-fp-more" href="https://flexium.hu/szolgaltatasok/#egyedi-fejlesztesek" aria-describedby="sv-t4">Részletek <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+</div>
+</article></li>
+<li><article class="fx-fp-svc">
+<div class="fx-fp-svc-img"><img src="https://flexium.hu/wp-content/uploads/2026/02/hosting-1.avif" alt="Hosting" loading="lazy"></div>
+<div class="fx-fp-svc-b">
+<h3 class="fx-fp-svc-h3 fx-h3 fx-h3--compact" id="sv-t5">Hosting</h3>
+<p class="fx-fp-svc-p">Az adatbázis hosting a Flexium ERP rendszerünk alapköve, amely biztosítja az adatok hatékony kezelését, biztonságát és folyamatos hozzáférhetőségét. Ennek köszönhetően a Flexium rendszerünk segít a vállalatoknak az üzleti folyamataik optimalizálásában és a hatékonyabb döntéshozatalban.</p>
+<a class="fx-fp-more" href="https://flexium.hu/szolgaltatasok/#hosting" aria-describedby="sv-t5">Részletek <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+</div>
+</article></li>
+</ul>
+</div>
+</section>
+
+<!-- ========== s05 · 8 ELŐNY ========== -->
+<section id="s05-elonyok" class="fx-fp-sec fx-s5c">
+<div class="fx-fp-in fx-rv">
+<div class="fx-fp-head fx-fp-head--c fx-head fx-head--center">
+<h2 class="fx-fp-h2 fx-h2">A Flexium ERP előnyei</h2>
+</div>
+<div class="fx-fp-usp">
+<article class="fx-fp-u" data-icon="flaticon-independent"><span class="fx-fp-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 10 2 2 4-4"></path><rect width="20" height="14" x="2" y="3" rx="2"></rect><path d="M12 17v4"></path><path d="M8 21h8"></path></svg></span><h3 class="fx-fp-u-h3 fx-h3 fx-h3--compact">Platformfüggetlen</h3><p class="fx-fp-u-p">Mi igazodunk a rendszeredhez: minden asztali platformot (Windows, Mac, Linux) teljes körűen és zökkenőmentesen támogatunk.</p></article>
+<article class="fx-fp-u" data-icon="flaticon-cloud-computing-1"><span class="fx-fp-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg></span><h3 class="fx-fp-u-h3 fx-h3 fx-h3--compact">Távoli elérés</h3><p class="fx-fp-u-p">Többé nem kell várnod, ha sürgős elintéznivaló akad a cégeddel kapcsolatban! Azonnal, kényelmesen és egyszerűen, bárhol megteheted.</p></article>
+<article class="fx-fp-u" data-icon="flaticon-safety"><span class="fx-fp-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></span><h3 class="fx-fp-u-h3 fx-h3 fx-h3--compact">Biztonság</h3><p class="fx-fp-u-p">Ne aggódj amiatt, hogy adataid nincsenek jó kezekben. Többrétegű védelem, komplex jogosultság-szerkezet, robusztus rendszer a háttérben.</p></article>
+<article class="fx-fp-u" data-icon="flaticon-expandability"><span class="fx-fp-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"></path></svg></span><h3 class="fx-fp-u-h3 fx-h3 fx-h3--compact">Bővíthetőség</h3><p class="fx-fp-u-p">Nincs olyan, hogy lehetetlen! Mondd el, hogyan képzeled el a tökéletes ERP rendszert, és mi mindent megteszünk annak megvalósítása érdekében!</p></article>
+<article class="fx-fp-u" data-icon="flaticon-fast"><span class="fx-fp-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg></span><h3 class="fx-fp-u-h3 fx-h3 fx-h3--compact">Gyorsaság</h3><p class="fx-fp-u-p">Gyorsan és hatékonyan tudod használni az ERP rendszert, amikor csak szeretnéd, bármikor és bárhol, amikor a szükség úgy hozza.</p></article>
+<article class="fx-fp-u" data-icon="flaticon-flexible"><span class="fx-fp-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="21" x2="14" y1="4" y2="4"></line><line x1="10" x2="3" y1="4" y2="4"></line><line x1="21" x2="12" y1="12" y2="12"></line><line x1="8" x2="3" y1="12" y2="12"></line><line x1="21" x2="16" y1="20" y2="20"></line><line x1="12" x2="3" y1="20" y2="20"></line><line x1="14" x2="14" y1="2" y2="6"></line><line x1="8" x2="8" y1="10" y2="14"></line><line x1="16" x2="16" y1="18" y2="22"></line></svg></span><h3 class="fx-fp-u-h3 fx-h3 fx-h3--compact">Rugalmasság</h3><p class="fx-fp-u-p">Minden kimutatás, táblázat és nyomtatvány teljes mértékben testre szabható. A törzsadatok viselkedése sokrétűen és részletesen paraméterezhető.</p></article>
+<article class="fx-fp-u" data-icon="flaticon-modernarch"><span class="fx-fp-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg></span><h3 class="fx-fp-u-h3 fx-h3 fx-h3--compact">Modern architektúra</h3><p class="fx-fp-u-p">Ötvözzük az objektumalapú technológiát az ERP rendszerek relációs adatbázisaival, gyors adatátvitel és integráció érdekében.</p></article>
+<article class="fx-fp-u" data-icon="flaticon-integrationfilled"><span class="fx-fp-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="8" x="3" y="3" rx="2"></rect><path d="M7 11v4a2 2 0 0 0 2 2h4"></path><rect width="8" height="8" x="13" y="13" rx="2"></rect></svg></span><h3 class="fx-fp-u-h3 fx-h3 fx-h3--compact">Integráltság</h3><p class="fx-fp-u-p">Modern integráció: Modulok, adatok és funkciók teljes körű és zökkenőmentes összhangja az üzleti hatékonyság és a tartós sikeres működés érdekében.</p></article>
+</div>
+</div>
+</section>
+<!-- ========== s06 · MODULOK ========== -->
+<section id="s06-modulok" class="fx-fp-sec">
+<div class="fx-fp-in">
+<div class="fx-fp-head fx-fp-head--c fx-rv fx-head fx-head--center">
+
+<h2 class="fx-fp-h2 fx-h2">Vállalatirányítási rendszer modulok</h2>
+<p class="fx-fp-lead fx-lead">A Flexium ERP minden lépésnél ott van és helyetted dolgozik!</p>
+</div>
+<div class="fx-fp-mg fx-rv">
+<article class="fx-fp-md fx-fp-md--w fx-fp-md--hi" data-icon="flaticon-sales">
+<div class="fx-tex" aria-hidden="true"></div>
+<span class="fx-fp-md-arr" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
+<div class="fx-fp-md-hd"><span class="fx-fp-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path><path d="M14 8H8"></path><path d="M16 12H8"></path><path d="M13 16H8"></path></svg></span><h3 class="fx-fp-md-h3"><a class="fx-fp-md-a" href="https://flexium.hu/dokumentacio/tudasbazis/altalanos-modulok/ertekesites-beszerzes/">Értékesítés / Beszerzés</a></h3></div>
+<p class="fx-fp-md-p">Segítségével az értékesítési előrejelzéstől a termék-árajánlaton át a számlázásig a teljes értékesítési folyamat nyomon követhető. A beszerzés oldalon – hasonlóan az értékesítéshez – a beszerzési előrejelzéstől a bejövő számlákig minden lépés elérhető, és a folyamat bármelyik lépésben indítható a megfelelő bizonylatokkal.</p>
+</article>
+<article class="fx-fp-md" data-icon="flaticon-logistics">
+<span class="fx-fp-md-arr" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
+<div class="fx-fp-md-hd"><span class="fx-fp-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"></path><circle cx="17" cy="18" r="2"></circle><circle cx="7" cy="18" r="2"></circle></svg></span><h3 class="fx-fp-md-h3 fx-h3 fx-h3--compact"><a class="fx-fp-md-a" href="https://flexium.hu/dokumentacio/tudasbazis/altalanos-modulok/keszlet-logisztika/">Készlet / Logisztika</a></h3></div>
+<p class="fx-fp-md-p">A Készlet/Logisztika modul folyamatos és szükség esetén időben visszanyúló készletkezelést, komplex bármire csoportosítható logisztikai kimutatásokat, kifinomult anyaggazdálkodást tesz lehetővé. Figyelemmel kíséri az anyagbevételezést, belső felhasználást, raktárközi mozgást, és anyagkiadást.</p>
+</article>
+<article class="fx-fp-md" data-icon="flaticon-accounting">
+<span class="fx-fp-md-arr" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
+<div class="fx-fp-md-hd"><span class="fx-fp-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2"></rect><line x1="8" x2="16" y1="6" y2="6"></line><line x1="16" x2="16" y1="14" y2="18"></line><path d="M16 10h.01"></path><path d="M12 10h.01"></path><path d="M8 10h.01"></path><path d="M12 14h.01"></path><path d="M8 14h.01"></path><path d="M12 18h.01"></path><path d="M8 18h.01"></path></svg></span><h3 class="fx-fp-md-h3 fx-h3 fx-h3--compact"><a class="fx-fp-md-a" href="https://flexium.hu/dokumentacio/tudasbazis/altalanos-modulok/penzugy-szamvitel/">Pénzügy / Számvitel</a></h3></div>
+<p class="fx-fp-md-p">Komplett pénzügy, számvitel modul: banki és pénztári műveletek, vegyes és számlák mögötti automatikus könyvelések a hozzájuk tartozó komplex kimutatásokkal, teljes értékű NAV kapcsolattal. Teljesen integrált, valós idejű könyvelés: teljes kontroll duplikált adatfelvitel nélkül.</p>
+</article>
+<article class="fx-fp-md fx-fp-md--w" data-icon="flaticon-factory">
+<span class="fx-fp-md-arr" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
+<div class="fx-fp-md-hd"><span class="fx-fp-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M17 18h1"></path><path d="M12 18h1"></path><path d="M7 18h1"></path></svg></span><h3 class="fx-fp-md-h3 fx-h3 fx-h3--compact"><a class="fx-fp-md-a" href="https://flexium.hu/dokumentacio/tudasbazis/iparagi-modulok/gyartas/">Gyártás</a></h3></div>
+<p class="fx-fp-md-p">Az alap gyártási modul egyszerűsíti a receptúra alapú gyártást és támogatást nyújt az előrejelzéstől a gyártás készre jelentéséig. A gyártás pro modul összetett gyártást tesz lehetővé, akár 14 gyártási szinten is, ideértve a bonyolult sokösszetevős gyártmányokat is, például járműgyártás, gépgyártás.</p>
+</article>
+<article class="fx-fp-md" data-icon="flaticon-inventorycheck">
+<span class="fx-fp-md-arr" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
+<div class="fx-fp-md-hd"><span class="fx-fp-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 16 2 2 4-4"></path><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"></path><path d="m7.5 4.27 9 5.15"></path><polyline points="3.29 7 12 12 20.71 7"></polyline><line x1="12" x2="12" y1="22" y2="12"></line></svg></span><h3 class="fx-fp-md-h3 fx-h3 fx-h3--compact"><a class="fx-fp-md-a" href="https://flexium.hu/dokumentacio/tudasbazis/iparagi-modulok/termek-nyilvantartas/">Terméknyilvántartás</a></h3></div>
+<p class="fx-fp-md-p">Ez a modul olyan vállalatoknak hasznos, ahol nagyszámú gyártott terméket kell nyilvántartani. Lehetővé teszi a termékek dokumentációjának, költségelő- és utókalkulációk, gyártó eszközök és tevékenységek nyilvántartását. A hagyományos cikktörzzsel és a gyártási modullal integrálva nagy segítséget nyújt a termékek tervezésében.</p>
+</article>
+<article class="fx-fp-md" data-icon="flaticon-controlling">
+<span class="fx-fp-md-arr" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
+<div class="fx-fp-md-hd"><span class="fx-fp-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"></path><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path></svg></span><h3 class="fx-fp-md-h3 fx-h3 fx-h3--compact"><a class="fx-fp-md-a" href="https://flexium.hu/dokumentacio/tudasbazis/altalanos-modulok/kontrolling/">Beszámolók, kontrolling</a></h3></div>
+<p class="fx-fp-md-p">Általános, modulokon átívelő és jól konfigurálható kimutatások (beszámolók) érhetők el. Elmenthető beszámoló paraméter beállítások révén előre definiált kimutatás minták (sablonok) hozhatók létre, amelyek felhasználókra és/vagy feladat-területekre szabhatók, biztosítva a testreszabott jelentéseket.</p>
+</article>
+<article class="fx-fp-md" data-icon="flaticon-pricemanagement">
+<span class="fx-fp-md-arr" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
+<div class="fx-fp-md-hd"><span class="fx-fp-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5 6.3 6.3a2.4 2.4 0 0 1 0 3.4L17 19"></path><path d="M9.586 5.586A2 2 0 0 0 8.172 5H3a1 1 0 0 0-1 1v5.172a2 2 0 0 0 .586 1.414L8.29 18.29a2.426 2.426 0 0 0 3.42 0l3.58-3.58a2.426 2.426 0 0 0 0-3.42z"></path><circle cx="6.5" cy="9.5" r=".5" fill="currentColor"></circle></svg></span><h3 class="fx-fp-md-h3 fx-h3 fx-h3--compact"><a class="fx-fp-md-a" href="https://flexium.hu/dokumentacio/tudasbazis/altalanos-modulok/ar-menedzsment/">Árkezelés</a></h3></div>
+<p class="fx-fp-md-p">Az árkezelés modul komplex ár- és kedvezmény-nyilvántartást biztosít, támogatva az értékesítési és beszerzési folyamatokat. Lehetővé teszi a rugalmas árrendszer kialakítását, például derivált árlisták, devizanemek váltása, önköltségi ár alapú értékesítés, dátum vagy szállító alapú akciók, és mennyiségi kedvezmények kezelését.</p>
+</article>
+<article class="fx-fp-md fx-fp-md--w" data-icon="flaticon-crm4">
+<span class="fx-fp-md-arr" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
+<div class="fx-fp-md-hd"><span class="fx-fp-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"></path><path d="m18 15-2-2"></path><path d="m15 18-2-2"></path></svg></span><h3 class="fx-fp-md-h3 fx-h3 fx-h3--compact"><a class="fx-fp-md-a" href="https://flexium.hu/dokumentacio/tudasbazis/altalanos-modulok/crm/">Ügyfélkapcsolat-menedzsment</a></h3></div>
+<p class="fx-fp-md-p">A CRM modul alapvető CRM funkciókat nyújt, lehetővé téve partnerek információinak strukturált kezelését és nyomon követését. Alkalmas nagy vevői adatbázis karbantartására, direkt marketing célokra, üzleti lehetőségek kezelésére, ajánlatkérések, panaszok és beszállítói megállapodások kezelésére.</p>
+</article>
+<article class="fx-fp-md" data-icon="flaticon-taskmanagement">
+<span class="fx-fp-md-arr" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
+<div class="fx-fp-md-hd"><span class="fx-fp-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="m9 16 2 2 4-4"></path></svg></span><h3 class="fx-fp-md-h3 fx-h3 fx-h3--compact"><a class="fx-fp-md-a" href="https://flexium.hu/dokumentacio/tudasbazis/altalanos-modulok/naptar-feladat-kezelo-modul/">Feladatkezelés</a></h3></div>
+<p class="fx-fp-md-p">Belső naptár modul az ügyvitelhez kapcsolódó feladatok és események nyilvántartására. Az eseményekhez belső rekordok (pl. projekt, partner) és tranzakciók (pl. ajánlatkérés) csatolhatók. A team-munka támogatott, és a modul teljes mértékben integrált a CRM-modullal, valamint külső naptár szerverekhez is csatlakoztatható.</p>
+</article>
+<article class="fx-fp-md" data-icon="flaticon-warehouse">
+<span class="fx-fp-md-arr" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
+<div class="fx-fp-md-hd"><span class="fx-fp-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"></path><path d="M6 18h12"></path><path d="M6 14h12"></path><rect width="12" height="12" x="6" y="10"></rect></svg></span><h3 class="fx-fp-md-h3 fx-h3 fx-h3--compact"><a class="fx-fp-md-a" href="https://flexium.hu/dokumentacio/tudasbazis/iparagi-modulok/magasraktar/">Magasraktár</a></h3></div>
+<p class="fx-fp-md-p">Kereskedelmi és gyártó cégek számára elengedhetetlen a készleteik pontos és gyors nyilvántartása a hatékony működés és költségminimalizálás érdekében. Lokációalapú raktárkezelési modulunk megoldást nyújt az optimális készletgazdálkodás, nyomon követés és raktári műveletek hatékonyságának növelésére.</p>
+</article>
+<article class="fx-fp-md fx-fp-md--w" data-icon="flaticon-project">
+<span class="fx-fp-md-arr" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></span>
+<div class="fx-fp-md-hd"><span class="fx-fp-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 6h8"></path><path d="M12 16h6"></path><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M8 11h7"></path></svg></span><h3 class="fx-fp-md-h3 fx-h3 fx-h3--compact"><a class="fx-fp-md-a" href="https://flexium.hu/dokumentacio/tudasbazis/iparagi-modulok/projekt-menedzsment/">Projektkontrolling</a></h3></div>
+<p class="fx-fp-md-p">Elengedhetetlen kellék a projektszemléletű vállalatoknak. A modul biztosítja a projektek nyilvántartását, projekt alapú erőforrás-kezelést, készletkezelést, készletfoglalást, az előzetes és az utólagos kontrolling eszközöket. Projekt alapú pénzügyi kontrolling, raktárkezelés és részletes nyilvántartás.</p>
+</article>
+</div>
+</div>
+</section>
+
+<!-- ========== s07 · FLEXIUM ÖKOSZISZTÉMA (v8 B: útvonal-kártyák) ========== -->
+<section id="s07-okoszisztema" class="fx-fp-sec fx-s7c">
+<div class="fx-fp-in">
+<div class="fx-fp-head fx-fp-head--c fx-rv fx-head fx-head--center">
+
+<h2 class="fx-fp-h2 fx-h2">Flexium ökoszisztéma: CRM, webshop és PDA</h2>
+<p class="fx-fp-lead fx-lead">Vállalatirányítási rendszerünk köré teljes ökoszisztéma építhető: CRM, Webshop és PDA megoldásaink mellett egyedi, külső szoftvereket is könnyedén integrálunk.</p>
+</div>
+<div class="fx-s7c-grid fx-rv">
+<article class="fx-s7c-card" data-k="crm" data-icon="flaticon-crm4">
+<div class="fx-s7c-vis" aria-hidden="true">
+<div class="fx-s7c-ui fx-s7c-list"><span class="fx-hd"><i class="fx-t"></i><i class="fx-bt"></i></span>
+<span class="fx-r"><i class="fx-av fx-a1"></i><i class="fx-bs"><i class="fx-b1"></i><i class="fx-b2"></i></i></span>
+<span class="fx-r fx-on"><i class="fx-av fx-a2"></i><i class="fx-bs"><i class="fx-b1"></i><i class="fx-b2"></i></i></span>
+<span class="fx-r"><i class="fx-av fx-a3"></i><i class="fx-bs"><i class="fx-b1"></i><i class="fx-b2"></i></i></span></div>
+<span class="fx-s7c-wire"><i></i></span>
+<span class="fx-s7c-mk"><img src="https://flexium.hu/wp-content/uploads/2023/03/logo_small.webp" alt="" width="615" height="615" loading="lazy" decoding="async"></span>
+</div>
+<div class="fx-s7c-body">
+<div class="fx-s7c-hd"><span class="fx-fp-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"></path><path d="m18 15-2-2"></path><path d="m15 18-2-2"></path></svg></span><h3 class="fx-s7c-h3 fx-h3 fx-h3--compact" id="s7a-t1">CRM</h3></div>
+<p class="fx-s7c-p">A Flexium saját CRM modulja lefedi az alap ügyfél- és érdeklődőkezelést, de igény esetén összekapcsoljuk külső CRM rendszerrel is, ha erősebb front office-ra van szükség. Így az ajánlatok, partnerek és aktivitások egy adatbázisba kerülnek.</p>
+<a class="fx-fp-more fx-s7c-more" href="https://flexium.hu/crm/" aria-describedby="s7a-t1">Olvasd tovább <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+</div>
+</article>
+<article class="fx-s7c-card" data-k="webshop" data-icon="flaticon-webshop">
+<div class="fx-s7c-vis" aria-hidden="true">
+<div class="fx-s7c-ui fx-s7c-win">
+<span class="fx-tb"><i></i><i></i><i></i><i class="fx-ur"></i></span>
+<span class="fx-gr"><span class="fx-pr"><i class="fx-im fx-i1"></i><i class="fx-b1"></i></span><span class="fx-pr"><i class="fx-im fx-i2"></i><i class="fx-b1"></i></span><span class="fx-pr"><i class="fx-im fx-i3"></i><i class="fx-b1"></i></span></span></div>
+<span class="fx-s7c-wire"><i></i></span>
+<span class="fx-s7c-mk"><img src="https://flexium.hu/wp-content/uploads/2023/03/logo_small.webp" alt="" width="615" height="615" loading="lazy" decoding="async"></span>
+</div>
+<div class="fx-s7c-body">
+<div class="fx-s7c-hd"><span class="fx-fp-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="21" r="1"></circle><circle cx="19" cy="21" r="1"></circle><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path></svg></span><h3 class="fx-s7c-h3 fx-h3 fx-h3--compact" id="s7a-t2">Webshop</h3></div>
+<p class="fx-s7c-p">A Flexium ERP rendszer rugalmas webshop integrációval központosítja online értékesítését. Egyedi, Unas vagy egyéb áruházát is összekötjük az ERP-vel, így mindent egyetlen adatbázisban kezelhet.</p>
+<a class="fx-fp-more fx-s7c-more" href="https://flexium.hu/webshop/" aria-describedby="s7a-t2">Olvasd tovább <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+</div>
+</article>
+<article class="fx-s7c-card" data-k="pda" data-icon="flxicon2-rfid">
+<div class="fx-s7c-vis" aria-hidden="true">
+<div class="fx-s7c-dev"><span class="fx-sc"><i class="fx-bc"></i><i class="fx-ln"></i></span><span class="fx-kb"><i></i><i></i><i></i></span></div>
+<span class="fx-s7c-wire fx-s7c-wire--rt"><i></i></span>
+<span class="fx-s7c-mk"><img src="https://flexium.hu/wp-content/uploads/2023/03/logo_small.webp" alt="" width="615" height="615" loading="lazy" decoding="async"></span>
+</div>
+<div class="fx-s7c-body">
+<div class="fx-s7c-hd"><span class="fx-fp-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><path d="M8 7v10"></path><path d="M12 7v10"></path><path d="M17 7v10"></path></svg></span><h3 class="fx-s7c-h3 fx-h3 fx-h3--compact" id="s7a-t3">PDA</h3></div>
+<p class="fx-s7c-p">A PDA megoldás natív Flexium integrációval működik, ezért a raktári és gyártási műveletek közvetlenül az ERP-be kerülnek, valós időben. Ipari kivitelű, vonalkód- és QR-kódolvasással rendelkező, Android alapú eszközökre fejlesztett megoldás.</p>
+<a class="fx-fp-more fx-s7c-more" href="https://flexium.hu/pda/" aria-describedby="s7a-t3">Olvasd tovább <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+</div>
+</article>
+</div>
+<div class="fx-s7c-band fx-rv" aria-hidden="true">
+<span class="fx-s7c-ext"><span class="fx-s7c-apps"><i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></i><i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></svg></i><i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg></i></span><span class="fx-s7c-ext-t">egyedi, külső szoftvereket</span></span>
+<span class="fx-s7c-flow"><span class="fx-s7c-plug"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22v-5"></path><path d="M9 8V2"></path><path d="M15 8V2"></path><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"></path></svg></span><i class="fx-dt"></i><i class="fx-dt"></i><i class="fx-dt"></i></span>
+<span class="fx-s7c-brand"><span class="fx-s7c-mk"><img src="https://flexium.hu/wp-content/uploads/2023/03/logo_small.webp" alt="" width="615" height="615" loading="lazy" decoding="async"></span><b>Flexium ERP</b></span>
+</div>
+</div>
+</section>
+<!-- ========== s08 · MINKET VÁLASZTOTTAK ========== -->
+<!-- ========== s08 · MINKET VÁLASZTOTTAK (v9 B: végtelen szalag) ========== -->
+<section id="s08-referenciak" class="fx-fp-sec fx-s8m">
+<div class="fx-fp-in">
+<div class="fx-fp-head fx-fp-head--c fx-rv fx-head fx-head--center">
+
+<h2 class="fx-fp-h2 fx-h2">Minket választottak</h2>
+</div>
+</div>
+<div class="fx-s8m-wrap fx-rv">
+<svg class="fx-s8-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="fxToneDark" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.5333 -0.4667 -0.4667 0 0.56 -0.4667 0.5333 -0.4667 0 0.56 -0.4667 -0.4667 0.5333 0 0.56 0 0 0 1 0"></feColorMatrix></filter></svg>
+<div class="fx-s8m-row" data-dir="l">
+<ul class="fx-s8m-track">
+<li><a class="fx-s8m-tile" href="http://www.mayekawa.eu/hungary/" target="_blank" rel="noopener"><img src="https://flexium.hu/wp-content/uploads/2024/02/mayekava.webp" style="--w:169.7;--h:45.4;--mt:-11.4;--mr:-2.1;--mb:-12.1;--ml:-3.5" alt="Mayekawa" loading="lazy"></a></li>
+<li><a class="fx-s8m-tile" href="https://adoblog.hu/" target="_blank" rel="noopener"><img src="https://flexium.hu/wp-content/uploads/2024/02/adoblog-partner.webp" style="--w:164.3;--h:31.1;--mt:0;--mr:0;--mb:0;--ml:-0.3" alt="Adóblog" loading="lazy"></a></li>
+<li><a class="fx-s8m-tile" href="https://www.amiitalia.com/" target="_blank" rel="noopener"><img src="https://flexium.hu/wp-content/uploads/2024/02/Ami_Italy.webp" style="--w:168.6;--h:53.5;--mt:-4;--mr:-5.8;--mb:-2.7;--ml:-4.5" alt="Ami Italia" loading="lazy"></a></li>
+<li data-tone="dark"><a class="fx-s8m-tile" href="https://www.dobakestarsa.hu/" target="_blank" rel="noopener"><img src="https://flexium.hu/wp-content/uploads/2024/02/Dobakestarsa.png" style="--w:164;--h:16.4;--mt:-3.9;--mr:0;--mb:0;--ml:0" alt="Dobak és társa" loading="lazy"></a></li>
+<li><a class="fx-s8m-tile" href="https://www.paper-trade.hu/" target="_blank" rel="noopener"><img src="https://flexium.hu/wp-content/uploads/2024/02/papertrade_logo-1024x281.webp" style="--w:166.4;--h:45.7;--mt:-2;--mr:0;--mb:0;--ml:-2.4" alt="Paper Trade" loading="lazy"></a></li>
+<li><a class="fx-s8m-tile" href="http://www.tvt.hu/" target="_blank" rel="noopener"><img src="https://flexium.hu/wp-content/uploads/2023/08/logo_tvt.webp" style="--w:95.5;--h:53.1;--mt:-1.3;--mr:-1.3;--mb:-0.4;--ml:-1.4" alt="TVT Vagyonvédelmi Zrt." loading="lazy"></a></li>
+<li><a class="fx-s8m-tile" href="https://cool4u.hu/" target="_blank" rel="noopener"><img src="https://flexium.hu/wp-content/uploads/2024/02/Cool4U.webp" style="--w:163.1;--h:44.7;--mt:0;--mr:0;--mb:0;--ml:-1" alt="Cool4U" loading="lazy"></a></li>
+<li><a class="fx-s8m-tile" href="https://www.energofish.hu/" target="_blank" rel="noopener"><img src="https://flexium.hu/wp-content/uploads/2024/05/images.webp" style="--w:78.7;--h:78.7;--mt:-7.2;--mr:0;--mb:-9.5;--ml:-2.7" alt="Energofish" loading="lazy"></a></li>
+<li><a class="fx-s8m-tile" href="https://www.homecontrol.hu/" target="_blank" rel="noopener"><img src="https://flexium.hu/wp-content/uploads/2023/08/logo_homecontroll.webp" style="--w:157.7;--h:45.1;--mt:-4.1;--mr:-1;--mb:-2;--ml:-4.1" alt="HomeControl" loading="lazy"></a></li>
+<li><a class="fx-s8m-tile" href="https://stiefel.hu/" target="_blank" rel="noopener"><img src="https://flexium.hu/wp-content/uploads/2024/02/Stiefel_logo_magas_kicsi.webp" style="--w:164;--h:39.3;--mt:-12.8;--mr:0;--mb:-12.8;--ml:0" alt="Stiefel" loading="lazy"></a></li>
+<li aria-hidden="true"><a class="fx-s8m-tile" href="http://www.mayekawa.eu/hungary/" target="_blank" rel="noopener" tabindex="-1"><img src="https://flexium.hu/wp-content/uploads/2024/02/mayekava.webp" style="--w:169.7;--h:45.4;--mt:-11.4;--mr:-2.1;--mb:-12.1;--ml:-3.5" alt="Mayekawa" loading="lazy"></a></li>
+<li aria-hidden="true"><a class="fx-s8m-tile" href="https://adoblog.hu/" target="_blank" rel="noopener" tabindex="-1"><img src="https://flexium.hu/wp-content/uploads/2024/02/adoblog-partner.webp" style="--w:164.3;--h:31.1;--mt:0;--mr:0;--mb:0;--ml:-0.3" alt="Adóblog" loading="lazy"></a></li>
+<li aria-hidden="true"><a class="fx-s8m-tile" href="https://www.amiitalia.com/" target="_blank" rel="noopener" tabindex="-1"><img src="https://flexium.hu/wp-content/uploads/2024/02/Ami_Italy.webp" style="--w:168.6;--h:53.5;--mt:-4;--mr:-5.8;--mb:-2.7;--ml:-4.5" alt="Ami Italia" loading="lazy"></a></li>
+<li data-tone="dark" aria-hidden="true"><a class="fx-s8m-tile" href="https://www.dobakestarsa.hu/" target="_blank" rel="noopener" tabindex="-1"><img src="https://flexium.hu/wp-content/uploads/2024/02/Dobakestarsa.png" style="--w:164;--h:16.4;--mt:-3.9;--mr:0;--mb:0;--ml:0" alt="Dobak és társa" loading="lazy"></a></li>
+<li aria-hidden="true"><a class="fx-s8m-tile" href="https://www.paper-trade.hu/" target="_blank" rel="noopener" tabindex="-1"><img src="https://flexium.hu/wp-content/uploads/2024/02/papertrade_logo-1024x281.webp" style="--w:166.4;--h:45.7;--mt:-2;--mr:0;--mb:0;--ml:-2.4" alt="Paper Trade" loading="lazy"></a></li>
+<li aria-hidden="true"><a class="fx-s8m-tile" href="http://www.tvt.hu/" target="_blank" rel="noopener" tabindex="-1"><img src="https://flexium.hu/wp-content/uploads/2023/08/logo_tvt.webp" style="--w:95.5;--h:53.1;--mt:-1.3;--mr:-1.3;--mb:-0.4;--ml:-1.4" alt="TVT Vagyonvédelmi Zrt." loading="lazy"></a></li>
+<li aria-hidden="true"><a class="fx-s8m-tile" href="https://cool4u.hu/" target="_blank" rel="noopener" tabindex="-1"><img src="https://flexium.hu/wp-content/uploads/2024/02/Cool4U.webp" style="--w:163.1;--h:44.7;--mt:0;--mr:0;--mb:0;--ml:-1" alt="Cool4U" loading="lazy"></a></li>
+<li aria-hidden="true"><a class="fx-s8m-tile" href="https://www.energofish.hu/" target="_blank" rel="noopener" tabindex="-1"><img src="https://flexium.hu/wp-content/uploads/2024/05/images.webp" style="--w:78.7;--h:78.7;--mt:-7.2;--mr:0;--mb:-9.5;--ml:-2.7" alt="Energofish" loading="lazy"></a></li>
+<li aria-hidden="true"><a class="fx-s8m-tile" href="https://www.homecontrol.hu/" target="_blank" rel="noopener" tabindex="-1"><img src="https://flexium.hu/wp-content/uploads/2023/08/logo_homecontroll.webp" style="--w:157.7;--h:45.1;--mt:-4.1;--mr:-1;--mb:-2;--ml:-4.1" alt="HomeControl" loading="lazy"></a></li>
+<li aria-hidden="true"><a class="fx-s8m-tile" href="https://stiefel.hu/" target="_blank" rel="noopener" tabindex="-1"><img src="https://flexium.hu/wp-content/uploads/2024/02/Stiefel_logo_magas_kicsi.webp" style="--w:164;--h:39.3;--mt:-12.8;--mr:0;--mb:-12.8;--ml:0" alt="Stiefel" loading="lazy"></a></li>
+</ul>
+</div>
+<div class="fx-s8m-row" data-dir="r">
+<ul class="fx-s8m-track">
+<li><span class="fx-s8m-tile"><img src="https://flexium.hu/wp-content/uploads/2024/02/trezex-e1715799665877.webp" style="--w:161.1;--h:40.3;--mt:-7.3;--mr:-0.8;--mb:-3.2;--ml:0" alt="Trezex" loading="lazy"></span></li>
+<li><a class="fx-s8m-tile" href="https://www.rel-con.hu/new/" target="_blank" rel="noopener"><img src="https://flexium.hu/wp-content/uploads/2024/02/cropped-RC_logo_RGB_300dpi.webp" style="--w:164;--h:40.2;--mt:0;--mr:0;--mb:0;--ml:0" alt="Reliable connection" loading="lazy"></a></li>
+<li><a class="fx-s8m-tile" href="https://sanxo.hu/" target="_blank" rel="noopener"><img src="https://flexium.hu/wp-content/uploads/2023/08/logo_sanxo.webp" style="--w:84.7;--h:56.6;--mt:0;--mr:0;--mb:0;--ml:0" alt="Sanxo" loading="lazy"></a></li>
+<li><a class="fx-s8m-tile" href="https://mangold.hu/" target="_blank" rel="noopener"><img src="https://flexium.hu/wp-content/uploads/2024/02/Mangal-ilona.webp" style="--w:94.4;--h:64.2;--mt:-0.3;--mr:-1.3;--mb:-1.9;--ml:-1.3" alt="Mangal Ilona" loading="lazy"></a></li>
+<li><a class="fx-s8m-tile" href="https://theissdrive.com/" target="_blank" rel="noopener"><img src="https://flexium.hu/wp-content/uploads/2023/08/logo_THEISS-1.webp" style="--w:157.9;--h:58.7;--mt:-12.3;--mr:-8.8;--mb:-9.2;--ml:-7.6" alt="Theiss" loading="lazy"></a></li>
+<li><a class="fx-s8m-tile" href="https://www.iramko.com/" target="_blank" rel="noopener"><img src="https://flexium.hu/wp-content/uploads/2023/08/logo_iramko.webp" style="--w:185.5;--h:76.7;--mt:-16.6;--mr:-20.7;--mb:-19.7;--ml:-19.7" alt="Iramko" loading="lazy"></a></li>
+<li><a class="fx-s8m-tile" href="https://www.pannonmatics.hu/hu/" target="_blank" rel="noopener"><img src="https://flexium.hu/wp-content/uploads/2023/08/panonnmatics_logo_web.png" style="--w:167.8;--h:34.4;--mt:-1.3;--mr:-1.9;--mb:-3.1;--ml:-1.9" alt="Pannonmatics" loading="lazy"></a></li>
+<li><a class="fx-s8m-tile" href="https://www.iramko.com/" target="_blank" rel="noopener"><img src="https://flexium.hu/wp-content/uploads/2023/08/logo_Iramko_vezerles.png" style="--w:164;--h:44.8;--mt:0;--mr:0;--mb:0;--ml:0" alt="Iramko" loading="lazy"></a></li>
+<li><a class="fx-s8m-tile" href="https://cadcamsolutions.hu/" target="_blank" rel="noopener"><img src="https://flexium.hu/wp-content/uploads/2023/08/logo_cadcam.webp" style="--w:130.5;--h:44;--mt:-1.5;--mr:-5.5;--mb:-3.3;--ml:-3" alt="Cadcam" loading="lazy"></a></li>
+<li><a class="fx-s8m-tile" href="https://bollershop.hu/" target="_blank" rel="noopener"><img src="https://flexium.hu/wp-content/uploads/2023/08/logo_aszk.webp" style="--w:47.4;--h:68;--mt:0;--mr:0;--mb:0;--ml:0" alt="Ász-kolbász" loading="lazy"></a></li>
+<li aria-hidden="true"><span class="fx-s8m-tile"><img src="https://flexium.hu/wp-content/uploads/2024/02/trezex-e1715799665877.webp" style="--w:161.1;--h:40.3;--mt:-7.3;--mr:-0.8;--mb:-3.2;--ml:0" alt="Trezex" loading="lazy"></span></li>
+<li aria-hidden="true"><a class="fx-s8m-tile" href="https://www.rel-con.hu/new/" target="_blank" rel="noopener" tabindex="-1"><img src="https://flexium.hu/wp-content/uploads/2024/02/cropped-RC_logo_RGB_300dpi.webp" style="--w:164;--h:40.2;--mt:0;--mr:0;--mb:0;--ml:0" alt="Reliable connection" loading="lazy"></a></li>
+<li aria-hidden="true"><a class="fx-s8m-tile" href="https://sanxo.hu/" target="_blank" rel="noopener" tabindex="-1"><img src="https://flexium.hu/wp-content/uploads/2023/08/logo_sanxo.webp" style="--w:84.7;--h:56.6;--mt:0;--mr:0;--mb:0;--ml:0" alt="Sanxo" loading="lazy"></a></li>
+<li aria-hidden="true"><a class="fx-s8m-tile" href="https://mangold.hu/" target="_blank" rel="noopener" tabindex="-1"><img src="https://flexium.hu/wp-content/uploads/2024/02/Mangal-ilona.webp" style="--w:94.4;--h:64.2;--mt:-0.3;--mr:-1.3;--mb:-1.9;--ml:-1.3" alt="Mangal Ilona" loading="lazy"></a></li>
+<li aria-hidden="true"><a class="fx-s8m-tile" href="https://theissdrive.com/" target="_blank" rel="noopener" tabindex="-1"><img src="https://flexium.hu/wp-content/uploads/2023/08/logo_THEISS-1.webp" style="--w:157.9;--h:58.7;--mt:-12.3;--mr:-8.8;--mb:-9.2;--ml:-7.6" alt="Theiss" loading="lazy"></a></li>
+<li aria-hidden="true"><a class="fx-s8m-tile" href="https://www.iramko.com/" target="_blank" rel="noopener" tabindex="-1"><img src="https://flexium.hu/wp-content/uploads/2023/08/logo_iramko.webp" style="--w:185.5;--h:76.7;--mt:-16.6;--mr:-20.7;--mb:-19.7;--ml:-19.7" alt="Iramko" loading="lazy"></a></li>
+<li aria-hidden="true"><a class="fx-s8m-tile" href="https://www.pannonmatics.hu/hu/" target="_blank" rel="noopener" tabindex="-1"><img src="https://flexium.hu/wp-content/uploads/2023/08/panonnmatics_logo_web.png" style="--w:167.8;--h:34.4;--mt:-1.3;--mr:-1.9;--mb:-3.1;--ml:-1.9" alt="Pannonmatics" loading="lazy"></a></li>
+<li aria-hidden="true"><a class="fx-s8m-tile" href="https://www.iramko.com/" target="_blank" rel="noopener" tabindex="-1"><img src="https://flexium.hu/wp-content/uploads/2023/08/logo_Iramko_vezerles.png" style="--w:164;--h:44.8;--mt:0;--mr:0;--mb:0;--ml:0" alt="Iramko" loading="lazy"></a></li>
+<li aria-hidden="true"><a class="fx-s8m-tile" href="https://cadcamsolutions.hu/" target="_blank" rel="noopener" tabindex="-1"><img src="https://flexium.hu/wp-content/uploads/2023/08/logo_cadcam.webp" style="--w:130.5;--h:44;--mt:-1.5;--mr:-5.5;--mb:-3.3;--ml:-3" alt="Cadcam" loading="lazy"></a></li>
+<li aria-hidden="true"><a class="fx-s8m-tile" href="https://bollershop.hu/" target="_blank" rel="noopener" tabindex="-1"><img src="https://flexium.hu/wp-content/uploads/2023/08/logo_aszk.webp" style="--w:47.4;--h:68;--mt:0;--mr:0;--mb:0;--ml:0" alt="Ász-kolbász" loading="lazy"></a></li>
+</ul>
+</div>
+</div>
+</section>
+<!-- ========== s09 · PÁLYÁZAT-SÁV ========== -->
+<!-- ========== s09 · PÁLYÁZAT: lebegő elem, jobbról úszik be, alul végig (v11) ========== -->
+
+<section id="s10-cta">
+<div class="fx-fp-in fx-rv">
+<div class="fx-cta-panel">
+<div class="fx-tex" aria-hidden="true" style="position:absolute;right:-10%;bottom:-30%;width:70%;height:130%;pointer-events:none"></div>
+<p class="fx-cta-chip">→ Következő lépés</p>
+<h2 class="fx-cta-h2">Ismerje meg a Flexium ERP-t</h2>
+<p class="fx-cta-p">Ha érdekli, hogyan működik mindez a gyakorlatban egy magyar fejlesztésű rendszerben, tekintse meg a Flexium ERP termékoldalt.</p>
+<div class="fx-cta-actions">
+<a class="fx-cta-btn" href="https://flexium.hu/flexium-erp/">Flexium ERP megismerése <span>→</span></a>
+<a class="fx-cta-link" href="https://flexium.hu/kapcsolat/">Vagy vegye fel velünk a kapcsolatot →</a>
+</div>
+</div>
+</div>
+<div class="fx-fp-float-sp" aria-hidden="true"></div>
+</section>
+
+</div>
+</div>
+<!-- floating grant bar (delete this div if the site already shows its own grant bar) -->
+<div class="fx-root fx-fl" id="fx-home-fl" lang="hu"><div class="fx-fp">
+<aside id="s09-palyazat" class="fx-fp-float">
+<div class="fx-fp-float-in">
+<span class="fx-fp-float-ic" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="3" x2="21" y1="22" y2="22"></line><line x1="6" x2="6" y1="18" y2="11"></line><line x1="10" x2="10" y1="18" y2="11"></line><line x1="14" x2="14" y1="18" y2="11"></line><line x1="18" x2="18" y1="18" y2="11"></line><polygon points="12 2 20 7 4 7"></polygon></svg></span>
+<p class="fx-fp-float-t">Fedezze fel aktuális pályázatainkat!</p>
+<a class="fx-fp-float-btn" href="https://flexium.hu/dokumentacio/tudasbazis/aktualis-palyazatok/">Részletek <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<button class="fx-fp-float-x" type="button" aria-label="Bezárás"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+</div>
+</aside>
+</div></div>
+<script>
+/* Flexium Főoldal v17 (HU) page script: hero slider, partner-logo sizing, reveal on scroll, team-photo parallax, floating grant bar, full-bleed scrollbar measurement. Base64-packed so the WordPress editor cannot rewrite its characters. Vanilla JS, IIFE, works only inside #fx-home and #fx-home-fl; all content is visible without JS. */
+(function(){var c="KGZ1bmN0aW9uKCl7CiJ1c2Ugc3RyaWN0IjsKZnVuY3Rpb24gaW5pdCgpewp2YXIgcm9vdD1kb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnZngtaG9tZScpO2lmKCFyb290fHxyb290LmdldEF0dHJpYnV0ZSgnZGF0YS1meC1qcycpKXJldHVybjtyb290LnNldEF0dHJpYnV0ZSgnZGF0YS1meC1qcycsJ2luaXQnKTsKdmFyIFJNPXdpbmRvdy5tYXRjaE1lZGlhJiZ3aW5kb3cubWF0Y2hNZWRpYSgnKHByZWZlcnMtcmVkdWNlZC1tb3Rpb246IHJlZHVjZSknKS5tYXRjaGVzOwpmdW5jdGlvbiBzYWZlKGYpe3RyeXtmKCl9Y2F0Y2goZSl7aWYod2luZG93LmNvbnNvbGUpY29uc29sZS53YXJuKCdbZmxleGl1bV0nLGUpfX0KZnVuY3Rpb24gdmgoKXtyZXR1cm4gd2luZG93LmlubmVySGVpZ2h0fHxkb2N1bWVudC5kb2N1bWVudEVsZW1lbnQuY2xpZW50SGVpZ2h0fHwwfQpmdW5jdGlvbiBzYncoKXt2YXIgdz13aW5kb3cuaW5uZXJXaWR0aC1kb2N1bWVudC5kb2N1bWVudEVsZW1lbnQuY2xpZW50V2lkdGg7cm9vdC5zdHlsZS5zZXRQcm9wZXJ0eSgnLS1meC1zYncnLCh3PjAmJnc8NDA/dzowKSsncHgnKX0Kc2J3KCk7d2luZG93LmFkZEV2ZW50TGlzdGVuZXIoJ3Jlc2l6ZScsc2J3KTt3aW5kb3cuYWRkRXZlbnRMaXN0ZW5lcignbG9hZCcsc2J3KTtzZXRUaW1lb3V0KHNidyw2MDApOwoKLyogaGVybyBzbGlkZXI6IGF1dG9wbGF5IDYuNSBzIHdpdGggcHJvZ3Jlc3MgYmFyLCBwYXVzZXMgb24gaG92ZXIgLyBmb2N1cyAvIGhpZGRlbiB0YWIsIGFycm93cywga2V5Ym9hcmQsIHN3aXBlOyBubyBhdXRvcGxheSB3aXRoIHJlZHVjZWQgbW90aW9uICovCnNhZmUoZnVuY3Rpb24oKXtbXS5mb3JFYWNoLmNhbGwocm9vdC5xdWVyeVNlbGVjdG9yQWxsKCdbZGF0YS1oMTJdJyksZnVuY3Rpb24oaCl7CnZhciBzbGlkZXM9W10uc2xpY2UuY2FsbChoLnF1ZXJ5U2VsZWN0b3JBbGwoJy5meC1oMTItc2xpZGUnKSksdGFicz1bXS5zbGljZS5jYWxsKGgucXVlcnlTZWxlY3RvckFsbCgnLmZ4LWgxMi10YWInKSk7CnZhciBuPXNsaWRlcy5sZW5ndGgsaT0wLFQ9cGFyc2VJbnQoaC5nZXRBdHRyaWJ1dGUoJ2RhdGEtaW50ZXJ2YWwnKSwxMCl8fDY1MDAsdGltZXI9bnVsbCxsZWZ0PVQsdDA9MCxwYXVzZWQ9ZmFsc2UsYXV0bz0hUk07CmlmKCFuKXJldHVybjsKaC5zdHlsZS5zZXRQcm9wZXJ0eSgnLS1oMTItdCcsVCsnbXMnKTsKaWYoIWF1dG8paC5jbGFzc0xpc3QuYWRkKCdmeC1pcy1zdGF0aWMnKTsKZnVuY3Rpb24gc2hvdyhrKXtpPShrK24pJW47CnNsaWRlcy5mb3JFYWNoKGZ1bmN0aW9uKHMsail7dmFyIG9uPWo9PT1pO3MuY2xhc3NMaXN0LnRvZ2dsZSgnZngtaXMtYWN0aXZlJyxvbik7cy5zZXRBdHRyaWJ1dGUoJ2FyaWEtaGlkZGVuJyxvbj8nZmFsc2UnOid0cnVlJyk7CltdLmZvckVhY2guY2FsbChzLnF1ZXJ5U2VsZWN0b3JBbGwoJ2EsYnV0dG9uJyksZnVuY3Rpb24oZWwpe2lmKG9uKWVsLnJlbW92ZUF0dHJpYnV0ZSgndGFiaW5kZXgnKTtlbHNlIGVsLnNldEF0dHJpYnV0ZSgndGFiaW5kZXgnLCctMScpfSl9KTsKdGFicy5mb3JFYWNoKGZ1bmN0aW9uKHQsail7dC5jbGFzc0xpc3QucmVtb3ZlKCdmeC1pcy1hY3RpdmUnKTt0LmNsYXNzTGlzdC50b2dnbGUoJ2Z4LWlzLWRvbmUnLGo8aSk7dC5zZXRBdHRyaWJ1dGUoJ2FyaWEtc2VsZWN0ZWQnLGo9PT1pPyd0cnVlJzonZmFsc2UnKX0pOwppZih0YWJzW2ldKXt2b2lkIHRhYnNbaV0ub2Zmc2V0V2lkdGg7dGFic1tpXS5jbGFzc0xpc3QuYWRkKCdmeC1pcy1hY3RpdmUnKX0KbGVmdD1UO3NjaGVkdWxlKCl9CmZ1bmN0aW9uIHNjaGVkdWxlKCl7Y2xlYXJUaW1lb3V0KHRpbWVyKTtpZighYXV0b3x8cGF1c2VkKXJldHVybjt0MD1EYXRlLm5vdygpO3RpbWVyPXNldFRpbWVvdXQoZnVuY3Rpb24oKXtzaG93KGkrMSl9LGxlZnQpfQpmdW5jdGlvbiBwYXVzZSgpe2lmKHBhdXNlZClyZXR1cm47cGF1c2VkPXRydWU7aC5jbGFzc0xpc3QuYWRkKCdmeC1pcy1wYXVzZWQnKTtjbGVhclRpbWVvdXQodGltZXIpO2xlZnQ9TWF0aC5tYXgoMCxsZWZ0LShEYXRlLm5vdygpLXQwKSl9CmZ1bmN0aW9uIHJlc3VtZSgpe2lmKCFwYXVzZWQpcmV0dXJuO3BhdXNlZD1mYWxzZTtoLmNsYXNzTGlzdC5yZW1vdmUoJ2Z4LWlzLXBhdXNlZCcpO3NjaGVkdWxlKCl9CnRhYnMuZm9yRWFjaChmdW5jdGlvbih0LGope3QuYWRkRXZlbnRMaXN0ZW5lcignY2xpY2snLGZ1bmN0aW9uKCl7c2hvdyhqKX0pfSk7CnZhciBwdj1oLnF1ZXJ5U2VsZWN0b3IoJ1tkYXRhLWgxMi1wcmV2XScpLG54PWgucXVlcnlTZWxlY3RvcignW2RhdGEtaDEyLW5leHRdJyk7CmlmKHB2KXB2LmFkZEV2ZW50TGlzdGVuZXIoJ2NsaWNrJyxmdW5jdGlvbigpe3Nob3coaS0xKX0pOwppZihueClueC5hZGRFdmVudExpc3RlbmVyKCdjbGljaycsZnVuY3Rpb24oKXtzaG93KGkrMSl9KTsKaC5hZGRFdmVudExpc3RlbmVyKCdtb3VzZWVudGVyJyxwYXVzZSk7aC5hZGRFdmVudExpc3RlbmVyKCdtb3VzZWxlYXZlJyxyZXN1bWUpOwpoLmFkZEV2ZW50TGlzdGVuZXIoJ2ZvY3VzaW4nLHBhdXNlKTtoLmFkZEV2ZW50TGlzdGVuZXIoJ2ZvY3Vzb3V0JyxmdW5jdGlvbihlKXtpZighaC5jb250YWlucyhlLnJlbGF0ZWRUYXJnZXQpKXJlc3VtZSgpfSk7CmRvY3VtZW50LmFkZEV2ZW50TGlzdGVuZXIoJ3Zpc2liaWxpdHljaGFuZ2UnLGZ1bmN0aW9uKCl7aWYoZG9jdW1lbnQuaGlkZGVuKXBhdXNlKCk7ZWxzZSBpZighaC5tYXRjaGVzKCc6aG92ZXInKSlyZXN1bWUoKX0pOwpoLmFkZEV2ZW50TGlzdGVuZXIoJ2tleWRvd24nLGZ1bmN0aW9uKGUpe2lmKGUua2V5PT09J0Fycm93UmlnaHQnKXNob3coaSsxKTtlbHNlIGlmKGUua2V5PT09J0Fycm93TGVmdCcpc2hvdyhpLTEpfSk7CnZhciB4MD1udWxsOwpoLmFkZEV2ZW50TGlzdGVuZXIoJ3RvdWNoc3RhcnQnLGZ1bmN0aW9uKGUpe3gwPWUudG91Y2hlc1swXS5jbGllbnRYO3BhdXNlKCl9LHtwYXNzaXZlOnRydWV9KTsKaC5hZGRFdmVudExpc3RlbmVyKCd0b3VjaGVuZCcsZnVuY3Rpb24oZSl7aWYoeDA9PT1udWxsKXJldHVybjt2YXIgZHg9ZS5jaGFuZ2VkVG91Y2hlc1swXS5jbGllbnRYLXgwO2lmKE1hdGguYWJzKGR4KT40MClzaG93KGR4PDA/aSsxOmktMSk7eDA9bnVsbDtyZXN1bWUoKX0se3Bhc3NpdmU6dHJ1ZX0pOwpzaG93KDApOwp9KX0pOwoKLyogcGFydG5lciBsb2dvczogb3B0aWNhbCBzaXplIGVxdWFsaXNhdGlvbiAqLwpmdW5jdGlvbiBub3JtKCl7W10uZm9yRWFjaC5jYWxsKHJvb3QucXVlcnlTZWxlY3RvckFsbCgnW2RhdGEtbm9ybV0nKSxmdW5jdGlvbih1bCl7dmFyIGNzPWdldENvbXB1dGVkU3R5bGUodWwpLEE9cGFyc2VGbG9hdChjcy5nZXRQcm9wZXJ0eVZhbHVlKCctLWxhJykpfHw0ODAwLE1XPXBhcnNlRmxvYXQoY3MuZ2V0UHJvcGVydHlWYWx1ZSgnLS1sdycpKXx8MTgwLE1IPXBhcnNlRmxvYXQoY3MuZ2V0UHJvcGVydHlWYWx1ZSgnLS1saCcpKXx8NjQsanVzdD11bC5oYXNBdHRyaWJ1dGUoJ2RhdGEtanVzdCcpOwpbXS5mb3JFYWNoLmNhbGwodWwucXVlcnlTZWxlY3RvckFsbCgnaW1nJyksZnVuY3Rpb24oaW1nKXtmdW5jdGlvbiBnbygpe3ZhciBudz1pbWcubmF0dXJhbFdpZHRoLG5oPWltZy5uYXR1cmFsSGVpZ2h0O2lmKCFud3x8IW5oKXJldHVybjt2YXIgbGk9aW1nLmNsb3Nlc3QoJ2xpJykscj1udy9uaCxiPXBhcnNlRmxvYXQobGkmJmxpLmdldEF0dHJpYnV0ZSgnZGF0YS1ib29zdCcpKXx8MSx3PU1hdGguc3FydChBKnIpLGhoPXcvcjsKaWYoaGg+TUgpe2hoPU1IO3c9aGgqcn1pZih3Pk1XKXt3PU1XO2hoPXcvcn13Kj1iO2hoKj1iO2ltZy5zdHlsZS53aWR0aD1NYXRoLnJvdW5kKHcpKydweCc7aW1nLnN0eWxlLmhlaWdodD1NYXRoLnJvdW5kKGhoKSsncHgnOwppZihqdXN0JiZsaSlsaS5zdHlsZS5zZXRQcm9wZXJ0eSgnLS1yJyxNYXRoLm1heCgxLE1hdGgubWluKDMuMixyKSkudG9GaXhlZCgyKSl9CmlmKGltZy5jb21wbGV0ZSYmaW1nLm5hdHVyYWxXaWR0aClnbygpO2Vsc2UgaW1nLmFkZEV2ZW50TGlzdGVuZXIoJ2xvYWQnLGdvLHtvbmNlOnRydWV9KX0pfSl9CnNhZmUobm9ybSk7dmFyIG50O3dpbmRvdy5hZGRFdmVudExpc3RlbmVyKCdyZXNpemUnLGZ1bmN0aW9uKCl7Y2xlYXJUaW1lb3V0KG50KTtudD1zZXRUaW1lb3V0KGZ1bmN0aW9uKCl7c2FmZShub3JtKX0sMTIwKX0pOwoKLyogZmxvYXRpbmcgZ3JhbnQgYmFyOiBzbGlkZXMgaW4gYWZ0ZXIgMS44IHM7IGNsb3NpbmcgaXQgaXMgcmVtZW1iZXJlZCBmb3IgdGhlIHNlc3Npb24gKHNhbWUga2V5IGFzIHRoZSBsaXZlIHNpdGUpICovCnNhZmUoZnVuY3Rpb24oKXt2YXIgdz1kb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnZngtaG9tZS1mbCcpLGY9dyYmdy5xdWVyeVNlbGVjdG9yKCcuZngtZnAtZmxvYXQnKTtpZighZilyZXR1cm47dmFyIEs9J3BhbHlhemF0LWRpc21pc3NlZCc7CnRyeXtpZihzZXNzaW9uU3RvcmFnZS5nZXRJdGVtKEspPT09JzEnKXtmLmhpZGRlbj10cnVlO3JldHVybn19Y2F0Y2goZSl7fQpzZXRUaW1lb3V0KGZ1bmN0aW9uKCl7Zi5jbGFzc0xpc3QuYWRkKCdmeC1pcy1vbicpfSxSTT80MDA6MTgwMCk7CnZhciB4PWYucXVlcnlTZWxlY3RvcignLmZ4LWZwLWZsb2F0LXgnKTtpZih4KXguYWRkRXZlbnRMaXN0ZW5lcignY2xpY2snLGZ1bmN0aW9uKCl7Zi5jbGFzc0xpc3QucmVtb3ZlKCdmeC1pcy1vbicpO3RyeXtzZXNzaW9uU3RvcmFnZS5zZXRJdGVtKEssJzEnKX1jYXRjaChlKXt9c2V0VGltZW91dChmdW5jdGlvbigpe2YuaGlkZGVuPXRydWV9LDY1MCl9KX0pOwoKcm9vdC5zZXRBdHRyaWJ1dGUoJ2RhdGEtZngtanMnLCdvaycpOwppZihSTSlyZXR1cm47CgovKiB0ZWFtIHBob3RvOiBzdWJ0bGUgcGFyYWxsYXggKi8KdmFyIHRJbWc9cm9vdC5xdWVyeVNlbGVjdG9yKCcuZngtZnAtdGVhbS1pbWcnKTsKZnVuY3Rpb24gcHgoKXtpZighdEltZylyZXR1cm47dmFyIHI9dEltZy5wYXJlbnRFbGVtZW50LmdldEJvdW5kaW5nQ2xpZW50UmVjdCgpLEg9dmgoKXx8MTtpZihyLmJvdHRvbTwwfHxyLnRvcD5IKXJldHVybjsKdmFyIHA9KHIudG9wK3IuaGVpZ2h0LzItSC8yKS8oSC8yK3IuaGVpZ2h0LzIpO3A9TWF0aC5tYXgoLTEsTWF0aC5taW4oMSxwKSk7dEltZy5zdHlsZS50cmFuc2Zvcm09J3RyYW5zbGF0ZTNkKDAsJysocCotNCkudG9GaXhlZCgyKSsnJSwwKSd9CnZhciB0az1mYWxzZTt3aW5kb3cuYWRkRXZlbnRMaXN0ZW5lcignc2Nyb2xsJyxmdW5jdGlvbigpe2lmKCF0ayl7dGs9dHJ1ZTtyZXF1ZXN0QW5pbWF0aW9uRnJhbWUoZnVuY3Rpb24oKXtzYWZlKHB4KTt0az1mYWxzZX0pfX0se3Bhc3NpdmU6dHJ1ZX0pOwp3aW5kb3cuYWRkRXZlbnRMaXN0ZW5lcigncmVzaXplJyxweCk7c2FmZShweCk7CgovKiByZXZlYWwgb24gc2Nyb2xsICovCmlmKCEoJ0ludGVyc2VjdGlvbk9ic2VydmVyJyBpbiB3aW5kb3cpKXJldHVybjsKdmFyIGVscz1yb290LnF1ZXJ5U2VsZWN0b3JBbGwoJy5meC1ydicpOwpyb290LmNsYXNzTGlzdC5hZGQoJ2Z4LXJ2LXJlYWR5Jyk7CnZhciBpbz1uZXcgSW50ZXJzZWN0aW9uT2JzZXJ2ZXIoZnVuY3Rpb24oZXMpe2VzLmZvckVhY2goZnVuY3Rpb24oZSl7aWYoZS5pc0ludGVyc2VjdGluZyl7ZS50YXJnZXQuY2xhc3NMaXN0LmFkZCgnZngtaXMtaW4nKTtpby51bm9ic2VydmUoZS50YXJnZXQpfX0pfSx7dGhyZXNob2xkOjAscm9vdE1hcmdpbjonMHB4IDBweCAtNDBweCAwcHgnfSk7CltdLmZvckVhY2guY2FsbChlbHMsZnVuY3Rpb24oZSl7aW8ub2JzZXJ2ZShlKX0pOwpmdW5jdGlvbiBudWRnZSgpe3ZhciBIPXZoKCk7W10uZm9yRWFjaC5jYWxsKHJvb3QucXVlcnlTZWxlY3RvckFsbCgnLmZ4LXJ2Om5vdCguZngtaXMtaW4pJyksZnVuY3Rpb24oZSl7dmFyIHI9ZS5nZXRCb3VuZGluZ0NsaWVudFJlY3QoKTtpZihyLnRvcDxIJiZyLmJvdHRvbT4wKWUuY2xhc3NMaXN0LmFkZCgnZngtaXMtaW4nKX0pfQpkb2N1bWVudC5hZGRFdmVudExpc3RlbmVyKCdzY3JvbGwnLG51ZGdlLHRydWUpO3dpbmRvdy5hZGRFdmVudExpc3RlbmVyKCdsb2FkJyxudWRnZSk7bnVkZ2UoKTtzZXRUaW1lb3V0KG51ZGdlLDMwMCk7CnNldFRpbWVvdXQoZnVuY3Rpb24oKXtbXS5mb3JFYWNoLmNhbGwoZWxzLGZ1bmN0aW9uKGUpe2UuY2xhc3NMaXN0LmFkZCgnZngtaXMtaW4nKX0pfSwxNTAwKTsKfQppZihkb2N1bWVudC5yZWFkeVN0YXRlPT09J2xvYWRpbmcnKWRvY3VtZW50LmFkZEV2ZW50TGlzdGVuZXIoJ0RPTUNvbnRlbnRMb2FkZWQnLGluaXQpO2Vsc2UgaW5pdCgpOwp9KSgpOwo=";var src;try{src=decodeURIComponent(escape(window.atob(c)))}catch(x){return}try{(new Function(src))()}catch(err){if(err&&err.name==="EvalError"){var el=document.createElement("script");el.src="data:text/javascript;base64,"+c;(document.body||document.documentElement).appendChild(el)}if(window.console)console.warn("[flexium] JS:",err)}})();
+</script>

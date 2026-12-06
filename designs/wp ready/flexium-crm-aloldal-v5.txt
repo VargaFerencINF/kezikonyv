@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="hu"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM | Flexium · v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:'Inter','Roboto',system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5;color:#1a1a2e;background:#fff;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:#662D91}a:hover{color:#4e2270}
+.rl2{--brand:#662D91;--brand-dark:#4e2270;--brand-deep:#3B1857;--ink:#1a1a2e;--sub:#6B7280;--body:#4B5563;--tint:#FAF6FA;--tint-2:#F5EBF5;--line:#E5E7EB;--lav:#E3CDF4}
+.rl2-inner{max-width:1240px;margin:0 auto}
+.rl2-head{max-width:760px;width:100%;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+.rl2-chip{display:block;background:none;font-size:13px;font-weight:600;color:#662D91;letter-spacing:2px;text-transform:uppercase;padding:0;margin:0}
+.rl2-chip--ar::before{content:"→ "}
+.rl2-h2{font-size:clamp(1.875rem,3.5vw,2.75rem);font-weight:700;color:#1A1A2E;line-height:1.2;letter-spacing:-0.01em;margin:0}
+.rl2-h3{font-size:1.25rem;font-weight:700;line-height:1.3;margin:0;color:#662D91}
+.rl2-ico{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:var(--tint-2);color:#662D91;flex:0 0 48px;transition:background-color .2s ease}
+.rl2-ico svg{width:24px;height:24px;stroke-width:1.6}
+.rl2 :focus-visible{outline:3px solid #662D91;outline-offset:3px;border-radius:8px}
+.rl2 figure{margin:0}
+/* WP theme list styles: kill bullets/markers; neutral list box reset (design list rules below carry !important on margin/padding so theme rules like .entry-content ul{margin…;padding-left…} cannot override them) */
+.rl2 ul,.rl2 ol{list-style:none!important;margin:0;padding:0}
+.rl2 li{list-style:none!important;margin:0;padding:0}
+.rl2 li::marker{content:none}
+.rl2 strong{color:var(--ink);font-weight:600}
+.tex{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjAwJyBoZWlnaHQ9JzgwMCcgdmlld0JveD0nMCAwIDEyMDAgODAwJyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSd4TWlkWU1pZCBzbGljZSc+PGcgZmlsbD0nbm9uZScgc3Ryb2tlPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTQpJyBzdHJva2Utd2lkdGg9JzEuNic+PHBhdGggZD0nTS02MCwyNTAgQzI1MCwxMzAgNTIwLDUyMCAxMjgwLDI5MCcvPjxwYXRoIGQ9J00tNjAsMzk1IEMyNjAsMjk1IDU0MCw2OTAgMTI4MCw0MzUnLz48cGF0aCBkPSdNLTYwLDU0MCBDMjQwLDQ0MCA1NjAsODMwIDEyODAsNTgwJy8+PHBhdGggZD0nTS02MCw2ODUgQzI4MCw2MDAgNTIwLDk3MCAxMjgwLDcyNScvPjwvZz48L3N2Zz4=");background-size:cover;background-position:center}
+
+/* ========== s01 HERO ========== */
+.crm-top{position:relative;background:var(--tint);overflow:hidden}
+#s01-hero{position:relative;padding:clamp(80px,11vh,140px) 80px 0}
+.crm-top::before{content:"";position:absolute;top:-180px;left:50%;transform:translateX(-50%);width:min(860px,92vw);height:480px;background:radial-gradient(ellipse at center,rgba(102,45,145,.10),rgba(102,45,145,0) 70%);pointer-events:none}
+.hero-inner{position:relative;display:flex;flex-direction:column;align-items:center}
+.hero-h1{font-size:clamp(40px,5.5vw,72px);font-weight:800;line-height:1.06;letter-spacing:-0.03em;color:#150a22;margin:0;text-align:center}
+
+/* ========== s02 BEVEZETŐ ========== */
+#s02-bevezeto{position:relative;padding:clamp(56px,7vh,72px) 80px clamp(88px,11vh,140px)}
+.bz-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,5vw,80px);align-items:center}
+.bz-figure{position:relative;padding-bottom:18%}
+.bz-main{position:relative;width:86%}
+.bz-plate{position:absolute;left:-22px;bottom:-22px;width:80%;height:80%;background:var(--brand);border-radius:24px;overflow:hidden;z-index:0}
+.bz-plate .tex{position:absolute;inset:0}
+.bz-photo{position:relative;z-index:1;border-radius:24px;overflow:hidden;background:#EFE6F3;box-shadow:0 24px 56px rgba(46,14,70,.18),0 2px 8px rgba(46,14,70,.06)}
+.bz-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.bz-photo--main{aspect-ratio:4/3}
+.bz-photo--sub{position:absolute;right:0;bottom:0;width:46%;aspect-ratio:1/1;border:6px solid #fff;border-radius:22px;z-index:2}
+.bz-story{max-width:560px;display:flex;flex-direction:column;gap:20px}
+.bz-p{margin:0;font-size:18px;line-height:1.7;color:var(--body);text-wrap:pretty}
+.bz-lead{display:block;margin-bottom:14px;font-size:21px;line-height:1.5;font-weight:500;color:#1A1A2E}
+.rl2.is-ready .bz-plate{animation:bzPlate .6s cubic-bezier(.22,.7,.24,1) .2s both}
+.rl2.is-ready .bz-photo--main{animation:bzRise .6s cubic-bezier(.22,.7,.24,1) .3s both}
+.rl2.is-ready .bz-photo--sub{animation:bzRise .6s cubic-bezier(.22,.7,.24,1) .45s both}
+.rl2.is-ready .bz-story{animation:bzFade .5s ease .5s both}
+@keyframes bzPlate{from{opacity:0;transform:translate(18px,-14px)}to{opacity:1;transform:none}}
+@keyframes bzRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes bzFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ========== s03 GYIK ========== */
+#s03-gyik{background:#fff;padding:clamp(80px,10vh,140px) 80px}
+.fq-list{max-width:920px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.fq-item{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .2s ease,box-shadow .25s ease}
+.fq-item[open]{border-color:#EFE2F3;box-shadow:0 18px 40px rgba(26,26,46,.07)}
+.fq-item>summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:16px;padding:22px clamp(20px,2.4vw,30px);transition:background-color .2s ease}
+.fq-item>summary:hover{background:var(--tint)}
+.fq-item>summary::-webkit-details-marker{display:none}
+.fq-num{flex:0 0 34px;height:34px;border-radius:10px;background:var(--tint-2);color:#4e2270;font-size:13px;font-weight:700;letter-spacing:.04em;display:inline-flex;align-items:center;justify-content:center;margin-top:-3px}
+.fq-q{flex:1;margin:0;font-size:17px;font-weight:600;color:var(--ink);line-height:1.4;letter-spacing:-0.01em}
+.fq-tog{flex:0 0 28px;height:28px;border-radius:50%;background:var(--tint);color:#662D91;display:inline-flex;align-items:center;justify-content:center;font-size:18px;font-weight:500;transition:transform .25s ease,background-color .25s ease,color .25s ease}
+.fq-item[open] .fq-tog{transform:rotate(45deg);background:#662D91;color:#fff}
+.fq-body{padding:0 clamp(20px,2.4vw,30px) 26px 70px;font-size:16px;line-height:1.75;color:var(--body)}
+.fq-body p{margin:0;text-wrap:pretty}
+
+/* ========== s04 ELŐNYÖK (#crmlink) ========== */
+.s04-elonyok{background:var(--tint);padding:clamp(80px,10vh,140px) 80px;scroll-margin-top:24px}
+.s04-elonyok .rl2-inner{display:flex;flex-direction:column;gap:clamp(40px,5vh,56px)}
+.bn-bento{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.bn-tile{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(24px,2.4vw,32px);display:flex;flex-direction:column;gap:16px;transition:transform .2s ease,box-shadow .2s ease}
+.bn-tile:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(26,26,46,.09)}
+.bn-tile:hover .rl2-ico{background:#EADCF2}
+.bn-tile--wide{grid-column:span 2}
+.bn-top{display:flex;align-items:center;gap:16px}
+.bn-tile--hi{background:var(--brand);border-color:var(--brand);color:#fff;position:relative;overflow:hidden;box-shadow:0 24px 54px rgba(102,45,145,.22)}
+.bn-tile--hi:hover{transform:none;box-shadow:0 30px 66px rgba(102,45,145,.3)}
+.bn-tile--hi>*{position:relative;z-index:1}
+.bn-tile--hi>.tex{position:absolute;right:-16%;bottom:-24%;width:90%;height:90%;pointer-events:none;z-index:0}
+.bn-tile--hi .rl2-ico{background:rgba(255,255,255,.16);color:#fff;width:56px;height:56px;flex:0 0 56px}
+.bn-tile--hi .rl2-ico svg{width:28px;height:28px}
+.bn-tile--hi:hover .rl2-ico{background:rgba(255,255,255,.22)}
+.bn-tile--hi .rl2-h3{color:#fff}
+.bn-tile--hi .bn-p{color:rgba(255,255,255,.9);font-size:17px;line-height:1.65}
+.bn-p{margin:0;font-size:16px;line-height:1.65;color:var(--sub);text-wrap:pretty}
+.bn-tile--wide .bn-p{max-width:62ch}
+
+/* ========== s05–s07 közös modul-blokk ========== */
+.md-h3{margin:0;display:flex;align-items:center;gap:14px;font-size:clamp(22px,2.4vw,28px);font-weight:700;line-height:1.2;letter-spacing:-0.01em;color:var(--ink)}
+.md-n{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:46px;padding:0 10px;border-radius:12px;background:var(--brand);color:#fff;font-size:18px;font-weight:800;letter-spacing:-0.02em;box-shadow:0 10px 24px rgba(102,45,145,.22)}
+.md-p{margin:0;font-size:17px;line-height:1.78;color:var(--body);text-wrap:pretty}
+.md-text{display:flex;flex-direction:column;gap:20px;min-width:0}
+.md-list{list-style:none;margin:0!important;padding:0!important;display:flex;flex-direction:column;gap:12px}
+.md-list li{position:relative;padding-left:22px!important;font-size:16px;line-height:1.7;color:var(--body)}
+.md-list li::before{content:"";position:absolute;left:0;top:11px;width:8px;height:8px;background:#662D91;border-radius:2px;transform:rotate(45deg)}
+
+/* ========== s05 CRM MODUL ========== */
+#s05-crm-modul{background:#fff;padding:clamp(80px,10vh,140px) 80px clamp(56px,7vh,80px)}
+#s05-crm-modul .rl2-inner{display:flex;flex-direction:column;gap:clamp(40px,5vh,56px)}
+.cm-block{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,4.5vw,64px);align-items:center}
+.cm-fig{background:var(--tint);border:1px solid #EFE2F3;border-radius:20px;padding:clamp(16px,2vw,24px)}
+.cm-fig img{width:100%;height:auto;display:block;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.cm-feat{display:flex;flex-direction:column;gap:20px}
+.cm-label{margin:0;font-size:18px;line-height:1.3;color:var(--ink)}
+.cm-label strong{font-weight:700}
+.cm-grid{list-style:none;margin:0!important;padding:0!important;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.cm-item{background:var(--tint);border:1px solid #EFE2F3;border-radius:16px;padding:22px 20px!important;display:flex;flex-direction:column;gap:14px;font-size:15.5px;line-height:1.5;font-weight:500;color:var(--ink);transition:transform .2s ease,box-shadow .2s ease}
+.cm-item:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(102,45,145,.10)}
+.cm-item .rl2-ico{background:#fff;width:44px;height:44px;flex:0 0 44px}
+.cm-item .rl2-ico svg{width:22px;height:22px}
+
+/* ========== s05 v2 · CRM MODUL · új grafika (Convergence hub) ========== */
+.cmv2-cmp{max-width:1400px;margin:0 auto;padding:0 80px;display:flex;align-items:center;gap:16px}
+.cmv2-cmp::before,.cmv2-cmp::after{content:"";flex:1;border-top:1px dashed var(--lav)}
+.cmv2-cmp span{padding:6px 14px;border-radius:100px;background:var(--tint-2);color:var(--brand-dark);font-size:13px;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.s05-crm-modul-v2{background:#fff;padding:clamp(80px,10vh,140px) 80px clamp(56px,7vh,80px);--cmv2-t1:var(--brand);--cmv2-t2:color-mix(in srgb,var(--brand) 86%,#fff);--cmv2-t3:color-mix(in srgb,var(--brand) 75%,#fff)}
+.s05-crm-modul-v2 .rl2-inner{display:flex;flex-direction:column;gap:clamp(40px,5vh,56px)}
+.s05-crm-modul-v2 .cmv2-t1{--tone:var(--cmv2-t1)}.s05-crm-modul-v2 .cmv2-t2{--tone:var(--cmv2-t2)}.s05-crm-modul-v2 .cmv2-t3{--tone:var(--cmv2-t3)}
+.s05-crm-modul-v2 .cmv2-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(18px,2.4vw,28px)}
+.s05-crm-modul-v2 .cmv2-graph{display:grid;grid-template-columns:minmax(0,54fr) minmax(56px,14fr) minmax(0,32fr);max-width:620px;margin:0 auto}
+.s05-crm-modul-v2 .cmv2-rows{list-style:none;margin:0!important;padding:0!important;display:grid;grid-template-rows:repeat(3,1fr)}
+.s05-crm-modul-v2 .cmv2-row{display:flex;padding:6px 0!important;container-type:inline-size}
+.s05-crm-modul-v2 .cmv2-card{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"b t" "b d";column-gap:12px;row-gap:2px;align-content:center;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 18px rgba(46,14,70,.05)}
+.s05-crm-modul-v2 .cmv2-badge{grid-area:b;align-self:start;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;background:var(--tone);color:#fff;font-size:14px;font-weight:800;line-height:1;box-shadow:0 6px 14px rgba(102,45,145,.2)}
+.s05-crm-modul-v2 .cmv2-title{grid-area:t;min-height:30px;display:flex;align-items:center;font-size:15px;font-weight:700;line-height:1.3;letter-spacing:-0.005em;color:var(--ink)}
+.s05-crm-modul-v2 .cmv2-desc{grid-area:d;margin:0;font-size:13.5px;line-height:1.5;color:var(--sub);text-wrap:pretty}
+@container (max-width:240px){.s05-crm-modul-v2 .cmv2-card{grid-template-areas:"b t" "d d";row-gap:8px}}
+.s05-crm-modul-v2 .cmv2-conn{position:relative;min-width:0}
+.s05-crm-modul-v2 .cmv2-conn svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.s05-crm-modul-v2 .cmv2-conn--v{display:none}
+.s05-crm-modul-v2 .cmv2-path{fill:none;stroke:var(--tone);stroke-width:2.25;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.s05-crm-modul-v2 .cmv2-port{position:absolute;z-index:1;width:10px;height:10px;border-radius:50%;background:var(--tone);box-shadow:0 0 0 2.5px #fff;transform:translate(-50%,-50%)}
+.s05-crm-modul-v2 .cmv2-conn--h .cmv2-port{left:0}
+.s05-crm-modul-v2 .cmv2-conn--h .cmv2-port.cmv2-t1{top:16.6667%}.s05-crm-modul-v2 .cmv2-conn--h .cmv2-port.cmv2-t2{top:50%}.s05-crm-modul-v2 .cmv2-conn--h .cmv2-port.cmv2-t3{top:83.3333%}
+.s05-crm-modul-v2 .cmv2-conn--v .cmv2-port{top:0}
+.s05-crm-modul-v2 .cmv2-conn--v .cmv2-port.cmv2-t1{left:16.6667%}.s05-crm-modul-v2 .cmv2-conn--v .cmv2-port.cmv2-t2{left:50%}.s05-crm-modul-v2 .cmv2-conn--v .cmv2-port.cmv2-t3{left:83.3333%}
+.s05-crm-modul-v2 .cmv2-run{display:none;position:absolute;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--tone);box-shadow:0 0 0 3px color-mix(in srgb,var(--tone) 20%,transparent);opacity:0;pointer-events:none;will-change:transform,opacity}
+.s05-crm-modul-v2 .is-flow .cmv2-run{display:block}
+.s05-crm-modul-v2 .cmv2-hub{position:relative;z-index:2;align-self:center;justify-self:start;width:100%;max-width:240px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px 18px;background:var(--brand);color:#fff;border-radius:20px;overflow:hidden;text-align:center;box-shadow:0 0 0 8px var(--tint-2),0 22px 48px rgba(102,45,145,.24)}
+.s05-crm-modul-v2 .cmv2-hub>.tex{position:absolute;right:-30%;bottom:-30%;width:120%;height:110%;pointer-events:none;z-index:0}
+.s05-crm-modul-v2 .cmv2-hub>*:not(.tex){position:relative;z-index:1}
+.s05-crm-modul-v2 .cmv2-hub .rl2-ico{width:52px;height:52px;flex:0 0 52px;border-radius:14px;background:rgba(255,255,255,.16);color:#fff}
+.s05-crm-modul-v2 .cmv2-hub .rl2-ico svg{width:26px;height:26px}
+.s05-crm-modul-v2 .cmv2-hub-t{font-size:19px;font-weight:600;line-height:1.2;letter-spacing:-0.01em;color:#fff}
+.s05-crm-modul-v2 .cmv2-anim .cmv2-card{opacity:0;transform:translateX(-12px);transition:opacity .5s ease,transform .5s cubic-bezier(.22,.7,.24,1)}
+.s05-crm-modul-v2 .cmv2-anim .cmv2-row:nth-child(2) .cmv2-card{transition-delay:80ms}.s05-crm-modul-v2 .cmv2-anim .cmv2-row:nth-child(3) .cmv2-card{transition-delay:160ms}
+.s05-crm-modul-v2 .cmv2-anim .cmv2-port{opacity:0;transition:opacity .3s ease .26s}
+.s05-crm-modul-v2 .cmv2-anim .cmv2-hub{opacity:0;transform:scale(.96);transition:opacity .5s ease .55s,transform .6s cubic-bezier(.22,.7,.24,1) .55s}
+.s05-crm-modul-v2 .cmv2-anim.is-on .cmv2-card,.s05-crm-modul-v2 .cmv2-anim.is-on .cmv2-port,.s05-crm-modul-v2 .cmv2-anim.is-on .cmv2-hub{opacity:1;transform:none}
+.s05-crm-modul-v2 .cmv2-anim.is-on .cmv2-port{transform:translate(-50%,-50%)}
+@media (max-width:1024px){.s05-crm-modul-v2,.cmv2-cmp{padding-left:32px;padding-right:32px}}
+@media (max-width:767px){.s05-crm-modul-v2{padding:72px 20px 40px}.cmv2-cmp{padding:0 20px}}
+@media (max-width:767px){
+.s05-crm-modul-v2 .cmv2-graph{grid-template-columns:minmax(0,1fr);max-width:none}
+.s05-crm-modul-v2 .cmv2-rows{display:flex;flex-direction:column;gap:10px}
+.s05-crm-modul-v2 .cmv2-row{padding:0!important}
+.s05-crm-modul-v2 .cmv2-conn--h{display:none}
+.s05-crm-modul-v2 .cmv2-conn--v{display:block;height:56px}
+.s05-crm-modul-v2 .cmv2-hub{justify-self:stretch;max-width:none;min-height:0;flex-direction:row;padding:18px 20px;box-shadow:0 0 0 6px var(--tint-2),0 18px 40px rgba(102,45,145,.22)}
+.s05-crm-modul-v2 .cmv2-anim .cmv2-card{transform:translateY(10px)}
+}
+@media (prefers-reduced-motion:reduce){.s05-crm-modul-v2 .cmv2-run{display:none!important}}
+
+/* ========== s06 PARTNERKEZELÉS ========== */
+#s06-partnerkezeles{background:#fff;padding:clamp(56px,7vh,80px) 80px clamp(80px,10vh,140px)}
+.pk-block{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);gap:clamp(36px,4.5vw,64px);align-items:center;padding-top:clamp(48px,6vh,64px);border-top:1px solid #EFE2F3}
+.pk-checks{list-style:none;margin:4px 0 0!important;padding:0!important;display:flex;flex-direction:column;gap:12px}
+.pk-checks li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px!important;background:var(--tint);border:1px solid #EFE2F3;border-radius:14px;font-size:16px;line-height:1.55;font-weight:500;color:var(--ink)}
+.pk-ck{flex:0 0 26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;display:inline-flex;align-items:center;justify-content:center;margin-top:-1px}
+.pk-ck svg{width:15px;height:15px;stroke-width:2.6}
+.pk-stat{position:relative;overflow:hidden;background:var(--brand);color:#fff;border-radius:20px;padding:clamp(28px,3vw,40px);display:flex;flex-direction:column;gap:28px;min-height:100%;box-shadow:0 24px 60px rgba(102,45,145,.24)}
+.pk-stat>.tex{position:absolute;right:-12%;bottom:-24%;width:90%;height:110%;pointer-events:none;transition:transform 1.2s ease}
+.pk-stat:hover>.tex{transform:translate(-14px,-10px)}
+.pk-stat>*:not(.tex){position:relative;z-index:1}
+.pk-src{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--lav)}
+.pk-src .rl2-ico{background:rgba(255,255,255,.16);color:#fff}
+.pk-fig{display:flex;flex-direction:column;gap:4px}
+.pk-pre{font-size:19px;font-weight:500;color:var(--lav)}
+.pk-num{font-size:clamp(44px,5.2vw,68px);font-weight:800;letter-spacing:-0.03em;line-height:1.02;color:#fff}
+.pk-unit{font-size:clamp(22px,2.4vw,28px);font-weight:700;letter-spacing:-0.01em;color:#fff}
+.pk-tags{display:flex;flex-wrap:wrap;gap:8px}
+.pk-tag{padding:7px 14px;border-radius:100px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);font-size:14px;font-weight:500;color:#fff}
+
+/* ========== s07 ÜZLETI LEHETŐSÉGEK ========== */
+#s07-uzleti-lehetosegek{background:var(--tint);padding:clamp(80px,10vh,140px) 80px}
+#s07-uzleti-lehetosegek .rl2-inner{display:flex;flex-direction:column;gap:clamp(40px,5vh,56px)}
+.ul-top{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);gap:clamp(36px,4.5vw,64px);align-items:start}
+.ul-flow{position:sticky;top:32px;background:#fff;border:1px solid #EFE2F3;border-radius:20px;padding:clamp(22px,2.4vw,30px);box-shadow:0 18px 44px rgba(46,14,70,.08)}
+.fl-chain{list-style:none;margin:0!important;padding:0!important;display:flex;flex-direction:column;align-items:stretch}
+.fl-node{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px!important;background:var(--tint);border:1px solid #EFE2F3;border-radius:14px;font-size:16px;font-weight:600;line-height:1.35;color:var(--ink)}
+.fl-node .rl2-ico{width:40px;height:40px;flex:0 0 40px;border-radius:10px;background:#fff}
+.fl-node .rl2-ico svg{width:20px;height:20px}
+.fl-node--start{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 14px 30px rgba(102,45,145,.22)}
+.fl-node--start .rl2-ico{background:rgba(255,255,255,.16);color:#fff}
+.fl-tag{margin-left:auto;padding:4px 10px;border-radius:100px;background:var(--brand);color:#fff;font-size:11px;font-weight:700;letter-spacing:.1em}
+.fl-link{display:block;width:2px;height:20px;margin:0 auto!important;background:linear-gradient(180deg,#C79BE8,#662D91)}
+.fl-fork{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding-top:22px!important}
+.fl-fork::before{content:"";position:absolute;top:0;left:25%;right:25%;height:2px;background:#662D91}
+.fl-fork>li{position:relative;list-style:none}
+.fl-fork>li::before{content:"";position:absolute;top:-22px;left:50%;width:2px;height:22px;background:#662D91}
+.fl-fork{margin:0!important;padding-left:0!important}
+.fl-end{flex-direction:column;align-items:flex-start;gap:10px;height:100%;background:#fff;padding:14px!important}
+.ul-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.ul-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(24px,2.6vw,36px);display:flex;flex-direction:column;gap:18px;transition:transform .2s ease,box-shadow .2s ease}
+.ul-card:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(26,26,46,.09)}
+.ul-card:hover .rl2-ico{background:#EADCF2}
+.ul-card .md-p{font-size:16px;line-height:1.72}
+
+/* ========== s08 CTA (erp-rendszerek-v6 1:1) ========== */
+#s08-cta{background:#fff;padding:clamp(80px,10vh,140px) 80px clamp(96px,11vh,150px)}
+.cta-panel{position:relative;overflow:hidden;max-width:960px;margin:0 auto;background:var(--brand);color:#fff;border-radius:24px;padding:clamp(40px,5vw,68px) clamp(24px,4vw,56px);text-align:center;box-shadow:0 30px 70px rgba(102,45,145,.26);clip-path:polygon(0 0,100% 0,100% calc(100% - 64px),calc(100% - 64px) 100%,0 100%)}
+.cta-panel::after{content:"";position:absolute;right:-10%;bottom:-30%;width:70%;height:130%;pointer-events:none}
+.cta-panel>*{position:relative;z-index:1}
+.cta-chip{display:block;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--lav);margin:0 0 16px}
+.cta-h2{margin:0 0 14px;font-size:clamp(26px,3vw,38px);font-weight:700;line-height:1.2;letter-spacing:-0.02em;color:#fff}
+.cta-p{max-width:54ch;margin:0 auto 30px;font-size:17px;line-height:1.7;color:rgba(255,255,255,.9)}
+.cta-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px}
+.cta-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;background:#fff;color:#4e2270;border-radius:14px;font-size:15px;font-weight:600;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
+.cta-btn:hover{color:#3B1857;transform:translateY(-2px);box-shadow:0 14px 30px rgba(20,6,32,.28)}
+.cta-btn span{transition:transform .2s ease}.cta-btn:hover span{transform:translateX(3px)}
+.cta-link{color:#fff;font-weight:600;font-size:15px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45);padding-bottom:2px;transition:border-color .2s ease}
+.cta-link:hover{color:#fff;border-bottom-color:#fff}
+
+/* ========== reveal + responsive ========== */
+.rv{opacity:1}
+.rv-ready .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.rv-ready .rv.is-in{opacity:1;transform:none}
+@media (max-width:1024px){
+#s01-hero,#s02-bevezeto,#s03-gyik,.s04-elonyok,#s05-crm-modul,#s06-partnerkezeles,#s07-uzleti-lehetosegek,#s08-cta{padding-left:32px;padding-right:32px}
+.bz-split{gap:32px}.bz-lead{font-size:19px}.bz-p{font-size:17px}
+.bn-bento{grid-template-columns:repeat(2,1fr)}
+.bn-tile--wide{grid-column:span 1}
+.bn-top{flex-direction:column;align-items:flex-start}
+.cm-block,.pk-block,.ul-top{grid-template-columns:minmax(0,1fr);gap:36px}
+.cm-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ul-flow{position:static;max-width:560px;width:100%}
+}
+@media (max-width:767px){
+#s01-hero{padding:64px 20px 0}
+#s02-bevezeto{padding:40px 20px 72px}
+#s03-gyik,.s04-elonyok,#s07-uzleti-lehetosegek{padding:72px 20px}
+#s05-crm-modul{padding:72px 20px 40px}
+#s06-partnerkezeles{padding:40px 20px 72px}
+#s08-cta{padding:72px 20px 88px}
+.bz-split{grid-template-columns:minmax(0,1fr);gap:40px}
+.bz-plate{left:-12px;bottom:-12px}
+.bz-story{max-width:100%}
+.rl2-head{gap:14px}
+.fq-body{padding-left:24px}
+.bn-bento{grid-template-columns:1fr;gap:16px}
+.cm-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+.cm-item{flex-direction:row;align-items:center;padding:16px 18px!important}
+.pk-block{padding-top:40px}
+.ul-cards{grid-template-columns:minmax(0,1fr);gap:16px}
+.md-h3{align-items:flex-start}
+.cta-panel{clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),calc(100% - 44px) 100%,0 100%)}
+}
+@media (prefers-reduced-motion:reduce){
+.rl2 *,.rl2 *::before,.rl2 *::after{animation:none!important;transition:none!important}
+.rv{opacity:1;transform:none}html{scroll-behavior:auto}
+}
+
+/* ========== v4 · responsive fixes · Elementor breakpoints: ≤767 mobile · 768–1024 tablet · ≥1025 unchanged ========== */
+.rl2{overflow-wrap:break-word}
+.cta-link{position:relative}
+.cta-link::before{content:"";position:absolute;left:-6px;right:-6px;top:-10px;bottom:-10px}
+.cta-panel :focus-visible{outline-color:#fff}
+.fq-item>summary:focus-visible{outline-offset:-3px;border-radius:17px}
+@media (hover:none){
+.bn-tile:not(.bn-tile--hi):hover,.cm-item:hover,.ul-card:hover,.cta-btn:hover{transform:none;box-shadow:none}
+.cta-btn:hover span,.pk-stat:hover>.tex{transform:none}
+.fq-item>summary:hover{background:transparent}
+}
+@media (min-width:768px) and (max-width:1024px){
+#s01-hero{padding-top:clamp(72px,9vw,96px)}
+#s02-bevezeto{padding-top:56px;padding-bottom:clamp(72px,9vw,96px)}
+#s03-gyik,.s04-elonyok,#s07-uzleti-lehetosegek{padding-top:clamp(72px,9vw,96px);padding-bottom:clamp(72px,9vw,96px)}
+#s05-crm-modul{padding-top:clamp(72px,9vw,96px);padding-bottom:56px}
+#s06-partnerkezeles{padding-top:56px;padding-bottom:clamp(72px,9vw,96px)}
+#s08-cta{padding-top:clamp(72px,9vw,96px);padding-bottom:clamp(88px,10vw,112px)}
+.cm-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+.cm-item{grid-column:span 2}
+.cm-item:nth-child(n+4){grid-column:span 3}
+.md-text{max-width:68ch}
+.cta-h2{text-wrap:balance}
+}
+@media (max-width:767px){
+.bz-story{order:-1}
+.cm-item{font-size:16px}
+.fq-q{text-wrap:pretty}
+.md-h3>.md-n+span{padding-top:calc((46px - 1.2em) / 2)}
+.cta-h2{text-wrap:balance}
+.cta-panel{padding-left:16px;padding-right:16px}
+.cta-actions{flex-direction:column}
+.cta-btn{width:100%;justify-content:center;padding:16px;font-size:16px}
+.cta-link{text-wrap:balance}
+.fq-item>summary{gap:12px;padding:18px 16px}
+.fq-body{padding:0 16px 24px}
+.s05-crm-modul-v2 .cmv2-title{font-size:17px}
+.s05-crm-modul-v2 .cmv2-desc{font-size:16px}
+/* Convergence hub · mobile spine variant: every card gets its own port, the spine runs into the hub */
+.s05-crm-modul-v2 .cmv2-conn--v{display:none}
+.s05-crm-modul-v2 .cmv2-graph{position:relative;padding-left:28px;row-gap:20px}
+.s05-crm-modul-v2 .cmv2-row{position:relative}
+.s05-crm-modul-v2 .cmv2-row::before{content:"";position:absolute;left:-20px;top:0;bottom:-10px;width:2px;background:var(--tone)}
+.s05-crm-modul-v2 .cmv2-row:first-child::before{top:50%}
+.s05-crm-modul-v2 .cmv2-row:last-child::before{bottom:-20px}
+.s05-crm-modul-v2 .cmv2-row::after{content:"";position:absolute;left:-20px;top:50%;width:20px;height:2px;margin-top:-1px!important;background:var(--tone)}
+.s05-crm-modul-v2 .cmv2-card{position:relative}
+.s05-crm-modul-v2 .cmv2-card::before{content:"";position:absolute;left:-5px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--tone);box-shadow:0 0 0 2.5px #fff}
+.s05-crm-modul-v2 .cmv2-graph::before{content:"";position:absolute;left:8px;bottom:44px;width:2px;height:44px;background:var(--cmv2-t1)}
+.s05-crm-modul-v2 .cmv2-graph::after{content:"";position:absolute;left:8px;bottom:43px;width:20px;height:2px;background:var(--cmv2-t1)}
+.s05-crm-modul-v2 .cmv2-hub{height:88px;padding-top:0;padding-bottom:0}
+.s05-crm-modul-v2 .cmv2-anim .cmv2-row::before,.s05-crm-modul-v2 .cmv2-anim .cmv2-row::after,.s05-crm-modul-v2 .cmv2-anim .cmv2-graph::before,.s05-crm-modul-v2 .cmv2-anim .cmv2-graph::after{opacity:0;transition:opacity .4s ease .3s}
+.s05-crm-modul-v2 .cmv2-anim.is-on .cmv2-row::before,.s05-crm-modul-v2 .cmv2-anim.is-on .cmv2-row::after,.s05-crm-modul-v2 .cmv2-anim.is-on .cmv2-graph::before,.s05-crm-modul-v2 .cmv2-anim.is-on .cmv2-graph::after{opacity:1}
+}
+</style>
+</head>
+<body class="fx">
+<div class="rl2">
+
+<div class="crm-top">
+<!-- ========== s01 · HERO ========== -->
+<header id="s01-hero" data-screen-label="s01 hero">
+<div class="rl2-inner hero-inner">
+<h1 class="hero-h1 fx-h1">CRM</h1>
+</div>
+</header>
+
+<!-- ========== s02 · BEVEZETŐ ========== -->
+<section id="s02-bevezeto" data-screen-label="s02 bevezető">
+<div class="rl2-inner bz-split">
+<figure class="bz-figure">
+<div class="bz-main">
+<div class="bz-plate" aria-hidden="true"><div class="tex"></div></div>
+<div class="bz-photo bz-photo--main"><img src="https://flexium.hu/wp-content/uploads/2025/10/young-business-colleagues-are-analyzing-project-talking-about-it-while-using-digital-tablet-office-e1760427684457.webp" alt="CRM ügyfélkezelés"></div>
+</div>
+<div class="bz-photo bz-photo--sub"><img src="https://flexium.hu/wp-content/uploads/2025/10/woman-is-sitting-front-laptop-she-is-wearing-headphones-e1760427525374.webp" alt="CRM sales tevékenység" loading="lazy"></div>
+</figure>
+<div class="bz-story fx-split">
+<p class="rl2-chip rl2-chip--ar fx-eyebrow">Ügyfélkapcsolatok új szinten</p>
+<h2 class="rl2-h2 fx-h2">Mi az a CRM?</h2>
+<p class="bz-p"><span class="bz-lead">A vállalkozások számára elengedhetetlen a hatékony ügyfélkapcsolat-kezelés, hiszen a versenyképesség és a növekedés záloga a pontos, naprakész partnerinformációk, a strukturált kommunikáció és az üzleti lehetőségek tudatos menedzselése.</span> Egy jól felépített CRM-rendszer egyszerre teszi átláthatóvá az értékesítést, javítja az ügyfélélményt, és segíti a stratégiai döntéshozatalt.</p>
+</div>
+</div>
+</section>
+</div>
+
+<!-- ========== s03 · GYIK ========== -->
+<section id="s03-gyik" data-screen-label="s03 gyik">
+<div class="rl2-inner rv">
+<div class="fq-list">
+<details class="fq-item" open="">
+<summary><span class="fq-num" aria-hidden="true">01</span><h3 class="fq-q">Mit takar pontosan a CRM fogalma?</h3><span class="fq-tog" aria-hidden="true">+</span></summary>
+<div class="fq-body"><p>A CRM (Customer Relationship Management, ügyfélkapcsolat-kezelés) olyan átfogó üzleti megközelítés, amely az ügyfélkapcsolatok minőségének javítására, valamint a hosszú távú elégedettség és lojalitás kialakítására és fenntartására törekszik. Magában foglalja az ügyféladatok strukturált gyűjtését és elemzését, az igények megértését, valamint az ezekre adott célzott, stratégiai válaszokat. Ennek eredményeként a vállalat személyre szabottan reagálhat a vásárlói elvárásokra, növelve versenyképességét és hatékonyabban kiaknázva piaci lehetőségeit.</p></div>
+</details>
+<details class="fq-item">
+<summary><span class="fq-num" aria-hidden="true">02</span><h3 class="fq-q">Mire szolgál egy CRM-szoftver a gyakorlatban?</h3><span class="fq-tog" aria-hidden="true">+</span></summary>
+<div class="fq-body"><p>A CRM-szoftver egy központi digitális rendszer, amely az ügyféladatok strukturált kezelését, a kapcsolattartást és az értékesítés támogatását szolgálja: egyetlen adatbázisban tárolja az elérhetőségeket, a kommunikációs előzményeket, a tranzakciókat és a preferenciákat. Moduláris felépítése támogatja az értékesítési, marketing- és ügyfélszolgálati folyamatokat (pl. leadkezelés, kampányok, panaszkezelés). Előnye, hogy javítja a belső együttműködést, naprakész ügyfélképet ad, és személyre szabott, gyors válaszokat tesz lehetővé. Beépített analitikája támogatja a döntéshozatalt, valamint méri és fejleszti az értékesítés, az ügyfélkapcsolatok és a marketing teljesítményét.</p></div>
+</details>
+<details class="fq-item">
+<summary><span class="fq-num" aria-hidden="true">03</span><h3 class="fq-q">Milyen üzleti nehézségekre nyújt megoldást egy CRM-rendszer?</h3><span class="fq-tog" aria-hidden="true">+</span></summary>
+<div class="fq-body"><p>A CRM-rendszer hatékony megoldást kínál számos üzleti probléma kezelésére, különösen az ügyfélkapcsolatok menedzsmentje, az értékesítési folyamatok optimalizálása és a szervezeti együttműködés terén. Segíti az ügyféladatok strukturált, egységes és valós idejű kezelését, ezáltal csökkenti az információvesztést, az adatredundancia és a kommunikációs hiányosságok kockázatát. Megoldást kínál a lassú vagy következetlen ügyfélkiszolgálásra, a rosszul célzott marketingre és a ki nem használt értékesítési lehetőségekre.</p></div>
+</details>
+</div>
+</div>
+</section>
+
+<!-- ========== s04 · ELŐNYÖK (#crmlink) ========== -->
+<section id="crmlink" class="s04-elonyok" data-section="s04-elonyok" data-screen-label="s04 előnyök">
+<div class="rl2-inner rv">
+<div class="rl2-head fx-head fx-head--center">
+<p class="rl2-chip rl2-chip--ar fx-eyebrow">Előnyök</p>
+<h2 class="rl2-h2 fx-h2">A CRM-rendszer előnyei</h2>
+</div>
+<div class="bn-bento">
+<article class="bn-tile">
+<span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"></path><path d="M21 16v2a4 4 0 0 1-4 4h-5"></path></svg></span>
+<h3 class="rl2-h3 fx-h3 fx-h3--compact">Ügyfélszolgálat fejlesztése</h3>
+<p class="bn-p">Gyorsabb és pontosabb válaszadás a strukturált ügyféladatok és korábbi interakciók alapján.</p>
+</article>
+<article class="bn-tile">
+<span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 5v11"></path><path d="M12 5v6"></path><path d="M18 5v14"></path></svg></span>
+<h3 class="rl2-h3 fx-h3 fx-h3--compact">Értékesítés támogatása</h3>
+<p class="bn-p">Segíti az értékesítési folyamatok átláthatóságát és nyomon követését, ezáltal növeli az eladások hatékonyságát.</p>
+</article>
+<article class="bn-tile bn-tile--wide">
+<div class="bn-top">
+<span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span>
+<h3 class="rl2-h3 fx-h3 fx-h3--compact">Célzott kommunikáció</h3>
+</div>
+<p class="bn-p">Lehetővé teszi szegmentált kampányok indítását, így személyre szabott üzenetekkel érhetők el a partnerek.</p>
+</article>
+<article class="bn-tile bn-tile--wide">
+<div class="bn-top">
+<span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="m19 9-5 5-4-4-3 3"></path></svg></span>
+<h3 class="rl2-h3 fx-h3 fx-h3--compact">Előrejelzések és tervezés</h3>
+</div>
+<p class="bn-p">A riportok alapján pontosabb értékesítési előrejelzések készíthetők, támogatva a stratégiai döntéseket.</p>
+</article>
+<article class="bn-tile bn-tile--hi">
+<div class="tex" aria-hidden="true"></div>
+<span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"></path><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path></svg></span>
+<h3 class="rl2-h3">Döntéstámogatás</h3>
+<p class="bn-p">Riportok és elemzések segítik a vezetőket a jobb, adatvezérelt döntések meghozatalában.</p>
+</article>
+<article class="bn-tile">
+<span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="8" x="3" y="3" rx="2"></rect><path d="M7 11v4a2 2 0 0 0 2 2h4"></path><rect width="8" height="8" x="13" y="13" rx="2"></rect></svg></span>
+<h3 class="rl2-h3 fx-h3 fx-h3--compact">Folyamatok automatizálása</h3>
+<p class="bn-p">Automatizálhatóak visszatérő feladatok (pl. emlékeztetők, e-mailek), ami csökkenti az adminisztrációs terheket.</p>
+</article>
+<article class="bn-tile bn-tile--wide">
+<div class="bn-top">
+<span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"></path><path d="m18 15-2-2"></path><path d="m15 18-2-2"></path></svg></span>
+<h3 class="rl2-h3 fx-h3 fx-h3--compact">Ügyfélélmény javítása</h3>
+</div>
+<p class="bn-p">A testreszabott kiszolgálásnak és gyors válaszidőnek köszönhetően növekszik az ügyfelek elégedettsége és hosszú távú lojalitása.</p>
+</article>
+<article class="bn-tile bn-tile--wide">
+<div class="bn-top">
+<span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 11 18-5v12L3 14v-3z"></path><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path></svg></span>
+<h3 class="rl2-h3 fx-h3 fx-h3--compact">Kampányhatékonyság növelése</h3>
+</div>
+<p class="bn-p">A CRM rendszerek segítenek a kampányok eredményességének mérésében és optimalizálásában, így növelhető a megtérülés.</p>
+</article>
+</div>
+</div>
+</section>
+
+<!-- ========== s05 · FLEXIUM CRM MODULJA ========== -->
+<section id="s05-crm-modul" class="s05-crm-modul-v2" data-screen-label="s05 crm modul">
+<div class="rl2-inner rv">
+<div class="rl2-head fx-head fx-head--center">
+<h2 class="rl2-h2 fx-h2">Flexium CRM modulja</h2>
+</div>
+<div class="cm-block">
+<figure class="cm-fig cmv2-fig" role="figure" aria-label="A Flexium CRM modul felépítése: az alapvető funkciók, a partnerkezelés és az üzleti lehetőségek egyetlen CRM modulba futnak össze.">
+<div class="cmv2-panel">
+<div class="cmv2-graph">
+<ol class="cmv2-rows">
+<li class="cmv2-row cmv2-t1"><div class="cmv2-card"><span class="cmv2-badge" aria-hidden="true">1</span><span class="cmv2-title">Alapvető funkciók</span><p class="cmv2-desc">Alapvető CRM funkciók biztosítása a vállalatok számára.</p></div></li>
+<li class="cmv2-row cmv2-t2"><div class="cmv2-card"><span class="cmv2-badge" aria-hidden="true">2</span><span class="cmv2-title">Partnerkezelés</span><p class="cmv2-desc">Különálló CRM partner törzs.</p></div></li>
+<li class="cmv2-row cmv2-t3"><div class="cmv2-card"><span class="cmv2-badge" aria-hidden="true">3</span><span class="cmv2-title">Üzleti lehetőségek</span><p class="cmv2-desc">Üzleti lehetőségek teljes körű kezelése és nyomon követése.</p></div></li>
+</ol>
+<div class="cmv2-conn cmv2-conn--h" aria-hidden="true">
+<svg viewBox="0 0 100 300" preserveAspectRatio="none" focusable="false"><path class="cmv2-path cmv2-t1" vector-effect="non-scaling-stroke" d="M0 50C50 50 50 150 100 150"></path><path class="cmv2-path cmv2-t2" vector-effect="non-scaling-stroke" d="M0 150L100 150"></path><path class="cmv2-path cmv2-t3" vector-effect="non-scaling-stroke" d="M0 250C50 250 50 150 100 150"></path></svg>
+<span class="cmv2-port cmv2-t1"></span><span class="cmv2-port cmv2-t2"></span><span class="cmv2-port cmv2-t3"></span>
+<span class="cmv2-run cmv2-t1"></span><span class="cmv2-run cmv2-t2"></span><span class="cmv2-run cmv2-t3"></span>
+</div>
+<div class="cmv2-conn cmv2-conn--v" aria-hidden="true">
+<svg viewBox="0 0 300 56" preserveAspectRatio="none" focusable="false"><path class="cmv2-path cmv2-t1" vector-effect="non-scaling-stroke" d="M50 0C50 28 150 20 150 44V56"></path><path class="cmv2-path cmv2-t2" vector-effect="non-scaling-stroke" d="M150 0V56"></path><path class="cmv2-path cmv2-t3" vector-effect="non-scaling-stroke" d="M250 0C250 28 150 20 150 44V56"></path></svg>
+<span class="cmv2-port cmv2-t1"></span><span class="cmv2-port cmv2-t2"></span><span class="cmv2-port cmv2-t3"></span>
+<span class="cmv2-run cmv2-t1"></span><span class="cmv2-run cmv2-t2"></span><span class="cmv2-run cmv2-t3"></span>
+</div>
+<div class="cmv2-hub">
+<div class="tex" aria-hidden="true"></div>
+<span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M15 13a3 3 0 1 0-6 0"></path><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"></path><circle cx="12" cy="8" r="2"></circle></svg></span>
+<span class="cmv2-hub-t">CRM modul</span>
+</div>
+</div>
+</div>
+</figure>
+<div class="md-text">
+<h3 class="md-h3 fx-h3"><span class="md-n fx-badge">1.</span> <span>Alapvető funkciók biztosítása</span></h3>
+<p class="md-p">A Flexium ERP belső CRM modulja egy olyan rendszer, amely a vállalatok számára alapvető funkciókat biztosít az üzleti lehetőségek és partnerek kezelésére. Bár nem nyújt teljes értékű CRM megoldást, <strong>kisebb kereskedelmi folyamatok támogatására kiválóan alkalmas.</strong> Segítségével a vállalatok hatékonyabban kezelhetik potenciális és meglévő ügyfeleiket, valamint nyomon követhetik üzleti lehetőségeiket.</p>
+</div>
+</div>
+<div class="cm-feat">
+<p class="cm-label"><strong>Fő funkciók:</strong></p>
+<ul class="cm-grid">
+<li class="cm-item"><span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 13a3 3 0 1 0-6 0"></path><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"></path><circle cx="12" cy="8" r="2"></circle></svg></span><span>Partnerek, lead-ek és üzleti lehetőségek kezelése</span></li>
+<li class="cm-item"><span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span><span>Célzott kommunikáció támogatása</span></li>
+<li class="cm-item"><span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="m9 16 2 2 4-4"></path></svg></span><span>Tevékenységek és események nyomon követése</span></li>
+<li class="cm-item"><span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8"></path><path d="M13 12h8"></path><path d="M13 18h8"></path></svg></span><span>Integráció a TASK modullal</span></li>
+<li class="cm-item"><span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 10h4"></path><path d="M19 7V4a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3"></path><path d="M20 21a2 2 0 0 0 2-2v-3.851c0-1.39-2-2.962-2-4.829V8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v11a2 2 0 0 0 2 2z"></path><path d="M 22 16 L 2 16"></path><path d="M4 21a2 2 0 0 1-2-2v-3.851c0-1.39 2-2.962 2-4.829V8a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2z"></path><path d="M9 7V4a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1v3"></path></svg></span><span>Érdeklődési körök és versenytársak rögzítése</span></li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ========== s06 · PARTNERKEZELÉS ========== -->
+<section id="s06-partnerkezeles" data-screen-label="s06 partnerkezelés">
+<div class="rl2-inner rv">
+<div class="pk-block">
+<div class="md-text">
+<h3 class="md-h3 fx-h3"><span class="md-n fx-badge">2.</span> <span>Partnerkezelés</span></h3>
+<p class="md-p">A CRM modul külön CRM partner törzset biztosít, akár <strong>több százezer partneradat</strong> kezelésére. A partnerek kategorizálhatók iparág, tevékenységi kör vagy egyedi jellemzők alapján, így a célzott kommunikáció és kampánykezelés egyszerűbbé válik.</p>
+<ul class="pk-checks">
+<li><span class="pk-ck" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"></path></svg></span><span>Potenciális ügyfélből automatikusan normál partner hozható létre.</span></li>
+<li><span class="pk-ck" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"></path></svg></span><span>Adatkonzisztencia és könnyebb kezelés biztosított.</span></li>
+</ul>
+</div>
+<div class="pk-stat" aria-hidden="true">
+<div class="tex"></div>
+<div class="pk-src"><span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 13a3 3 0 1 0-6 0"></path><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"></path><circle cx="12" cy="8" r="2"></circle></svg></span><span>CRM partner törzs</span></div>
+<div class="pk-fig"><span class="pk-pre">akár</span><span class="pk-num">több százezer</span><span class="pk-unit">partneradat</span></div>
+<div class="pk-tags"><span class="pk-tag">iparág</span><span class="pk-tag">tevékenységi kör</span><span class="pk-tag">egyedi jellemzők</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ========== s07 · ÜZLETI LEHETŐSÉGEK ========== -->
+<section id="s07-uzleti-lehetosegek" data-screen-label="s07 üzleti lehetőségek">
+<div class="rl2-inner rv">
+<div class="ul-top">
+<div class="md-text">
+<h3 class="md-h3 fx-h3"><span class="md-n fx-badge">3.</span> <span>Üzleti lehetőségek</span></h3>
+<p class="md-p">A CRM modul támogatja az üzleti lehetőségek teljes körű kezelését. Az egyes <strong>üzleti lehetőségekhez kapcsolattartók és felelős személyek rendelhetők</strong>, akiknek feladata a lehetőségek nyomon követése és menedzselése. A rendszerben eseményeket is lehet rögzíteni, amelyek segítségével dokumentálható minden fontos interakció, például tárgyalások, telefonhívások, szerződéskötések és egyéb kulcsfontosságú események.</p>
+<p class="md-p">Az <strong>események és tevékenységek szorosan integrálhatók a TASK modullal</strong>, így a rendszer automatikusan generálhat feladatokat a kapcsolódó személyek számára. Például egy tárgyalás után létrejöhet egy feladat, amely emlékezteti az értékesítőt, hogy kövesse nyomon az ügyfél érdeklődését, vagy egyeztessen egy újabb időpontot.</p>
+</div>
+<div class="ul-flow" aria-hidden="true">
+<ol class="fl-chain">
+<li class="fl-node fl-node--start"><span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg></span><span>üzleti lehetőségek</span></li>
+<li class="fl-link"></li>
+<li class="fl-node"><span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span><span>kapcsolattartók és felelős személyek</span></li>
+<li class="fl-link"></li>
+<li class="fl-node"><span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="m9 16 2 2 4-4"></path></svg></span><span>események és tevékenységek</span></li>
+<li class="fl-link"></li>
+<li class="fl-node"><span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 17 2 2 4-4"></path><path d="m3 7 2 2 4-4"></path><path d="M13 6h8"></path><path d="M13 12h8"></path><path d="M13 18h8"></path></svg></span><span>feladat</span><span class="fl-tag">TASK</span></li>
+<li class="fl-link"></li>
+</ol>
+<ul class="fl-fork">
+<li class="fl-node fl-end"><span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg></span><span>célzott ajánlatok</span></li>
+<li class="fl-node fl-end"><span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="m14.5 12.5-5 5"></path><path d="m9.5 12.5 5 5"></path></svg></span><span>a meghiúsulás oka</span></li>
+</ul>
+</div>
+</div>
+<div class="ul-cards">
+<article class="ul-card">
+<span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5 6.3 6.3a2.4 2.4 0 0 1 0 3.4L17 19"></path><path d="M9.586 5.586A2 2 0 0 0 8.172 5H3a1 1 0 0 0-1 1v5.172a2 2 0 0 0 .586 1.414L8.29 18.29a2.426 2.426 0 0 0 3.42 0l3.58-3.58a2.426 2.426 0 0 0 0-3.42z"></path><circle cx="6.5" cy="9.5" r=".5" fill="currentColor"></circle></svg></span>
+<p class="md-p">Lehetőség van érdeklődési területek rögzítésére is, így nyomon követhető:</p>
+<ul class="md-list">
+<li>mely termékek vagy szolgáltatások érdeklik a partnert,</li>
+<li>és <strong>célzott ajánlatok</strong> küldhetők a jövőben.</li>
+</ul>
+</article>
+<article class="ul-card">
+<span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 10h4"></path><path d="M19 7V4a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3"></path><path d="M20 21a2 2 0 0 0 2-2v-3.851c0-1.39-2-2.962-2-4.829V8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v11a2 2 0 0 0 2 2z"></path><path d="M 22 16 L 2 16"></path><path d="M4 21a2 2 0 0 1-2-2v-3.851c0-1.39 2-2.962 2-4.829V8a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2z"></path><path d="M9 7V4a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1v3"></path></svg></span>
+<p class="md-p">Továbbá, a <strong>rendszer lehetővé teszi versenytársak adatainak rögzítését</strong>, ami különösen hasznos nagyobb projektek esetén, ahol a vállalatnak versenyeznie kell más cégekkel. Ha egy lehetőség nem valósul meg, a CRM-ben rögzíthető a meghiúsulás oka, ami segít:</p>
+<ul class="md-list">
+<li>az értékesítési stratégia fejlesztésében,</li>
+<li>és a jövőbeli lehetőségek jobb kiaknázásában.</li>
+</ul>
+</article>
+</div>
+</div>
+</section>
+
+<!-- ========== s08 · CTA (erp-rendszerek-v6) ========== -->
+<section id="s08-cta" data-screen-label="s08 cta">
+<div class="rl2-inner rv">
+<div class="cta-panel">
+<div class="tex" aria-hidden="true" style="position:absolute;right:-10%;bottom:-30%;width:70%;height:130%;pointer-events:none"></div>
+<p class="cta-chip">→ Következő lépés</p>
+<h2 class="cta-h2">Ismerje meg a Flexium ERP-t</h2>
+<p class="cta-p">Ha érdekli, hogyan működik mindez a gyakorlatban egy magyar fejlesztésű rendszerben, tekintse meg a Flexium ERP termékoldalt.</p>
+<div class="cta-actions">
+<a class="cta-btn" href="/flexium-erp/">Flexium ERP megismerése <span>→</span></a>
+<a class="cta-link" href="/kapcsolat/">Vagy vegye fel velünk a kapcsolatot →</a>
+</div>
+</div>
+</div>
+</section>
+
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Mit takar pontosan a CRM fogalma?","acceptedAnswer":{"@type":"Answer","text":"A CRM (Customer Relationship Management, ügyfélkapcsolat-kezelés) olyan átfogó üzleti megközelítés, amely az ügyfélkapcsolatok minőségének javítására, valamint a hosszú távú elégedettség és lojalitás kialakítására és fenntartására törekszik. Magában foglalja az ügyféladatok strukturált gyűjtését és elemzését, az igények megértését, valamint az ezekre adott célzott, stratégiai válaszokat. Ennek eredményeként a vállalat személyre szabottan reagálhat a vásárlói elvárásokra, növelve versenyképességét és hatékonyabban kiaknázva piaci lehetőségeit."}},{"@type":"Question","name":"Mire szolgál egy CRM-szoftver a gyakorlatban?","acceptedAnswer":{"@type":"Answer","text":"A CRM-szoftver egy központi digitális rendszer, amely az ügyféladatok strukturált kezelését, a kapcsolattartást és az értékesítés támogatását szolgálja: egyetlen adatbázisban tárolja az elérhetőségeket, a kommunikációs előzményeket, a tranzakciókat és a preferenciákat. Moduláris felépítése támogatja az értékesítési, marketing- és ügyfélszolgálati folyamatokat (pl. leadkezelés, kampányok, panaszkezelés). Előnye, hogy javítja a belső együttműködést, naprakész ügyfélképet ad, és személyre szabott, gyors válaszokat tesz lehetővé. Beépített analitikája támogatja a döntéshozatalt, valamint méri és fejleszti az értékesítés, az ügyfélkapcsolatok és a marketing teljesítményét."}},{"@type":"Question","name":"Milyen üzleti nehézségekre nyújt megoldást egy CRM-rendszer?","acceptedAnswer":{"@type":"Answer","text":"A CRM-rendszer hatékony megoldást kínál számos üzleti probléma kezelésére, különösen az ügyfélkapcsolatok menedzsmentje, az értékesítési folyamatok optimalizálása és a szervezeti együttműködés terén. Segíti az ügyféladatok strukturált, egységes és valós idejű kezelését, ezáltal csökkenti az információvesztést, az adatredundancia és a kommunikációs hiányosságok kockázatát. Megoldást kínál a lassú vagy következetlen ügyfélkiszolgálásra, a rosszul célzott marketingre és a ki nem használt értékesítési lehetőségekre."}}]}
+</script>
+<script>
+(function(){
+if(window.lucide&&window.lucide.createIcons){try{window.lucide.createIcons()}catch(e){}}
+var root=document.querySelector('.rl2');
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce||!('IntersectionObserver'in window))return;
+var tries=0;
+(function tick(){var t=document.timeline&&document.timeline.currentTime;if(t>0){root.classList.add('is-ready');return}if(++tries<6)requestAnimationFrame(tick)})();
+var els=document.querySelectorAll('.rv');
+document.documentElement.classList.add('rv-ready');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px -40px 0px'});
+els.forEach(function(e){io.observe(e)});
+function nudge(){document.querySelectorAll('.rv:not(.is-in)').forEach(function(e){var r=e.getBoundingClientRect();if(r.top<(window.innerHeight||0)&&r.bottom>0)e.classList.add('is-in')})}
+window.addEventListener('scroll',nudge,{passive:true});nudge();
+setTimeout(nudge,300);
+setTimeout(function(){els.forEach(function(e){e.classList.add('is-in')})},1500);
+})();
+</script>
+<script>
+/* s05 v2 · Convergence hub motion */
+(function(){
+var fig=document.querySelector('.s05-crm-modul-v2 .cmv2-fig');if(!fig)return;
+var mq=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
+if((mq&&mq.matches)||!('IntersectionObserver'in window))return;
+var conns=[].slice.call(fig.querySelectorAll('.cmv2-conn'));
+function cur(){for(var i=0;i<conns.length;i++){if(conns[i].getClientRects().length)return conns[i]}return null}
+function scale(c){var s=c.querySelector('svg'),vb=s.viewBox.baseVal,r=s.getBoundingClientRect();return{x:r.width/vb.width,y:r.height/vb.height}}
+function paths(c){return [].slice.call(c.querySelectorAll('.cmv2-path'))}
+function dash(p,k){var L=p.getTotalLength(),s=0,px=0,py=0;for(var i=0;i<=24;i++){var q=p.getPointAtLength(L*i/24),x=q.x*k.x,y=q.y*k.y;if(i)s+=Math.sqrt((x-px)*(x-px)+(y-py)*(y-py));px=x;py=y}return Math.ceil(Math.max(s,L))+2}
+fig.classList.add('cmv2-anim');
+var first=cur();
+if(first){var k0=scale(first);paths(first).forEach(function(p){var d=dash(p,k0);p.style.strokeDasharray=d+' '+d;p.style.strokeDashoffset=d})}
+var running=false,started=false,inView=false,raf=0,t0=0;
+function frame(now){raf=0;if(!running)return;var c=cur();if(c){if(!t0)t0=now;var k=scale(c),ps=paths(c),ds=c.querySelectorAll('.cmv2-run');for(var i=0;i<ps.length;i++){var L=ps[i].getTotalLength(),t=((now-t0)/4000+i/3)%1,q=ps[i].getPointAtLength(L*t);ds[i].style.transform='translate('+(q.x*k.x).toFixed(1)+'px,'+(q.y*k.y).toFixed(1)+'px)';ds[i].style.opacity=Math.sin(Math.PI*t).toFixed(3)}}raf=requestAnimationFrame(frame)}
+function play(){running=inView&&started&&!document.hidden;if(running&&!raf)raf=requestAnimationFrame(frame)}
+function go(){fig.classList.add('is-on');if(first){paths(first).forEach(function(p,i){p.getBoundingClientRect();p.style.transition='stroke-dashoffset .6s cubic-bezier(.4,0,.2,1) '+(300+i*80)+'ms';p.style.strokeDashoffset='0'})}
+setTimeout(function(){if(first)paths(first).forEach(function(p){p.style.transition='';p.style.strokeDasharray='';p.style.strokeDashoffset=''});fig.classList.add('is-flow');started=true;play()},1250)}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){inView=e.isIntersecting;if(inView&&!fig.classList.contains('is-on'))go();play()})},{threshold:.25});
+io.observe(fig);
+document.addEventListener('visibilitychange',play);
+})();
+</script>
+
+
+<style id="fx-heading-system">
+/* ===== Flexium heading system v1 (fx-) · see flexium-heading-system-v1.html ===== */
+.fx{--fx-brand:#662D91;--fx-brand-dark:#4e2270;--fx-ink:#1A1A2E;--fx-ink-strong:#150a22;--fx-sub:#6B7280;--fx-font:'Inter','Roboto',system-ui,-apple-system,"Segoe UI",sans-serif;--fx-gap-eyebrow:16px;--fx-gap-lead:16px;--fx-gap-body:20px;--fx-gap-content:clamp(40px,5vh,56px);--fx-head-w:760px}
+.fx .fx-eyebrow{display:block;margin:0;padding:0;background:none;font-family:var(--fx-font);font-size:13px;font-weight:600;line-height:1.4;letter-spacing:2px;text-transform:uppercase;color:var(--fx-brand)}
+.fx .fx-h1{margin:0;font-family:var(--fx-font);font-size:clamp(40px,5.5vw,72px);font-weight:800;line-height:1.06;letter-spacing:-0.03em;color:var(--fx-ink-strong);text-wrap:balance}
+.fx .fx-h2{margin:0;font-family:var(--fx-font);font-size:clamp(30px,3.5vw,44px);font-weight:700;line-height:1.2;letter-spacing:-0.01em;color:var(--fx-ink);text-wrap:balance}
+.fx .fx-h3{margin:0;font-family:var(--fx-font);font-size:clamp(22px,2.4vw,28px);font-weight:700;line-height:1.2;letter-spacing:-0.01em;color:var(--fx-ink);text-wrap:balance}
+.fx .fx-h3.fx-h3--compact{font-size:1.25rem;line-height:1.3;letter-spacing:0;color:var(--fx-brand);text-wrap:pretty}
+.fx .fx-lead{margin:0;font-family:var(--fx-font);font-size:clamp(16px,1.5vw,17px);font-weight:400;line-height:1.6;letter-spacing:0;color:var(--fx-sub);text-wrap:pretty}
+.fx .fx-head{display:flex;flex-direction:column;gap:var(--fx-gap-eyebrow)}
+.fx .fx-head--center{align-items:center;text-align:center;width:100%;max-width:var(--fx-head-w);margin-left:auto;margin-right:auto}
+.fx .fx-head--center>.fx-h2{max-width:26ch}
+.fx .fx-head--center>.fx-lead,.fx .fx-head--left>.fx-lead{max-width:60ch}
+.fx .fx-head--left{align-items:flex-start;text-align:left}
+.fx .fx-split{gap:var(--fx-gap-body)}
+.fx .fx-split>.fx-eyebrow{margin-bottom:calc(var(--fx-gap-eyebrow) - var(--fx-gap-body))}
+.fx .fx-flow>.fx-h3{margin:36px 0 12px}.fx .fx-flow>.fx-h3:first-child{margin-top:0}
+.fx .fx-badge{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:46px;padding:0 10px;border-radius:12px;background:var(--fx-brand);color:#fff;font-size:18px;font-weight:800;line-height:1;letter-spacing:-0.02em;box-shadow:0 10px 24px rgba(102,45,145,.22)}
+.fx .fx-badge svg{width:22px;height:22px;stroke-width:2}
+@media (max-width:600px){.fx .fx-h1{font-size:clamp(32px,8.5vw,40px)}}
+</style></body></html>

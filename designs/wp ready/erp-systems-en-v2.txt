@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERP systems | Flexium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:'Inter','Roboto',system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5;color:#1a1a2e;background:#fff;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:#662D91}a:hover{color:#4e2270}
+.rl2{--brand:#662D91;--brand-dark:#4e2270;--brand-deep:#3B1857;--ink:#1a1a2e;--sub:#6B7280;--body:#4B5563;--tint:#FAF6FA;--tint-2:#F5EBF5;--line:#E5E7EB;--lav:#E3CDF4;--edge:#EFE2F3;--sec-y:clamp(80px,10vh,140px);--rail:272px;--rail-gap:48px;overflow-wrap:break-word}
+/* WP theme list styles: kill bullets/markers; neutral list box reset (design list rules below carry !important on margin/padding so theme rules like .entry-content ul{margin…;padding-left…} cannot override them) */
+.rl2 ul,.rl2 ol{list-style:none!important;margin:0;padding:0}
+.rl2 li{list-style:none!important;margin:0;padding:0}
+.rl2 li::marker{content:none}
+.rl2-inner{max-width:1240px;margin:0 auto}
+.rl2-h2{font-size:clamp(1.875rem,3.5vw,2.75rem);font-weight:700;color:#1A1A2E;line-height:1.2;letter-spacing:-0.01em;margin:0;text-wrap:balance}
+.rl2-h3{font-size:1.25rem;font-weight:700;line-height:1.3;margin:0;color:#662D91}
+.rl2-ico{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:var(--tint-2);color:#662D91;flex:0 0 48px;transition:background-color .2s ease,color .2s ease}
+.rl2-ico svg{width:24px;height:24px;stroke-width:1.6}
+.rl2 :focus-visible{outline:3px solid #662D91;outline-offset:3px;border-radius:8px}
+.rl2 figure{margin:0}
+.rl2 strong{color:var(--ink);font-weight:600}
+.tex{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjAwJyBoZWlnaHQ9JzgwMCcgdmlld0JveD0nMCAwIDEyMDAgODAwJyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSd4TWlkWU1pZCBzbGljZSc+PGcgZmlsbD0nbm9uZScgc3Ryb2tlPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTQpJyBzdHJva2Utd2lkdGg9JzEuNic+PHBhdGggZD0nTS02MCwyNTAgQzI1MCwxMzAgNTIwLDUyMCAxMjgwLDI5MCcvPjxwYXRoIGQ9J00tNjAsMzk1IEMyNjAsMjk1IDU0MCw2OTAgMTI4MCw0MzUnLz48cGF0aCBkPSdNLTYwLDU0MCBDMjQwLDQ0MCA1NjAsODMwIDEyODAsNTgwJy8+PHBhdGggZD0nTS02MCw2ODUgQzI4MCw2MDAgNTIwLDk3MCAxMjgwLDcyNScvPjwvZz48L3N2Zz4=");background-size:cover;background-position:center}
+.md-h3{margin:0;display:flex;align-items:center;gap:14px;font-size:clamp(22px,2.4vw,28px);font-weight:700;line-height:1.2;letter-spacing:-0.01em;color:var(--ink)}
+.md-n{flex:0 0 46px;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;background:var(--brand);color:#fff;box-shadow:0 10px 24px rgba(102,45,145,.22)}
+.md-n svg{width:22px;height:22px;stroke-width:2}
+.tp{margin:0;max-width:68ch;font-size:17px;line-height:1.78;color:var(--body);text-wrap:pretty}
+.h-suf{color:var(--brand)}
+.hl{background:var(--tint-2);color:#3B1857;font-weight:600;padding:1px 5px;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cite{color:#4e2270;text-decoration:underline;text-decoration-color:var(--lav);text-decoration-thickness:2px;text-underline-offset:3px;transition:text-decoration-color .2s ease}
+.cite:hover{color:var(--brand);text-decoration-color:var(--brand)}
+.cite strong{color:inherit}
+
+/* ========== s01 HERO ========== */
+.pg-top{position:relative;overflow:hidden;background:var(--tint)}
+.pg-top::before{content:"";position:absolute;top:-180px;left:50%;transform:translateX(-50%);width:min(860px,92vw);height:480px;background:radial-gradient(ellipse at center,rgba(102,45,145,.10),rgba(102,45,145,0) 70%);pointer-events:none}
+#s01-hero{position:relative;padding:clamp(80px,11vh,140px) 80px clamp(64px,8vh,96px)}
+.hero-inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center}
+.hero-h1{max-width:20ch;font-size:clamp(40px,5.5vw,72px);font-weight:800;line-height:1.06;letter-spacing:-0.03em;color:#150a22;margin:0;text-wrap:balance}
+.hero-h1 .h-acc{color:var(--brand)}
+
+/* ========== article frame + table of contents ========== */
+.art{position:relative}
+.as{position:relative;background:#fff;padding:var(--sec-y) 80px}
+.as--tint{background:var(--tint)}
+.as>.rl2-inner{padding-left:calc(var(--rail) + var(--rail-gap))}
+.ac{container:ac/inline-size;display:flex;flex-direction:column;gap:clamp(40px,5vh,56px);min-width:0}
+.sh{display:flex;flex-direction:column;gap:18px}
+.sh-t{display:flex;align-items:center;gap:16px}
+.toc-rail{position:absolute;z-index:6;top:var(--sec-y);bottom:var(--sec-y);left:max(80px,calc((100% - 1240px) / 2));width:var(--rail);pointer-events:none}
+.toc{position:sticky;top:calc(var(--hdr,108px) + 32px);transition:top .25s ease;pointer-events:auto;background:#fff;border:1px solid var(--edge);border-radius:20px;padding:12px;box-shadow:0 18px 44px rgba(46,14,70,.06)}
+.toc-list{list-style:none;margin:0!important;padding:0!important;display:flex;flex-direction:column;gap:4px}
+.toc-a{display:flex;align-items:center;gap:12px;padding:8px 12px 8px 8px;border-radius:12px;font-size:14.5px;font-weight:600;line-height:1.35;color:var(--ink);text-decoration:none;transition:background-color .2s ease,color .2s ease}
+.toc-a:hover{background:var(--tint);color:var(--ink)}
+.toc-a .rl2-ico{width:36px;height:36px;flex:0 0 36px;border-radius:10px}
+.toc-a .rl2-ico svg{width:18px;height:18px}
+.toc-a .h-suf{color:var(--sub);font-weight:500}
+.toc-a[aria-current="true"]{background:var(--tint-2);color:#4e2270}
+.toc-a[aria-current="true"] .rl2-ico{background:var(--brand);color:#fff}
+.toc-a[aria-current="true"] .h-suf{color:var(--brand)}
+/* toc-js: JS-pinning, only if the theme breaks CSS sticky (e.g. overflow:hidden parent) */
+.rl2.toc-js .toc{position:relative!important;top:auto!important;will-change:transform}
+.toc-pg{display:block;position:relative;height:3px;margin:10px 12px 4px;border-radius:3px;background:var(--tint-2);overflow:hidden}
+.toc-pg span{position:absolute;inset:0;background:linear-gradient(90deg,#B98ADB,#662D91);transform-origin:left center;transform:scaleX(0)}
+
+/* ========== s02 DEFINITIONS ========== */
+.df{display:flex;flex-direction:column;gap:20px}
+.df-hi{position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:start;background:var(--brand);color:#fff;border-radius:24px;padding:clamp(28px,3.4vw,48px);box-shadow:0 24px 60px rgba(102,45,145,.24)}
+.df-hi>.tex{position:absolute;right:-14%;bottom:-40%;width:80%;height:150%;pointer-events:none}
+.df-hi>*:not(.tex){position:relative;z-index:1}
+.df-hi .rl2-ico{width:56px;height:56px;flex:0 0 56px;border-radius:14px;background:rgba(255,255,255,.16);color:#fff}
+.df-hi .rl2-ico svg{width:28px;height:28px}
+.df-hi-body{display:flex;flex-direction:column;gap:14px}
+.df-hi-h3{margin:0;font-size:clamp(22px,2.2vw,26px);font-weight:700;line-height:1.2;letter-spacing:-0.01em;color:#fff}
+.df-hi-p{margin:0;max-width:60ch;font-size:clamp(18px,1.6vw,20px);line-height:1.65;color:rgba(255,255,255,.94);text-wrap:pretty}
+.df-pair{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);align-items:stretch}
+.df-mid{display:flex;align-items:center;justify-content:center}
+.df-mid span{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid var(--lav);color:#662D91}
+.df-mid svg{width:18px;height:18px;stroke-width:2}
+.df-q{position:relative;display:flex;flex-direction:column;gap:18px;background:#fff;border:1px solid var(--edge);border-radius:24px;padding:clamp(26px,3vw,40px);box-shadow:0 18px 44px rgba(46,14,70,.05)}
+.df-q .rl2-h3{padding-right:64px}
+.df-orn{position:absolute;top:22px;right:24px;color:var(--lav);line-height:0}
+.df-orn svg{width:52px;height:52px;stroke-width:1.4;fill:var(--tint-2)}
+.df-bq{margin:0}
+.df-bq p{margin:0;font-size:17.5px;line-height:1.8;color:var(--ink);text-wrap:pretty}
+.src{display:flex;width:fit-content;max-width:100%;align-items:center;gap:8px;margin-top:20px;padding:8px 14px 8px 10px;border-radius:100px;background:var(--tint-2);color:#4e2270;font-size:14px;line-height:1.35;text-decoration:none;transition:background-color .2s ease,color .2s ease}
+.src svg{flex:0 0 16px;width:16px;height:16px;stroke-width:2}
+.src strong{color:inherit;font-weight:700}
+.src:hover{background:var(--brand);color:#fff}
+@container ac (max-width:699px){
+.df-pair{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 44px auto}
+.df-mid svg{transform:rotate(90deg)}
+}
+@container ac (max-width:520px){.df-hi{grid-template-columns:minmax(0,1fr);gap:18px}}
+
+/* ========== s03 HISTORY (timeline) ========== */
+.fg{position:relative;background:var(--tint);border:1px solid var(--edge);border-radius:20px;padding:clamp(14px,1.6vw,20px)}
+.fg--w{background:#fff;box-shadow:0 18px 44px rgba(46,14,70,.06)}
+.fg--wide{width:100%;padding:clamp(16px,2vw,28px)}
+.fg-btn{display:block;width:100%;padding:0;margin:0;border:0;background:none;cursor:zoom-in;border-radius:12px;font:inherit}
+.fg-btn img{display:block;width:100%;height:auto;border-radius:12px;background:#fff;border:1px solid var(--line);transition:box-shadow .25s ease}
+.fg-btn:hover img{box-shadow:0 14px 32px rgba(46,14,70,.12)}
+.fg-z{position:absolute;top:clamp(24px,2.4vw,30px);right:clamp(24px,2.4vw,30px);display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid var(--lav);color:#662D91;box-shadow:0 6px 16px rgba(46,14,70,.12);pointer-events:none;transition:background-color .2s ease,color .2s ease}
+.fg-z svg{width:18px;height:18px;stroke-width:2}
+.fg:hover .fg-z{background:var(--brand);border-color:var(--brand);color:#fff}
+.tl{position:relative}
+.tl-line{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--lav);overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 48px,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(180deg,transparent,#000 48px,#000 calc(100% - 48px),transparent)}
+.tl-fill{position:absolute;inset:0;background:linear-gradient(180deg,#B98ADB,#662D91);transform-origin:center top;transform:scaleY(0);transition:transform .2s linear}
+.tl-list{position:relative;list-style:none;margin:0!important;padding:0!important;display:flex;flex-direction:column;gap:clamp(32px,5vh,56px)}
+.tl-row{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);align-items:center}
+.tl-year{grid-column:1;grid-row:1;justify-self:end;padding-right:8px;font-size:clamp(48px,5.2vw,76px);font-weight:800;line-height:1;letter-spacing:-0.04em;font-variant-numeric:tabular-nums;color:var(--lav);transition:color .5s ease}
+.tl-node{grid-column:2;grid-row:1;justify-self:center;position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid var(--lav);color:#4e2270;box-shadow:0 0 0 8px rgba(102,45,145,.06);transition:background-color .4s ease,border-color .4s ease,color .4s ease,box-shadow .4s ease}
+.tl-node svg{width:24px;height:24px;stroke-width:1.8}
+.tl-node::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #662D91;opacity:0;pointer-events:none}
+.tl-row.is-on .tl-node{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 0 0 8px rgba(102,45,145,.14),0 0 0 18px rgba(102,45,145,.05),0 12px 32px rgba(102,45,145,.35)}
+.tl-row.is-on .tl-node::after{animation:tlRing 2.4s ease-out infinite}
+.tl-row.is-on .tl-year{color:var(--brand)}
+@keyframes tlRing{0%{opacity:.5;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+.tl-card{grid-column:3;grid-row:1;position:relative;display:flex;flex-direction:column;gap:14px;background:#fff;border:1px solid var(--edge);border-radius:22px;padding:clamp(22px,2.4vw,30px);box-shadow:0 18px 44px rgba(46,14,70,.06)}
+.tl-card::before{content:"";position:absolute;top:50%;left:-8px;width:14px;height:14px;margin-top:-7px;background:#fff;border-left:1px solid var(--edge);border-bottom:1px solid var(--edge);transform:rotate(45deg)}
+.tl-row--rev .tl-year{grid-column:3;justify-self:start;padding:0 0 0 8px}
+.tl-row--rev .tl-card{grid-column:1}
+.tl-row--rev .tl-card::before{left:auto;right:-8px;border:0;border-right:1px solid var(--edge);border-top:1px solid var(--edge)}
+.tl-h3{font-size:clamp(20px,1.9vw,23px)!important;line-height:1.25!important}
+.tl-card p{margin:0;font-size:16.5px;line-height:1.75;color:var(--body);text-wrap:pretty}
+.tl-row .tl-card,.tl-row .tl-year{transition:opacity .7s ease,transform .7s cubic-bezier(.22,.7,.24,1),color .5s ease}
+.tl-row .tl-card{transition-delay:.12s}
+.rv-ready .tl-row:not(.tl-in) .tl-card{opacity:0;transform:translateX(24px)}
+.rv-ready .tl-row--rev:not(.tl-in) .tl-card{transform:translateX(-24px)}
+.rv-ready .tl-row:not(.tl-in) .tl-year{opacity:0}
+@container ac (max-width:759px){
+.tl-line{left:23px}
+.tl-list{gap:32px}
+.tl-row,.tl-row--rev{grid-template-columns:46px minmax(0,1fr);column-gap:16px;row-gap:12px;align-items:start}
+.tl-node{grid-column:1;grid-row:1/3;align-self:start;width:46px;height:46px}
+.tl-node svg{width:20px;height:20px}
+.tl-year,.tl-row--rev .tl-year{grid-column:2;grid-row:1;justify-self:start;align-self:center;padding:0;font-size:32px}
+.tl-card,.tl-row--rev .tl-card{grid-column:2;grid-row:2}
+.tl-card::before{display:none}
+.rv-ready .tl-row:not(.tl-in) .tl-card,.rv-ready .tl-row--rev:not(.tl-in) .tl-card{transform:translateY(16px)}
+}
+
+/* ========== s04 TRENDS ========== */
+.tb{display:flex;flex-direction:column;gap:28px}
+.tb+.tb{padding-top:clamp(48px,6vh,64px);border-top:1px solid var(--edge)}
+.tb .md-h3{align-items:flex-start}
+.tb .md-h3>.md-n+span{padding-top:calc((46px - 1.2em) / 2)}
+.tr-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(28px,3.5vw,48px);align-items:start}
+.tr-row--rev{grid-template-columns:minmax(0,380px) minmax(0,1fr)}
+.tr-row--rev>.tr-aside{order:-1}
+.tr-txt{display:flex;flex-direction:column;gap:18px;min-width:0}
+.tr-aside{display:flex;flex-direction:column;gap:16px;min-width:0}
+.st{display:flex;flex-direction:column;gap:14px;padding:22px 22px 18px;background:#fff;border:1px solid var(--edge);border-radius:20px;box-shadow:0 18px 44px rgba(46,14,70,.07)}
+.st-v{display:flex;flex-direction:column;gap:14px}
+.st-top{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#662D91}
+.st-top .rl2-ico{width:34px;height:34px;flex:0 0 34px;border-radius:10px}
+.st-top .rl2-ico svg{width:17px;height:17px}
+.st-num{font-size:clamp(28px,2.8vw,36px);font-weight:800;line-height:1.1;letter-spacing:-0.03em;font-variant-numeric:tabular-nums;color:#150a22}
+.st-num .st-ar{color:var(--brand);font-weight:600}
+.st-bars{display:flex;flex-direction:column;gap:8px}
+.st-bar{display:grid;grid-template-columns:minmax(0,1fr) 54px;align-items:center;gap:10px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--sub)}
+.st-bar i{position:relative;display:block;height:10px;border-radius:100px;background:var(--tint-2);overflow:hidden}
+.st-bar i::before{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--v) * 1%);border-radius:inherit;background:#D7B8EE;transform-origin:left center;transition:transform 1s cubic-bezier(.22,.7,.24,1) .35s}
+.st-bar--now i::before{background:linear-gradient(90deg,#B98ADB,#662D91)}
+.st-bar--now b{color:#662D91}
+.st-bar b{text-align:right}
+.rv-ready .rv:not(.is-in) .st-bar i::before{transform:scaleX(0)}
+.st-chip{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:100px;background:var(--tint-2);font-size:13.5px;font-weight:600;line-height:1.3;color:#4e2270}
+.st-chip svg{flex:0 0 16px;width:16px;height:16px;stroke-width:2;color:#662D91}
+.st-src{align-self:flex-start;padding-top:12px;border-top:1px solid var(--edge);width:100%;font-size:13.5px;font-weight:500;line-height:1.4;color:#4e2270;text-decoration:underline;text-decoration-color:var(--lav);text-underline-offset:3px}
+.st-src:hover{color:var(--brand);text-decoration-color:var(--brand)}
+.pk-stat{position:relative;overflow:hidden;background:var(--brand);color:#fff;border-radius:20px;padding:clamp(26px,2.8vw,36px);display:flex;flex-direction:column;gap:24px;box-shadow:0 24px 60px rgba(102,45,145,.24)}
+.pk-stat>.tex{position:absolute;right:-12%;bottom:-24%;width:90%;height:110%;pointer-events:none;transition:transform 1.2s ease}
+.pk-stat:hover>.tex{transform:translate(-14px,-10px)}
+.pk-stat>*:not(.tex){position:relative;z-index:1}
+.pk-src{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--lav)}
+.pk-src .rl2-ico{background:rgba(255,255,255,.16);color:#fff}
+.pk-fig{display:flex;flex-direction:column;gap:4px}
+.pk-pre{font-size:19px;font-weight:500;color:var(--lav)}
+.pk-num{font-size:clamp(44px,5vw,64px);font-weight:800;letter-spacing:-0.03em;line-height:1.02;color:#fff;font-variant-numeric:tabular-nums}
+.pk-unit{font-size:clamp(22px,2.4vw,28px);font-weight:700;letter-spacing:-0.01em;color:#fff}
+.pk-tags{display:flex;flex-wrap:wrap;gap:8px}
+.pk-tag{padding:7px 14px;border-radius:100px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);font-size:14px;font-weight:500;color:#fff}
+.pr-grid{list-style:none;margin:0!important;padding:0!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pr-card{display:flex;flex-direction:column;gap:16px;padding:24px 22px!important;background:var(--tint);border:1px solid var(--edge);border-radius:18px;transition:transform .2s ease,box-shadow .2s ease}
+.pr-card:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(102,45,145,.10)}
+.pr-card .rl2-ico{background:#fff}
+.pr-card p{margin:0;font-size:15.5px;line-height:1.65;color:var(--body);text-wrap:pretty}
+.pr-card strong{display:block;margin-bottom:6px;font-size:17px;font-weight:700;line-height:1.3;letter-spacing:-0.005em;color:var(--ink)}
+.ad-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ad-grid .pr-card{flex-direction:row;align-items:flex-start;gap:16px}
+.ad-grid .rl2-ico{width:44px;height:44px;flex:0 0 44px}
+.ad-grid .rl2-ico svg{width:22px;height:22px}
+@container ac (max-width:779px){
+.tr-row,.tr-row--rev{grid-template-columns:minmax(0,1fr)}
+.tr-row--rev>.tr-aside{order:0}
+.tr-aside{max-width:560px}
+.pr-grid{grid-template-columns:minmax(0,1fr)}
+.pr-card{flex-direction:row;align-items:flex-start}
+}
+@container ac (min-width:560px) and (max-width:779px){.ad-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ad-grid .pr-card{flex-direction:column}}
+
+/* ========== s05 BENEFITS ========== */
+.bn-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.bn-tile{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(24px,2.4vw,32px);display:flex;flex-direction:column;gap:16px;transition:transform .2s ease,box-shadow .2s ease}
+.bn-tile:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(26,26,46,.09)}
+.bn-tile:hover .rl2-ico{background:#EADCF2}
+.bn-p{margin:0;font-size:16px;line-height:1.65;color:var(--sub);text-wrap:pretty}
+@container ac (max-width:819px){.bn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container ac (max-width:539px){.bn-grid{grid-template-columns:minmax(0,1fr);gap:16px}}
+
+/* ========== s06 FAQ ========== */
+.fq-list{width:100%;display:flex;flex-direction:column;gap:12px}
+.fq-item{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .2s ease,box-shadow .25s ease}
+.fq-item[open]{border-color:#EFE2F3;box-shadow:0 18px 40px rgba(26,26,46,.07)}
+.fq-item>summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:16px;padding:22px clamp(20px,2.4vw,30px);transition:background-color .2s ease}
+.fq-item>summary:hover{background:var(--tint)}
+.fq-item>summary::-webkit-details-marker{display:none}
+.fq-item>summary:focus-visible{outline-offset:-3px;border-radius:17px}
+.fq-num{flex:0 0 34px;height:34px;border-radius:10px;background:var(--tint-2);color:#4e2270;font-size:13px;font-weight:700;letter-spacing:.04em;display:inline-flex;align-items:center;justify-content:center;margin-top:-3px}
+.fq-q{flex:1;margin:0;font-size:17px;font-weight:600;color:var(--ink);line-height:1.4;letter-spacing:-0.01em;text-wrap:pretty}
+.fq-tog{flex:0 0 28px;height:28px;border-radius:50%;background:var(--tint);color:#662D91;display:inline-flex;align-items:center;justify-content:center;font-size:18px;font-weight:500;transition:transform .25s ease,background-color .25s ease,color .25s ease}
+.fq-item[open] .fq-tog{transform:rotate(45deg);background:#662D91;color:#fff}
+.fq-body{padding:0 clamp(20px,2.4vw,30px) 26px 70px;font-size:16px;line-height:1.75;color:var(--body)}
+.fq-body p{margin:0;max-width:72ch;text-wrap:pretty}
+
+/* ========== s07 REFERENCES ========== */
+.rf{background:#fff;border:1px solid var(--edge);border-radius:20px;padding:8px clamp(10px,1.6vw,16px)}
+.rf-list{list-style:none;margin:0!important;padding:0!important;counter-reset:rf}
+.rf-item{counter-increment:rf;position:relative;display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;padding:18px clamp(8px,1.2vw,14px)!important;border-radius:14px;scroll-margin-top:120px;transition:background-color .5s ease}
+.rf-item+.rf-item::after{content:"";position:absolute;top:0;left:clamp(8px,1.2vw,14px);right:clamp(8px,1.2vw,14px);border-top:1px solid var(--edge)}
+.rf-item::before{content:counter(rf);display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:var(--tint-2);color:#4e2270;font-size:13px;font-weight:700;transition:background-color .3s ease,color .3s ease}
+.rf-t{margin:0;padding-top:3px;font-size:15px;line-height:1.7;color:var(--body);text-wrap:pretty}
+.rf-t em{color:var(--ink)}
+.rf-t a{font-weight:500;overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:var(--lav);text-underline-offset:3px}
+.rf-t a:hover{text-decoration-color:currentColor}
+.rf-item:target{background:var(--tint-2)}
+.rf-item:target::before{background:var(--brand);color:#fff}
+.rf-item:target+.rf-item::after,.rf-item:target::after{border-color:transparent}
+
+/* ========== s08 CTA (erp-rendszerek-v6 1:1) ========== */
+#s08-cta{background:#fff;padding:clamp(80px,10vh,140px) 80px clamp(96px,11vh,150px)}
+.cta-panel{position:relative;overflow:hidden;max-width:960px;margin:0 auto;background:var(--brand);color:#fff;border-radius:24px;padding:clamp(40px,5vw,68px) clamp(24px,4vw,56px);text-align:center;box-shadow:0 30px 70px rgba(102,45,145,.26);clip-path:polygon(0 0,100% 0,100% calc(100% - 64px),calc(100% - 64px) 100%,0 100%)}
+.cta-panel>*{position:relative;z-index:1}
+.cta-chip{display:block;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--lav);margin:0 0 16px}
+.cta-h2{margin:0 0 14px;font-size:clamp(26px,3vw,38px);font-weight:700;line-height:1.2;letter-spacing:-0.02em;color:#fff}
+.cta-p{max-width:54ch;margin:0 auto 30px;font-size:17px;line-height:1.7;color:rgba(255,255,255,.9)}
+.cta-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px}
+.cta-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;background:#fff;color:#4e2270;border-radius:14px;font-size:15px;font-weight:600;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
+.cta-btn:hover{color:#3B1857;transform:translateY(-2px);box-shadow:0 14px 30px rgba(20,6,32,.28)}
+.cta-btn span{transition:transform .2s ease}.cta-btn:hover span{transform:translateX(3px)}
+.cta-link{position:relative;color:#fff;font-weight:600;font-size:15px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45);padding-bottom:2px;transition:border-color .2s ease}
+.cta-link::before{content:"";position:absolute;left:-6px;right:-6px;top:-10px;bottom:-10px}
+.cta-link:hover{color:#fff;border-bottom-color:#fff}
+.cta-panel :focus-visible{outline-color:#fff}
+
+/* ========== lightbox ========== */
+.lb{padding:0;border:0;background:transparent;max-width:min(1240px,94vw);max-height:94vh;overflow:visible}
+.lb::backdrop{background:rgba(21,10,34,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.lb-in{position:relative;background:#fff;border-radius:20px;padding:clamp(12px,2vw,24px);box-shadow:0 30px 80px rgba(20,6,32,.4)}
+.lb-in img{display:block;max-width:100%;max-height:calc(94vh - 48px);width:auto;height:auto;margin:0 auto;border-radius:10px}
+.lb-x{position:absolute;top:-14px;right:-14px;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:0;background:var(--brand);color:#fff;cursor:pointer;box-shadow:0 10px 24px rgba(102,45,145,.4);transition:background-color .2s ease}
+.lb-x:hover{background:#4e2270}
+.lb-x svg{width:20px;height:20px;stroke-width:2.2}
+.lb :focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* ========== reveal + responsive ========== */
+.rv{opacity:1}
+.rv-ready .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.rv-ready .rv.is-in{opacity:1;transform:none}
+@media (hover:none){
+.bn-tile:hover,.pr-card:hover,.cta-btn:hover{transform:none;box-shadow:none}
+.cta-btn:hover span,.pk-stat:hover>.tex{transform:none}
+.fq-item>summary:hover{background:transparent}
+}
+@media (max-width:1024px){
+#s01-hero,.as,#s08-cta{padding-left:32px;padding-right:32px}
+#s01-hero{padding-top:clamp(72px,9vw,96px);padding-bottom:56px}
+.as{padding-top:clamp(72px,9vw,96px);padding-bottom:clamp(72px,9vw,96px)}
+#s08-cta{padding-top:clamp(72px,9vw,96px);padding-bottom:clamp(88px,10vw,112px)}
+.as>.rl2-inner{padding-left:0}
+.toc-rail{position:sticky;top:0;left:auto;bottom:auto;width:auto;z-index:30;pointer-events:auto}
+.toc{position:relative;top:auto;border-radius:0;border-width:1px 0;padding:0;box-shadow:none;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.toc-list{flex-direction:row;gap:8px;overflow-x:auto;padding:10px 32px!important;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+.toc-list::-webkit-scrollbar{display:none}
+.toc-list>li{flex:0 0 auto}
+.toc-a{white-space:nowrap;padding:5px 16px 5px 5px;border-radius:100px;border:1px solid transparent;font-size:14.5px;color:var(--sub)}
+.toc-a .rl2-ico{width:32px;height:32px;flex-basis:32px;border-radius:50%}
+.toc-a .rl2-ico svg{width:16px;height:16px}
+.toc-a[aria-current="true"]{border-color:var(--edge)}
+.toc-pg{position:absolute;left:0;right:0;bottom:-1px;height:2px;margin:0;border-radius:0;background:transparent}
+.rf-item{scroll-margin-top:96px}
+.cta-h2{text-wrap:balance}
+}
+@media (max-width:767px){
+#s01-hero{padding:64px 20px 44px}
+.as{padding:64px 20px 72px}
+#s08-cta{padding:72px 20px 88px}
+.toc-list{padding:10px 20px!important}
+.sh-t{align-items:flex-start}
+.sh-t>.md-n+.rl2-h2{padding-top:2px}
+.tp{font-size:16.5px}
+.df-bq p{font-size:16.5px}
+.fq-item>summary{gap:12px;padding:18px 16px}
+.fq-body{padding:0 16px 24px}
+.fg-z{display:none}
+.cta-panel{clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),calc(100% - 44px) 100%,0 100%);padding-left:16px;padding-right:16px}
+.cta-actions{flex-direction:column}
+.cta-btn{width:100%;justify-content:center;padding:16px;font-size:16px}
+.cta-link{text-wrap:balance}
+.lb-x{top:8px;right:8px}
+}
+@media (prefers-reduced-motion:reduce){
+.rl2 *,.rl2 *::before,.rl2 *::after{animation:none!important;transition:none!important}
+.rv{opacity:1;transform:none}html{scroll-behavior:auto}
+}
+/* tablet + mobil (≤1024px): nincs tartalomjegyzék */
+@media (max-width:1024px){.rl2 .toc-rail{display:none!important}}
+</style>
+</head>
+<body class="fx">
+<div class="rl2">
+<div class="pg-top">
+<!-- ========== s01 · HERO ========== -->
+<header id="s01-hero" data-screen-label="s01 hero">
+<div class="rl2-inner hero-inner">
+<h1 class="hero-h1 fx-h1" id="h1-title">What exactly is an ERP system <span class="h-acc">(Enterprise Resource Planning)</span>?</h1>
+</div>
+</header>
+</div>
+<div class="art">
+<!-- ========== table of contents (sticky, scroll-spy) ========== -->
+<div class="toc-rail">
+<nav class="toc" aria-labelledby="h1-title">
+<ul class="toc-list">
+<li><a class="toc-a" href="#s02-definiciok" aria-current="true"><span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"></path><path d="M16 12h2"></path><path d="M16 8h2"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path><path d="M6 12h2"></path><path d="M6 8h2"></path></svg></span><span>Explained in plain and professional terms</span></a></li>
+<li><a class="toc-a" href="#s03-tortenet"><span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 13v8"></path><path d="M12 3v3"></path><path d="M4 6a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h13a2 2 0 0 0 1.152-.365l3.424-2.317a1 1 0 0 0 0-1.635l-3.424-2.318A2 2 0 0 0 17 6z"></path></svg></span><span>History and evolution of ERP systems</span></a></li>
+<li><a class="toc-a" href="#s04-trendek"><span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg></span><span>Why are more and more companies choosing ERP systems? <span class="h-suf">| ERP trends for 2025</span></span></a></li>
+<li><a class="toc-a" href="#s05-elonyok"><span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path><path d="m9 12 2 2 4-4"></path></svg></span><span>Key benefits of ERP systems</span></a></li>
+<li><a class="toc-a" href="#s06-gyik"><span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg></span><span>Frequently asked questions about ERP systems <span class="h-suf">| FAQ</span></span></a></li>
+<li><a class="toc-a" href="#forrasok"><span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 6 4 14"></path><path d="M12 6v14"></path><path d="M8 8v12"></path><path d="M4 4v16"></path></svg></span><span>References</span></a></li>
+</ul>
+<span class="toc-pg" aria-hidden="true"><span></span></span>
+</nav>
+</div>
+<!-- ========== s02 · DEFINITIONS ========== -->
+<section id="s02-definiciok" class="as" data-screen-label="s02 definitions">
+<div class="rl2-inner"><div class="ac">
+<div class="sh rv"><div class="sh-t"><span class="md-n fx-badge" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"></path><path d="M16 12h2"></path><path d="M16 8h2"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path><path d="M6 12h2"></path><path d="M6 8h2"></path></svg></span><h2 class="rl2-h2 fx-h2">Explained in plain and professional terms</h2></div></div>
+<div class="df">
+<article class="df-hi rv">
+<div class="tex" aria-hidden="true"></div>
+<span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><path d="M13 8H7"></path><path d="M17 12H7"></path></svg></span>
+<div class="df-hi-body">
+<h3 class="df-hi-h3">Plain-language definition:</h3>
+<p class="df-hi-p">An enterprise resource planning (ERP) system is a comprehensive business software solution that makes a company’s operations trackable and controllable end-to-end. It manages all data and processes in one place, reducing manual work and errors and giving much clearer visibility into how the business runs.</p>
+</div>
+</article>
+<div class="df-pair rv">
+<article class="df-q">
+<span class="df-orn" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 12h-5"></path><path d="M15 8h-5"></path><path d="M19 17V5a2 2 0 0 0-2-2H4"></path><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"></path></svg></span>
+<h3 class="rl2-h3 fx-h3 fx-h3--compact">Early academic definition:</h3>
+<blockquote class="df-bq" cite="https://doi.org/10.1023/A:1026543906354"><p>Generally, these comprehensive, packaged software solutions are called enterprise resource planning (ERP) systems, which integrate an enterprise’s entire series of business processes and functions within a single information and information-technology architecture, thereby providing a comprehensive picture of the company as a whole. <a class="src" href="#forras-klaus-2000"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2v8l3-3 3 3V2"></path><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"></path></svg><strong>(Klaus, Rosemann and Gable, 2000, pp. 143–144)</strong></a></p></blockquote>
+</article>
+<div class="df-mid" aria-hidden="true"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></div>
+<article class="df-q">
+<span class="df-orn" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg></span>
+<h3 class="rl2-h3 fx-h3 fx-h3--compact">Modern academic definition:</h3>
+<blockquote class="df-bq" cite="https://doi.org/10.3390/su132111566"><p>An ERP system is an information system used for integrating all of an organisation’s activities. These systems are built on a unified IT platform that ensures the optimal flow of information between departments… They standardise, streamline and integrate business processes in the finance, human resources, procurement, sales and distribution, accounting and other areas, while all information is stored in a single database, facilitating the proper flow of information between departments. <a class="src" href="#forras-barna-2021"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 2v8l3-3 3 3V2"></path><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"></path></svg><strong>(Barna, Ionescu and Ionescu-Feleagă, 2021)</strong></a></p></blockquote>
+</article>
+</div>
+</div>
+</div></div>
+</section>
+<!-- ========== s03 · HISTORY AND EVOLUTION ========== -->
+<section id="s03-tortenet" class="as as--tint" data-screen-label="s03 history">
+<div class="rl2-inner"><div class="ac">
+<div class="sh rv"><div class="sh-t"><span class="md-n fx-badge" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 13v8"></path><path d="M12 3v3"></path><path d="M4 6a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h13a2 2 0 0 0 1.152-.365l3.424-2.317a1 1 0 0 0 0-1.635l-3.424-2.318A2 2 0 0 0 17 6z"></path></svg></span><h2 class="rl2-h2 fx-h2" id="t-tortenet">History and evolution of ERP systems</h2></div></div>
+<figure class="fg fg--w rv">
+<button class="fg-btn" type="button" data-zoom=""><img src="https://flexium.hu/wp-content/uploads/2025/11/visual-selection.avif" alt="History and evolution of ERP systems" width="1442" height="720" loading="lazy"></button>
+<span class="fg-z" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line><line x1="11" x2="11" y1="8" y2="14"></line><line x1="8" x2="14" y1="11" y2="11"></line></svg></span>
+</figure>
+<div class="tl" data-tl="">
+<span class="tl-line" aria-hidden="true"><span class="tl-fill"></span></span>
+<ol class="tl-list" aria-labelledby="t-tortenet">
+<li class="tl-row">
+<span class="tl-year" aria-hidden="true">1960</span>
+<span class="tl-node" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"></path><path d="m7 16.5-4.74-2.85"></path><path d="m7 16.5 5-3"></path><path d="M7 16.5v5.17"></path><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"></path><path d="m17 16.5-5-3"></path><path d="m17 16.5 4.74-2.85"></path><path d="M17 16.5v5.17"></path><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"></path><path d="M12 8 7.26 5.15"></path><path d="m12 8 4.74-2.85"></path><path d="M12 13.5V8"></path></svg></span>
+<article class="tl-card"><h3 class="tl-h3 fx-h3">1960 – Early Inventory Management and Control Systems</h3><p>The first computer-based inventory management systems automated the recording of warehouse stock levels, replacing manual administration. This laid the digital foundations of corporate data management.</p></article>
+</li>
+<li class="tl-row tl-row--rev">
+<span class="tl-year" aria-hidden="true">1970</span>
+<span class="tl-node" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4"></path><path d="M12 16h4"></path><path d="M8 11h.01"></path><path d="M8 16h.01"></path></svg></span>
+<article class="tl-card"><h3 class="tl-h3 fx-h3">1970 – MRP (Material Requirements Planning)</h3><p>As manufacturing grew more complex, companies needed to plan material supply in advance. MRP systems enabled more accurate inventory management and helped prevent production stoppages and overstocking.</p></article>
+</li>
+<li class="tl-row">
+<span class="tl-year" aria-hidden="true">1980</span>
+<span class="tl-node" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"></path><path d="M17 18h1"></path><path d="M12 18h1"></path><path d="M7 18h1"></path></svg></span>
+<article class="tl-card"><h3 class="tl-h3 fx-h3">1980 – MRP II (Manufacturing Resource Planning)</h3><p>The next stage no longer focused only on materials, but also on aligning production capacity, labour and machine time. Bringing every element of manufacturing into a single system made resource utilisation much more efficient.</p></article>
+</li>
+<li class="tl-row tl-row--rev">
+<span class="tl-year" aria-hidden="true">1990</span>
+<span class="tl-node" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="7" x="14" y="3" rx="1"></rect><path d="M10 21V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H3"></path></svg></span>
+<article class="tl-card"><h3 class="tl-h3 fx-h3">1990 – ERP (Enterprise Resource Planning)</h3><p>As different business areas (finance, HR, logistics and others) became increasingly interconnected, companies needed a single, shared platform. ERP systems delivered this integration by providing a common database and transparent, end-to-end operations.</p></article>
+</li>
+<li class="tl-row">
+<span class="tl-year" aria-hidden="true">2000</span>
+<span class="tl-node" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line></svg></span>
+<article class="tl-card"><h3 class="tl-h3 fx-h3">2000 – ERP II (Connected business relationship systems)</h3><p>For companies, optimising internal processes was no longer enough: they wanted closer cooperation with partners and customers as well. ERP II systems enabled online collaboration and the integration of customer relationships and the entire supply chain.</p></article>
+</li>
+<li class="tl-row tl-row--rev">
+<span class="tl-year" aria-hidden="true">2010</span>
+<span class="tl-node" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg></span>
+<article class="tl-card"><h3 class="tl-h3 fx-h3">2010 – Cloud ERP and hybrid architectures</h3><p>This new era is characterised by the fact that not every ERP component runs on-premise anymore: the database, the application server or parts of the user interface are moved to secure cloud infrastructure. These solutions make the system accessible remotely via a traditional desktop client or a web browser, while the company can still retain certain local resources.</p></article>
+</li>
+</ol>
+</div>
+</div></div>
+</section>
+<!-- ========== s04 · ERP TRENDS FOR 2025 ========== -->
+<section id="s04-trendek" class="as" data-screen-label="s04 trends">
+<div class="rl2-inner"><div class="ac">
+<div class="sh rv"><div class="sh-t"><span class="md-n fx-badge" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg></span><h2 class="rl2-h2 fx-h2">Why are more and more companies choosing ERP systems? <span class="h-suf">| ERP trends for 2025</span></h2></div></div>
+<div class="tb">
+<h3 class="md-h3 fx-h3 rv"><span class="md-n fx-badge" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="m19 9-5 5-4-4-3 3"></path></svg></span><span>Dramatic growth in ERP adoption in Europe and Hungary</span></h3>
+<div class="tr-row rv">
+<div class="tr-txt">
+<p class="tp">In recent years, the use of enterprise resource planning (ERP) systems has grown significantly across Europe. This is confirmed by a 2023 Eurostat study, which shows that within the EU the share of companies using ERP systems increased by 5.4 percentage points over three years <span class="hl">(from 37.9% to 43.3%)</span>. The penetration of ERP and other business software also varies strongly by country: Denmark (67%), Belgium (60%) and Sweden (59%) are at the top of the ranking, while Romania (12–15%) and Bulgaria (26%) lag well behind; the EU average is around 43% <a class="cite" href="#forras-eurostat-2024"><strong>(Eurostat, 2024).</strong></a></p>
+</div>
+<div class="tr-aside">
+<div class="st">
+<div class="st-v" aria-hidden="true">
+<div class="st-top"><span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg></span><span>within the EU</span></div>
+<div class="st-num"><span class="st-ar">from</span> 37.9% <span class="st-ar">to</span> 43.3%</div>
+<div class="st-bars"><span class="st-bar" style="--v:37.9"><i></i><b>37.9%</b></span><span class="st-bar st-bar--now" style="--v:43.3"><i></i><b>43.3%</b></span></div>
+<span class="st-chip"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>5.4 percentage points over three years</span>
+</div>
+<a class="st-src" href="#forras-eurostat-2024">(Eurostat, 2024)</a>
+</div>
+</div>
+</div>
+<figure class="fg fg--w fg--wide rv">
+<button class="fg-btn" type="button" data-zoom=""><img src="https://flexium.hu/wp-content/uploads/2025/11/Enterprises-adopting-e-business-applications-by-size-class-EU-2023.avif" alt="Use of ERP and other business software by enterprise size in the EU, 2023 (Eurostat chart)" width="1920" height="1080" loading="lazy"></button>
+<span class="fg-z" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line><line x1="11" x2="11" y1="8" y2="14"></line><line x1="8" x2="14" y1="11" y2="11"></line></svg></span>
+</figure>
+<div class="tr-row tr-row--rev rv">
+<div class="tr-txt">
+<p class="tp">In Hungary, the rollout of enterprise resource planning (ERP) systems has accelerated significantly since 2020, although adoption still lags behind the EU average: it rose <span class="hl">from 12.9% to 35.2%</span> <a class="cite" href="#forras-ksh-2023"><strong>(Hungarian Central Statistical Office [HCSO], 2023).</strong></a> This increase of <span class="hl">more than 170%</span> clearly shows that ERP solutions are no longer the privilege of large enterprises, but have become SMEs’ digital response to economic challenges. While the vast majority of large companies have been using integrated ERP systems for many years, real uptake among SMEs has only begun in recent years, and micro-enterprises still typically rely on Excel and isolated, stand-alone software.</p>
+</div>
+<div class="tr-aside">
+<div class="st">
+<div class="st-v" aria-hidden="true">
+<div class="st-top"><span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg></span><span>In Hungary</span></div>
+<div class="st-num"><span class="st-ar">from</span> 12.9% <span class="st-ar">to</span> 35.2%</div>
+<div class="st-bars"><span class="st-bar" style="--v:12.9"><i></i><b>12.9%</b></span><span class="st-bar st-bar--now" style="--v:35.2"><i></i><b>35.2%</b></span></div>
+<span class="st-chip"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>increase of more than 170%</span>
+</div>
+<a class="st-src" href="#forras-ksh-2023">(Hungarian Central Statistical Office [HCSO], 2023)</a>
+</div>
+<figure class="fg">
+<button class="fg-btn" type="button" data-zoom=""><img src="https://flexium.hu/wp-content/uploads/2025/11/ERP-hasznalat-magyarorszagon-e1763990285827.webp" alt="ERP use in Hungary" loading="lazy"></button>
+<span class="fg-z" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line><line x1="11" x2="11" y1="8" y2="14"></line><line x1="8" x2="14" y1="11" y2="11"></line></svg></span>
+</figure>
+</div>
+</div>
+</div>
+<div class="tb">
+<h3 class="md-h3 fx-h3 rv"><span class="md-n fx-badge" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path><path d="M7 12h5"></path><path d="M15 9.4a4 4 0 1 0 0 5.2"></path></svg></span><span>Government and EU grant programmes</span></h3>
+<div class="tr-row rv">
+<div class="tr-txt">
+<p class="tp">Behind the growth seen in Hungary there are deliberate incentive schemes as well. Government and EU grants support the digitalisation of SMEs: for example, under the GINOP+ programmes companies can introduce ERP systems and innovative business software with subsidies of <span class="hl">up to 50–70%</span>. These funding sources have helped make enterprise management solutions (once largely reserved for big corporations) much more accessible to smaller businesses, too.</p>
+</div>
+<div class="tr-aside">
+<div class="pk-stat" aria-hidden="true">
+<div class="tex"></div>
+<div class="pk-src"><span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="19" x2="5" y1="5" y2="19"></line><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg></span><span>GINOP+ programmes</span></div>
+<div class="pk-fig"><span class="pk-pre">up to</span><span class="pk-num">50–70%</span><span class="pk-unit">subsidies</span></div>
+<div class="pk-tags"><span class="pk-tag">ERP systems</span><span class="pk-tag">innovative business software</span></div>
+</div>
+</div>
+</div>
+</div>
+<div class="tb">
+<h3 class="md-h3 fx-h3 rv"><span class="md-n fx-badge" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"></path></svg></span><span>The push for digitalisation and the effects of the pandemic</span></h3>
+<div class="tr-txt rv">
+<p class="tp">The COVID-19 pandemic revealed that paper-based, siloed processes and non-integrated systems do not provide sufficient flexibility in a crisis. The rapid shift to online sales, remote work and handling supply chain disruptions required digital solutions offering real-time transparency, such as ERP systems. As a result, many companies accelerated their digital transformation and either implemented a new ERP or expanded their existing system.</p>
+<p class="tp">After the pandemic, the general pressure to digitalise has intensified even further. Today, companies are being pushed towards integrated, digital operations from several directions:</p>
+</div>
+<ul class="pr-grid rv">
+<li class="pr-card"><span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><polyline points="16 11 18 13 22 9"></polyline></svg></span><p><strong>Customer demands:</strong> a growing demand for fast, online and integrated service.</p></li>
+<li class="pr-card"><span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m11 17 2 2a1 1 0 1 0 3-3"></path><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"></path><path d="m21 3 1 11h-2"></path><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"></path><path d="M3 4h8"></path></svg></span><p><strong>Supplier and partner relationships:</strong> data integration is increasingly expected (e.g. EDI, shared inventory records).</p></li>
+<li class="pr-card"><span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="M7 21h10"></path><path d="M12 3v18"></path><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path></svg></span><p><strong>Regulatory environment:</strong> online invoice data reporting, integration with the Hungarian tax authority (NAV), and the EU’s Digital Compass 2030 objectives.</p></li>
+</ul>
+</div>
+<div class="tb">
+<h3 class="md-h3 fx-h3 rv"><span class="md-n fx-badge" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 15 21.84"></path><path d="M21 5V8"></path><path d="M21 12L18 17H22L19 22"></path><path d="M3 12A9 3 0 0 0 14.59 14.87"></path></svg></span><span>Data integration as a competitive edge</span></h3>
+<p class="tp rv">One of the main reasons ERP systems are so popular is that they turn data into fast decisions and a tangible competitive advantage:</p>
+<ul class="pr-grid ad-grid rv">
+<li class="pr-card"><span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></svg></span><p><strong>Single, unified database:</strong> A financial, production, logistics and sales data all live in a single system, eliminating data silos and duplicate data entry.</p></li>
+<li class="pr-card"><span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></span><p><strong>Real-time, data-driven decision-making:</strong> Up-to-date reports and BI dashboards support managers, helping them react faster and with more confidence to market changes.</p></li>
+<li class="pr-card"><span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="8" x="3" y="3" rx="2"></rect><path d="M7 11v4a2 2 0 0 0 2 2h4"></path><rect width="8" height="8" x="13" y="13" rx="2"></rect></svg></span><p><strong>Automated processes and fewer errors:</strong> Automating inventory management, purchasing, invoicing and reporting reduces administrative workload and increases efficiency.</p></li>
+<li class="pr-card"><span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span><p><strong>Measurable competitive advantage:</strong> More efficient operations, more accurate data and faster customer service directly improve the company’s productivity and market position.</p></li>
+</ul>
+</div>
+</div></div>
+</section>
+<!-- ========== s05 · KEY BENEFITS ========== -->
+<section id="s05-elonyok" class="as as--tint" data-screen-label="s05 benefits">
+<div class="rl2-inner"><div class="ac">
+<div class="sh rv"><div class="sh-t"><span class="md-n fx-badge" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path><path d="m9 12 2 2 4-4"></path></svg></span><h2 class="rl2-h2 fx-h2">Key benefits of ERP systems</h2></div></div>
+<div class="bn-grid rv">
+<article class="bn-tile">
+<span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="8" height="8" x="3" y="3" rx="2"></rect><path d="M7 11v4a2 2 0 0 0 2 2h4"></path><rect width="8" height="8" x="13" y="13" rx="2"></rect></svg></span>
+<h3 class="rl2-h3 fx-h3 fx-h3--compact">Streamlining processes and boosting efficiency</h3>
+<p class="bn-p">ERP systems integrate and automate the activities of different departments, such as sales, purchasing, production, finance and warehousing. This reduces manual data entry and other repetitive work, increases process efficiency and lowers the likelihood of errors.</p>
+</article>
+<article class="bn-tile">
+<span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"></path><path d="m7 16.5-4.74-2.85"></path><path d="m7 16.5 5-3"></path><path d="M7 16.5v5.17"></path><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"></path><path d="m17 16.5-5-3"></path><path d="m17 16.5 4.74-2.85"></path><path d="M17 16.5v5.17"></path><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"></path><path d="M12 8 7.26 5.15"></path><path d="m12 8 4.74-2.85"></path><path d="M12 13.5V8"></path></svg></span>
+<h3 class="rl2-h3 fx-h3 fx-h3--compact">Better inventory management and logistics</h3>
+<p class="bn-p">By optimising inventory and logistics processes, companies can minimise stockholding costs, improve service levels and reduce delivery delays.<br>Using PDA devices (Android-based mobile terminals) makes it possible to automate internal material-handling tasks: training time is reduced, user errors are minimised and processes run faster.</p>
+</article>
+<article class="bn-tile">
+<span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12c.552 0 1.005-.449.95-.998a10 10 0 0 0-8.953-8.951c-.55-.055-.998.398-.998.95v8a1 1 0 0 0 1 1z"></path><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path></svg></span>
+<h3 class="rl2-h3 fx-h3 fx-h3--compact">Better decision-making and information access</h3>
+<p class="bn-p">Real-time data and reports enable company leaders to make faster, more accurate decisions. Information is easy to access and interpret, which supports strategic planning and the analysis of overall business performance.</p>
+</article>
+<article class="bn-tile">
+<span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></span>
+<h3 class="rl2-h3 fx-h3 fx-h3--compact">Data security</h3>
+<p class="bn-p">With ERP systems, companies can manage their business data securely and stay compliant with legal and industry regulations. This is not only crucial for organisations working with sensitive data; it also protects them against internal and external threats such as data theft and ransomware attacks.</p>
+</article>
+<article class="bn-tile">
+<span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 17V9"></path><path d="M18 17V5"></path><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M8 17v-3"></path></svg></span>
+<h3 class="rl2-h3 fx-h3 fx-h3--compact">Scalability and competitive advantage</h3>
+<p class="bn-p">Flexible, scalable ERP systems enable companies to adapt to changing business needs and growth. Organisations that use their ERP effectively can gain a competitive edge in the market and are better prepared for changing conditions.</p>
+</article>
+<article class="bn-tile">
+<span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>
+<h3 class="rl2-h3 fx-h3 fx-h3--compact">Improved collaboration</h3>
+<p class="bn-p">By making information sharing and internal communication easier, ERP systems improve collaboration across the organisation. This supports more efficient project execution, helps achieve business goals and has a strong positive impact on employee morale.</p>
+</article>
+</div>
+</div></div>
+</section>
+<!-- ========== s06 · FAQ ========== -->
+<section id="s06-gyik" class="as" data-screen-label="s06 faq">
+<div class="rl2-inner"><div class="ac">
+<div class="sh rv"><div class="sh-t"><span class="md-n fx-badge" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg></span><h2 class="rl2-h2 fx-h2">Frequently asked questions about ERP systems <span class="h-suf">| FAQ</span></h2></div></div>
+<div class="fq-list rv">
+<details class="fq-item" open="">
+<summary><span class="fq-num" aria-hidden="true">01</span><h3 class="fq-q">How do we choose the right ERP system for an SME?</h3><span class="fq-tog" aria-hidden="true">+</span></summary>
+<div class="fq-body"><p>The ERP system you choose should be scalable and modular so it can easily adapt to your company’s growth and be built on modern, future-proof technology. It should include sector-specific functions tailored to your business, and the vendor must provide continuous support and training. A good ERP solution centralises your data, offers industry-specific modules, and can be extended flexibly. You should therefore select a system that coordinates your entire business operation in one place and is backed by reliable Hungarian-language support.</p></div>
+</details>
+<details class="fq-item">
+<summary><span class="fq-num" aria-hidden="true">02</span><h3 class="fq-q">What does an ERP implementation cost, and when can we expect ROI?</h3><span class="fq-tog" aria-hidden="true">+</span></summary>
+<div class="fq-body"><p>In most cases, the total cost of ownership (TCO) of an ERP implementation is recovered within 3–5 years, based on experience. At the same time, an ERP go-live can already deliver significant short-term benefits, such as faster processes and less scrap, making the investment worthwhile in the long run. The exact return on investment (ROI) depends on the size of the company, the number of modules implemented and the business goals you want to achieve.</p></div>
+</details>
+<details class="fq-item">
+<summary><span class="fq-num" aria-hidden="true">03</span><h3 class="fq-q">How does an ERP system ensure compliance with Hungarian regulations?</h3><span class="fq-tog" aria-hidden="true">+</span></summary>
+<div class="fq-body"><p>In Hungary, tax and financial regulations change frequently, so you need an ERP system that can respond flexibly. Your implementation partner is responsible for keeping the system continuously updated or customised to meet legal requirements. Always check whether the ERP you choose includes Hungarian- language finance and tax modules, and whether the vendor provides all necessary software updates.</p></div>
+</details>
+<details class="fq-item">
+<summary><span class="fq-num" aria-hidden="true">04</span><h3 class="fq-q">How can we win employee support for a new ERP system?</h3><span class="fq-tog" aria-hidden="true">+</span></summary>
+<div class="fq-body"><p>Regular training and clear communication are the key drivers of ERP user adoption. Invest time and effort to ensure every relevant employee understands the ERP system and hold regular refresher trainings on how to use it in daily work. You can appoint internal ERP champions or key users who support colleagues and make sure the software is used correctly. With visible management support and clear internal guidelines and process descriptions, trust in the system grows and the new ERP solution becomes a natural part of everyday operations.</p></div>
+</details>
+</div>
+</div></div>
+</section>
+<!-- ========== s07 · REFERENCES (#forrasok) ========== -->
+<section id="forrasok" class="as as--tint s07-forrasok" data-section="s07-forrasok" data-screen-label="s07 references">
+<div class="rl2-inner"><div class="ac">
+<div class="sh rv"><div class="sh-t"><span class="md-n fx-badge" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 6 4 14"></path><path d="M12 6v14"></path><path d="M8 8v12"></path><path d="M4 4v16"></path></svg></span><h2 class="rl2-h2 fx-h2">References</h2></div></div>
+<div class="rf rv">
+<ol class="rf-list">
+<li class="rf-item" id="forras-klaus-2000"><p class="rf-t">Klaus, H., Rosemann, M., &amp; Gable, G. G. (2000). <em>What is ERP?</em> [Mi az ERP?] <em>Information Systems Frontiers, 2</em>(2), 141–162. <a href="https://doi.org/10.1023/A:1026543906354" target="_blank" rel="noopener">https://doi.org/10.1023/A:1026543906354</a></p></li>
+<li class="rf-item" id="forras-barna-2021"><p class="rf-t">Barna, L.-E.-L., Ionescu, B.-Ș., &amp; Ionescu-Feleagă, L. (2021). <em>The relationship between the implementation of ERP systems and the financial and non-financial reporting of organizations</em> [Az ERP-rendszerek bevezetésének kapcsolata a szervezetek pénzügyi és nem pénzügyi beszámolásával]. <em>Sustainability, 13</em>(21), 11566. <a href="https://doi.org/10.3390/su132111566" target="_blank" rel="noopener">https://doi.org/10.3390/su132111566</a></p></li>
+<li class="rf-item" id="forras-eurostat-2024"><p class="rf-t">Eurostat. (2024, May 16). <em>Large enterprises used more e-business applications</em> [A nagyvállalatok több e-business alkalmazást használtak]. Eurostat. <a href="https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20240516-2" target="_blank" rel="noopener">https://ec.europa.eu/eurostat/web/products-eurostat-news/w/ddn-20240516-2</a></p></li>
+<li class="rf-item" id="forras-ksh-2023"><p class="rf-t">Központi Statisztikai Hivatal. (2023). <em>Magyar statisztikai zsebkönyv 2023</em> [Hungarian Statistical Pocketbook 2023: Information and Communication Technology Data]. <a href="https://www.ksh.hu/evkonyvek/2023/magyarorszag-2023/pdf/magyar_statisztikai_zsebkonyv_2023.pdf" target="_blank" rel="noopener">https://www.ksh.hu/evkonyvek/2023/magyarorszag-2023/pdf/magyar_statisztikai_zsebkonyv_2023.pdf</a></p></li>
+</ol>
+</div>
+</div></div>
+</section>
+</div>
+<!-- ========== s08 · CTA ========== -->
+<section id="s08-cta" data-screen-label="s08 cta">
+<div class="rl2-inner rv">
+<div class="cta-panel">
+<div class="tex" aria-hidden="true" style="position:absolute;right:-10%;bottom:-30%;width:70%;height:130%;pointer-events:none"></div>
+<p class="cta-chip">→ Next step</p>
+<h2 class="cta-h2">Discover Flexium ERP</h2>
+<p class="cta-p">If you’d like to see how all this works in practice in a Hungarian-developed system, visit the Flexium ERP product page.</p>
+<div class="cta-actions">
+<a class="cta-btn" href="https://flexium.hu/en/">Explore Flexium ERP <span>→</span></a>
+<a class="cta-link" href="https://flexium.hu/en/">Or get in touch with us →</a>
+</div>
+</div>
+</div>
+</section>
+<dialog class="lb" id="lb">
+<div class="lb-in">
+<button class="lb-x" type="button" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+<img alt="">
+</div>
+</dialog>
+</div>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do we choose the right ERP system for an SME?","acceptedAnswer":{"@type":"Answer","text":"The ERP system you choose should be scalable and modular so it can easily adapt to your company’s growth and be built on modern, future-proof technology. It should include sector-specific functions tailored to your business, and the vendor must provide continuous support and training. A good ERP solution centralises your data, offers industry-specific modules, and can be extended flexibly. You should therefore select a system that coordinates your entire business operation in one place and is backed by reliable Hungarian-language support."}},{"@type":"Question","name":"What does an ERP implementation cost, and when can we expect ROI?","acceptedAnswer":{"@type":"Answer","text":"In most cases, the total cost of ownership (TCO) of an ERP implementation is recovered within 3–5 years, based on experience. At the same time, an ERP go-live can already deliver significant short-term benefits, such as faster processes and less scrap, making the investment worthwhile in the long run. The exact return on investment (ROI) depends on the size of the company, the number of modules implemented and the business goals you want to achieve."}},{"@type":"Question","name":"How does an ERP system ensure compliance with Hungarian regulations?","acceptedAnswer":{"@type":"Answer","text":"In Hungary, tax and financial regulations change frequently, so you need an ERP system that can respond flexibly. Your implementation partner is responsible for keeping the system continuously updated or customised to meet legal requirements. Always check whether the ERP you choose includes Hungarian- language finance and tax modules, and whether the vendor provides all necessary software updates."}},{"@type":"Question","name":"How can we win employee support for a new ERP system?","acceptedAnswer":{"@type":"Answer","text":"Regular training and clear communication are the key drivers of ERP user adoption. Invest time and effort to ensure every relevant employee understands the ERP system and hold regular refresher trainings on how to use it in daily work. You can appoint internal ERP champions or key users who support colleagues and make sure the software is used correctly. With visible management support and clear internal guidelines and process descriptions, trust in the system grows and the new ERP solution becomes a natural part of everyday operations."}}]}
+</script>
+<script>
+/* Flexium ERP page script: table-of-contents tracking, timeline, lightbox, animations. Base64-packed so the WordPress editor cannot rewrite its characters. */
+(function(){var c="KGZ1bmN0aW9uKCl7CmlmKHdpbmRvdy5sdWNpZGUmJndpbmRvdy5sdWNpZGUuY3JlYXRlSWNvbnMpe3RyeXt3aW5kb3cubHVjaWRlLmNyZWF0ZUljb25zKCl9Y2F0Y2goZSl7fX0KZnVuY3Rpb24gaW5pdFJvb3Qocm9vdCl7CmlmKHJvb3QuZ2V0QXR0cmlidXRlKCdkYXRhLWpzJykpcmV0dXJuO3Jvb3Quc2V0QXR0cmlidXRlKCdkYXRhLWpzJywnMScpOwp2YXIgcmVkdWNlPXdpbmRvdy5tYXRjaE1lZGlhJiZ3aW5kb3cubWF0Y2hNZWRpYSgnKHByZWZlcnMtcmVkdWNlZC1tb3Rpb246IHJlZHVjZSknKS5tYXRjaGVzOwpmdW5jdGlvbiBjbGFtcCh2KXtyZXR1cm4gTWF0aC5tYXgoMCxNYXRoLm1pbigxLHYpKX0KZnVuY3Rpb24gdmgoKXtyZXR1cm4gd2luZG93LmlubmVySGVpZ2h0fHxkb2N1bWVudC5kb2N1bWVudEVsZW1lbnQuY2xpZW50SGVpZ2h0fQpmdW5jdGlvbiBieUlkKGlkKXt2YXIgYWxsPXJvb3QucXVlcnlTZWxlY3RvckFsbCgnW2lkXScpO2Zvcih2YXIgaT0wO2k8YWxsLmxlbmd0aDtpKyspe2lmKGFsbFtpXS5pZD09PWlkKXJldHVybiBhbGxbaV19cmV0dXJuIG51bGx9CmZ1bmN0aW9uIHNhZmUoZil7dHJ5e2YoKX1jYXRjaChlKXtpZih3aW5kb3cuY29uc29sZSljb25zb2xlLndhcm4oJ1tmbGV4aXVtXScsZSl9fQp2YXIgYXJ0PXJvb3QucXVlcnlTZWxlY3RvcignLmFydCcpLHJhaWw9cm9vdC5xdWVyeVNlbGVjdG9yKCcudG9jLXJhaWwnKSx0b2M9cm9vdC5xdWVyeVNlbGVjdG9yKCcudG9jJyksbGlzdD1yb290LnF1ZXJ5U2VsZWN0b3IoJy50b2MtbGlzdCcpLHBnPXJvb3QucXVlcnlTZWxlY3RvcignLnRvYy1wZyBzcGFuJyk7CnZhciBsaW5rcz1bXS5zbGljZS5jYWxsKHJvb3QucXVlcnlTZWxlY3RvckFsbCgnLnRvYy1hJykpOwp2YXIgc2Vjcz1saW5rcy5tYXAoZnVuY3Rpb24oYSl7cmV0dXJuIGJ5SWQoYS5nZXRBdHRyaWJ1dGUoJ2hyZWYnKS5zbGljZSgxKSl9KTsKdmFyIGhkcj0wOwpmdW5jdGlvbiBoZHJIKCl7aWYoIWRvY3VtZW50LmVsZW1lbnRzRnJvbVBvaW50KXJldHVybiAwO3ZhciB3PXdpbmRvdy5pbm5lcldpZHRoLEg9dmgoKSxiPTAscHJldj0tMSxuPTA7CndoaWxlKGIhPT1wcmV2JiZuKys8NCl7cHJldj1iO3ZhciBuYj1iO1s4LHcvMix3LThdLmZvckVhY2goZnVuY3Rpb24oeCl7dmFyIHN0PWRvY3VtZW50LmVsZW1lbnRzRnJvbVBvaW50KHgscHJldisxKTtmb3IodmFyIGs9MDtrPHN0Lmxlbmd0aDtrKyspe3ZhciBlbD1zdFtrXTtpZihlbD09PWRvY3VtZW50LmRvY3VtZW50RWxlbWVudHx8ZWw9PT1kb2N1bWVudC5ib2R5fHxyb290LmNvbnRhaW5zKGVsKSljb250aW51ZTtmb3IodmFyIHA9ZWw7cCYmcCE9PWRvY3VtZW50LmJvZHkmJnAhPT1kb2N1bWVudC5kb2N1bWVudEVsZW1lbnQ7cD1wLnBhcmVudEVsZW1lbnQpe3ZhciBwcz1nZXRDb21wdXRlZFN0eWxlKHApLnBvc2l0aW9uO2lmKHBzPT09J2ZpeGVkJ3x8cHM9PT0nc3RpY2t5Jyl7dmFyIHI9cC5nZXRCb3VuZGluZ0NsaWVudFJlY3QoKTtpZihyLnRvcDw9cHJldisyJiZyLmJvdHRvbT5uYiYmci5ib3R0b208SCowLjQpbmI9ci5ib3R0b207YnJlYWt9fX19KTtiPU1hdGguY2VpbChuYil9CnJldHVybiBifQp2YXIgaGRyU2V0PWZhbHNlOwpmdW5jdGlvbiBzZXRIZHIoKXt2YXIgaD0wO3RyeXtoPWhkckgoKX1jYXRjaChlKXt9aWYoaGRyU2V0JiZoPT09aGRyKXJldHVybiBmYWxzZTtoZHJTZXQ9dHJ1ZTtoZHI9aDtyb290LnN0eWxlLnNldFByb3BlcnR5KCctLWhkcicsaCsncHgnKTtyZXR1cm4gdHJ1ZX0KZnVuY3Rpb24gaXNNb2IoKXtyZXR1cm4gcmFpbD9nZXRDb21wdXRlZFN0eWxlKHJhaWwpLnBvc2l0aW9uIT09J2Fic29sdXRlJzpmYWxzZX0KdmFyIGN1cj0tMTsKZnVuY3Rpb24gc2V0QWN0aXZlKGkpe2lmKGk9PT1jdXJ8fCFsaW5rc1tpXSlyZXR1cm47Y3VyPWk7CmxpbmtzLmZvckVhY2goZnVuY3Rpb24oYSxqKXtpZihqPT09aSlhLnNldEF0dHJpYnV0ZSgnYXJpYS1jdXJyZW50JywndHJ1ZScpO2Vsc2UgYS5yZW1vdmVBdHRyaWJ1dGUoJ2FyaWEtY3VycmVudCcpfSk7CmlmKGxpc3QmJmxpc3Quc2Nyb2xsV2lkdGg+bGlzdC5jbGllbnRXaWR0aCsyKXt2YXIgYXI9bGlua3NbaV0uZ2V0Qm91bmRpbmdDbGllbnRSZWN0KCksbHI9bGlzdC5nZXRCb3VuZGluZ0NsaWVudFJlY3QoKSx4PWxpc3Quc2Nyb2xsTGVmdCsoYXIubGVmdC1sci5sZWZ0KS0obHIud2lkdGgtYXIud2lkdGgpLzI7dHJ5e2xpc3Quc2Nyb2xsVG8oe2xlZnQ6eCxiZWhhdmlvcjpyZWR1Y2U/J2F1dG8nOidzbW9vdGgnfSl9Y2F0Y2goZSl7bGlzdC5zY3JvbGxMZWZ0PXh9fX0KZnVuY3Rpb24gc3B5KCl7aWYoIWxpbmtzLmxlbmd0aHx8IWFydClyZXR1cm47dmFyIEg9dmgoKSx5PU1hdGgubWF4KEgqMC4zLGhkcisxNDApLGk9MDsKc2Vjcy5mb3JFYWNoKGZ1bmN0aW9uKHMsail7aWYocyYmcy5nZXRCb3VuZGluZ0NsaWVudFJlY3QoKS50b3A8PXkpaT1qfSk7CnZhciByPWFydC5nZXRCb3VuZGluZ0NsaWVudFJlY3QoKTtpZihyLmJvdHRvbTw9SCs0KWk9c2Vjcy5sZW5ndGgtMTsKc2V0QWN0aXZlKGkpOwppZihwZylwZy5zdHlsZS50cmFuc2Zvcm09J3NjYWxlWCgnK2NsYW1wKCh5LXIudG9wKS8oKHIuaGVpZ2h0LUgqMC41KXx8MSkpLnRvRml4ZWQoNCkrJyknfQp2YXIganNNb2RlPWZhbHNlLGJhZD0wOwpmdW5jdGlvbiBzdGljaygpe2lmKCFyYWlsfHwhdG9jfHwhYXJ0fHwhcmFpbC5nZXRDbGllbnRSZWN0cygpLmxlbmd0aClyZXR1cm47dmFyIG09aXNNb2IoKSxFPW0/cmFpbDp0b2MsQz1tP2FydDpyYWlsLGM9Qy5nZXRCb3VuZGluZ0NsaWVudFJlY3QoKSxoPUUub2Zmc2V0SGVpZ2h0OwppZighanNNb2RlKXt2YXIgVD1wYXJzZUZsb2F0KGdldENvbXB1dGVkU3R5bGUoRSkudG9wKXx8MDtpZihjLnRvcDxULTgmJmMuYm90dG9tPlQraCs4KXtpZihNYXRoLmFicyhFLmdldEJvdW5kaW5nQ2xpZW50UmVjdCgpLnRvcC1UKT4zKXtpZigrK2JhZD4yKXtqc01vZGU9dHJ1ZTtyb290LmNsYXNzTGlzdC5hZGQoJ3RvYy1qcycpfX1lbHNlIGJhZD0wfWlmKCFqc01vZGUpcmV0dXJufQoobT90b2M6cmFpbCkuc3R5bGUudHJhbnNmb3JtPScnOwp2YXIgVDI9bT9oZHI6aGRyKzMyOwpFLnN0eWxlLnRyYW5zZm9ybT0ndHJhbnNsYXRlWSgnK01hdGgubWF4KDAsTWF0aC5taW4oVDItYy50b3AsYy5oZWlnaHQtaCkpKydweCknfQp2YXIgdGw9cm9vdC5xdWVyeVNlbGVjdG9yKCdbZGF0YS10bF0nKSx0bExpc3Q9dGwmJnRsLnF1ZXJ5U2VsZWN0b3IoJy50bC1saXN0Jykscm93cz10bD9bXS5zbGljZS5jYWxsKHRsLnF1ZXJ5U2VsZWN0b3JBbGwoJy50bC1yb3cnKSk6W10sZmlsbD10bCYmdGwucXVlcnlTZWxlY3RvcignLnRsLWZpbGwnKTsKZnVuY3Rpb24gdGxVcGQoKXtpZighdGx8fCF0bExpc3QpcmV0dXJuO3ZhciBhPXZoKCkqMC42LHI9dGxMaXN0LmdldEJvdW5kaW5nQ2xpZW50UmVjdCgpO2lmKGZpbGwpZmlsbC5zdHlsZS50cmFuc2Zvcm09J3NjYWxlWSgnK2NsYW1wKChhLXIudG9wKS8oci5oZWlnaHR8fDEpKSsnKSc7CnJvd3MuZm9yRWFjaChmdW5jdGlvbihyb3cpe3ZhciBuZD1yb3cucXVlcnlTZWxlY3RvcignLnRsLW5vZGUnKTtpZighbmQpcmV0dXJuO3ZhciBuPW5kLmdldEJvdW5kaW5nQ2xpZW50UmVjdCgpO2lmKG4udG9wK24uaGVpZ2h0LzI8PWEpcm93LmNsYXNzTGlzdC5hZGQoJ2lzLW9uJyk7ZWxzZSByb3cuY2xhc3NMaXN0LnJlbW92ZSgnaXMtb24nKX0pfQpmdW5jdGlvbiBydW4oKXtzYWZlKHN0aWNrKTtzYWZlKHNweSk7c2FmZSh0bFVwZCl9CnZhciByZWY9YXJ0fHxyb290LGx0PW51bGwsbGg9MCxsdz0wLGh0PS0xZTk7CmZ1bmN0aW9uIGxvb3AodCl7cmVxdWVzdEFuaW1hdGlvbkZyYW1lKGxvb3ApO3ZhciBjaD1mYWxzZTtpZih0LWh0PjMwMCl7aHQ9dDtjaD1zZXRIZHIoKX12YXIgYT1yZWYuZ2V0Qm91bmRpbmdDbGllbnRSZWN0KCkudG9wLEg9dmgoKSxXPXdpbmRvdy5pbm5lcldpZHRoO2lmKGNofHxhIT09bHR8fEghPT1saHx8VyE9PWx3KXtsdD1hO2xoPUg7bHc9VztydW4oKX19CnNldEhkcigpO3J1bigpO2lmKHdpbmRvdy5yZXF1ZXN0QW5pbWF0aW9uRnJhbWUpcmVxdWVzdEFuaW1hdGlvbkZyYW1lKGxvb3ApOwp2YXIgaHM9MDtkb2N1bWVudC5hZGRFdmVudExpc3RlbmVyKCdzY3JvbGwnLGZ1bmN0aW9uKCl7dmFyIG49RGF0ZS5ub3coKTtpZihuLWhzPjMwMCl7aHM9bjtzZXRIZHIoKX1ydW4oKX0sdHJ1ZSk7CndpbmRvdy5hZGRFdmVudExpc3RlbmVyKCdyZXNpemUnLGZ1bmN0aW9uKCl7c2V0SGRyKCk7cnVuKCl9KTt3aW5kb3cuYWRkRXZlbnRMaXN0ZW5lcignbG9hZCcsZnVuY3Rpb24oKXtzZXRIZHIoKTtydW4oKX0pOwpzZXRJbnRlcnZhbChmdW5jdGlvbigpe2lmKCFkb2N1bWVudC5oaWRkZW4pcnVuKCl9LDUwMCk7CmZ1bmN0aW9uIGlzV2luKHApe3JldHVybiAhcHx8cD09PWRvY3VtZW50LmJvZHl8fHA9PT1kb2N1bWVudC5kb2N1bWVudEVsZW1lbnR8fHA9PT1kb2N1bWVudC5zY3JvbGxpbmdFbGVtZW50fQpmdW5jdGlvbiBzY3JvbGxlcihlbCl7Zm9yKHZhciBwPWVsLnBhcmVudEVsZW1lbnQ7cCYmIWlzV2luKHApO3A9cC5wYXJlbnRFbGVtZW50KXt2YXIgbz1nZXRDb21wdXRlZFN0eWxlKHApLm92ZXJmbG93WTtpZigobz09PSdhdXRvJ3x8bz09PSdzY3JvbGwnfHxvPT09J292ZXJsYXknKSYmcC5zY3JvbGxIZWlnaHQ+cC5jbGllbnRIZWlnaHQrMSlyZXR1cm4gcH1yZXR1cm4gbnVsbH0KZnVuY3Rpb24gd2luWSgpe3ZhciBzZT1kb2N1bWVudC5zY3JvbGxpbmdFbGVtZW50fHxkb2N1bWVudC5kb2N1bWVudEVsZW1lbnQ7cmV0dXJuIHdpbmRvdy5wYWdlWU9mZnNldHx8c2Uuc2Nyb2xsVG9wfHxkb2N1bWVudC5ib2R5LnNjcm9sbFRvcHx8MH0KZnVuY3Rpb24gcG9zKGMpe3JldHVybiBjP2Muc2Nyb2xsVG9wOndpblkoKX0KZnVuY3Rpb24gb2ZmVG9wKCl7cmV0dXJuIGlzTW9iKCk/aGRyKyhyYWlsJiZyYWlsLmdldENsaWVudFJlY3RzKCkubGVuZ3RoP3JhaWwub2Zmc2V0SGVpZ2h0OjApKzE2OmhkcisyNH0KZnVuY3Rpb24gYnkoYyxkLGIpe2lmKGMpe3RyeXtjLnNjcm9sbEJ5KHt0b3A6ZCxiZWhhdmlvcjpifSl9Y2F0Y2goZSl7Yy5zY3JvbGxUb3ArPWR9cmV0dXJufQppZih3aW5kb3cubGVuaXMmJnR5cGVvZiB3aW5kb3cubGVuaXMuc2Nyb2xsVG89PT0nZnVuY3Rpb24nKXt0cnl7d2luZG93LmxlbmlzLnNjcm9sbFRvKHdpblkoKStkLHtpbW1lZGlhdGU6Yj09PSdhdXRvJ30pO3JldHVybn1jYXRjaChlKXt9fQp0cnl7d2luZG93LnNjcm9sbEJ5KHt0b3A6ZCxiZWhhdmlvcjpifSl9Y2F0Y2goZSl7d2luZG93LnNjcm9sbEJ5KDAsZCl9fQpmdW5jdGlvbiBoYXJkKGMsZCl7aWYoYyl7Yy5zY3JvbGxUb3ArPWQ7cmV0dXJufXZhciBzZT1kb2N1bWVudC5zY3JvbGxpbmdFbGVtZW50fHxkb2N1bWVudC5kb2N1bWVudEVsZW1lbnQseT13aW5ZKCk7d2luZG93LnNjcm9sbFRvKDAseStkKTtpZihNYXRoLmFicyh3aW5ZKCkteSk8MSl7c2Uuc2Nyb2xsVG9wPXkrZDtkb2N1bWVudC5ib2R5LnNjcm9sbFRvcD15K2R9fQp2YXIgbmF2VG9rPTAsdXNlck1vdmU9ZmFsc2U7Clsnd2hlZWwnLCd0b3VjaHN0YXJ0Jywna2V5ZG93biddLmZvckVhY2goZnVuY3Rpb24oZXYpe3dpbmRvdy5hZGRFdmVudExpc3RlbmVyKGV2LGZ1bmN0aW9uKCl7dXNlck1vdmU9dHJ1ZX0se3Bhc3NpdmU6dHJ1ZX0pfSk7CmZ1bmN0aW9uIGdvVG8odCxpbnN0KXt2YXIgdG9rPSsrbmF2VG9rO3VzZXJNb3ZlPWZhbHNlO3ZhciBjPXNjcm9sbGVyKHQpLGQ9dC5nZXRCb3VuZGluZ0NsaWVudFJlY3QoKS50b3Atb2ZmVG9wKCk7aWYoTWF0aC5hYnMoZCk8MilyZXR1cm47dmFyIHkwPXBvcyhjKSxiPShyZWR1Y2V8fGluc3QpPydhdXRvJzonc21vb3RoJztieShjLGQsYik7CnNldFRpbWVvdXQoZnVuY3Rpb24oKXtpZih0b2shPT1uYXZUb2t8fHVzZXJNb3ZlKXJldHVybjtpZihNYXRoLmFicyhwb3MoYykteTApPDEpe3ZhciBkMj10LmdldEJvdW5kaW5nQ2xpZW50UmVjdCgpLnRvcC1vZmZUb3AoKTtpZihNYXRoLmFicyhkMik+MiloYXJkKGMsZDIpfX0sMTUwKTsKc2V0VGltZW91dChmdW5jdGlvbigpe2lmKHRvayE9PW5hdlRva3x8dXNlck1vdmUpcmV0dXJuO3ZhciBkMz10LmdldEJvdW5kaW5nQ2xpZW50UmVjdCgpLnRvcC1vZmZUb3AoKTtpZihNYXRoLmFicyhkMyk+OCloYXJkKGMsZDMpfSxiPT09J2F1dG8nPzI1MDoxMTAwKX0KZnVuY3Rpb24gc2FtZVBhZ2UoYSl7dHJ5e3JldHVybiBhLmhvc3Q9PT1sb2NhdGlvbi5ob3N0JiYoYS5wYXRobmFtZXx8JycpLnJlcGxhY2UoL1wvJC8sJycpPT09bG9jYXRpb24ucGF0aG5hbWUucmVwbGFjZSgvXC8kLywnJyl9Y2F0Y2goZSl7cmV0dXJuIHRydWV9fQpmdW5jdGlvbiBvbkNsaWNrKGUpe2lmKGUuYnV0dG9ufHxlLm1ldGFLZXl8fGUuY3RybEtleXx8ZS5zaGlmdEtleXx8ZS5hbHRLZXkpcmV0dXJuO3ZhciBhPWUudGFyZ2V0JiZlLnRhcmdldC5jbG9zZXN0P2UudGFyZ2V0LmNsb3Nlc3QoJ2FbaHJlZio9IiMiXScpOm51bGw7aWYoIWF8fCFyb290LmNvbnRhaW5zKGEpKXJldHVybjt2YXIgaD1hLmdldEF0dHJpYnV0ZSgnaHJlZicpLGs9aC5pbmRleE9mKCcjJyksaWQ9aC5zbGljZShrKzEpO2lmKCFpZHx8KGs+MCYmIXNhbWVQYWdlKGEpKSlyZXR1cm47dmFyIHQ9bnVsbDt0cnl7dD1ieUlkKGRlY29kZVVSSUNvbXBvbmVudChpZCkpfWNhdGNoKHgpe31pZighdClyZXR1cm47CmUucHJldmVudERlZmF1bHQoKTtlLnN0b3BQcm9wYWdhdGlvbigpO2lmKGUuc3RvcEltbWVkaWF0ZVByb3BhZ2F0aW9uKWUuc3RvcEltbWVkaWF0ZVByb3BhZ2F0aW9uKCk7CnZhciBqPWxpbmtzLmluZGV4T2YoYSk7aWYoaj4tMSlzZXRBY3RpdmUoaik7Z29Ubyh0KTtpZihoaXN0b3J5LnJlcGxhY2VTdGF0ZSloaXN0b3J5LnJlcGxhY2VTdGF0ZShudWxsLCcnLCcjJytpZCk7aWYoIXQuaGFzQXR0cmlidXRlKCd0YWJpbmRleCcpKXQuc2V0QXR0cmlidXRlKCd0YWJpbmRleCcsJy0xJyk7dHJ5e3QuZm9jdXMoe3ByZXZlbnRTY3JvbGw6dHJ1ZX0pfWNhdGNoKHgpe319CndpbmRvdy5hZGRFdmVudExpc3RlbmVyKCdjbGljaycsb25DbGljayx0cnVlKTsKaWYobG9jYXRpb24uaGFzaCl7dmFyIHQwPW51bGw7dHJ5e3QwPWJ5SWQoZGVjb2RlVVJJQ29tcG9uZW50KGxvY2F0aW9uLmhhc2guc2xpY2UoMSkpKX1jYXRjaCh4KXt9aWYodDApc2V0VGltZW91dChmdW5jdGlvbigpe2dvVG8odDAsdHJ1ZSl9LDgwKX0Kc2FmZShmdW5jdGlvbigpe3ZhciBsYj1ieUlkKCdsYicpO2lmKCFsYilyZXR1cm47dmFyIGxiSW1nPWxiLnF1ZXJ5U2VsZWN0b3IoJ2ltZycpLGxhc3Q9bnVsbDsKW10uZm9yRWFjaC5jYWxsKHJvb3QucXVlcnlTZWxlY3RvckFsbCgnW2RhdGEtem9vbV0nKSxmdW5jdGlvbihiKXtiLmFkZEV2ZW50TGlzdGVuZXIoJ2NsaWNrJyxmdW5jdGlvbigpewp2YXIgaW09Yi5xdWVyeVNlbGVjdG9yKCdpbWcnKTtsYkltZy5zcmM9aW0uY3VycmVudFNyY3x8aW0uc3JjO2xiSW1nLmFsdD1pbS5hbHQ7bGIuc2V0QXR0cmlidXRlKCdhcmlhLWxhYmVsJyxpbS5hbHQpO2xhc3Q9YjsKaWYodHlwZW9mIGxiLnNob3dNb2RhbD09PSdmdW5jdGlvbicpbGIuc2hvd01vZGFsKCk7ZWxzZSBsYi5zZXRBdHRyaWJ1dGUoJ29wZW4nLCcnKX0pfSk7CmxiLnF1ZXJ5U2VsZWN0b3IoJy5sYi14JykuYWRkRXZlbnRMaXN0ZW5lcignY2xpY2snLGZ1bmN0aW9uKCl7aWYobGIuY2xvc2UpbGIuY2xvc2UoKTtlbHNlIGxiLnJlbW92ZUF0dHJpYnV0ZSgnb3BlbicpfSk7CmxiLmFkZEV2ZW50TGlzdGVuZXIoJ2NsaWNrJyxmdW5jdGlvbihlKXtpZihlLnRhcmdldD09PWxiJiZsYi5jbG9zZSlsYi5jbG9zZSgpfSk7CmxiLmFkZEV2ZW50TGlzdGVuZXIoJ2Nsb3NlJyxmdW5jdGlvbigpe2lmKGxhc3QpbGFzdC5mb2N1cygpfSl9KTsKcm9vdC5zZXRBdHRyaWJ1dGUoJ2RhdGEtZngtanMnLCdvaycpOwppZihyZWR1Y2V8fCEoJ0ludGVyc2VjdGlvbk9ic2VydmVyJyBpbiB3aW5kb3cpKXtyb3dzLmZvckVhY2goZnVuY3Rpb24ocil7ci5jbGFzc0xpc3QuYWRkKCd0bC1pbicpfSk7cmV0dXJufQp2YXIgZWxzPXJvb3QucXVlcnlTZWxlY3RvckFsbCgnLnJ2Jyk7CmRvY3VtZW50LmRvY3VtZW50RWxlbWVudC5jbGFzc0xpc3QuYWRkKCdydi1yZWFkeScpOwp2YXIgaW89bmV3IEludGVyc2VjdGlvbk9ic2VydmVyKGZ1bmN0aW9uKGVzKXtlcy5mb3JFYWNoKGZ1bmN0aW9uKGUpe2lmKGUuaXNJbnRlcnNlY3Rpbmcpe2UudGFyZ2V0LmNsYXNzTGlzdC5hZGQoJ2lzLWluJyk7aW8udW5vYnNlcnZlKGUudGFyZ2V0KX19KX0se3RocmVzaG9sZDowLHJvb3RNYXJnaW46JzBweCAwcHggLTQwcHggMHB4J30pOwpbXS5mb3JFYWNoLmNhbGwoZWxzLGZ1bmN0aW9uKGUpe2lvLm9ic2VydmUoZSl9KTsKdmFyIGlvMj1uZXcgSW50ZXJzZWN0aW9uT2JzZXJ2ZXIoZnVuY3Rpb24oZXMpe2VzLmZvckVhY2goZnVuY3Rpb24oZSl7aWYoZS5pc0ludGVyc2VjdGluZyl7ZS50YXJnZXQuY2xhc3NMaXN0LmFkZCgndGwtaW4nKTtpbzIudW5vYnNlcnZlKGUudGFyZ2V0KX19KX0se3RocmVzaG9sZDowLjE1fSk7CnJvd3MuZm9yRWFjaChmdW5jdGlvbihyKXtpbzIub2JzZXJ2ZShyKX0pOwpmdW5jdGlvbiBudWRnZSgpe1tdLmZvckVhY2guY2FsbChyb290LnF1ZXJ5U2VsZWN0b3JBbGwoJy5ydjpub3QoLmlzLWluKScpLGZ1bmN0aW9uKGUpe3ZhciByPWUuZ2V0Qm91bmRpbmdDbGllbnRSZWN0KCk7aWYoci50b3A8dmgoKSYmci5ib3R0b20+MCllLmNsYXNzTGlzdC5hZGQoJ2lzLWluJyl9KX0KZG9jdW1lbnQuYWRkRXZlbnRMaXN0ZW5lcignc2Nyb2xsJyxudWRnZSx0cnVlKTtudWRnZSgpOwpzZXRUaW1lb3V0KG51ZGdlLDMwMCk7CnNldFRpbWVvdXQoZnVuY3Rpb24oKXtbXS5mb3JFYWNoLmNhbGwoZWxzLGZ1bmN0aW9uKGUpe2UuY2xhc3NMaXN0LmFkZCgnaXMtaW4nKX0pO3Jvd3MuZm9yRWFjaChmdW5jdGlvbihyKXtyLmNsYXNzTGlzdC5hZGQoJ3RsLWluJyl9KX0sMTUwMCk7Cn0KZnVuY3Rpb24gaW5pdCgpe1tdLmZvckVhY2guY2FsbChkb2N1bWVudC5xdWVyeVNlbGVjdG9yQWxsKCcucmwyJyksZnVuY3Rpb24ocil7dHJ5e2luaXRSb290KHIpfWNhdGNoKGUpe2lmKHdpbmRvdy5jb25zb2xlKWNvbnNvbGUud2FybignW2ZsZXhpdW1dJyxlKX19KX0KaWYoZG9jdW1lbnQucmVhZHlTdGF0ZT09PSdsb2FkaW5nJylkb2N1bWVudC5hZGRFdmVudExpc3RlbmVyKCdET01Db250ZW50TG9hZGVkJyxpbml0KTtlbHNlIGluaXQoKTsKfSkoKTs=";var src;try{src=decodeURIComponent(escape(window.atob(c)))}catch(x){return}try{(new Function(src))()}catch(err){if(err){if(err.name==="EvalError"){var el=document.createElement("script");el.src="data:text/javascript;base64,"+c;(document.body||document.documentElement).appendChild(el)}}if(window.console)console.warn("[flexium] JS:",err)}})();
+</script>
+<style id="fx-heading-system">
+/* ===== Flexium heading system v1 (fx-) - see flexium-heading-system-v1.html ===== */
+.fx{--fx-brand:#662D91;--fx-brand-dark:#4e2270;--fx-ink:#1A1A2E;--fx-ink-strong:#150a22;--fx-sub:#6B7280;--fx-font:'Inter','Roboto',system-ui,-apple-system,"Segoe UI",sans-serif;--fx-gap-eyebrow:16px;--fx-gap-lead:16px;--fx-gap-body:20px;--fx-gap-content:clamp(40px,5vh,56px);--fx-head-w:760px}
+.fx .fx-eyebrow{display:block;margin:0;padding:0;background:none;font-family:var(--fx-font);font-size:13px;font-weight:600;line-height:1.4;letter-spacing:2px;text-transform:uppercase;color:var(--fx-brand)}
+.fx .fx-h1{margin:0;font-family:var(--fx-font);font-size:clamp(40px,5.5vw,72px);font-weight:800;line-height:1.06;letter-spacing:-0.03em;color:var(--fx-ink-strong);text-wrap:balance}
+.fx .fx-h2{margin:0;font-family:var(--fx-font);font-size:clamp(30px,3.5vw,44px);font-weight:700;line-height:1.2;letter-spacing:-0.01em;color:var(--fx-ink);text-wrap:balance}
+.fx .fx-h3{margin:0;font-family:var(--fx-font);font-size:clamp(22px,2.4vw,28px);font-weight:700;line-height:1.2;letter-spacing:-0.01em;color:var(--fx-ink);text-wrap:balance}
+.fx .fx-h3.fx-h3--compact{font-size:1.25rem;line-height:1.3;letter-spacing:0;color:var(--fx-brand);text-wrap:pretty}
+.fx .fx-lead{margin:0;font-family:var(--fx-font);font-size:clamp(16px,1.5vw,17px);font-weight:400;line-height:1.6;letter-spacing:0;color:var(--fx-sub);text-wrap:pretty}
+.fx .fx-head{display:flex;flex-direction:column;gap:var(--fx-gap-eyebrow)}
+.fx .fx-head--center{align-items:center;text-align:center;width:100%;max-width:var(--fx-head-w);margin-left:auto;margin-right:auto}
+.fx .fx-head--center>.fx-h2{max-width:26ch}
+.fx .fx-head--center>.fx-lead,.fx .fx-head--left>.fx-lead{max-width:60ch}
+.fx .fx-head--left{align-items:flex-start;text-align:left}
+.fx .fx-split{gap:var(--fx-gap-body)}
+.fx .fx-split>.fx-eyebrow{margin-bottom:calc(var(--fx-gap-eyebrow) - var(--fx-gap-body))}
+.fx .fx-flow>.fx-h3{margin:36px 0 12px}.fx .fx-flow>.fx-h3:first-child{margin-top:0}
+.fx .fx-badge{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:46px;padding:0 10px;border-radius:12px;background:var(--fx-brand);color:#fff;font-size:18px;font-weight:800;line-height:1;letter-spacing:-0.02em;box-shadow:0 10px 24px rgba(102,45,145,.22)}
+.fx .fx-badge svg{width:22px;height:22px;stroke-width:2}
+@media (max-width:600px){.fx .fx-h1{font-size:clamp(32px,8.5vw,40px)}}
+</style></body></html>

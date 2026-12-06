@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="hu"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Szolgáltatások — Flexium · v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:'Inter','Roboto',system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.5;color:#1a1a2e;background:#fff;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:#662D91}a:hover{color:#4e2270}
+.rl2{--brand:#662D91;--brand-dark:#4e2270;--brand-deep:#3B1857;--ink:#1a1a2e;--sub:#6B7280;--body:#4B5563;--tint:#FAF6FA;--tint-2:#F5EBF5;--line:#E5E7EB;--lav:#E3CDF4;--edge:#EFE2F3}
+.rl2-inner{max-width:1240px;margin:0 auto}
+.rl2-head{max-width:760px;width:100%;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+.rl2-h2{font-size:clamp(1.875rem,3.5vw,2.75rem);font-weight:700;color:#1A1A2E;line-height:1.2;letter-spacing:-0.01em;margin:0;text-wrap:balance}
+.rl2-h3{font-size:1.25rem;font-weight:700;line-height:1.3;margin:0;color:#662D91}
+.rl2-ico{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:var(--tint-2);color:#662D91;flex:0 0 48px;transition:background-color .2s ease,color .2s ease}
+.rl2-ico svg{width:24px;height:24px;stroke-width:1.6}
+.rl2 :focus-visible{outline:3px solid #662D91;outline-offset:3px;border-radius:8px}
+.rl2 figure{margin:0}
+/* WP theme list styles: kill bullets/markers; neutral list box reset (design list rules below carry !important on margin/padding so theme rules like .entry-content ul{margin…;padding-left…} cannot override them) */
+.rl2 ul,.rl2 ol{list-style:none!important;margin:0;padding:0}
+.rl2 li{list-style:none!important;margin:0;padding:0}
+.rl2 li::marker{content:none}
+.rl2 strong{color:var(--ink);font-weight:600}
+.tex{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxMjAwJyBoZWlnaHQ9JzgwMCcgdmlld0JveD0nMCAwIDEyMDAgODAwJyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSd4TWlkWU1pZCBzbGljZSc+PGcgZmlsbD0nbm9uZScgc3Ryb2tlPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMTQpJyBzdHJva2Utd2lkdGg9JzEuNic+PHBhdGggZD0nTS02MCwyNTAgQzI1MCwxMzAgNTIwLDUyMCAxMjgwLDI5MCcvPjxwYXRoIGQ9J00tNjAsMzk1IEMyNjAsMjk1IDU0MCw2OTAgMTI4MCw0MzUnLz48cGF0aCBkPSdNLTYwLDU0MCBDMjQwLDQ0MCA1NjAsODMwIDEyODAsNTgwJy8+PHBhdGggZD0nTS02MCw2ODUgQzI4MCw2MDAgNTIwLDk3MCAxMjgwLDcyNScvPjwvZz48L3N2Zz4=");background-size:cover;background-position:center}
+.md-h3{margin:0;display:flex;align-items:center;gap:14px;font-size:clamp(22px,2.4vw,28px);font-weight:700;line-height:1.2;letter-spacing:-0.01em;color:var(--ink)}
+.md-n{flex:0 0 46px;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:12px;background:var(--brand);color:#fff;box-shadow:0 10px 24px rgba(102,45,145,.22)}
+.md-n svg{width:22px;height:22px;stroke-width:2}
+.md-p{margin:0;font-size:17px;line-height:1.78;color:var(--body);text-wrap:pretty}
+.cap1{display:block}.cap1::first-letter{text-transform:uppercase}
+
+/* ========== s01 HERO + s02 KÁRTYÁK ========== */
+.pg-top{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--tint) 0,var(--tint) calc(100% - 170px),#fff calc(100% - 170px))}
+.pg-top::before{content:"";position:absolute;top:-180px;left:50%;transform:translateX(-50%);width:min(860px,92vw);height:480px;background:radial-gradient(ellipse at center,rgba(102,45,145,.10),rgba(102,45,145,0) 70%);pointer-events:none}
+#s01-hero{position:relative;padding:clamp(80px,11vh,140px) 80px 0}
+.hero-inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+.hero-h1{font-size:clamp(40px,5.5vw,72px);font-weight:800;line-height:1.06;letter-spacing:-0.03em;color:#150a22;margin:0}
+.hero-lead{margin:0;max-width:40ch;font-size:clamp(19px,1.9vw,23px);line-height:1.45;font-weight:500;color:#4e2270;text-wrap:balance}
+#s02-szolgaltatas-kartyak{position:relative;padding:clamp(56px,7vh,80px) 80px 0}
+.sc-grid{list-style:none;margin:0!important;padding:0!important;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.sc-card{position:relative;height:100%;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 12px 32px rgba(46,14,70,.07);transition:transform .2s ease,box-shadow .25s ease}
+.sc-card:hover{transform:translateY(-3px);box-shadow:0 24px 52px rgba(46,14,70,.13)}
+.sc-img{aspect-ratio:4/3;overflow:hidden;background:#EFE6F3}
+.sc-img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.sc-card:hover .sc-img img{transform:scale(1.04)}
+.sc-body{flex:1;display:flex;flex-direction:column;gap:12px;padding:24px 24px 26px}
+.sc-p{margin:0;font-size:15.5px;line-height:1.65;color:var(--sub);text-wrap:pretty}
+.sc-more{margin-top:auto;padding-top:8px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#662D91;text-decoration:none}
+.sc-more::after{content:"";position:absolute;inset:0;border-radius:20px}
+.sc-more span{transition:transform .2s ease}.sc-card:hover .sc-more span{transform:translateY(3px)}
+
+/* ========== s03 HOGYAN DOLGOZUNK ========== */
+#s03-hogyan-dolgozunk{background:#fff;padding:clamp(88px,11vh,140px) 80px clamp(48px,6vh,72px)}
+.hd-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,5vw,80px);align-items:center}
+.hd-text{max-width:560px;display:flex;flex-direction:column;gap:20px}
+.hd-p{margin:0;font-size:18px;line-height:1.7;color:var(--body);text-wrap:pretty}
+.hd-fig{position:relative;padding:0 0 22px 22px}
+.hd-plate{position:absolute;left:0;bottom:0;width:78%;height:80%;background:var(--brand);border-radius:24px;overflow:hidden}
+.hd-plate .tex{position:absolute;inset:0}
+.hd-photo{position:relative;z-index:1;aspect-ratio:3/2;border-radius:24px;overflow:hidden;background:#EFE6F3;box-shadow:0 24px 56px rgba(46,14,70,.18),0 2px 8px rgba(46,14,70,.06)}
+.hd-photo img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* ========== s04 BEVEZETÉSI FÁZISOK ========== */
+#s04-bevezetesi-fazisok{background:#fff;padding:clamp(48px,6vh,72px) 80px clamp(88px,11vh,140px)}
+.ph-link{margin-top:auto;padding-top:6px;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#662D91;text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s ease}
+.ph-link:hover{border-bottom-color:#662D91}
+.ph-link span{transition:transform .2s ease}.ph-link:hover span{transform:translateX(3px)}
+
+/* ========== s04 zigzag idővonal ========== */
+.ph-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ph-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:100px;background:#fff;border:1px solid var(--lav);font-size:13.5px;font-weight:600;line-height:1.3;color:#4e2270}
+.ph-chip::before{content:"";flex:0 0 6px;height:6px;border-radius:1px;background:#662D91;transform:rotate(45deg)}
+.ph-stat{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;padding:7px 18px 7px 7px;border-radius:14px;background:var(--brand);color:#fff;box-shadow:0 12px 28px rgba(102,45,145,.22)}
+.ph-stat .rl2-ico{width:38px;height:38px;flex:0 0 38px;border-radius:10px;background:rgba(255,255,255,.16);color:#fff}
+.ph-stat .rl2-ico svg{width:19px;height:19px}
+.ph-stat b{font-size:19px;font-weight:800;letter-spacing:-0.01em}
+.ph-txt{display:flex;flex-direction:column;gap:14px}
+.ph-txt p{margin:0;font-size:16.5px;line-height:1.75;color:var(--body);text-wrap:pretty}
+/* A */
+/* B */
+/* C */
+.vc{position:relative}
+.vc-line{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--lav);overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent,#000 48px,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(180deg,transparent,#000 48px,#000 calc(100% - 48px),transparent)}
+.vc-fill{position:absolute;inset:0;background:linear-gradient(180deg,#B98ADB,#662D91);transform-origin:center top;transform:scaleY(0);transition:transform .2s linear}
+.vc-list{position:relative;list-style:none;margin:0!important;padding:0!important;display:flex;flex-direction:column;gap:clamp(48px,7vh,88px)}
+.vc-row{display:grid;grid-template-columns:minmax(0,1fr) 104px minmax(0,1fr);align-items:center}
+.vc-fig{grid-column:1;grid-row:1;position:relative;aspect-ratio:3/2;border-radius:22px;overflow:hidden;background:#EFE6F3;box-shadow:0 22px 50px rgba(46,14,70,.14)}
+.vc-fig img{display:block;width:100%;height:100%;object-fit:cover}
+.vc-node{grid-column:2;grid-row:1;justify-self:center;position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid var(--lav);color:#4e2270;font-size:17px;font-weight:800;box-shadow:0 0 0 8px rgba(102,45,145,.06)}
+.vc-node::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #662D91;opacity:0;pointer-events:none}
+.vc-row.is-on .vc-node{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 0 0 8px rgba(102,45,145,.14),0 0 0 18px rgba(102,45,145,.05),0 12px 32px rgba(102,45,145,.35)}
+.vc-row.is-on .vc-node::after{animation:vcRing 2.4s ease-out infinite}
+@keyframes vcRing{0%{opacity:.5;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+.vc-card{grid-column:3;grid-row:1;position:relative;display:flex;flex-direction:column;gap:16px;background:var(--tint);border:1px solid var(--edge);border-radius:22px;padding:clamp(24px,2.6vw,34px)}
+.vc-card::before{content:"";position:absolute;top:50%;left:-8px;width:14px;height:14px;margin-top:-7px;background:var(--tint);border-left:1px solid var(--edge);border-bottom:1px solid var(--edge);transform:rotate(45deg)}
+.vc-row--rev .vc-fig{grid-column:3}.vc-row--rev .vc-card{grid-column:1}
+.vc-row--rev .vc-card::before{left:auto;right:-8px;border:0;border-right:1px solid var(--edge);border-top:1px solid var(--edge)}
+.vc-h3{margin:0;font-size:clamp(22px,2.2vw,26px);font-weight:700;line-height:1.2;letter-spacing:-0.015em;color:var(--ink)}
+.vc-fig,.vc-card{transition:opacity .7s ease,transform .7s cubic-bezier(.22,.7,.24,1)}
+.vc-card{transition-delay:.18s}
+.vc-node{transition:opacity .5s ease .08s,transform .5s cubic-bezier(.22,.7,.24,1) .08s,background-color .4s ease,border-color .4s ease,color .4s ease,box-shadow .4s ease}
+.rv-ready .vc-row:not(.vc-in) .vc-fig{opacity:0;transform:translateX(-28px)}
+.rv-ready .vc-row--rev:not(.vc-in) .vc-fig{transform:translateX(28px)}
+.rv-ready .vc-row:not(.vc-in) .vc-card{opacity:0;transform:translateX(28px)}
+.rv-ready .vc-row--rev:not(.vc-in) .vc-card{transform:translateX(-28px)}
+.rv-ready .vc-row:not(.vc-in) .vc-node{opacity:0;transform:scale(.6)}
+@media (max-width:1024px){
+.vc-row{grid-template-columns:minmax(0,1fr) 84px minmax(0,1fr)}
+}
+@media (max-width:820px){
+.vc-line{left:23px}
+.vc-list{gap:36px}
+.vc-row,.vc-row--rev{grid-template-columns:46px minmax(0,1fr);column-gap:14px;row-gap:14px;align-items:start}
+.vc-node{grid-column:1;grid-row:1/3;align-self:start;width:46px;height:46px;font-size:15px}
+.vc-fig,.vc-row--rev .vc-fig{grid-column:2;grid-row:1}
+.vc-card,.vc-row--rev .vc-card{grid-column:2;grid-row:2}
+.vc-card::before{display:none}
+.rv-ready .vc-row:not(.vc-in) .vc-fig,.rv-ready .vc-row--rev:not(.vc-in) .vc-fig,.rv-ready .vc-row:not(.vc-in) .vc-card,.rv-ready .vc-row--rev:not(.vc-in) .vc-card{transform:translateY(20px)}
+}
+@media (max-width:560px){
+.ph-txt p{font-size:16px}
+.vc-card{padding:20px}
+}
+
+/* ========== s05 SZOLGÁLTATÁSOK RÉSZLETESEN ========== */
+#s05-szolgaltatasok-reszletesen{background:var(--tint);padding:clamp(88px,11vh,140px) 80px}
+#s05-szolgaltatasok-reszletesen>.rl2-inner{display:flex;flex-direction:column;gap:clamp(40px,5vh,56px)}
+.rd-layout{display:grid;grid-template-columns:280px minmax(0,840px);justify-content:center;gap:clamp(32px,4vw,56px);align-items:start}
+.sn{position:sticky;top:140px;z-index:5;background:#fff;border:1px solid var(--edge);border-radius:20px;padding:12px;box-shadow:0 18px 44px rgba(46,14,70,.06)}
+.sn ul{list-style:none;margin:0!important;padding:0!important;display:flex;flex-direction:column;gap:4px}
+.sn-pair{margin:4px 0!important;padding:4px!important;border:1.5px dashed #D9BFEC;border-radius:14px}
+.sn-a{display:flex;align-items:center;gap:12px;padding:8px 12px 8px 8px;border-radius:12px;font-size:15.5px;font-weight:600;line-height:1.3;color:var(--ink);text-decoration:none;transition:background-color .2s ease,color .2s ease}
+.sn-a:hover{background:var(--tint);color:var(--ink)}
+.sn-a .rl2-ico{width:36px;height:36px;flex:0 0 36px;border-radius:10px}
+.sn-a .rl2-ico svg{width:18px;height:18px}
+.sn-a[aria-current="true"]{background:var(--tint-2);color:#4e2270}
+.sn-a[aria-current="true"] .rl2-ico{background:var(--brand);color:#fff}
+.rd-content{display:flex;flex-direction:column;gap:24px;min-width:0}
+.rd-block{background:#fff;border:1px solid var(--edge);border-radius:24px;padding:clamp(26px,3.4vw,48px);display:flex;flex-direction:column;gap:22px;scroll-margin-top:140px}
+.rd-block .md-p{line-height:1.8}
+.du{display:flex;flex-direction:column;gap:12px;padding:20px 22px 18px;background:var(--tint);border:1px solid var(--edge);border-radius:16px}
+.du-bar{position:relative;height:10px;margin:0 7px;border-radius:100px;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),rgba(255,255,255,.55) calc(10% - 2px) 10%),linear-gradient(90deg,#E3CDF4,#662D91)}
+.du-bar::before,.du-bar::after{content:"";position:absolute;top:50%;border-radius:50%;transform:translate(-50%,-50%)}
+.du-bar::before{left:0;width:14px;height:14px;background:#fff;border:2px solid #C79BE8}
+.du-bar::after{left:100%;width:22px;height:22px;background:#662D91;border:4px solid #fff;box-shadow:0 4px 12px rgba(102,45,145,.3)}
+.du-lbl{display:flex;justify-content:space-between;gap:16px;font-size:14.5px;font-weight:600;line-height:1.35;color:var(--ink)}
+.du-lbl span:last-child{text-align:right;color:#4e2270}
+.ft-call{position:relative;overflow:hidden;display:flex;align-items:flex-start;gap:18px;padding:clamp(22px,2.6vw,32px);border-radius:18px;background:var(--brand);box-shadow:0 20px 48px rgba(102,45,145,.22)}
+.ft-call>.tex{position:absolute;right:-20%;bottom:-40%;width:90%;height:140%;pointer-events:none}
+.ft-call>*:not(.tex){position:relative;z-index:1}
+.ft-call .rl2-ico{background:rgba(255,255,255,.16);color:#fff}
+.ft-call .md-p{color:rgba(255,255,255,.95)}
+.dv-pair{background:#fff;border:1px solid var(--edge);border-radius:24px;overflow:hidden;scroll-margin-top:140px}
+.dv-pair .rd-block{border:0;border-radius:0;background:none}
+.dv-pair .rd-block+.rd-block{border-top:1px solid var(--edge)}
+.dv-vs{display:grid;grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr);align-items:stretch;padding:clamp(20px,2.4vw,28px) clamp(20px,2.4vw,28px) 0}
+.dv-side{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:16px;background:var(--tint);border:1px solid var(--edge)}
+.dv-side--gen{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 16px 36px rgba(102,45,145,.2)}
+.dv-side--gen>.tex{position:absolute;right:-30%;bottom:-40%;width:120%;height:130%;pointer-events:none}
+.dv-side>*:not(.tex){position:relative;z-index:1}
+.dv-hd{display:flex;align-items:center;gap:12px}
+.dv-hd .rl2-ico{width:40px;height:40px;flex:0 0 40px;border-radius:10px;background:#fff}
+.dv-hd .rl2-ico svg{width:20px;height:20px}
+.dv-side--gen .dv-hd .rl2-ico{background:rgba(255,255,255,.16);color:#fff}
+.dv-hd b{font-size:17px;font-weight:700;line-height:1.25}
+.dv-who{font-size:14px;line-height:1.4;color:var(--sub)}
+.dv-side--gen .dv-who{color:var(--lav)}
+.dv-chips{display:flex;flex-wrap:wrap;gap:6px}
+.dv-chips span{padding:5px 11px;border-radius:100px;background:#fff;border:1px solid var(--lav);font-size:13px;font-weight:600;line-height:1.3;color:#4e2270}
+.dv-side--gen .dv-chips span{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.28);color:#fff}
+.dv-mid{display:flex;align-items:center;justify-content:center}
+.dv-mid span{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid var(--lav);color:#662D91}
+.dv-mid svg{width:18px;height:18px;stroke-width:2}
+.hs-chips{display:flex;flex-wrap:wrap;gap:10px}
+.hs-chip{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:100px;background:var(--tint);border:1px solid var(--edge);font-size:15px;font-weight:600;color:var(--ink)}
+.hs-chip .rl2-ico{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:#fff}
+.hs-chip .rl2-ico svg{width:17px;height:17px}
+
+/* ========== s06 CTA (erp-rendszerek-v6 1:1) ========== */
+#s06-cta{background:#fff;padding:clamp(80px,10vh,140px) 80px clamp(96px,11vh,150px)}
+.cta-panel{position:relative;overflow:hidden;max-width:960px;margin:0 auto;background:var(--brand);color:#fff;border-radius:24px;padding:clamp(40px,5vw,68px) clamp(24px,4vw,56px);text-align:center;box-shadow:0 30px 70px rgba(102,45,145,.26);clip-path:polygon(0 0,100% 0,100% calc(100% - 64px),calc(100% - 64px) 100%,0 100%)}
+.cta-panel>*{position:relative;z-index:1}
+.cta-chip{display:block;font-size:13px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--lav);margin:0 0 16px}
+.cta-h2{margin:0 0 14px;font-size:clamp(26px,3vw,38px);font-weight:700;line-height:1.2;letter-spacing:-0.02em;color:#fff}
+.cta-p{max-width:54ch;margin:0 auto 30px;font-size:17px;line-height:1.7;color:rgba(255,255,255,.9)}
+.cta-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px}
+.cta-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 28px;background:#fff;color:#4e2270;border-radius:14px;font-size:15px;font-weight:600;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease}
+.cta-btn:hover{color:#3B1857;transform:translateY(-2px);box-shadow:0 14px 30px rgba(20,6,32,.28)}
+.cta-btn span{transition:transform .2s ease}.cta-btn:hover span{transform:translateX(3px)}
+.cta-link{color:#fff;font-weight:600;font-size:15px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45);padding-bottom:2px;transition:border-color .2s ease}
+.cta-link:hover{color:#fff;border-bottom-color:#fff}
+
+/* ========== reveal + responsive ========== */
+.rv{opacity:1}
+.rv-ready .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.rv-ready .rv.is-in{opacity:1;transform:none}
+@media (max-width:1024px){
+#s01-hero,#s02-szolgaltatas-kartyak,#s03-hogyan-dolgozunk,#s04-bevezetesi-fazisok,#s05-szolgaltatasok-reszletesen,#s06-cta{padding-left:32px;padding-right:32px}
+.sc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pg-top{background:linear-gradient(180deg,var(--tint) 0,var(--tint) calc(100% - 200px),#fff calc(100% - 200px))}
+.hd-split{gap:40px}.hd-p{font-size:17px}
+.rd-layout{display:block}
+.sn{position:static;margin:0 0 24px;padding:12px;max-width:100%}
+.sn ul{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px}
+.sn-pair{display:flex;margin:0!important;padding:3px!important;border-radius:100px}
+.sn-pair ul{gap:4px}
+.sn-a{padding:5px 14px 5px 5px;border-radius:100px;background:var(--tint);border:1px solid var(--edge);font-size:14.5px}
+.sn-a .rl2-ico{width:30px;height:30px;flex-basis:30px;border-radius:50%}
+.sn-a .rl2-ico svg{width:16px;height:16px}
+.rd-block,.dv-pair{scroll-margin-top:120px}
+}
+@media (max-width:820px){
+#s01-hero{padding:64px 20px 0}
+#s02-szolgaltatas-kartyak{padding:40px 20px 0}
+#s03-hogyan-dolgozunk{padding:72px 20px 40px}
+#s04-bevezetesi-fazisok{padding:40px 20px 72px}
+#s05-szolgaltatasok-reszletesen{padding:72px 20px}
+#s06-cta{padding:72px 20px 88px}
+.hd-split{grid-template-columns:minmax(0,1fr)}
+.hd-text{max-width:100%}
+.hd-fig{padding:0 0 14px 14px}
+.sn{margin:0 0 20px}
+.rd-content{gap:16px}
+.cta-panel{clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),calc(100% - 44px) 100%,0 100%)}
+}
+@media (max-width:560px){
+.hero-br{display:none}
+.sn{padding:10px}
+.sn>ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sn-pair{grid-column:1/-1;padding:4px!important;border-radius:16px}
+.sn-pair ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.sn>ul>li:last-child{grid-column:1/-1}
+.sn-a{height:100%;gap:10px;padding:6px 10px 6px 6px;border-radius:14px;font-size:14px;line-height:1.25}
+.sc-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+.pg-top{background:linear-gradient(180deg,var(--tint) 0,var(--tint) calc(100% - 140px),#fff calc(100% - 140px))}
+.md-h3{align-items:flex-start}
+.rd-block{padding:24px 20px}
+.dv-vs{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 44px auto;padding:20px 20px 0}
+.dv-mid svg{transform:rotate(90deg)}
+.ft-call{flex-direction:column;gap:14px}
+.du-lbl{font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){
+.rl2 *,.rl2 *::before,.rl2 *::after{animation:none!important;transition:none!important}
+.rv{opacity:1;transform:none}html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body class="fx">
+<div class="rl2">
+
+<div class="pg-top">
+<!-- ========== s01 · HERO ========== -->
+<header id="s01-hero" data-screen-label="s01 hero">
+<div class="rl2-inner hero-inner">
+<h1 class="hero-h1 fx-h1">Általunk nyújtott <br class="hero-br">szolgáltatások</h1>
+<p class="hero-lead">Rendszer-fejlesztés és tanácsadás egy kézben.</p>
+</div>
+</header>
+
+<!-- ========== s02 · SZOLGÁLTATÁS KÁRTYÁK ========== -->
+<section id="s02-szolgaltatas-kartyak" data-screen-label="s02 szolgáltatás kártyák">
+<div class="rl2-inner">
+<ul class="sc-grid">
+<li><article class="sc-card">
+<div class="sc-img"><img src="https://flexium.hu/wp-content/uploads/2025/11/bevezetesi-tanacsadas-1.avif" alt="ERP (vállalatirányítási rendszer) tanácsadás - ERP System consulting"></div>
+<div class="sc-body">
+<h2 class="rl2-h3 fx-h3 fx-h3--compact" id="sc-t1">Bevezetési tanácsadás</h2>
+<p class="sc-p">Ügyvitelhez értő, iparági tapasztalattal rendelkező tanácsadó segíti a Flexium ERP rendszer bevezetését, részt véve a projekt teljes folyamatában az előkészítéstől az éles indulásig és az azt követő támogatásig.</p>
+<a class="sc-more" href="#bevezetesi-tanacsadas" aria-describedby="sc-t1">Bővebben <span aria-hidden="true">↓</span></a>
+</div>
+</article></li>
+<li><article class="sc-card">
+<div class="sc-img"><img src="https://flexium.hu/wp-content/uploads/2026/02/folyamatos-tamogatas.avif" alt="Erp rendszer folyamatos támogatása - ERP System support"></div>
+<div class="sc-body">
+<h2 class="rl2-h3 fx-h3 fx-h3--compact" id="sc-t2">Folyamatos támogatás</h2>
+<p class="sc-p">Az ERP bevezetése után rendszeres tanácsadás és karbantartás szükséges a zavartalan működéshez. A piaci és jogszabályi változások miatt folyamatos fejlesztések és frissítések kellenek a hatékonyság fenntartásához.</p>
+<a class="sc-more" href="#folyamatos-tamogatas" aria-describedby="sc-t2">Bővebben <span aria-hidden="true">↓</span></a>
+</div>
+</article></li>
+<li><article class="sc-card">
+<div class="sc-img"><img src="https://flexium.hu/wp-content/uploads/2026/02/Szolgaltatasok_7-768x1034-1.avif" alt="fejlesztés"></div>
+<div class="sc-body">
+<h2 class="rl2-h3 fx-h3 fx-h3--compact" id="sc-t3">Fejlesztések</h2>
+<p class="sc-p">A rendszer általános, paraméterezhető modulokkal rendelkezik, amelyek folyamatos fejlesztés alatt állnak. Ezek mindenki számára elérhetőek, de igény szerint egyedi fejlesztések is kérhetőek a specifikus igényekhez való igazításhoz.</p>
+<a class="sc-more" href="#egyedi-fejlesztesek" aria-describedby="sc-t3">Bővebben <span aria-hidden="true">↓</span></a>
+</div>
+</article></li>
+<li><article class="sc-card">
+<div class="sc-img"><img src="https://flexium.hu/wp-content/uploads/2026/02/mainpage_3-768x768-1.avif" alt="Hosting"></div>
+<div class="sc-body">
+<h2 class="rl2-h3 fx-h3 fx-h3--compact" id="sc-t4">Hosting</h2>
+<p class="sc-p">Az adatbázis hosting és a MySQL alapvető a Flexium ERP rendszerünkben, amely hatékony adatkezelést és biztonságot biztosít. Ez segíti a vállalatokat az üzleti folyamatok optimalizálásában és hatékonyabb döntéshozatalban.</p>
+<a class="sc-more" href="#hosting" aria-describedby="sc-t4">Bővebben <span aria-hidden="true">↓</span></a>
+</div>
+</article></li>
+</ul>
+</div>
+</section>
+</div>
+
+<!-- ========== s03 · HOGYAN DOLGOZUNK ========== -->
+<section id="s03-hogyan-dolgozunk" data-screen-label="s03 hogyan dolgozunk">
+<div class="rl2-inner hd-split rv">
+<div class="hd-text">
+<h2 class="rl2-h2 fx-h2" id="hd-title">Hogyan dolgozunk?</h2>
+<p class="hd-p">A bevezetés során egy az idők során kikristályosodott és bevált munkafolyamatot követünk. Ennek alapja, hogy az ügyféllel közösen tervezzük meg, hogy mit valósítsunk meg, és a szoftverbe beépített lehetőségek közül hogyan képezzük le ezen vállalati folyamatokat. Ehhez az ügyfélnek már a tervezés során meg kell ismernie a Flexium alapfelépítését, és moduljainak jellegzetességeit.</p>
+<p class="hd-p">A bevezetés végére a tervezésben részt vevő kulcsfelhasználók már jórészt meg is tanulták használni a rendszert, amit most már ők segitenek megismertetni a többi felhasználóval.</p>
+</div>
+<figure class="hd-fig">
+<div class="hd-plate" aria-hidden="true"><div class="tex"></div></div>
+<div class="hd-photo"><img src="https://flexium.hu/wp-content/uploads/2024/04/Szolgaltatasok_8-scaled-1024x683.webp" alt="IT szolgáltatások" loading="lazy"></div>
+</figure>
+</div>
+</section>
+
+<!-- ========== s04 · BEVEZETÉSI FÁZISOK ========== -->
+<section id="s04-bevezetesi-fazisok" data-screen-label="s04 bevezetési fázisok">
+<div class="rl2-inner">
+<div class="vc" data-vc="">
+<span class="vc-line" aria-hidden="true"><span class="vc-fill"></span></span>
+<ol class="vc-list" aria-labelledby="hd-title">
+<li class="vc-row">
+<figure class="vc-fig"><img src="https://flexium.hu/wp-content/uploads/2024/08/AdobeStock_138922277.webp" alt="csapatmunka az asztalnál" loading="lazy"></figure>
+<span class="vc-node" aria-hidden="true">01</span>
+<article class="vc-card">
+<h3 class="vc-h3 fx-h3">Bevezetés előkészítése</h3>
+<div class="ph-chips" aria-hidden="true"><span class="ph-chip">Előzetes Koncepcióterv</span><span class="ph-chip">Projektindító megbeszélés</span></div>
+<div class="ph-txt"><p>Az <strong>Előzetes Koncepcióterv</strong> a bevezetési fázis alapdokumentuma, amely meghatározza a rendszer kivitelezésének célját, tartalmi elemeit, szervezeti felépítését és kommunikációs standardjait. A tervezet során az Ügyfél ajánlásait és konvencióit is figyelembe veszik.</p><p>A <strong>Projektindító megbeszélés</strong>en résztvevők átfogó képet kapnak a projekt céljairól, terjedelméről, és a megvalósítás tervezett módjáról és ütemezéséről.</p></div>
+<a class="ph-link" href="https://flexium.hu/dokumentacio/tudasbazis/szolgaltatasok/bevezetes-elokeszitese/">Olvasd tovább a Tudásbázisban! <span aria-hidden="true">→</span></a>
+</article>
+</li>
+<li class="vc-row vc-row--rev">
+<figure class="vc-fig"><img src="https://flexium.hu/wp-content/uploads/2024/04/Szolgaltatasok_4-scaled-1024x683.webp" alt="Tervezései szolgáltatások" loading="lazy"></figure>
+<span class="vc-node" aria-hidden="true">02</span>
+<article class="vc-card">
+<h3 class="vc-h3 fx-h3">Tervezési Fázis</h3>
+<div class="ph-chips" aria-hidden="true"><span class="ph-chip">Koncepcióterv</span><span class="ph-chip">Integrációs Architektúra Terv</span></div>
+<div class="ph-txt"><p>A Tervezési Fázis kezdetén teljes körű Flexium tanfolyamokat szervezünk Ügyfelünk fő felhasználóinak, az alapoktól a bevezetési funkcionalitásokig. Célunk, hogy az általános Flexium ismereteket és a Megvalósítási Fázisban bevezetett funkciókat oktassuk az hatékony együttműködés érdekében.</p><p>A Koncepcióterv részletezi a projekt operatív, funkcionális és műszaki tervezetét, amit folyamatosan karbantartunk a Megvalósítási Fázis alatt. Az Integrációs Architektúra Terv pedig kulcsfontosságú az alkalmazások és adatkapcsolatok áttekintésében és a rendszer technikai üzemeltetésében.</p></div>
+<a class="ph-link" href="https://flexium.hu/dokumentacio/tudasbazis/szolgaltatasok/tervezesi-fazis/">Olvasd tovább a Tudásbázisban! <span aria-hidden="true">→</span></a>
+</article>
+</li>
+<li class="vc-row">
+<figure class="vc-fig"><img src="https://flexium.hu/wp-content/uploads/2024/04/Szolgaltatasok_5-scaled.webp" alt="Csapatmunka és partnerség koncepciója. Kézek, amelyek puzzle darabokat illesztenek össze." loading="lazy"></figure>
+<span class="vc-node" aria-hidden="true">03</span>
+<article class="vc-card">
+<h3 class="vc-h3 fx-h3">Megvalósítási fázis</h3>
+<div class="ph-chips" aria-hidden="true"><span class="ph-chip">Flexium architektúra</span><span class="ph-chip">teszt- és éles üzemi környezetek</span></div>
+<div class="ph-txt"><p>A Koncepciótervben írtaknak megfelelően, jelen fázisban teljes körűen kiépítésre kerül a teljes Flexium architektúra a teszt- és éles üzemi környezetek installálásával, technikai beállításával. A fázis végével minden majdani felhasználó rendszer elérése biztosítva lesz, nagyon gyakran az Ügyfél IT-s szakembereinek segítségével.</p></div>
+<a class="ph-link" href="https://flexium.hu/dokumentacio/tudasbazis/szolgaltatasok/megvalositasi-fazis/">Olvasd tovább a Tudásbázisban! <span aria-hidden="true">→</span></a>
+</article>
+</li>
+<li class="vc-row vc-row--rev">
+<figure class="vc-fig"><img src="https://flexium.hu/wp-content/uploads/2024/04/Szolgaltatasok_6-scaled-1024x689.webp" alt="Csapat emberek ülnek az irodában az asztaloknál, és továbbképzésen vannak egy tanácsadóval." loading="lazy"></figure>
+<span class="vc-node" aria-hidden="true">04</span>
+<article class="vc-card">
+<h3 class="vc-h3 fx-h3">Éles indulás</h3>
+<div class="ph-chips" aria-hidden="true"><span class="ph-chip">éles indulás előkészítése</span><span class="ph-chip">produktív indulás</span><span class="ph-chip">éles üzemi támogatás</span></div><div class="ph-stat" aria-hidden="true"><span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="m9 16 2 2 4-4"></path></svg></span><b>1 hónapig</b></div>
+<div class="ph-txt"><p>Az <strong>éles indulás előkészítése</strong> során fontos a végfelhasználói oktatás, amit a TTC-Soft train-the-trainer rendszerben javasol. Az üzemeltetési oktatást mindig a TTC-Soft végzi. Az éles indulást követően a <strong>produktív indulás</strong> fázisban a régi rendszer leáll, és átveszi a munkát az új rendszer.</p><p>Az <strong>éles üzemi támogatás</strong> 1 hónapig tart, ahol a Flexium tanácsadók és fejlesztők aktívan részt vesznek a problémák megoldásában. Az első félév után cégük további támogatást kínál, beleértve a jogszabálykövetéssel kapcsolatos tanácsadást és új funkcionalitások aktiválását.</p></div>
+<a class="ph-link" href="https://flexium.hu/dokumentacio/tudasbazis/szolgaltatasok/eles-indulas/">Olvasd tovább a Tudásbázisban! <span aria-hidden="true">→</span></a>
+</article>
+</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- ========== s05 · SZOLGÁLTATÁSOK RÉSZLETESEN ========== -->
+<section id="s05-szolgaltatasok-reszletesen" data-screen-label="s05 szolgáltatások részletesen">
+<div class="rl2-inner">
+<div class="rl2-head rv fx-head fx-head--center">
+<h2 class="rl2-h2 fx-h2" id="rd-title">Szolgáltatások</h2>
+</div>
+<div class="rd-layout">
+<nav class="sn" aria-labelledby="rd-title">
+<ul>
+<li><a class="sn-a" href="#bevezetesi-tanacsadas" aria-current="true"><span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"></path><circle cx="12" cy="12" r="10"></circle></svg></span><span class="cap1">Bevezetési tanácsadás</span></a></li>
+<li><a class="sn-a" href="#folyamatos-tamogatas"><span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="m4.93 4.93 4.24 4.24"></path><path d="m14.83 9.17 4.24-4.24"></path><path d="m14.83 14.83 4.24 4.24"></path><path d="m9.17 14.83-4.24 4.24"></path><circle cx="12" cy="12" r="4"></circle></svg></span><span class="cap1">Folyamatos támogatás</span></a></li>
+<li class="sn-pair"><ul>
+<li><a class="sn-a" href="#egyedi-fejlesztesek"><span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="15" r="3"></circle><circle cx="9" cy="7" r="4"></circle><path d="M10 15H6a4 4 0 0 0-4 4v2"></path><path d="m21.7 16.4-.9-.3"></path><path d="m15.2 13.9-.9-.3"></path><path d="m16.6 18.7.3-.9"></path><path d="m19.1 12.2.3-.9"></path><path d="m19.6 18.7-.4-1"></path><path d="m16.8 12.3-.4-1"></path><path d="m14.3 16.6 1-.4"></path><path d="m20.7 13.8 1-.4"></path></svg></span><span class="cap1">egyedi fejlesztések</span></a></li>
+<li><a class="sn-a" href="#generikus-fejlesztesek"><span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"></path><path d="m7 16.5-4.74-2.85"></path><path d="m7 16.5 5-3"></path><path d="M7 16.5v5.17"></path><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"></path><path d="m17 16.5-5-3"></path><path d="m17 16.5 4.74-2.85"></path><path d="M17 16.5v5.17"></path><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"></path><path d="M12 8 7.26 5.15"></path><path d="m12 8 4.74-2.85"></path><path d="M12 13.5V8"></path></svg></span><span class="cap1">Generikus fejlesztések</span></a></li>
+</ul></li>
+<li><a class="sn-a" href="#hosting"><span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"></rect><rect width="20" height="8" x="2" y="14" rx="2" ry="2"></rect><line x1="6" x2="6.01" y1="6" y2="6"></line><line x1="6" x2="6.01" y1="18" y2="18"></line></svg></span><span class="cap1">hosting</span></a></li>
+</ul>
+</nav>
+<div class="rd-content">
+
+<div class="rd-block rv" id="bevezetesi-tanacsadas">
+<h3 class="md-h3 fx-h3"><span class="md-n fx-badge" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"></path><circle cx="12" cy="12" r="10"></circle></svg></span><span class="cap1">Bevezetési tanácsadás</span></h3>
+<p class="md-p">Az ERP bevezetési időtartama a vállalat méretétől és a folyamatok komplexitásától függ. Ez néhány naptól akár fél-egy éves időszakig is terjedhet. Kollégáink nemcsak az ügyviteli rendszert igazítják az igényekhez, hanem szükség esetén segítenek az üzleti folyamatok újragondolásában és újraszervezésében is (BPR – Business Process Reengineering).</p>
+<div class="du" aria-hidden="true">
+<span class="du-bar"></span>
+<div class="du-lbl"><span>néhány naptól</span><span>fél-egy éves időszakig</span></div>
+</div>
+<p class="md-p">A bevezetési tanácsadás kulcsfontosságú a Flexium ERP rendszer bevezetése során. Ez a folyamat magában foglalja az ügyviteli és üzleti folyamatokhoz értő tanácsadó részvételét, aki nem csupán a rendszer működéséhez ért, de az adott iparágra is van referenciája.</p>
+<p class="md-p">A bevezetési tanácsadó olyan személy, aki már több hasonló iparágban végzett tanácsadást és rendelkezik megfelelő tapasztalattal. Fontos, hogy a tanácsadó képes legyen hatékonyan kommunikálni mind a fejlesztőkkel, mind pedig az ügyfelekkel, ezáltal biztosítva a projektfolyamat zökkenőmentességét és hatékonyságát.</p>
+<p class="md-p">A tanácsadó aktívan részt vesz a teljes projekt során, kezdve az előkészítési fázistól egészen az éles indulás utáni támogatásig. Ennek az az előnye, hogy a tanácsadó által végigvitt fázisokban a projekt teljes spektrumát lefedik, és biztosítják, hogy a szakértelme és tapasztalatai minden szinten hozzájáruljanak a projekt sikeres megvalósításához.</p>
+<p class="md-p">A bevezetési tanácsadás során a tanácsadó nem csupán segít a projekt szakmai irányításában, de támogatást is nyújt az ügyfeleknek, segítve őket az új rendszer használatában és az esetleges felmerülő problémák megoldásában. Ezáltal a tanácsadó nem csupán egy szakértő, hanem egy fontos partner a projekt teljes életciklusában.</p>
+</div>
+
+<div class="rd-block rv" id="folyamatos-tamogatas">
+<h3 class="md-h3 fx-h3"><span class="md-n fx-badge" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="m4.93 4.93 4.24 4.24"></path><path d="m14.83 9.17 4.24-4.24"></path><path d="m14.83 14.83 4.24 4.24"></path><path d="m9.17 14.83-4.24 4.24"></path><circle cx="12" cy="12" r="4"></circle></svg></span><span class="cap1">Folyamatos támogatás</span></h3>
+<p class="md-p">Az ERP bevezetése után a rendszeres tanácsadás és karbantartás elengedhetetlen. A piaci változások, jogszabályi változások és a vállalatok átalakulása miatt szükség van folyamatos támogatásra és fejlesztésekre, hogy az ERP rendszer megfeleljen az új igényeknek.</p>
+<p class="md-p">A folyamatos tanácsadás rendkívül fontos a Flexium ERP bevezetése után. A rendszer bevezetésekor nem csupán egy egyszeri projektet tekintünk, hanem egy folyamatosan fejlődő folyamatot, amely alkalmazkodik a cég változásaihoz mind belső, mind piaci szempontból.</p>
+<p class="md-p">A tanácsadók szerepe kiemelkedő ebben a folyamatban. Ők proaktívan kezelik az ügyfelek problémáit és egyfajta konzultációs fórumként működnek. Amikor az ügyfél még nem tudja pontosan, mit akar, vagy amikor változásra van szükség a folyamatokban, a tanácsadók segítenek a helyes úton maradni és hatékony megoldásokat találni.</p>
+<p class="md-p">Az üzleti gyakorlatokban való jártasság és a best practice módszerek alkalmazása kulcsfontosságú. A tanácsadók rendelkeznek azzal a tudással, amely segít az üzleti folyamatok hatékony működtetésében. Például, amikor egy cég új üzletágat szeretne kialakítani, a tanácsadók segítenek a folyamat végigvitelében és a megfelelő irányvonalak meghatározásában.</p>
+<div class="ft-call">
+<div class="tex" aria-hidden="true"></div>
+<span class="rl2-ico" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"></path><path d="M16 2v4"></path><path d="M8 2v4"></path><path d="M3 10h5"></path><path d="M17.5 17.5 16 16.3V14"></path><circle cx="16" cy="16" r="6"></circle></svg></span>
+<p class="md-p">Fontos megjegyezni, hogy a folyamatos támogatás nélkül a rendszer könnyen elavulhat üzleti szempontból. Nem csak a technológiai frissesség a kulcs, hanem az üzleti folyamatok modernizációja is fontos. Az átalánydíjas támogatás egy olyan rugalmas megoldás, amely előre lefoglal egy időkeretet a tanácsadóval való konzultációra, biztosítva, hogy mindig rendelkezésre álljanak és proaktívan segítsék a cégeket a fejlődésben. Ennek révén elkerülhető, hogy a rendszer merevvé váljon, és biztosítva marad a hatékony működés.</p>
+</div>
+</div>
+
+<div class="dv-pair rv" id="egyedi-fejlesztesek">
+<div class="dv-vs" aria-hidden="true">
+<div class="dv-side">
+<div class="dv-hd"><span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="15" r="3"></circle><circle cx="9" cy="7" r="4"></circle><path d="M10 15H6a4 4 0 0 0-4 4v2"></path><path d="m21.7 16.4-.9-.3"></path><path d="m15.2 13.9-.9-.3"></path><path d="m16.6 18.7.3-.9"></path><path d="m19.1 12.2.3-.9"></path><path d="m19.6 18.7-.4-1"></path><path d="m16.8 12.3-.4-1"></path><path d="m14.3 16.6 1-.4"></path><path d="m20.7 13.8 1-.4"></path></svg></span><b class="cap1">egyedi fejlesztések</b></div>
+<span class="dv-who">az adott ügyfél igényeihez</span>
+<div class="dv-chips"><span>teljesen új modul vagy funkcionalitás</span><span>a meglévő funkcionalitások módosítása</span></div>
+</div>
+<div class="dv-mid"><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="m16 21 4-4-4-4"></path><path d="M20 17H4"></path></svg></span></div>
+<div class="dv-side dv-side--gen">
+<div class="tex"></div>
+<div class="dv-hd"><span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"></path><path d="m7 16.5-4.74-2.85"></path><path d="m7 16.5 5-3"></path><path d="M7 16.5v5.17"></path><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"></path><path d="m17 16.5-5-3"></path><path d="m17 16.5 4.74-2.85"></path><path d="M17 16.5v5.17"></path><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"></path><path d="M12 8 7.26 5.15"></path><path d="m12 8 4.74-2.85"></path><path d="M12 13.5V8"></path></svg></span><b>Generikus fejlesztések</b></div>
+<span class="dv-who">több ügyfél is használhat</span>
+<div class="dv-chips"><span>paraméterezhetőség</span><span>visszafelé kompatibilitás</span></div>
+</div>
+</div>
+<div class="rd-block">
+<h3 class="md-h3 fx-h3"><span class="md-n fx-badge" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="15" r="3"></circle><circle cx="9" cy="7" r="4"></circle><path d="M10 15H6a4 4 0 0 0-4 4v2"></path><path d="m21.7 16.4-.9-.3"></path><path d="m15.2 13.9-.9-.3"></path><path d="m16.6 18.7.3-.9"></path><path d="m19.1 12.2.3-.9"></path><path d="m19.6 18.7-.4-1"></path><path d="m16.8 12.3-.4-1"></path><path d="m14.3 16.6 1-.4"></path><path d="m20.7 13.8 1-.4"></path></svg></span><span class="cap1">egyedi fejlesztések</span></h3>
+<p class="md-p">Az egyedi fejlesztés olyan megoldások létrehozását jelenti, amelyek kifejezetten az adott ügyfél igényeihez és specifikációihoz igazodnak. Ez lehet egy teljesen új modul vagy funkcionalitás, amelyet más ügyfelek nem használnak. Emellett az egyedi fejlesztés során a meglévő funkcionalitások módosítása is gyakori, úgy hogy azok csak az adott ügyfél rendszerében érvényesülnek.</p>
+<p class="md-p">Az egyedi fejlesztésnek számos előnye van mind az ügyfél, mind a fejlesztőcég számára. Először is, az ügyfélspecifikus megoldások jobban illeszkednek az ügyfél igényeihez és működési folyamataihoz. Ezáltal növelik az ügyfél elégedettségét és hatékonyságát, hiszen a rendszer pontosan az ő szükségleteikre van szabva.</p>
+<p class="md-p">A fejlesztőcég számára az egyedi fejlesztések lehetőséget nyújtanak arra, hogy rugalmasan reagáljanak az ügyfelek változó igényeire és piaci trendekre. Az ilyen fejlesztések könnyebben implementálhatók és kevésbé komplexek, mivel nem kell figyelembe venni mások igényeit vagy paraméterezhetőségét.</p>
+</div>
+<div class="rd-block" id="generikus-fejlesztesek">
+<h3 class="md-h3 fx-h3"><span class="md-n fx-badge" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"></path><path d="m7 16.5-4.74-2.85"></path><path d="m7 16.5 5-3"></path><path d="M7 16.5v5.17"></path><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"></path><path d="m17 16.5-5-3"></path><path d="m17 16.5 4.74-2.85"></path><path d="M17 16.5v5.17"></path><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"></path><path d="M12 8 7.26 5.15"></path><path d="m12 8 4.74-2.85"></path><path d="M12 13.5V8"></path></svg></span><span class="cap1">Generikus fejlesztések</span></h3>
+<p class="md-p">Generikus fejlesztésnek nevezzük azt a fejlesztési módszert, amely során olyan modulokat hozunk létre, amelyeket több ügyfél is használhat. Ezek a modulok általános funkciókat biztosítanak, amelyek széles körű igényeket szolgálnak ki. Az ilyen fejlesztéseknél kiemelten fontos a paraméterezhetőség és a visszafelé kompatibilitás biztosítása.</p>
+<p class="md-p">A paraméterezhetőség lehetővé teszi, hogy az adott modult különböző ügyféligényekhez igazítsuk anélkül, hogy alapvető változtatásokat kellene végrehajtanunk a kódban. Ezáltal rugalmasan alkalmazkodhatunk az egyedi igényekhez anélkül, hogy az egész rendszert át kellene írnunk.</p>
+<p class="md-p">A visszafelé kompatibilitás biztosítása azt jelenti, hogy az új funkciók és változtatások beilleszthetők a meglévő rendszerbe úgy, hogy az ne zavarja meg a már meglévő funkcionalitást vagy ne okozzon problémát az ügyfelek számára.</p>
+<p class="md-p">A generikus fejlesztések során figyelembe kell venni a különböző ügyféligényeket és üzleti folyamatokat. Például a készletkezelésnél vagy a raktárnál előfordulhatnak különböző módosítások, amelyeket figyelembe kell venni más modulok fejlesztése során. Ezeket a változtatásokat úgy kell tervezni, hogy rugalmasan alkalmazkodjanak az ügyfelek különféle igényeihez és működési környezetéhez.</p>
+<p class="md-p">Olyan funkciókat fejlesztünk, amelyek más ügyfeleknek is hasznosak lehetnek, vagy hosszú távon egy általánosan elfogadott és használt funkcióvá válhatnak, akkor érdemes ezeket generikusan kifejleszteni. Ezzel csökkenthető a fejlesztési költségek és növelhető az alkalmazások skálázhatósága.</p>
+<p class="md-p">Fontos megjegyezni, hogy a generikus fejlesztéseket minden ügyfél megkapja, aki rendelkezik az adott modulhoz licensszel, így biztosítva a felhasználók számára az egyenlő hozzáférést és lehetőségeket.</p>
+</div>
+</div>
+
+<div class="rd-block rv" id="hosting">
+<h3 class="md-h3 fx-h3"><span class="md-n fx-badge" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"></rect><rect width="20" height="8" x="2" y="14" rx="2" ry="2"></rect><line x1="6" x2="6.01" y1="6" y2="6"></line><line x1="6" x2="6.01" y1="18" y2="18"></line></svg></span><span class="cap1">hosting</span></h3>
+<div class="hs-chips" aria-hidden="true">
+<span class="hs-chip"><span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></svg></span>MySQL</span>
+<span class="hs-chip"><span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v8"></path><path d="m16 6-4 4-4-4"></path><rect width="20" height="8" x="2" y="14" rx="2"></rect><path d="M6 18h.01"></path><path d="M10 18h.01"></path></svg></span>biztonsági mentéseit</span>
+<span class="hs-chip"><span class="rl2-ico"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg></span>felhőalapú környezetben</span>
+</div>
+<p class="md-p">A hosting szolgáltatás fontos eleme a Flexium rendszernek, mivel az adatbázis szerver (MySQL) és egyéb szükséges szolgáltatások működését biztosítja. Az adatbázis szerver az alapja annak, hogy a Flexium rendszer tárolja és kezelje az ügyfelek adatait és információit. Emellett a központi szervizek is elengedhetetlenek a rendszer megfelelő működéséhez.</p>
+<p class="md-p">A hosting lehetőséget ad arra, hogy az ügyfeleknek ne kelljen saját fizikai szerverinfrastruktúrát fenntartaniuk. Ehelyett a Flexium ökoszisztéma biztosítja a szükséges szervereket és szolgáltatásokat, amelyeket felhőalapú környezetben vannak biztosítva.</p>
+<p class="md-p">A hosting szolgáltatások tartalmazzák az adatbázisok és az alkalmazások rendszeres biztonsági mentéseit, valamint az adatok védelmét és a rendszer karbantartását. Ezáltal az ügyfeleknek nem kell aggódniuk az adatvesztés vagy a biztonsági problémák miatt.</p>
+<p class="md-p">A díjazás általában a felhasználók számától vagy az adatbázis méretétől függ. Ez rugalmas megoldást nyújt az ügyfeleknek, mivel csak az általuk használt erőforrásokért kell fizetniük. Emellett a szolgáltatók általában különböző csomagokat kínálnak, amelyek különböző szintű szolgáltatásokat és támogatást tartalmaznak.</p>
+<p class="md-p">Összességében a hosting szolgáltatás nagy mértékben hozzájárul a Flexium rendszer hatékony és megbízható működéséhez, és lehetővé teszi az ügyfelek számára, hogy egyszerűen és biztonságosan használják a rendszert, anélkül hogy maguknak kellene gondoskodniuk az IT infrastruktúráról és a karbantartásról.</p>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+<!-- ========== s06 · CTA (erp-rendszerek-v6) ========== -->
+<section id="s06-cta" data-screen-label="s06 cta">
+<div class="rl2-inner rv">
+<div class="cta-panel">
+<div class="tex" aria-hidden="true" style="position:absolute;right:-10%;bottom:-30%;width:70%;height:130%;pointer-events:none"></div>
+<p class="cta-chip">→ Következő lépés</p>
+<h2 class="cta-h2">Ismerje meg a Flexium ERP-t</h2>
+<p class="cta-p">Ha érdekli, hogyan működik mindez a gyakorlatban egy magyar fejlesztésű rendszerben, tekintse meg a Flexium ERP termékoldalt.</p>
+<div class="cta-actions">
+<a class="cta-btn" href="/flexium-erp/">Flexium ERP megismerése <span>→</span></a>
+<a class="cta-link" href="/kapcsolat/">Vagy vegye fel velünk a kapcsolatot →</a>
+</div>
+</div>
+</div>
+</section>
+
+</div>
+<script>
+(function(){
+if(window.lucide&&window.lucide.createIcons){try{window.lucide.createIcons()}catch(e){}}
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* sub-nav active state */
+var sn=document.querySelector('.sn');
+var links=[].slice.call(document.querySelectorAll('.sn-a'));
+var blocks=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
+var cur=-1;
+function setActive(i){
+if(i===cur)return;cur=i;
+links.forEach(function(a,j){if(j===i)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+if(sn.scrollWidth>sn.clientWidth+2){var ar=links[i].getBoundingClientRect(),sr=sn.getBoundingClientRect();sn.scrollTo({left:sn.scrollLeft+(ar.left-sr.left)-(sr.width-ar.width)/2,behavior:reduce?'auto':'smooth'})}
+}
+function spy(){
+var y=Math.max(window.innerHeight*0.3,160),i=0;
+blocks.forEach(function(b,j){if(b&&b.getBoundingClientRect().top<=y)i=j});
+if((window.innerHeight+window.scrollY)>=document.documentElement.scrollHeight-4){var last=blocks[blocks.length-1];if(last&&last.getBoundingClientRect().top<window.innerHeight)i=blocks.length-1}
+setActive(i);
+}
+var tk=false;
+window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){spy();tk=false})}},{passive:true});
+window.addEventListener('resize',spy);
+links.forEach(function(a,j){a.addEventListener('click',function(){setActive(j)})});
+spy();
+
+/* reveal */
+if(reduce||!('IntersectionObserver'in window))return;
+var els=document.querySelectorAll('.rv');
+document.documentElement.classList.add('rv-ready');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}})},{threshold:0,rootMargin:'0px 0px -40px 0px'});
+els.forEach(function(e){io.observe(e)});
+function nudge(){document.querySelectorAll('.rv:not(.is-in)').forEach(function(e){var r=e.getBoundingClientRect();if(r.top<(window.innerHeight||0)&&r.bottom>0)e.classList.add('is-in')})}
+window.addEventListener('scroll',nudge,{passive:true});nudge();
+setTimeout(nudge,300);
+setTimeout(function(){els.forEach(function(e){e.classList.add('is-in')})},1500);
+})();
+</script>
+<script>
+(function(){
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function clamp(v){return Math.max(0,Math.min(1,v))}
+var fns=[],tk=false;
+function run(){fns.forEach(function(f){f()})}
+window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){run();tk=false})}},{passive:true});
+window.addEventListener('resize',run);
+/* Variant C */
+[].forEach.call(document.querySelectorAll('[data-vc]'),function(root){
+var list=root.querySelector('.vc-list'),rows=[].slice.call(root.querySelectorAll('.vc-row')),fill=root.querySelector('.vc-fill');
+function upd(){var a=window.innerHeight*0.6,r=list.getBoundingClientRect();fill.style.transform='scaleY('+clamp((a-r.top)/(r.height||1))+')';
+rows.forEach(function(row){var n=row.querySelector('.vc-node').getBoundingClientRect();row.classList.toggle('is-on',n.top+n.height/2<=a)})}
+fns.push(upd);upd();
+if(!reduce&&('IntersectionObserver' in window)&&document.documentElement.classList.contains('rv-ready')){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vc-in');io.unobserve(e.target)}})},{threshold:0.15});
+rows.forEach(function(r){io.observe(r)})}else rows.forEach(function(r){r.classList.add('vc-in')})});
+})();
+</script>
+
+
+<style id="fx-heading-system">
+/* ===== Flexium heading system v1 (fx-) — see flexium-heading-system-v1.html ===== */
+.fx{--fx-brand:#662D91;--fx-brand-dark:#4e2270;--fx-ink:#1A1A2E;--fx-ink-strong:#150a22;--fx-sub:#6B7280;--fx-font:'Inter','Roboto',system-ui,-apple-system,"Segoe UI",sans-serif;--fx-gap-eyebrow:16px;--fx-gap-lead:16px;--fx-gap-body:20px;--fx-gap-content:clamp(40px,5vh,56px);--fx-head-w:760px}
+.fx .fx-eyebrow{display:block;margin:0;padding:0;background:none;font-family:var(--fx-font);font-size:13px;font-weight:600;line-height:1.4;letter-spacing:2px;text-transform:uppercase;color:var(--fx-brand)}
+.fx .fx-h1{margin:0;font-family:var(--fx-font);font-size:clamp(40px,5.5vw,72px);font-weight:800;line-height:1.06;letter-spacing:-0.03em;color:var(--fx-ink-strong);text-wrap:balance}
+.fx .fx-h2{margin:0;font-family:var(--fx-font);font-size:clamp(30px,3.5vw,44px);font-weight:700;line-height:1.2;letter-spacing:-0.01em;color:var(--fx-ink);text-wrap:balance}
+.fx .fx-h3{margin:0;font-family:var(--fx-font);font-size:clamp(22px,2.4vw,28px);font-weight:700;line-height:1.2;letter-spacing:-0.01em;color:var(--fx-ink);text-wrap:balance}
+.fx .fx-h3.fx-h3--compact{font-size:1.25rem;line-height:1.3;letter-spacing:0;color:var(--fx-brand);text-wrap:pretty}
+.fx .fx-lead{margin:0;font-family:var(--fx-font);font-size:clamp(16px,1.5vw,17px);font-weight:400;line-height:1.6;letter-spacing:0;color:var(--fx-sub);text-wrap:pretty}
+.fx .fx-head{display:flex;flex-direction:column;gap:var(--fx-gap-eyebrow)}
+.fx .fx-head--center{align-items:center;text-align:center;width:100%;max-width:var(--fx-head-w);margin-left:auto;margin-right:auto}
+.fx .fx-head--center>.fx-h2{max-width:26ch}
+.fx .fx-head--center>.fx-lead,.fx .fx-head--left>.fx-lead{max-width:60ch}
+.fx .fx-head--left{align-items:flex-start;text-align:left}
+.fx .fx-split{gap:var(--fx-gap-body)}
+.fx .fx-split>.fx-eyebrow{margin-bottom:calc(var(--fx-gap-eyebrow) - var(--fx-gap-body))}
+.fx .fx-flow>.fx-h3{margin:36px 0 12px}.fx .fx-flow>.fx-h3:first-child{margin-top:0}
+.fx .fx-badge{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:46px;padding:0 10px;border-radius:12px;background:var(--fx-brand);color:#fff;font-size:18px;font-weight:800;line-height:1;letter-spacing:-0.02em;box-shadow:0 10px 24px rgba(102,45,145,.22)}
+.fx .fx-badge svg{width:22px;height:22px;stroke-width:2}
+@media (max-width:600px){.fx .fx-h1{font-size:clamp(32px,8.5vw,40px)}}
+</style></body></html>
