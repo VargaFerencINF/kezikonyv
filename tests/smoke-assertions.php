@@ -1910,6 +1910,63 @@ switch ( $scenario ) {
 		$check( 'landing settings restored', $before['landing_groups'] === fx_docs()->kb_settings()->get( $kb )['landing_groups'] );
 		break;
 
+	case 'health':
+		// D3: link and content health check.
+		$checker = fx_docs()->health_checker();
+		$target  = get_page_by_path( 'beszamolok-nyomtatasa', OBJECT, PostTypes::POST_TYPE );
+		$uploads = wp_get_upload_dir();
+		$content = '<h1>Saját H1</h1><p>' . str_repeat( 'szó ', 10 ) . '</p>'
+			. '<p><a href="' . home_url( '/dokumentacio/kezikonyv/nincs-ilyen-oldal/' ) . '">rossz</a> '
+			. '<a href="/dokumentacio/beszamolok-nyomtatasa/#reszlet">régi cím</a> '
+			. '<a href="' . esc_url( (string) get_permalink( $target ) ) . '">jó</a> <a href="https://example.org/x">külső</a> <a href="#horgony">horgony</a></p>'
+			. '<h2>Rész</h2><h4>Ugrás</h4><h3> </h3>'
+			. '<img src="' . $uploads['baseurl'] . '/2001/01/nincs-ilyen-kep.png" alt="">'
+			. '<img src="https://cdn.example.org/kep.png" alt="Kép">'
+			. '[betterdocs_category_grid]';
+		$doc_id  = wp_insert_post(
+			array(
+				'post_type'    => PostTypes::POST_TYPE,
+				'post_status'  => 'publish',
+				'post_title'   => 'FX smoke health',
+				'post_content' => $content,
+			)
+		);
+		$stored  = (array) get_post_meta( $doc_id, Flexium\Docs\Health\Checker::META, true );
+		$codes   = array_count_values( array_column( $stored, 'code' ) );
+		$check( 'health: saving a doc checks it', array() !== $stored && (int) get_post_meta( $doc_id, Flexium\Docs\Health\Checker::TIME_META, true ) > 0 );
+		$check( 'health: broken and redirecting docs links found, good / external / anchor links not', 1 === ( $codes['link_broken'] ?? 0 ) && 1 === ( $codes['link_redirect'] ?? 0 ) && ! isset( $codes['link_unpublished'] ), $json( $codes ) );
+		$check( 'health: missing upload, external image, missing alt', 1 === ( $codes['image_missing'] ?? 0 ) && 1 === ( $codes['image_external'] ?? 0 ) && 1 === ( $codes['image_alt'] ?? 0 ), $json( $codes ) );
+		$check( 'health: shortcode, H1, skipped and empty heading', 1 === ( $codes['shortcode_left'] ?? 0 ) && 1 === ( $codes['heading_h1'] ?? 0 ) && 1 === ( $codes['heading_skip'] ?? 0 ) && 1 === ( $codes['heading_empty'] ?? 0 ), $json( $codes ) );
+		$check( 'health: no category, no description, short doc', isset( $codes['no_category'], $codes['no_description'], $codes['short_doc'] ), $json( $codes ) );
+		$modified = get_post_field( 'post_modified_gmt', $doc_id );
+		$fixed    = $checker->fix( get_post( $doc_id ) );
+		$after    = (string) get_post_field( 'post_content', $doc_id );
+		$check( 'health: fix rewrites the redirecting link (fragment kept), date unchanged', 1 === $fixed && str_contains( $after, (string) get_permalink( $target ) . '#reszlet' ) && ! str_contains( $after, '/dokumentacio/beszamolok-nyomtatasa/' ) && $modified === get_post_field( 'post_modified_gmt', $doc_id ), $after );
+		$findings = (array) get_post_meta( $doc_id, Flexium\Docs\Health\Checker::META, true );
+		$broken   = array_values( array_filter( $findings, static fn( $f ) => 'link_broken' === $f['code'] ) );
+		update_post_meta( $doc_id, Flexium\Docs\Health\Checker::IGNORED, array( Flexium\Docs\Health\Checker::key( $broken[0] ) ) );
+		$check( 'health: ignored findings hidden', count( Flexium\Docs\Health\Checker::visible( $findings, $doc_id ) ) === count( $findings ) - 1 && ! isset( array_count_values( array_column( Flexium\Docs\Health\Checker::visible( $findings, $doc_id ), 'code' ) )['link_broken'] ) );
+		$totals = $checker->run_all();
+		$check( 'health: full run counts every doc and stores the time', $totals['docs'] >= 12 && $totals['error'] >= 1 && ! empty( get_option( Flexium\Docs\Health\Checker::LAST )['time'] ), $json( $totals ) );
+		$dupe = wp_insert_post(
+			array(
+				'post_type'   => PostTypes::POST_TYPE,
+				'post_status' => 'publish',
+				'post_title'  => get_the_title( $target ),
+			)
+		);
+		wp_set_object_terms( $dupe, wp_get_object_terms( $target->ID, Taxonomies::KB, array( 'fields' => 'ids' ) ), Taxonomies::KB );
+		$checker2 = new Flexium\Docs\Health\Checker( fx_docs()->router(), fx_docs()->relations(), fx_docs()->meta() );
+		$check( 'health: duplicate title in the same KB', in_array( 'title_duplicate', array_column( $checker2->check( get_post( $dupe ) ), 'code' ), true ) );
+		wp_delete_post( $dupe, true );
+		wp_delete_post( $doc_id, true );
+		$check( 'health: category findings (empty / without icon) listed', is_array( $checker->categories() ) );
+		wp_clear_scheduled_hook( Flexium\Docs\Health\Monitor::CRON_HOOK );
+		fx_docs()->service( 'health' )->schedule();
+		$check( 'health: daily event scheduled from the admin', false !== wp_next_scheduled( Flexium\Docs\Health\Monitor::CRON_HOOK ) );
+		wp_clear_scheduled_hook( Flexium\Docs\Health\Monitor::CRON_HOOK );
+		break;
+
 	default:
 		WP_CLI::error( "Unknown scenario: $scenario" );
 }

@@ -149,6 +149,13 @@ final class Plugin {
 	private ?Search\Log $search_log = null;
 
 	/**
+	 * Health checker (D3), created on first use.
+	 *
+	 * @var Health\Checker|null
+	 */
+	private ?Health\Checker $health_checker = null;
+
+	/**
 	 * Builds the always-available stores. No hooks are added here.
 	 */
 	private function __construct() {
@@ -233,6 +240,7 @@ final class Plugin {
 			\WP_CLI::add_command( 'fx-docs import-redirects', array( $import_command, 'redirects' ) );
 			\WP_CLI::add_command( 'fx-docs preflight', new Cli\PreflightCommand( $this, $this->services['search_index'] ) );
 			\WP_CLI::add_command( 'fx-docs link-audit', new Cli\LinkAuditCommand( $this->router ) );
+			\WP_CLI::add_command( 'fx-docs health', new Cli\HealthCommand( $this->health_checker() ) );
 		}
 
 		/**
@@ -290,6 +298,7 @@ final class Plugin {
 			'rest_landing'  => new Rest\LandingController( $this->kb_settings, $this->tree, $this->meta ),
 			'blocks'        => new Blocks\Blocks( $shortcodes, $this->settings ),
 			'rest_import'   => new Rest\ImportController( new Import\Importer( $this->meta, $this->tree, $index ) ),
+			'health'        => new Health\Monitor( $this->health_checker() ),
 			'updater'       => new Update\GitHubUpdater( $this->settings ),
 		);
 
@@ -299,6 +308,7 @@ final class Plugin {
 			$services['admin_kb_landing']   = new \Flexium\Docs\Admin\KbLanding( $this->kb_settings, $this->tree );
 			$services['admin_stats']        = new \Flexium\Docs\Admin\StatsPage( $this->relations );
 			$services['admin_search']       = new \Flexium\Docs\Admin\SearchPage( $this->relations );
+			$services['admin_health']       = new \Flexium\Docs\Admin\HealthPage( $this->health_checker() );
 			$services['admin_settings']     = new \Flexium\Docs\Admin\SettingsPage( $this->settings, $this->kb_settings, $this->relations );
 			$services['admin_url_category'] = new \Flexium\Docs\Admin\UrlCategoryBox( $this->meta, $this->relations );
 			$services['admin_landing']      = new \Flexium\Docs\Admin\LandingEditor( $this->kb_settings, $this->tree, $this->relations );
@@ -424,6 +434,17 @@ final class Plugin {
 	 */
 	public function search(): ?Search\Engine {
 		return $this->search;
+	}
+
+	/**
+	 * Link and content checker (D3).
+	 */
+	public function health_checker(): Health\Checker {
+		if ( null === $this->health_checker ) {
+			$this->health_checker = new Health\Checker( $this->router, $this->relations, $this->meta );
+		}
+
+		return $this->health_checker;
 	}
 
 	/**

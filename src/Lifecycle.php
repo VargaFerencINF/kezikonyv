@@ -45,6 +45,7 @@ final class Lifecycle {
 		// Our catch-all rule is still registered in this request: drop the
 		// stored rules so WordPress rebuilds them without it on the next load.
 		delete_option( 'rewrite_rules' );
+		wp_clear_scheduled_hook( \Flexium\Docs\Health\Monitor::CRON_HOOK );
 
 		/**
 		 * Fires when Flexium Docs is deactivated.

@@ -76,6 +76,13 @@ final class Importer {
 	private const META_COPY = array( '/^_betterdocs_/', '/^_yoast_wpseo_/', '/^flexium_/', '_wp_old_slug', '_wp_old_date', 'footnotes' );
 
 	/**
+	 * Whether an import step is running (other services skip per-save work).
+	 *
+	 * @var bool
+	 */
+	private static bool $running = false;
+
+	/**
 	 * Meta accessor.
 	 *
 	 * @var Meta
@@ -1160,6 +1167,13 @@ final class Importer {
 	}
 
 	/**
+	 * Whether an import step is running in this request.
+	 */
+	public static function running(): bool {
+		return self::$running;
+	}
+
+	/**
 	 * Options with defaults.
 	 *
 	 * @param array<string, mixed> $options Options.
@@ -1189,6 +1203,7 @@ final class Importer {
 	 * like the WordPress importer), no search index per save.
 	 */
 	private function begin(): void {
+		self::$running = true;
 		add_filter( 'wp_revisions_to_keep', '__return_zero', 99 );
 		kses_remove_filters();
 		wp_defer_term_counting( true );
@@ -1198,6 +1213,7 @@ final class Importer {
 	 * Back to normal.
 	 */
 	private function end(): void {
+		self::$running = false;
 		remove_filter( 'wp_revisions_to_keep', '__return_zero', 99 );
 		if ( ! current_user_can( 'unfiltered_html' ) ) {
 			kses_init_filters();
