@@ -228,7 +228,7 @@ final class StatsPage implements Service {
 						$stats->searches( true, 20 )
 					),
 					$range,
-					__( 'Write a doc for these, or add the words to an existing one.', 'flexium-docs' )
+					__( 'Write a doc for these, or add the words to an existing one. Work list with actions: Docs → Search.', 'flexium-docs' )
 				);
 
 				$this->table(

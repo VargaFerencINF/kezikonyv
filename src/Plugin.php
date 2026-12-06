@@ -298,6 +298,7 @@ final class Plugin {
 			$services['admin_docs_list']    = new DocsList();
 			$services['admin_kb_landing']   = new \Flexium\Docs\Admin\KbLanding( $this->kb_settings, $this->tree );
 			$services['admin_stats']        = new \Flexium\Docs\Admin\StatsPage( $this->relations );
+			$services['admin_search']       = new \Flexium\Docs\Admin\SearchPage( $this->relations );
 			$services['admin_settings']     = new \Flexium\Docs\Admin\SettingsPage( $this->settings, $this->kb_settings, $this->relations );
 			$services['admin_url_category'] = new \Flexium\Docs\Admin\UrlCategoryBox( $this->meta, $this->relations );
 			$services['admin_landing']      = new \Flexium\Docs\Admin\LandingEditor( $this->kb_settings, $this->tree, $this->relations );

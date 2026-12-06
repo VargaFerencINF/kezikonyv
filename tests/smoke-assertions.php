@@ -1009,6 +1009,58 @@ switch ( $scenario ) {
 		$get( array( 'q' => 'bank' ) );
 		$check( 'REST search: rate limited (429)', 429 === $get( array( 'q' => 'bank' ) )->get_status() );
 		remove_all_filters( 'fx_docs_rate_limit' );
+
+		// D1: work list of searches without results.
+		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i', Flexium\Docs\Data\Schema::table( 'search_log' ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$slog = fx_docs()->search_log();
+		$kbid = (int) get_term_by( 'slug', 'kezikonyv', Taxonomies::KB )->term_id;
+		foreach ( array( 'szamla sztorno', 'szamla sztorno', 'sztorno szamla', 'leltar' ) as $q ) {
+			$slog->record( $q, $kbid, 0 );
+		}
+		$slog->record( 'nyomtatas', $kbid, 3 );
+		delete_option( Flexium\Docs\Admin\SearchPage::HANDLED_OPTION );
+		$work = Flexium\Docs\Admin\SearchPage::missing_rows( 30, 0 );
+		$check( 'no-result work list: word order merged, found queries left out', 2 === count( $work ) && 'szamla sztorno' === $work[0]['query'] && 3 === $work[0]['searches'] && array( 'sztorno szamla' ) === $work[0]['variants'] && 'leltar' === $work[1]['query'], $json( $work ) );
+		update_option( Flexium\Docs\Admin\SearchPage::HANDLED_OPTION, array( $kbid . '|leltar' => gmdate( 'Y-m-d' ) ) );
+		$check( 'no-result work list: handled hidden (shown on request)', 1 === count( Flexium\Docs\Admin\SearchPage::missing_rows( 30, 0 ) ) && 2 === count( Flexium\Docs\Admin\SearchPage::missing_rows( 30, 0, true ) ) );
+		delete_option( Flexium\Docs\Admin\SearchPage::HANDLED_OPTION );
+
+		// D2: synonym dictionary.
+		$syn = Flexium\Docs\Search\Synonyms::class;
+		delete_option( $syn::OPTION );
+		delete_option( $syn::HISTORY_OPTION );
+		$syn::reset();
+		$check( 'synonyms: unknown word finds nothing before', 0 === fx_docs_search( 'printing' )['total'] );
+		$syn::save(
+			array(
+				array( 'terms' => 'nyomtatás, printing' ),
+				array( 'terms' => 'bizonylat, számla, invoice' ),
+				array( 'terms' => 'egyetlen' ),
+			)
+		);
+		$check( 'synonyms: groups of one word dropped', 2 === count( $syn::groups() ) );
+		$check( 'synonyms: a synonym finds the docs of the other word', fx_docs_search( 'printing' )['total'] > 0 && fx_docs_search( 'printing' )['total'] === fx_docs_search( 'nyomtatás' )['total'] );
+		$check( 'synonyms: a word with a suffix matches (számlát → számla)', fx_docs_search( 'számlát' )['total'] > 0 && in_array( 'szamla', $syn::expand( 'szamlat', 0 )['terms']['szamlat'] ?? array(), true ) );
+		$syn::save(
+			array(
+				array(
+					'terms'  => 'rövid, rövidítés hosszú',
+					'oneway' => true,
+				),
+			)
+		);
+		$check( 'synonyms: one-way groups only expand the first word', array() !== $syn::expand( 'rovid', 0 )['terms'] && array() === $syn::expand( 'rovidites hosszu', 0 )['phrases'] );
+		$check( 'synonyms: history kept for restore', 2 === count( $syn::history() ) && $syn::restore( 0 ) && 2 === count( $syn::groups() ) );
+		$csv    = $syn::to_csv();
+		$parsed = $syn::parse( "Válasz:\n```csv\n" . $csv . "\n;*;=;leltár | inventory\n;nincs-ilyen-kb;=;alma | körte\n```" );
+		$check( 'synonyms: CSV round trip unchanged, AI block parsed, unknown KB reported', 2 === $syn::diff( $syn::parse( $csv )['groups'] )['same'] && 3 === count( $parsed['groups'] ) && 1 === count( $parsed['errors'] ), $json( $parsed ) );
+		$diff = $syn::diff( $parsed['groups'], true );
+		$check( 'synonyms: import diff (1 new, 2 same)', 1 === count( $diff['add'] ) && 2 === $diff['same'] && array() === $diff['remove'] );
+		$check( 'synonyms: only chosen changes applied', 2 === $syn::apply( $diff, array() ) && 3 === $syn::apply( $diff, array( 'add:0' ) ) );
+		$check( 'synonyms: AI package has the task, context and the CSV block', str_contains( $syn::ai_package( array( 'docs' => array( 'Nyomtatás' ) ) ), '```csv' ) );
+		delete_option( $syn::OPTION );
+		delete_option( $syn::HISTORY_OPTION );
+		$syn::reset();
 		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i', Flexium\Docs\Data\Schema::table( 'search_log' ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		break;
 

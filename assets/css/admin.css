@@ -154,3 +154,14 @@
 .fx-docs-landing .fxl-design-opt input{margin:3px 0 0}
 .fx-docs-landing .fxl-design-opt label{display:flex;flex-direction:column;gap:4px;cursor:pointer}
 .fx-docs-landing .fxl-design-opt .description{font-style:normal}
+/* Docs → Search (no results work list, synonyms) */
+.fx-docs-searchpage .fxl-panel{max-width:1100px;margin:16px 0;padding:16px 18px;border:1px solid #dcdcde;border-radius:10px;background:#fff}
+.fx-docs-searchpage .fx-docs-missing{max-width:1100px;margin-top:12px}
+.fx-docs-searchpage .fx-docs-actions{display:flex;flex-wrap:wrap;gap:6px}
+.fx-docs-searchpage .fx-docs-actions form{margin:0}
+.fx-docs-searchpage .fx-docs-badge{display:inline-block;margin-top:4px;padding:1px 8px;border-radius:999px;background:#f0e8f6;color:#4b1d68;font-size:12px;font-weight:600}
+.fx-docs-searchpage .fx-docs-badge--add{background:#e7f5ea;color:#1a6b2d}
+.fx-docs-searchpage .fx-docs-badge--remove{background:#fbeaea;color:#8a1f1f}
+.fx-docs-searchpage .fx-syn-table td{vertical-align:middle}
+.fx-docs-searchpage .fx-syn-changes li{margin:6px 0}
+.fx-docs-searchpage .fx-docs-inline{display:inline}

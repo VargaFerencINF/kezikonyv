@@ -87,7 +87,7 @@ final class Engine {
 		}
 
 		$kb_id = null !== $kb ? (int) $kb->term_id : 0;
-		$key   = 'fx_docs_search_' . md5( $normalized . '|' . $kb_id . '|' . $limit . '|' . $this->index->version() . '|' . get_locale() );
+		$key   = 'fx_docs_search_' . md5( $normalized . '|' . $kb_id . '|' . $limit . '|' . $this->index->version() . '|' . get_locale() . '|' . Synonyms::version() );
 		$hit   = get_transient( $key );
 
 		if ( is_array( $hit ) && isset( $hit['ids'], $hit['total'] ) ) {
@@ -194,6 +194,9 @@ final class Engine {
 		$score = array();
 		$args  = array();
 
+		// Synonyms (D2): alternatives of the whole query and of each word.
+		$synonyms = Synonyms::expand( $normalized, $kb_id );
+
 		// Whole query.
 		$score[] = 'CASE WHEN title_norm = %s THEN 1000 ELSE 0 END';
 		$args[]  = $normalized;
@@ -206,7 +209,17 @@ final class Engine {
 		$score[] = 'CASE WHEN content_norm LIKE %s THEN 15 ELSE 0 END';
 		$args[]  = $like( $normalized );
 
-		// Each term.
+		// Phrase synonyms score like a slightly weaker whole query.
+		foreach ( $synonyms['phrases'] as $phrase ) {
+			$score[] = 'CASE WHEN title_norm LIKE %s THEN 100 ELSE 0 END';
+			$args[]  = $like( $phrase );
+			$score[] = 'CASE WHEN headings_norm LIKE %s THEN 30 ELSE 0 END';
+			$args[]  = $like( $phrase );
+			$score[] = 'CASE WHEN content_norm LIKE %s THEN 10 ELSE 0 END';
+			$args[]  = $like( $phrase );
+		}
+
+		// Each term (or one of its synonyms) must occur.
 		$where = array();
 		$wargs = array();
 		foreach ( $terms as $term ) {
@@ -220,8 +233,21 @@ final class Engine {
 			$score[] = 'CASE WHEN content_norm LIKE %s THEN 4 ELSE 0 END';
 			$args[]  = $like( $term );
 
-			$where[] = '( title_norm LIKE %s OR headings_norm LIKE %s OR content_norm LIKE %s )';
-			array_push( $wargs, $like( $term ), $like( $term ), $like( $term ) );
+			$alternatives = array_merge( array( $term ), $synonyms['terms'][ $term ] ?? array() );
+			$any          = array();
+			foreach ( $alternatives as $i => $alternative ) {
+				if ( $i > 0 ) {
+					$score[] = 'CASE WHEN title_norm LIKE %s THEN 30 ELSE 0 END';
+					$args[]  = $like( $alternative );
+					$score[] = 'CASE WHEN headings_norm LIKE %s THEN 9 ELSE 0 END';
+					$args[]  = $like( $alternative );
+					$score[] = 'CASE WHEN content_norm LIKE %s THEN 3 ELSE 0 END';
+					$args[]  = $like( $alternative );
+				}
+				$any[] = '( title_norm LIKE %s OR headings_norm LIKE %s OR content_norm LIKE %s )';
+				array_push( $wargs, $like( $alternative ), $like( $alternative ), $like( $alternative ) );
+			}
+			$where[] = '( ' . implode( ' OR ', $any ) . ' )';
 		}
 
 		if ( $kb_id > 0 ) {
@@ -230,6 +256,28 @@ final class Engine {
 		}
 
 		$where_sql = implode( ' AND ', $where );
+		// A phrase synonym alone is enough too ("cikktörzs" → "cikk törzs").
+		if ( array() !== $synonyms['phrases'] ) {
+			$terms_sql = '' !== $where_sql ? $where_sql : '1=1';
+			$kb_sql    = '';
+			if ( $kb_id > 0 ) {
+				// The KB condition is the last one of $where: keep it outside the OR.
+				array_pop( $wargs );
+				$terms_sql = implode( ' AND ', array_slice( $where, 0, -1 ) );
+				$kb_sql    = ' AND kb_id = %d';
+			}
+			$phrase_sql = array();
+			$pargs      = array();
+			foreach ( $synonyms['phrases'] as $phrase ) {
+				$phrase_sql[] = '( title_norm LIKE %s OR headings_norm LIKE %s OR content_norm LIKE %s )';
+				array_push( $pargs, $like( $phrase ), $like( $phrase ), $like( $phrase ) );
+			}
+			$where_sql = '( ( ' . ( '' !== $terms_sql ? $terms_sql : '1=0' ) . ' ) OR ' . implode( ' OR ', $phrase_sql ) . ' )' . $kb_sql;
+			$wargs     = array_merge( $wargs, $pargs );
+			if ( $kb_id > 0 ) {
+				$wargs[] = $kb_id;
+			}
+		}
 
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- placeholders built above, values prepared; own table; cached by the caller.
 		$total = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE {$where_sql}", array_merge( array( $table ), $wargs ) ) );

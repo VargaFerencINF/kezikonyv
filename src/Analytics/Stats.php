@@ -233,6 +233,48 @@ final class Stats {
 	}
 
 	/**
+	 * Work list of the searches that never found anything in the range
+	 * (D1): near-identical queries (same words in another order) merged into
+	 * one row, most searched first.
+	 *
+	 * @param int $limit Rows.
+	 * @return array<int, array{query: string, variants: string[], kb_id: int, searches: int, first: string, last: string}>
+	 */
+	public function missing( int $limit = 200 ): array {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- own table, admin report.
+		$rows = (array) $wpdb->get_results( $wpdb->prepare( 'SELECT query_norm, kb_id, SUM(searches) AS searches, MIN(day) AS first, MAX(day) AS last FROM %i WHERE day BETWEEN %s AND %s AND (%d = 0 OR kb_id = %d) GROUP BY query_norm, kb_id HAVING MAX(results) = 0 ORDER BY searches DESC, query_norm ASC LIMIT %d', Schema::table( 'search_log' ), $this->from, $this->to, $this->kb_id, $this->kb_id, 2000 ), ARRAY_A );
+
+		$groups = array();
+		foreach ( $rows as $row ) {
+			$words = explode( ' ', (string) $row['query_norm'] );
+			sort( $words );
+			$key = (int) $row['kb_id'] . '|' . implode( ' ', $words );
+			if ( ! isset( $groups[ $key ] ) ) {
+				$groups[ $key ] = array(
+					'query'    => (string) $row['query_norm'],
+					'variants' => array(),
+					'kb_id'    => (int) $row['kb_id'],
+					'searches' => 0,
+					'first'    => (string) $row['first'],
+					'last'     => (string) $row['last'],
+				);
+			} elseif ( $groups[ $key ]['query'] !== $row['query_norm'] ) {
+				$groups[ $key ]['variants'][] = (string) $row['query_norm'];
+			}
+			$groups[ $key ]['searches'] += (int) $row['searches'];
+			$groups[ $key ]['first']     = min( $groups[ $key ]['first'], (string) $row['first'] );
+			$groups[ $key ]['last']      = max( $groups[ $key ]['last'], (string) $row['last'] );
+		}
+
+		$groups = array_values( $groups );
+		usort( $groups, static fn( array $a, array $b ): int => array( $b['searches'], $a['query'] ) <=> array( $a['searches'], $b['query'] ) );
+
+		return array_slice( $groups, 0, $limit );
+	}
+
+	/**
 	 * Daily views in the range (for the chart), every day present.
 	 *
 	 * @return array<string, int> Y-m-d => views.
