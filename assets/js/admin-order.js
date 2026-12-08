@@ -39,7 +39,11 @@
 		var list = item.parentNode;
 		var all = items(list);
 		var to = all.indexOf(item) + step;
-		if (to < 0 || to >= all.length) { return false; }
+		if (to < 0 || to >= all.length) {
+			// Nothing to move: say so instead of doing nothing silently.
+			status.textContent = fmt(step < 0 ? t.first : t.last, [item.getAttribute('data-name')]);
+			return false;
+		}
 		if (step < 0) { list.insertBefore(item, all[to]); } else { list.insertBefore(item, all[to].nextSibling); }
 		changed(item);
 		return true;

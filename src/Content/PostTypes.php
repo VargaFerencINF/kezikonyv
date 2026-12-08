@@ -44,6 +44,8 @@ final class PostTypes implements Service {
 	 */
 	public function register(): void {
 		add_action( 'init', array( $this, 'register_post_type' ), 5 );
+		add_filter( 'post_updated_messages', array( $this, 'updated_messages' ) );
+		add_filter( 'bulk_post_updated_messages', array( $this, 'bulk_messages' ), 10, 2 );
 	}
 
 	/**
@@ -108,5 +110,54 @@ final class PostTypes implements Service {
 		 * @param array<string, mixed> $args register_post_type() arguments.
 		 */
 		register_post_type( self::POST_TYPE, (array) apply_filters( 'fx_docs_post_type_args', $args ) );
+	}
+
+	/**
+	 * Notices after saving a doc in the classic editor ("Doc updated."
+	 * instead of WordPress's "Post updated.").
+	 *
+	 * @param array<string, array<int, string|false>> $messages Messages by post type.
+	 * @return array<string, array<int, string|false>>
+	 */
+	public function updated_messages( array $messages ): array {
+		$messages[ self::POST_TYPE ] = array(
+			0  => '',
+			1  => __( 'Doc updated.', 'flexium-docs' ),
+			2  => __( 'Custom field updated.', 'flexium-docs' ),
+			3  => __( 'Custom field deleted.', 'flexium-docs' ),
+			4  => __( 'Doc updated.', 'flexium-docs' ),
+			5  => false,
+			6  => __( 'Doc published.', 'flexium-docs' ),
+			7  => __( 'Doc saved.', 'flexium-docs' ),
+			8  => __( 'Doc submitted.', 'flexium-docs' ),
+			9  => __( 'Doc scheduled.', 'flexium-docs' ),
+			10 => __( 'Doc draft updated.', 'flexium-docs' ),
+		);
+
+		return $messages;
+	}
+
+	/**
+	 * Notices of the docs list after bulk actions ("1 doc moved to the Trash.").
+	 *
+	 * @param array<string, array<string, string>> $messages Messages by post type.
+	 * @param array<string, int>                   $counts   Counts by action.
+	 * @return array<string, array<string, string>>
+	 */
+	public function bulk_messages( array $messages, array $counts ): array {
+		$messages[ self::POST_TYPE ] = array(
+			/* translators: %s: number of docs. */
+			'updated'   => _n( '%s doc updated.', '%s docs updated.', (int) ( $counts['updated'] ?? 0 ), 'flexium-docs' ),
+			/* translators: %s: number of docs. */
+			'locked'    => _n( '%s doc not updated, somebody is editing it.', '%s docs not updated, somebody is editing them.', (int) ( $counts['locked'] ?? 0 ), 'flexium-docs' ),
+			/* translators: %s: number of docs. */
+			'deleted'   => _n( '%s doc permanently deleted.', '%s docs permanently deleted.', (int) ( $counts['deleted'] ?? 0 ), 'flexium-docs' ),
+			/* translators: %s: number of docs. */
+			'trashed'   => _n( '%s doc moved to the Trash.', '%s docs moved to the Trash.', (int) ( $counts['trashed'] ?? 0 ), 'flexium-docs' ),
+			/* translators: %s: number of docs. */
+			'untrashed' => _n( '%s doc restored from the Trash.', '%s docs restored from the Trash.', (int) ( $counts['untrashed'] ?? 0 ), 'flexium-docs' ),
+		);
+
+		return $messages;
 	}
 }

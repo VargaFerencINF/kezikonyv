@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Flexium Docs 1.8.0\n"
+"Project-Id-Version: Flexium Docs 1.8.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/flexium-docs\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T17:57:32+00:00\n"
+"POT-Creation-Date: 2026-12-08T18:41:54+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: flexium-docs\n"
@@ -192,7 +192,7 @@ msgstr ""
 
 #: src/Admin/HealthPage.php:329
 #: src/Admin/ImportPage.php:353
-#: src/Admin/OrderPage.php:186
+#: src/Admin/OrderPage.php:190
 #: src/Content/Taxonomies.php:82
 #: src/Front/Shortcodes.php:209
 #: src/Front/View.php:273
@@ -535,9 +535,9 @@ msgstr ""
 
 #: src/Admin/ImportPage.php:352
 #: src/Admin/LandingEditor.php:300
-#: src/Admin/OrderPage.php:150
-#: src/Admin/OrderPage.php:151
-#: src/Admin/OrderPage.php:160
+#: src/Admin/OrderPage.php:154
+#: src/Admin/OrderPage.php:155
+#: src/Admin/OrderPage.php:164
 #: templates/archive-docs-root.php:37
 msgid "Knowledge bases"
 msgstr ""
@@ -898,7 +898,7 @@ msgid "Save"
 msgstr ""
 
 #: src/Admin/LandingEditor.php:277
-#: src/Admin/OrderPage.php:120
+#: src/Admin/OrderPage.php:124
 msgid "Saving…"
 msgstr ""
 
@@ -915,7 +915,7 @@ msgid "Every tab needs a name."
 msgstr ""
 
 #: src/Admin/LandingEditor.php:281
-#: src/Admin/OrderPage.php:123
+#: src/Admin/OrderPage.php:127
 msgid "You have unsaved changes."
 msgstr ""
 
@@ -940,7 +940,7 @@ msgid "The landing page editor needs JavaScript."
 msgstr ""
 
 #: src/Admin/OrderPage.php:82
-#: src/Admin/OrderPage.php:146
+#: src/Admin/OrderPage.php:150
 msgid "Order of categories and docs"
 msgstr ""
 
@@ -960,29 +960,41 @@ msgstr ""
 msgid "%1$s moved to position %2$d of %3$d."
 msgstr ""
 
+#. translators: %s: item name.
 #: src/Admin/OrderPage.php:121
+#, php-format
+msgid "%s is already the first in its list."
+msgstr ""
+
+#. translators: %s: item name.
+#: src/Admin/OrderPage.php:123
+#, php-format
+msgid "%s is already the last in its list."
+msgstr ""
+
+#: src/Admin/OrderPage.php:125
 msgid "Order saved."
 msgstr ""
 
-#: src/Admin/OrderPage.php:122
+#: src/Admin/OrderPage.php:126
 msgid "The order could not be saved."
 msgstr ""
 
-#: src/Admin/OrderPage.php:136
+#: src/Admin/OrderPage.php:140
 msgid "Sorry, you are not allowed to reorder docs."
 msgstr ""
 
-#: src/Admin/OrderPage.php:147
+#: src/Admin/OrderPage.php:151
 msgid "Drag an item by its handle, or use its up / down buttons (Alt + arrow keys also work on a focused item). Items move inside their own list; the order is used on the landing page, the category pages, the sidebar and the previous / next links. Moving does not change any address."
 msgstr ""
 
 #. translators: %s: knowledge base name.
-#: src/Admin/OrderPage.php:170
+#: src/Admin/OrderPage.php:174
 #, php-format
 msgid "Categories and docs of %s"
 msgstr ""
 
-#: src/Admin/OrderPage.php:172
+#: src/Admin/OrderPage.php:176
 #: templates/kb-bento.php:183
 #: templates/kb-explorer.php:169
 #: templates/kb-home.php:57
@@ -990,42 +1002,42 @@ msgstr ""
 msgid "This knowledge base has no categories yet."
 msgstr ""
 
-#: src/Admin/OrderPage.php:179
+#: src/Admin/OrderPage.php:183
 msgid "Top-level categories"
 msgstr ""
 
-#: src/Admin/OrderPage.php:183
+#: src/Admin/OrderPage.php:187
 msgid "The landing page shows the top-level categories in groups: their order inside each group is saved to the group (the tabs themselves are edited on Docs → Landing page)."
 msgstr ""
 
-#: src/Admin/OrderPage.php:203
+#: src/Admin/OrderPage.php:207
 msgid "Save order"
 msgstr ""
 
 #. translators: %s: category name.
-#: src/Admin/OrderPage.php:223
+#: src/Admin/OrderPage.php:227
 #, php-format
 msgid "Docs of %s"
 msgstr ""
 
 #. translators: %s: category name.
-#: src/Admin/OrderPage.php:236
+#: src/Admin/OrderPage.php:240
 #, php-format
 msgid "Sub-categories of %s"
 msgstr ""
 
-#: src/Admin/OrderPage.php:262
+#: src/Admin/OrderPage.php:266
 msgid "Drag"
 msgstr ""
 
 #. translators: %s: item name.
-#: src/Admin/OrderPage.php:269
+#: src/Admin/OrderPage.php:273
 #, php-format
 msgid "Move %s up"
 msgstr ""
 
 #. translators: %s: item name.
-#: src/Admin/OrderPage.php:270
+#: src/Admin/OrderPage.php:274
 #, php-format
 msgid "Move %s down"
 msgstr ""
@@ -1882,109 +1894,136 @@ msgstr ""
 msgid "Read the cutover guide"
 msgstr ""
 
-#: src/Content/PostTypes.php:54
+#: src/Content/PostTypes.php:56
 msgctxt "post type general name"
 msgid "Docs"
 msgstr ""
 
-#: src/Content/PostTypes.php:55
+#: src/Content/PostTypes.php:57
 msgctxt "post type singular name"
 msgid "Doc"
 msgstr ""
 
-#: src/Content/PostTypes.php:56
+#: src/Content/PostTypes.php:58
 msgctxt "admin menu"
 msgid "Flexium Docs (test)"
 msgstr ""
 
-#: src/Content/PostTypes.php:56
+#: src/Content/PostTypes.php:58
 msgctxt "admin menu"
 msgid "Docs"
 msgstr ""
 
-#: src/Content/PostTypes.php:57
+#: src/Content/PostTypes.php:59
 msgctxt "add new on admin bar"
 msgid "Doc"
 msgstr ""
 
-#: src/Content/PostTypes.php:58
+#: src/Content/PostTypes.php:60
 msgid "Add New"
 msgstr ""
 
-#: src/Content/PostTypes.php:59
+#: src/Content/PostTypes.php:61
 msgid "Add New Doc"
 msgstr ""
 
-#: src/Content/PostTypes.php:60
+#: src/Content/PostTypes.php:62
 msgid "New Doc"
 msgstr ""
 
-#: src/Content/PostTypes.php:61
+#: src/Content/PostTypes.php:63
 msgid "Edit Doc"
 msgstr ""
 
-#: src/Content/PostTypes.php:62
+#: src/Content/PostTypes.php:64
 msgid "View Doc"
 msgstr ""
 
-#: src/Content/PostTypes.php:63
+#: src/Content/PostTypes.php:65
 msgid "View Docs"
 msgstr ""
 
-#: src/Content/PostTypes.php:64
+#: src/Content/PostTypes.php:66
 msgid "All Docs"
 msgstr ""
 
-#: src/Content/PostTypes.php:65
+#: src/Content/PostTypes.php:67
 msgid "Search Docs"
 msgstr ""
 
-#: src/Content/PostTypes.php:66
+#: src/Content/PostTypes.php:68
 msgid "No docs found."
 msgstr ""
 
-#: src/Content/PostTypes.php:67
+#: src/Content/PostTypes.php:69
 msgid "No docs found in Trash."
 msgstr ""
 
-#: src/Content/PostTypes.php:68
+#: src/Content/PostTypes.php:70
 msgid "Doc Archives"
 msgstr ""
 
-#: src/Content/PostTypes.php:69
+#: src/Content/PostTypes.php:71
 msgid "Doc Attributes"
 msgstr ""
 
-#: src/Content/PostTypes.php:70
+#: src/Content/PostTypes.php:72
 msgid "Insert into doc"
 msgstr ""
 
-#: src/Content/PostTypes.php:71
+#: src/Content/PostTypes.php:73
 msgid "Uploaded to this doc"
 msgstr ""
 
-#: src/Content/PostTypes.php:72
+#: src/Content/PostTypes.php:74
 msgid "Filter docs list"
 msgstr ""
 
-#: src/Content/PostTypes.php:73
+#: src/Content/PostTypes.php:75
 msgid "Docs list navigation"
 msgstr ""
 
-#: src/Content/PostTypes.php:74
+#: src/Content/PostTypes.php:76
 msgid "Docs list"
 msgstr ""
 
-#: src/Content/PostTypes.php:75
+#: src/Content/PostTypes.php:77
+#: src/Content/PostTypes.php:130
 msgid "Doc published."
 msgstr ""
 
-#: src/Content/PostTypes.php:76
+#: src/Content/PostTypes.php:78
+#: src/Content/PostTypes.php:125
+#: src/Content/PostTypes.php:128
 msgid "Doc updated."
 msgstr ""
 
-#: src/Content/PostTypes.php:81
+#: src/Content/PostTypes.php:83
 msgid "Documentation articles of the knowledge bases."
+msgstr ""
+
+#: src/Content/PostTypes.php:126
+msgid "Custom field updated."
+msgstr ""
+
+#: src/Content/PostTypes.php:127
+msgid "Custom field deleted."
+msgstr ""
+
+#: src/Content/PostTypes.php:131
+msgid "Doc saved."
+msgstr ""
+
+#: src/Content/PostTypes.php:132
+msgid "Doc submitted."
+msgstr ""
+
+#: src/Content/PostTypes.php:133
+msgid "Doc scheduled."
+msgstr ""
+
+#: src/Content/PostTypes.php:134
+msgid "Doc draft updated."
 msgstr ""
 
 #: src/Content/Taxonomies.php:56
@@ -2206,23 +2245,27 @@ msgid "Doc without category"
 msgstr ""
 
 #: src/Health/Checker.php:99
-msgid "Another doc of the knowledge base has the same title"
+msgid "Category belongs to another knowledge base"
 msgstr ""
 
 #: src/Health/Checker.php:100
-msgid "Title longer than 70 characters (cut in search results)"
+msgid "Another doc of the knowledge base has the same title"
 msgstr ""
 
 #: src/Health/Checker.php:101
-msgid "No description for search engines (Yoast or excerpt)"
+msgid "Title longer than 70 characters (cut in search results)"
 msgstr ""
 
 #: src/Health/Checker.php:102
+msgid "No description for search engines (Yoast or excerpt)"
+msgstr ""
+
+#: src/Health/Checker.php:103
 msgid "Very short doc (under 50 words)"
 msgstr ""
 
 #. translators: %d: number of words.
-#: src/Health/Checker.php:215
+#: src/Health/Checker.php:225
 #, php-format
 msgid "%d word"
 msgid_plural "%d words"

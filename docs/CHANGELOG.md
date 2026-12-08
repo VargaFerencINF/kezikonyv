@@ -216,6 +216,16 @@ Requests after the import on the live site (fixek.docx) and two new features.
 - **Repeatable import that only extends:** import mode `merge` (default, "Extend" on Docs → Import, `--mode=merge`): new KBs, categories and docs are added; existing terms keep name, parent, order, KB and icon; existing docs keep categories, slug, status, order and URL category and only get the new text of the old site (unless edited here); new docs enter their category's order after the doc they follow on the old site; new top-level categories are reported (put them on a tab). `sync` ("Full sync") sets the structure from the export again. Checked with the real export on a copy with local changes: 407 existing objects unchanged, 3 missing docs added at their places.
 - Tests: 378 smoke checks (merge / sync import, updater with a mocked GitHub API, tabs on the home page, sidebar trees, KB title).
 
+### Editor walkthrough fixes (2026-12-08, 1.8.1)
+
+Walkthrough of the whole plugin with the editor role (all docs screens, new doc in the block editor, category with icon, landing editor, order, quick edit, trash, synonyms, check, statistics CSV, front end: vote, help form, PDF, live search, phone).
+
+- Fixed: "Preview changes" of a published doc showed the published version. The router replaced the query vars and dropped `preview`, so WordPress did not swap in the autosave; the flag is now kept on doc addresses.
+- New check `kb_mismatch` (warning): the doc's own knowledge base differs from the knowledge base of its category (the doc was listed on that category page but opened under the other knowledge base).
+- Save notices of the classic editor and the notices of the docs list (trash, restore, delete) say "doc" instead of WordPress's "post".
+- Order screen: up / down on the first / last item says that it is already there instead of doing nothing.
+- Smoke: scenario `editor_qa` (3 checks); 461 checks.
+
 ### More icons: own Flexium set and Tabler (2026-12-08, 1.8.0)
 
 - Own icon set `flexium:` (63 icons) for the topics of the knowledge base (read from the BetterDocs export): Forint (`forint`, banknote, coins, wallet, receipt), invoices (incoming / outgoing, storno, credit note, advance, online invoice reporting), VAT, bank, exchange rate and revaluation, price history, payment terms, price tag, quote, commission, ledger, T account, balance sheet, income statement, year-end closing, period lock, tax number check, stock value, batch and serial numbers, shelf life, returns, asset tag, VTSZ, goods receipt / issue, warehouse transfer, stock count, stock card, pallet, high-bay rack, hand truck, delivery note, EKÁER, courier, EPR, PDA, cash register (open / closed), data ownership, migration export / import, user rights, drill-down, API, project phase, forecast, rounding. Drawn on the Lucide grid (24 px, stroke 2, round caps); sources in `tools/icons/flexium/*.svg`, keywords in `tools/icons/flexium-keywords.json`.

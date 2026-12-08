@@ -96,6 +96,7 @@ final class Checker {
 			'heading_skip'     => array( 'notice', __( 'Skipped heading level', 'flexium-docs' ) ),
 			'heading_empty'    => array( 'notice', __( 'Empty heading', 'flexium-docs' ) ),
 			'no_category'      => array( 'warning', __( 'Doc without category', 'flexium-docs' ) ),
+			'kb_mismatch'      => array( 'warning', __( 'Category belongs to another knowledge base', 'flexium-docs' ) ),
 			'title_duplicate'  => array( 'warning', __( 'Another doc of the knowledge base has the same title', 'flexium-docs' ) ),
 			'title_long'       => array( 'notice', __( 'Title longer than 70 characters (cut in search results)', 'flexium-docs' ) ),
 			'no_description'   => array( 'notice', __( 'No description for search engines (Yoast or excerpt)', 'flexium-docs' ) ),
@@ -197,6 +198,15 @@ final class Checker {
 		// Place and SEO basics.
 		if ( array() === wp_get_object_terms( $doc->ID, Taxonomies::CATEGORY, array( 'fields' => 'ids' ) ) ) {
 			$add( 'no_category' );
+		} else {
+			// The doc's own KB differs from the KB of its URL category: the doc
+			// is listed on that category page but opens under the other KB.
+			$doc_kbs  = wp_get_object_terms( $doc->ID, Taxonomies::KB, array( 'fields' => 'ids' ) );
+			$category = $this->relations->doc_url_category( $doc );
+			$cat_kb   = null !== $category ? $this->relations->category_kb( $category, true ) : null;
+			if ( is_array( $doc_kbs ) && array() !== $doc_kbs && null !== $cat_kb && ! in_array( $cat_kb->term_id, array_map( 'intval', $doc_kbs ), true ) ) {
+				$add( 'kb_mismatch', $category->name . ' → ' . $cat_kb->name );
+			}
 		}
 		$title = trim( wp_strip_all_tags( $doc->post_title ) );
 		if ( mb_strlen( $title, 'UTF-8' ) > 70 ) {

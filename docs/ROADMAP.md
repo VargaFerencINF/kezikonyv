@@ -26,6 +26,7 @@ Phase plan from `docs/PROJECT-BRIEF.md`, with the changes decided since (reasons
 | 1.6.0 | D4 icon set, two new home designs | done | The Lucide icon set of the website (read from the uploaded site pages) with an icon picker for categories and tabs; KB home designs "manual with side navigation" and "knowledge base with tiles" in the style of the site pages. |
 | 1.7.0 | Page cache and hardening | done | Docs pages fully cacheable by W3 Total Cache (no nonce in the HTML, token route), purge of all docs URLs after changes; per-IP and site-wide rate limits, safe PDF image download, path and updater checks. |
 | 1.8.0 | More icons | done | Own icon set "Flexium" (63 icons for Forint, invoices, stock, cash desk, ledger) in the style of Lucide, Tabler Icons bundled next to Lucide, Hungarian search for all 5789 icons. |
+| 1.8.1 | Editor walkthrough | done | Whole plugin tried with the editor role; fixed "Preview changes" of published docs, new check for a category of another knowledge base, "doc" in the notices, order screen feedback at the list ends. |
 
 ## Open decisions
 

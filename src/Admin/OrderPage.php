@@ -117,6 +117,10 @@ final class OrderPage implements Service {
 					'i18n'  => array(
 						/* translators: 1: item name, 2: position, 3: number of items. */
 						'moved'   => __( '%1$s moved to position %2$d of %3$d.', 'flexium-docs' ),
+						/* translators: %s: item name. */
+						'first'   => __( '%s is already the first in its list.', 'flexium-docs' ),
+						/* translators: %s: item name. */
+						'last'    => __( '%s is already the last in its list.', 'flexium-docs' ),
 						'saving'  => __( 'Saving…', 'flexium-docs' ),
 						'saved'   => __( 'Order saved.', 'flexium-docs' ),
 						'error'   => __( 'The order could not be saved.', 'flexium-docs' ),

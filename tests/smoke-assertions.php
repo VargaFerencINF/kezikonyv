@@ -2276,6 +2276,51 @@ switch ( $scenario ) {
 		wp_delete_post( $id, true );
 		break;
 
+	case 'editor_qa':
+		// 1.8.1: findings of the editor walkthrough.
+		$kk       = get_term_by( 'slug', 'kezikonyv', Taxonomies::KB );
+		$tb       = get_term_by( 'slug', 'tudasbazis', Taxonomies::KB );
+		$pen      = get_term_by( 'slug', 'penzugy', Taxonomies::CATEGORY );
+		$mod      = get_term_by( 'slug', 'altalanos-modulok', Taxonomies::CATEGORY );
+		$mk       = static function ( string $title, array $cats, array $kbs ): int {
+			$id = (int) wp_insert_post(
+				array(
+					'post_type'    => PostTypes::POST_TYPE,
+					'post_status'  => 'publish',
+					'post_title'   => $title,
+					'post_content' => 'Próba szöveg.',
+				)
+			);
+			wp_set_object_terms( $id, $cats, Taxonomies::CATEGORY );
+			wp_set_object_terms( $id, $kbs, Taxonomies::KB );
+			return $id;
+		};
+		$ok_id    = $mk( 'FX smoke same KB', array( $pen->term_id ), array( $kk->term_id ) );
+		$wrong_id = $mk( 'FX smoke other KB', array( $mod->term_id ), array( $kk->term_id ) );
+		$codes    = static fn( int $id ): array => array_column( fx_docs()->health_checker()->check( get_post( $id ) ), 'code' );
+		$check( 'editor: health check warns when the category belongs to another knowledge base', in_array( 'kb_mismatch', $codes( $wrong_id ), true ) && ! in_array( 'kb_mismatch', $codes( $ok_id ), true ) && 'warning' === Flexium\Docs\Health\Checker::labels()['kb_mismatch'][0] );
+
+		// "Preview changes" of a published doc keeps the preview flag.
+		$router = fx_docs()->router();
+		$path   = trim( (string) wp_parse_url( (string) get_permalink( $ok_id ), PHP_URL_PATH ), '/' );
+		$path   = substr( $path, strlen( trim( (string) wp_parse_url( home_url( '/' . fx_docs()->settings()->get( 'docs_base' ) ), PHP_URL_PATH ), '/' ) ) + 1 );
+		$vars   = $router->filter_request(
+			array(
+				Flexium\Docs\Routing\Router::QUERY_VAR => $path,
+				'preview'                              => 'true',
+			)
+		);
+		$plain  = $router->filter_request( array( Flexium\Docs\Routing\Router::QUERY_VAR => $path ) );
+		$check( 'editor: preview flag kept on a doc address, not added without it', 'true' === ( $vars['preview'] ?? '' ) && ( $vars[ PostTypes::POST_TYPE ] ?? '' ) === get_post( $ok_id )->post_name && ! isset( $plain['preview'] ), $json( $vars ) );
+
+		// Classic editor and list notices name docs.
+		$msgs = apply_filters( 'post_updated_messages', array() );
+		$bulk = apply_filters( 'bulk_post_updated_messages', array(), array( 'trashed' => 2 ) );
+		$check( 'editor: save and bulk notices for docs', isset( $msgs[ PostTypes::POST_TYPE ][6], $bulk[ PostTypes::POST_TYPE ]['trashed'] ) && str_contains( (string) $bulk[ PostTypes::POST_TYPE ]['trashed'], '%s' ) );
+		wp_delete_post( $ok_id, true );
+		wp_delete_post( $wrong_id, true );
+		break;
+
 	default:
 		WP_CLI::error( "Unknown scenario: $scenario" );
 }

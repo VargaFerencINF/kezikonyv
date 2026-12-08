@@ -276,6 +276,12 @@ final class Router implements Service {
 			$this->current = $this->resolve( $path );
 		}
 
+		// "Preview changes" of a published doc: WordPress swaps in the
+		// autosave only when the main query keeps the preview flag.
+		if ( Resolution::DOC === $this->current->type && ! empty( $query_vars['preview'] ) ) {
+			return $this->current->query_vars + array( 'preview' => $query_vars['preview'] );
+		}
+
 		return $this->current->query_vars;
 	}
 
