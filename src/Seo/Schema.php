@@ -131,7 +131,7 @@ final class Schema {
 
 		$graph = array(
 			'@context' => 'https://schema.org',
-			'@graph'   => $graph,
+			'@graph'   => self::plain( $graph ),
 		);
 
 		/**
@@ -141,6 +141,27 @@ final class Schema {
 		 * @param string               $type  Page type.
 		 */
 		return (array) apply_filters( 'fx_docs_schema_graph', $graph, $type );
+	}
+
+	/**
+	 * Decodes HTML entities in every string of the graph: JSON-LD is plain
+	 * text, while term names (stored as `Pénzügy &amp; Bank`) and titles
+	 * (`&#8222;idézet&#8221;` after wptexturize) carry HTML entities.
+	 *
+	 * @param array<mixed> $data Graph part.
+	 * @return array<mixed>
+	 */
+	public static function plain( array $data ): array {
+		array_walk_recursive(
+			$data,
+			static function ( &$value ): void {
+				if ( is_string( $value ) ) {
+					$value = html_entity_decode( $value, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+				}
+			}
+		);
+
+		return $data;
 	}
 
 	/**

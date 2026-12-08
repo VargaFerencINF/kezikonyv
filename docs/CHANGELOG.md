@@ -216,6 +216,17 @@ Requests after the import on the live site (fixek.docx) and two new features.
 - **Repeatable import that only extends:** import mode `merge` (default, "Extend" on Docs → Import, `--mode=merge`): new KBs, categories and docs are added; existing terms keep name, parent, order, KB and icon; existing docs keep categories, slug, status, order and URL category and only get the new text of the old site (unless edited here); new docs enter their category's order after the doc they follow on the old site; new top-level categories are reported (put them on a tab). `sync` ("Full sync") sets the structure from the export again. Checked with the real export on a copy with local changes: 407 existing objects unchanged, 3 missing docs added at their places.
 - Tests: 378 smoke checks (merge / sync import, updater with a mocked GitHub API, tabs on the home page, sidebar trees, KB title).
 
+### Bulletproof test round (2026-12-08, 1.8.2)
+
+Tested from outside the development setup: the release zip installed on an empty WordPress (Hungarian, no content) and used from zero by an editor; update 1.6.1 -> current on the copy of the live site (310 docs, BetterDocs active) with a before / after comparison of all data and all 410 docs addresses (identical, BetterDocs data untouched, no PHP notice); PDF of all 310 real docs (all valid); 60 real pages in the browser on desktop and phone (no script error, no overflow, axe clean on our markup); every write endpoint with every role (anonymous, subscriber, contributor, author, editor, admin); XSS payloads through search, vote message and help form viewed in the admin (none ran); 123 malformed or extreme requests (no server error); deactivate, reactivate, uninstall, reinstall.
+
+- Fixed: uninstall removed the structure of the kept content (KB of categories, order, icons, home page tabs, URL category), so deleting and uploading the plugin again brought the docs back under the wrong knowledge base and without tabs. Uninstall now keeps the content with its structure and removes only settings, caches, user meta, statistics and the search index.
+- Fixed: names with `&` or quotes showed as `&amp;` in the landing editor and in the path of live search results, and reached the JSON-LD of search engines as HTML entities (`Schema::plain()`).
+- New check `image_relative` (error): images with a relative address (`../pictures/x.png`, left over from the old site: 38 in 13 real docs) never load; "Fix links and image addresses" points them to the media library file of the same name when there is exactly one.
+- Fixed: `wp fx-docs preflight` reported missing rewrite rules in parallel mode (escaped `-` in the stored rule).
+- The release zip no longer ships the test folders of two bundled libraries (`lib/vendor/*/tests`).
+- Smoke: 465 checks.
+
 ### Editor walkthrough fixes (2026-12-08, 1.8.1)
 
 Walkthrough of the whole plugin with the editor role (all docs screens, new doc in the block editor, category with icon, landing editor, order, quick edit, trash, synonyms, check, statistics CSV, front end: vote, help form, PDF, live search, phone).

@@ -90,6 +90,7 @@ final class Checker {
 			'link_unpublished' => array( 'warning', __( 'Link to a doc that is not published', 'flexium-docs' ) ),
 			'image_missing'    => array( 'error', __( 'Image file missing from the uploads folder', 'flexium-docs' ) ),
 			'image_external'   => array( 'notice', __( 'Image loaded from another site', 'flexium-docs' ) ),
+			'image_relative'   => array( 'error', __( 'Image with a relative address (does not load; use the media library)', 'flexium-docs' ) ),
 			'image_alt'        => array( 'notice', __( 'Image without alternative text', 'flexium-docs' ) ),
 			'shortcode_left'   => array( 'warning', __( 'Leftover BetterDocs shortcode in the text', 'flexium-docs' ) ),
 			'heading_h1'       => array( 'warning', __( 'H1 heading inside the text (the page title is the H1)', 'flexium-docs' ) ),
@@ -169,6 +170,20 @@ final class Checker {
 				}
 			} elseif ( preg_match( '#^(https?:)?//#i', $src ) && null === self::internal_path( $src, $hosts ) ) {
 				$add( 'image_external', $src );
+			} elseif ( ! preg_match( '#^([a-z][a-z0-9+.-]*:|/)#i', $src ) ) {
+				// `pictures/x.png`, `../img/x.png`: resolved against the page
+				// address, so it never loads on a docs page. The fix points it
+				// to the media library file of the same name, when there is
+				// exactly one.
+				$media = self::media_url( (string) wp_basename( (string) wp_parse_url( $src, PHP_URL_PATH ) ) );
+				$add(
+					'image_relative',
+					$src,
+					'' !== $media ? array(
+						'from' => $src,
+						'to'   => $media,
+					) : array()
+				);
 			}
 		}
 
@@ -360,7 +375,7 @@ final class Checker {
 	 * (modification date kept, like the link rewrite of the importer).
 	 *
 	 * @param WP_Post $doc Doc.
-	 * @return int Links rewritten.
+	 * @return int Links and image addresses rewritten.
 	 */
 	public function fix( WP_Post $doc ): int {
 		global $wpdb;
@@ -373,7 +388,7 @@ final class Checker {
 			}
 			$from    = preg_quote( (string) $finding['fix']['from'], '#' );
 			$content = (string) preg_replace_callback(
-				'#(href\s*=\s*["\'])' . $from . '(["\'])#i',
+				'#((?:href|src)\s*=\s*["\'])' . $from . '(["\'])#i',
 				static function ( array $m ) use ( $finding, &$count ): string {
 					++$count;
 					return $m[1] . esc_url( (string) $finding['fix']['to'] ) . $m[2];
@@ -556,6 +571,28 @@ final class Checker {
 		}
 
 		return $out;
+	}
+
+	/**
+	 * URL of the only media library file with this file name ('' when there
+	 * is none or more than one).
+	 *
+	 * @param string $name File name, e.g. `buttUndo.png`.
+	 */
+	public static function media_url( string $name ): string {
+		global $wpdb;
+		static $cache = array();
+
+		if ( '' === $name || ! preg_match( '#^[^/\\\\]+\.(png|jpe?g|gif|webp|svg)$#i', $name ) ) {
+			return '';
+		}
+		if ( ! isset( $cache[ $name ] ) ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- cached per request; health runs only.
+			$ids            = $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_wp_attached_file' AND ( meta_value = %s OR meta_value LIKE %s ) LIMIT 2", $name, '%/' . $wpdb->esc_like( $name ) ) );
+			$cache[ $name ] = 1 === count( $ids ) ? (string) wp_get_attachment_url( (int) $ids[0] ) : '';
+		}
+
+		return $cache[ $name ];
 	}
 
 	/**

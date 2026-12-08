@@ -148,10 +148,11 @@ final class Engine {
 		$category = $this->relations->doc_url_category( $post );
 		$path     = array();
 		if ( null !== $kb ) {
-			$path[] = $kb->name;
+			$path[] = wp_specialchars_decode( $kb->name, ENT_QUOTES );
 		}
 		foreach ( null !== $category ? $this->relations->category_chain( $category ) : array() as $term ) {
-			$path[] = $term->name;
+			// Plain text (shown with textContent): term names are stored with `&amp;`.
+			$path[] = wp_specialchars_decode( $term->name, ENT_QUOTES );
 		}
 
 		$item = array(

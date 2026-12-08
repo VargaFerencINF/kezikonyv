@@ -1423,6 +1423,23 @@ switch ( $scenario ) {
 		$term_id       = is_wp_error( $smoke_term ) ? (int) $smoke_term->get_error_data() : (int) $smoke_term['term_id'];
 		update_post_meta( $smoke_post_id, '_fx_docs_smoke', 1 );
 		update_term_meta( $term_id, '_fx_docs_smoke', 1 );
+		// Real content with its structure: kept by uninstall (a reinstall
+		// brings it back unchanged); caches and user meta go.
+		$kb_term  = wp_insert_term( 'FX smoke kept KB', Taxonomies::KB );
+		$cat_term = wp_insert_term( 'FX smoke kept category', Taxonomies::CATEGORY );
+		$kept_doc = wp_insert_post(
+			array(
+				'post_type'   => PostTypes::POST_TYPE,
+				'post_title'  => 'FX smoke kept doc',
+				'post_status' => 'publish',
+			)
+		);
+		update_term_meta( $cat_term['term_id'], '_fx_docs_kb', $kb_term['term_id'] );
+		update_term_meta( $cat_term['term_id'], '_fx_docs_icon', 'flexium:forint' );
+		update_post_meta( $kept_doc, '_fx_docs_url_category', $cat_term['term_id'] );
+		update_post_meta( $kept_doc, '_fx_docs_health', array( array( 'code' => 'short_doc' ) ) );
+		update_user_meta( 1, '_fx_docs_smoke_user', 1 );
+		update_option( 'fx_smoke_kept', array( $kept_doc, $cat_term['term_id'], $kb_term['term_id'] ) );
 		set_transient( 'fx_docs_smoke', 1, HOUR_IN_SECONDS );
 		// Sentinels shaped like BetterDocs data: must survive our uninstall.
 		update_post_meta( $smoke_post_id, '_betterdocs_meta_views', 7 );
@@ -1439,8 +1456,9 @@ switch ( $scenario ) {
 		list( $smoke_post_id, $term_id ) = get_option( 'fx_smoke_ids' );
 		$check( 'own options removed', false === get_option( 'fx_docs_settings', false ) && false === get_option( 'fx_docs_version', false ) );
 		$check( 'own transient removed', false === get_transient( 'fx_docs_smoke' ) );
-		$check( 'own post meta removed', '' === get_post_meta( $smoke_post_id, '_fx_docs_smoke', true ) );
-		$check( 'own term meta removed', '' === get_term_meta( $term_id, '_fx_docs_smoke', true ) );
+		list( $kept_doc, $kept_cat, $kept_kb ) = get_option( 'fx_smoke_kept' );
+		$check( 'docs content and its structure meta kept (reinstall brings it back)', null !== get_post( $kept_doc ) && (int) $kept_kb === (int) get_term_meta( $kept_cat, '_fx_docs_kb', true ) && 'flexium:forint' === get_term_meta( $kept_cat, '_fx_docs_icon', true ) && (int) $kept_cat === (int) get_post_meta( $kept_doc, '_fx_docs_url_category', true ) );
+		$check( 'cache meta and user meta removed', '' === get_post_meta( $kept_doc, '_fx_docs_health', true ) && '' === get_user_meta( 1, '_fx_docs_smoke_user', true ) );
 		$check( 'BetterDocs-like post meta kept', '7' === get_post_meta( $smoke_post_id, '_betterdocs_meta_views', true ) );
 		$check( 'BetterDocs-like term meta kept', '5' === get_term_meta( $term_id, 'doc_category_order', true ) && '1,2,3' === get_term_meta( $term_id, '_docs_order', true ) );
 		$check( 'BetterDocs-like option kept', '1' === (string) get_option( 'betterdocs_smoke_sentinel' ) );
@@ -1456,6 +1474,12 @@ switch ( $scenario ) {
 		wp_delete_term( $term_id, 'category' );
 		delete_option( 'betterdocs_smoke_sentinel' );
 		delete_option( 'fx_smoke_ids' );
+		wp_delete_post( $kept_doc, true );
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->termmeta} WHERE term_id IN (%d, %d)", $kept_cat, $kept_kb ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- test cleanup, taxonomies are not registered after uninstall.
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->term_relationships} WHERE term_taxonomy_id IN (SELECT term_taxonomy_id FROM {$wpdb->term_taxonomy} WHERE term_id IN (%d, %d))", $kept_cat, $kept_kb ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- test cleanup.
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->term_taxonomy} WHERE term_id IN (%d, %d)", $kept_cat, $kept_kb ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- test cleanup.
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->terms} WHERE term_id IN (%d, %d)", $kept_cat, $kept_kb ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- test cleanup.
+		delete_option( 'fx_smoke_kept' );
 		break;
 
 	case 'import':
@@ -2317,6 +2341,46 @@ switch ( $scenario ) {
 		$msgs = apply_filters( 'post_updated_messages', array() );
 		$bulk = apply_filters( 'bulk_post_updated_messages', array(), array( 'trashed' => 2 ) );
 		$check( 'editor: save and bulk notices for docs', isset( $msgs[ PostTypes::POST_TYPE ][6], $bulk[ PostTypes::POST_TYPE ]['trashed'] ) && str_contains( (string) $bulk[ PostTypes::POST_TYPE ]['trashed'], '%s' ) );
+		// 1.8.2: special characters in names reach JSON / scripts as plain text.
+		$amp = wp_insert_term( 'FX smoke Pénzügy & Bank', Taxonomies::CATEGORY );
+		fx_docs()->meta()->set_category_kb( (int) $amp['term_id'], $kk->term_id );
+		$amp_doc = $mk( 'FX smoke Ár & „idézet”', array( (int) $amp['term_id'] ), array( $kk->term_id ) );
+		$item    = fx_docs()->search()->item( get_post( $amp_doc ), array( 'ar' ) );
+		$check( 'editor: search result path and landing data without HTML entities', in_array( 'FX smoke Pénzügy & Bank', $item['path'], true ) && 'FX smoke Pénzügy & Bank' === Flexium\Docs\Rest\LandingController::category_data( (int) $amp['term_id'] )['name'], $json( $item['path'] ) );
+		$plain = Flexium\Docs\Seo\Schema::plain(
+			array(
+				'name' => 'Pénzügy &amp; Bank',
+				'x'    => array( 'headline' => 'Ár &#038; &#8222;idézet&#8221;' ),
+			)
+		);
+		$check( 'editor: JSON-LD strings decoded', 'Pénzügy & Bank' === $plain['name'] && 'Ár & „idézet”' === $plain['x']['headline'] );
+		wp_delete_post( $amp_doc, true );
+		wp_delete_term( (int) $amp['term_id'], Taxonomies::CATEGORY );
+
+		// Relative image addresses (imported `../pictures/x.png`) are errors; fixed from the media library.
+		$att = wp_insert_attachment(
+			array(
+				'post_title'     => 'FX smoke buttUndo',
+				'post_mime_type' => 'image/png',
+				'post_status'    => 'inherit',
+			)
+		);
+		update_post_meta( $att, '_wp_attached_file', '2022/08/fxsmoke-buttUndo.png' );
+		$rel_id = (int) wp_insert_post(
+			array(
+				'post_type'    => PostTypes::POST_TYPE,
+				'post_status'  => 'publish',
+				'post_title'   => 'FX smoke relative image',
+				'post_content' => '<p><img src="../pictures/fxsmoke-buttUndo.png" alt="Mégse"> <img src="pictures/fxsmoke-nincs.png" alt="x"> <img src="/wp-content/uploads/a.png" alt="y"></p>',
+			)
+		);
+		$found  = array_values( array_filter( fx_docs()->health_checker()->check( get_post( $rel_id ) ), static fn( array $f ): bool => 'image_relative' === $f['code'] ) );
+		$check( 'editor: relative image addresses reported as errors, the fix points to the media file', 2 === count( $found ) && 'error' === $found[0]['severity'] && str_ends_with( (string) ( $found[0]['fix']['to'] ?? '' ), '/2022/08/fxsmoke-buttUndo.png' ) && empty( $found[1]['fix'] ), $json( $found ) );
+		$fixed = fx_docs()->health_checker()->fix( get_post( $rel_id ) );
+		$check( 'editor: fix rewrites the image address', 1 === $fixed && str_contains( get_post( $rel_id )->post_content, '/2022/08/fxsmoke-buttUndo.png' ) && ! str_contains( get_post( $rel_id )->post_content, '../pictures/fxsmoke-buttUndo.png' ) );
+		wp_delete_post( $rel_id, true );
+		wp_delete_attachment( $att, true );
+
 		wp_delete_post( $ok_id, true );
 		wp_delete_post( $wrong_id, true );
 		break;

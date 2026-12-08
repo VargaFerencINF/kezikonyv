@@ -115,7 +115,8 @@ final class PreflightCommand {
 		$this->add( 'permalinks', '' !== $permalinks ? 'pass' : 'fail', '' !== $permalinks ? $permalinks : 'plain permalinks: docs URLs do not work (Settings › Permalinks)' );
 		$base  = fx_docs()->urls()->base();
 		$rules = (array) get_option( 'rewrite_rules', array() );
-		$found = array_filter( array_keys( $rules ), static fn( $rule ): bool => str_starts_with( (string) $rule, '^' . $base ) );
+		// Rules are regular expressions: the base is stored escaped (`dokumentacio\-teszt`).
+		$found = array_filter( array_keys( $rules ), static fn( $rule ): bool => str_starts_with( stripslashes( (string) $rule ), '^' . $base ) );
 		$this->add( 'rewrite rules', array() !== $found ? 'pass' : 'fail', array() !== $found ? '/' . $base . '/ registered' : 'missing (wp rewrite flush)' );
 		$page = get_page_by_path( $base );
 		$this->add( 'docs base', null === $page ? 'pass' : 'warn', null === $page ? '/' . $base . '/' : 'a page uses /' . $base . '/: the docs win, the page is unreachable' );

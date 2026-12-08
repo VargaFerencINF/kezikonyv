@@ -27,6 +27,7 @@ Phase plan from `docs/PROJECT-BRIEF.md`, with the changes decided since (reasons
 | 1.7.0 | Page cache and hardening | done | Docs pages fully cacheable by W3 Total Cache (no nonce in the HTML, token route), purge of all docs URLs after changes; per-IP and site-wide rate limits, safe PDF image download, path and updater checks. |
 | 1.8.0 | More icons | done | Own icon set "Flexium" (63 icons for Forint, invoices, stock, cash desk, ledger) in the style of Lucide, Tabler Icons bundled next to Lucide, Hungarian search for all 5789 icons. |
 | 1.8.1 | Editor walkthrough | done | Whole plugin tried with the editor role; fixed "Preview changes" of published docs, new check for a category of another knowledge base, "doc" in the notices, order screen feedback at the list ends. |
+| 1.8.2 | Bulletproof test round | done | Fresh install from the zip, update on the live copy with full data comparison, all real PDFs, browser checks on real pages, roles, XSS and malformed requests, uninstall / reinstall. Fixed: uninstall kept content but dropped its structure, `&` in names, relative images (new check with fix), preflight false alarm. |
 
 ## Open decisions
 

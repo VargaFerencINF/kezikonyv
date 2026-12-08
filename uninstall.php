@@ -2,12 +2,15 @@
 /**
  * Uninstall: removes Flexium Docs' own data only.
  *
- * Deleted: options and transients named fx_docs_*, post/term/user meta keys
- * _fx_docs_*, and the plugin's own tables {prefix}fx_docs_*.
+ * Deleted: options and transients named fx_docs_*, user meta _fx_docs_*,
+ * cache meta of the docs (health findings, view counters), the demo objects
+ * and the plugin's own tables {prefix}fx_docs_* (statistics, search index).
  *
- * Never deleted: `docs` posts, `doc_category` / `doc_tag` / `knowledge_base`
- * terms and any BetterDocs key (betterdocs_*, doc_category_*, _docs_order, ...).
- * Those objects are shared with BetterDocs and must survive a rollback.
+ * Never deleted: the content (`fx_doc` posts, `fx_doc_category` /
+ * `fx_doc_tag` / `fx_knowledge_base` terms) and the meta that holds its
+ * structure (KB of categories, order, icons, home page tabs, URL category,
+ * import markers), so deleting and uploading the plugin again keeps the
+ * docs exactly as they were. BetterDocs data is never touched.
  *
  * Keep everything by defining FX_DOCS_KEEP_DATA_ON_UNINSTALL as true.
  *
@@ -79,17 +82,20 @@ function fx_docs_uninstall_site() {
 	delete_site_transient( 'fx_docs_update_release' );
 
 	// Meta keys with our prefix, through the meta API so caches are cleared.
-	$meta_tables = array(
-		'post' => $wpdb->postmeta,
-		'term' => $wpdb->termmeta,
-		'user' => $wpdb->usermeta,
-	);
-	foreach ( $meta_tables as $meta_type => $table ) {
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- core table name, our own meta keys.
-		$keys = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT meta_key FROM {$table} WHERE meta_key LIKE %s", $wpdb->esc_like( '_fx_docs_' ) . '%' ) );
-		foreach ( $keys as $key ) {
-			delete_metadata( $meta_type, 0, $key, '', true );
-		}
+	// The docs, categories and knowledge bases themselves stay (they are the
+	// editors' content), so the meta that holds their structure stays with
+	// them: the KB of a category, order, icons, tabs of the home page, frozen
+	// URL category, import markers. Otherwise a reinstall (delete + upload)
+	// would bring the content back with a broken structure. Only caches and
+	// per-user data go.
+	$fx_docs_cache_keys = array( '_fx_docs_health', '_fx_docs_health_time', '_fx_docs_views' );
+	foreach ( $fx_docs_cache_keys as $key ) {
+		delete_metadata( 'post', 0, $key, '', true );
+	}
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- one-off uninstall lookup of our own meta keys.
+	$keys = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT meta_key FROM {$wpdb->usermeta} WHERE meta_key LIKE %s", $wpdb->esc_like( '_fx_docs_' ) . '%' ) );
+	foreach ( $keys as $key ) {
+		delete_metadata( 'user', 0, $key, '', true );
 	}
 
 	// Own tables (created by later phases; IF EXISTS keeps this safe now).

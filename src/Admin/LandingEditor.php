@@ -199,7 +199,7 @@ final class LandingEditor implements Service {
 			'canCreate'  => current_user_can( (string) get_taxonomy( Taxonomies::CATEGORY )->cap->edit_terms ),
 			'kb'         => array(
 				'id'   => $kb->term_id,
-				'name' => $kb->name,
+				'name' => wp_specialchars_decode( $kb->name, ENT_QUOTES ),
 				'view' => is_string( $link ) ? $link : '',
 			),
 			'hero'       => array(

@@ -258,7 +258,8 @@ final class LandingController implements Service {
 
 		return array(
 			'id'       => $term_id,
-			'name'     => $term instanceof WP_Term ? $term->name : '',
+			// Plain text for the editor script (term names are stored with `&amp;`).
+			'name'     => $term instanceof WP_Term ? wp_specialchars_decode( $term->name, ENT_QUOTES ) : '',
 			'count'    => (int) ( $node['total'] ?? 0 ),
 			'icon'     => $icon ? (string) wp_get_attachment_image_url( $icon, 'thumbnail' ) : '',
 			'glyph'    => $glyph,

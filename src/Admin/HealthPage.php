@@ -196,7 +196,7 @@ final class HealthPage implements Service {
 				/* translators: %d: number of docs. */
 				'run'      => sprintf( __( '%d docs checked.', 'flexium-docs' ), $num ),
 				/* translators: %d: number of links. */
-				'fixed'    => sprintf( __( '%d links now point to the canonical address.', 'flexium-docs' ), $num ),
+				'fixed'    => sprintf( __( '%d links and image addresses fixed.', 'flexium-docs' ), $num ),
 				'ignored'  => __( 'The finding is ignored for this doc.', 'flexium-docs' ),
 				'restored' => __( 'The ignored findings of the doc are shown again.', 'flexium-docs' ),
 			);
@@ -275,7 +275,7 @@ final class HealthPage implements Service {
 								<?php wp_nonce_field( 'fx_docs_health_fix' ); ?>
 								<input type="hidden" name="action" value="fx_docs_health_fix">
 								<input type="hidden" name="doc" value="<?php echo (int) $doc->ID; ?>">
-								| <button type="submit" class="button-link"><?php esc_html_e( 'Fix the redirecting links', 'flexium-docs' ); ?></button>
+								| <button type="submit" class="button-link"><?php esc_html_e( 'Fix links and image addresses', 'flexium-docs' ); ?></button>
 							</form>
 						<?php endif; ?>
 						<?php if ( array() !== Checker::ignored( $doc->ID ) ) : ?>

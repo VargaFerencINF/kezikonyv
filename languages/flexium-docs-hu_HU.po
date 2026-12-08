@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Flexium Docs 1.8.1\n"
+"Project-Id-Version: Flexium Docs 1.8.2\n"
 "Language: hu_HU\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -105,8 +105,8 @@ msgstr "%d dokumentum ellenőrizve."
 #. translators: %d: number of links.
 #: src/Admin/HealthPage.php:199
 #, php-format
-msgid "%d links now point to the canonical address."
-msgstr "%d link most már a végleges címre mutat."
+msgid "%d links and image addresses fixed."
+msgstr "%d link és képcím javítva."
 
 #: src/Admin/HealthPage.php:200
 msgid "The finding is ignored for this doc."
@@ -156,8 +156,8 @@ msgid "View"
 msgstr "Megtekintés"
 
 #: src/Admin/HealthPage.php:278
-msgid "Fix the redirecting links"
-msgstr "Átirányító linkek javítása"
+msgid "Fix links and image addresses"
+msgstr "Linkek és képcímek javítása"
 
 #: src/Admin/HealthPage.php:286
 msgid "Show ignored"
@@ -2217,51 +2217,55 @@ msgid "Image loaded from another site"
 msgstr "Másik oldalról betöltött kép"
 
 #: src/Health/Checker.php:93
+msgid "Image with a relative address (does not load; use the media library)"
+msgstr "Relatív címmel beszúrt kép (nem töltődik be; használd a médiatárat)"
+
+#: src/Health/Checker.php:94
 msgid "Image without alternative text"
 msgstr "Kép helyettesítő szöveg (alt) nélkül"
 
-#: src/Health/Checker.php:94
+#: src/Health/Checker.php:95
 msgid "Leftover BetterDocs shortcode in the text"
 msgstr "Maradék BetterDocs-shortcode a szövegben"
 
-#: src/Health/Checker.php:95
+#: src/Health/Checker.php:96
 msgid "H1 heading inside the text (the page title is the H1)"
 msgstr "H1 címsor a szövegben (az oldal címe a H1)"
 
-#: src/Health/Checker.php:96
+#: src/Health/Checker.php:97
 msgid "Skipped heading level"
 msgstr "Kihagyott címsorszint"
 
-#: src/Health/Checker.php:97
+#: src/Health/Checker.php:98
 msgid "Empty heading"
 msgstr "Üres címsor"
 
-#: src/Health/Checker.php:98
+#: src/Health/Checker.php:99
 msgid "Doc without category"
 msgstr "Kategória nélküli dokumentum"
 
-#: src/Health/Checker.php:99
+#: src/Health/Checker.php:100
 msgid "Category belongs to another knowledge base"
 msgstr "A kategória másik tudásbázishoz tartozik"
 
-#: src/Health/Checker.php:100
+#: src/Health/Checker.php:101
 msgid "Another doc of the knowledge base has the same title"
 msgstr "A tudásbázis egy másik dokumentumának ugyanez a címe"
 
-#: src/Health/Checker.php:101
+#: src/Health/Checker.php:102
 msgid "Title longer than 70 characters (cut in search results)"
 msgstr "70 karakternél hosszabb cím (a keresőtalálatokban levágódik)"
 
-#: src/Health/Checker.php:102
+#: src/Health/Checker.php:103
 msgid "No description for search engines (Yoast or excerpt)"
 msgstr "Nincs leírás a keresőknek (Yoast vagy kivonat)"
 
-#: src/Health/Checker.php:103
+#: src/Health/Checker.php:104
 msgid "Very short doc (under 50 words)"
 msgstr "Nagyon rövid dokumentum (50 szó alatt)"
 
 #. translators: %d: number of words.
-#: src/Health/Checker.php:225
+#: src/Health/Checker.php:233
 #, php-format
 msgid "%d word"
 msgid_plural "%d words"

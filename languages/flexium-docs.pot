@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Flexium Docs 1.8.1\n"
+"Project-Id-Version: Flexium Docs 1.8.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/flexium-docs\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-08T18:41:54+00:00\n"
+"POT-Creation-Date: 2026-12-08T19:08:28+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: flexium-docs\n"
@@ -109,7 +109,7 @@ msgstr ""
 #. translators: %d: number of links.
 #: src/Admin/HealthPage.php:199
 #, php-format
-msgid "%d links now point to the canonical address."
+msgid "%d links and image addresses fixed."
 msgstr ""
 
 #: src/Admin/HealthPage.php:200
@@ -160,7 +160,7 @@ msgid "View"
 msgstr ""
 
 #: src/Admin/HealthPage.php:278
-msgid "Fix the redirecting links"
+msgid "Fix links and image addresses"
 msgstr ""
 
 #: src/Admin/HealthPage.php:286
@@ -2221,51 +2221,55 @@ msgid "Image loaded from another site"
 msgstr ""
 
 #: src/Health/Checker.php:93
-msgid "Image without alternative text"
+msgid "Image with a relative address (does not load; use the media library)"
 msgstr ""
 
 #: src/Health/Checker.php:94
-msgid "Leftover BetterDocs shortcode in the text"
+msgid "Image without alternative text"
 msgstr ""
 
 #: src/Health/Checker.php:95
-msgid "H1 heading inside the text (the page title is the H1)"
+msgid "Leftover BetterDocs shortcode in the text"
 msgstr ""
 
 #: src/Health/Checker.php:96
-msgid "Skipped heading level"
+msgid "H1 heading inside the text (the page title is the H1)"
 msgstr ""
 
 #: src/Health/Checker.php:97
-msgid "Empty heading"
+msgid "Skipped heading level"
 msgstr ""
 
 #: src/Health/Checker.php:98
-msgid "Doc without category"
+msgid "Empty heading"
 msgstr ""
 
 #: src/Health/Checker.php:99
-msgid "Category belongs to another knowledge base"
+msgid "Doc without category"
 msgstr ""
 
 #: src/Health/Checker.php:100
-msgid "Another doc of the knowledge base has the same title"
+msgid "Category belongs to another knowledge base"
 msgstr ""
 
 #: src/Health/Checker.php:101
-msgid "Title longer than 70 characters (cut in search results)"
+msgid "Another doc of the knowledge base has the same title"
 msgstr ""
 
 #: src/Health/Checker.php:102
-msgid "No description for search engines (Yoast or excerpt)"
+msgid "Title longer than 70 characters (cut in search results)"
 msgstr ""
 
 #: src/Health/Checker.php:103
+msgid "No description for search engines (Yoast or excerpt)"
+msgstr ""
+
+#: src/Health/Checker.php:104
 msgid "Very short doc (under 50 words)"
 msgstr ""
 
 #. translators: %d: number of words.
-#: src/Health/Checker.php:225
+#: src/Health/Checker.php:233
 #, php-format
 msgid "%d word"
 msgid_plural "%d words"
