@@ -1,7 +1,8 @@
 /**
- * Icon picker (D4): the bundled Lucide icon set of flexium.hu in a dialog
- * with search (Hungarian keywords + English tags), the icons used on the site
- * first. Used by the category screens (admin-term-icon.js) and the landing
+ * Icon picker (D4): the bundled icon sets in a dialog with search (Hungarian
+ * keywords + English tags, translated through a Hungarian vocabulary), the
+ * icons used on the site first. Sets: `flexium:` (own icons for our topics),
+ * `lucide:` (the set of flexium.hu), `tabler:` (Tabler Icons outline). Used by the category screens (admin-term-icon.js) and the landing
  * page editor (admin-landing.js).
  *
  *     window.fxDocsIconPicker.open( {
@@ -13,7 +14,7 @@
  *     } );
  *     window.fxDocsIconPicker.svg( 'lucide:truck', 24 ) // Promise<string>
  *
- * Data: assets/icons/lucide.json (tools/build-icons.py), loaded on the first
+ * Data: assets/icons/icons.json (tools/build-icons.py), loaded on the first
  * open. Config: window.fxDocsIconPickerData = { url, l10n }.
  */
 ( function () {
@@ -21,8 +22,8 @@
 
 	const cfg = window.fxDocsIconPickerData || {};
 	const t = cfg.l10n || {};
-	const PREFIX = 'lucide:';
 	const PAGE = 180;
+	const SET_RANK = { flexium: 0, lucide: 1, tabler: 2 };
 
 	let data = null;
 	let loading = null;
@@ -43,21 +44,43 @@
 				} )
 				.then( function ( json ) {
 					const site = new Set( json.site || [] );
+					const vocab = json.vocab || {};
+					// English words -> Hungarian keywords of the vocabulary.
+					const hu = function ( text ) {
+						return String( text ).toLowerCase().split( /[\s-]+/ ).map( function ( w ) {
+							return Object.prototype.hasOwnProperty.call( vocab, w ) ? vocab[ w ] : '';
+						} ).join( ' ' );
+					};
 					const icons = ( json.icons || [] ).map( function ( row ) {
+						const value = row[ 0 ];
+						const set = value.slice( 0, value.indexOf( ':' ) );
+						const name = value.slice( set.length + 1 );
+						const primary = fold( name.replace( /-/g, ' ' ) + ' ' + row[ 2 ] + ' ' + hu( name ) );
 						return {
-							name: row[ 0 ],
+							value: value,
+							set: set,
+							name: name,
 							inner: row[ 1 ],
-							site: site.has( row[ 0 ] ),
-							hay: fold( row[ 0 ].replace( /-/g, ' ' ) + ' ' + row[ 2 ] ),
+							site: site.has( value ),
+							primary: primary,
+							hay: primary + ' ' + fold( row[ 3 ] + ' ' + hu( row[ 3 ] ) ),
 						};
 					} );
-					const byName = {};
+					const byValue = {};
 					icons.forEach( function ( i ) {
-						byName[ i.name ] = i;
+						byValue[ i.value ] = i;
 					} );
-					data = { icons: icons, byName: byName, site: icons.filter( function ( i ) {
-						return i.site;
-					} ), version: json.version };
+					data = {
+						icons: icons,
+						byValue: byValue,
+						site: icons.filter( function ( i ) {
+							return i.site;
+						} ),
+						own: icons.filter( function ( i ) {
+							return 'flexium' === i.set;
+						} ),
+						sets: json.sets || {},
+					};
 					return data;
 				} )
 				.catch( function ( err ) {
@@ -104,8 +127,9 @@
 		const input = el( 'input', { type: 'search', id: 'fxip-q', class: 'fxip-q', autocomplete: 'off', placeholder: t.placeholder || '' } );
 		const sets = el( 'div', { class: 'fxip-sets', role: 'group', 'aria-label': t.sets || '' } );
 		const siteBtn = el( 'button', { type: 'button', class: 'fxip-set', 'data-set': 'site', 'aria-pressed': 'true' } );
+		const ownBtn = el( 'button', { type: 'button', class: 'fxip-set', 'data-set': 'own', 'aria-pressed': 'false' } );
 		const allBtn = el( 'button', { type: 'button', class: 'fxip-set', 'data-set': 'all', 'aria-pressed': 'false' } );
-		sets.append( siteBtn, allBtn );
+		sets.append( siteBtn, ownBtn, allBtn );
 		bar.append( label, input, sets );
 
 		const status = el( 'p', { class: 'fxip-status', 'aria-live': 'polite' } );
@@ -122,7 +146,7 @@
 		dialog.append( head, bar, status, grid, more, foot );
 		document.body.appendChild( dialog );
 
-		const parts = { title, input, siteBtn, allBtn, status, grid, more, none };
+		const parts = { title, input, siteBtn, ownBtn, allBtn, status, grid, more, none };
 		dialog.fxip = parts;
 
 		close.addEventListener( 'click', function () {
@@ -163,7 +187,7 @@
 				}
 			}
 		} );
-		[ siteBtn, allBtn ].forEach( function ( b ) {
+		[ siteBtn, ownBtn, allBtn ].forEach( function ( b ) {
 			b.addEventListener( 'click', function () {
 				state.set = b.getAttribute( 'data-set' );
 				state.limit = PAGE;
@@ -229,17 +253,36 @@
 
 	function matches( query ) {
 		const words = fold( query ).split( /\s+/ ).filter( Boolean );
-		const found = data.icons.filter( function ( i ) {
+		const all = function ( text ) {
 			return words.every( function ( w ) {
-				return i.hay.indexOf( w ) !== -1;
+				return text.indexOf( w ) !== -1;
 			} );
+		};
+		const found = data.icons.filter( function ( i ) {
+			return all( i.hay );
 		} );
 		const first = words[ 0 ] || '';
-		// Icons of the site first, then names that start with the query.
+		// Icons whose name or own keywords match (not only a tag) first, the
+		// icons of the site before the others, own icons before Lucide before
+		// Tabler, then names that start with the query.
+		const rank = function ( i ) {
+			return [
+				all( i.primary ) ? 0 : 1,
+				i.site ? 0 : 1,
+				SET_RANK[ i.set ] || 0,
+				0 === i.name.indexOf( first ) ? 0 : 1,
+			];
+		};
+		found.forEach( function ( i ) {
+			i.rank = rank( i );
+		} );
 		return found.sort( function ( a, b ) {
-			const sa = ( a.site ? 0 : 2 ) + ( 0 === a.name.indexOf( first ) ? 0 : 1 );
-			const sb = ( b.site ? 0 : 2 ) + ( 0 === b.name.indexOf( first ) ? 0 : 1 );
-			return sa - sb || ( a.name < b.name ? -1 : 1 );
+			for ( let k = 0; k < a.rank.length; k++ ) {
+				if ( a.rank[ k ] !== b.rank[ k ] ) {
+					return a.rank[ k ] - b.rank[ k ];
+				}
+			}
+			return a.name < b.name ? -1 : 1;
 		} );
 	}
 
@@ -250,22 +293,24 @@
 		if ( '' !== query ) {
 			list = matches( query );
 		} else {
-			list = 'site' === state.set ? data.site : data.icons;
+			list = { site: data.site, own: data.own }[ state.set ] || data.icons;
 		}
 		p.siteBtn.setAttribute( 'aria-pressed', String( '' === query && 'site' === state.set ) );
+		p.ownBtn.setAttribute( 'aria-pressed', String( '' === query && 'own' === state.set ) );
 		p.allBtn.setAttribute( 'aria-pressed', String( '' === query && 'all' === state.set ) );
 
 		const shown = list.slice( 0, state.limit );
 		const frag = document.createDocumentFragment();
 		shown.forEach( function ( i ) {
-			const value = PREFIX + i.name;
+			const value = i.value;
+			const setName = ( t.setNames || {} )[ i.set ] || i.set;
 			const li = el( 'li' );
 			const btn = el( 'button', {
 				type: 'button',
-				class: 'fxip-i' + ( i.site ? ' fxip-i--site' : '' ),
+				class: 'fxip-i' + ( i.site ? ' fxip-i--site' : '' ) + ( 'flexium' === i.set ? ' fxip-i--own' : '' ),
 				'data-v': value,
-				title: i.name,
-				'aria-label': i.name + ( i.site ? ' (' + ( t.onSite || '' ) + ')' : '' ),
+				title: i.name + ' · ' + setName,
+				'aria-label': i.name + ' (' + setName + ( i.site ? ', ' + ( t.onSite || '' ) : '' ) + ')',
 			} );
 			if ( value === state.value ) {
 				btn.classList.add( 'is-current' );
@@ -286,7 +331,7 @@
 	}
 
 	function choose( value ) {
-		const icon = data.byName[ value.slice( PREFIX.length ) ];
+		const icon = data.byValue[ value ];
 		const done = state && state.onSelect;
 		dialog.close();
 		if ( icon && done ) {
@@ -320,15 +365,17 @@
 				return;
 			}
 			p.siteBtn.textContent = fmt( t.site, d.site.length );
+			p.ownBtn.textContent = fmt( t.own, d.own.length );
 			p.allBtn.textContent = fmt( t.all, d.icons.length );
-			// The current icon is not on the site list: start with all icons.
-			if ( state.value && ! ( d.byName[ state.value.slice( PREFIX.length ) ] || {} ).site ) {
-				state.set = 'all';
+			// The current icon is not on the site list: start with its set.
+			const current = d.byValue[ state.value ];
+			if ( state.value && ! ( current || {} ).site ) {
+				state.set = current && 'flexium' === current.set ? 'own' : 'all';
 			}
 			render();
-			const current = p.grid.querySelector( '.is-current' );
-			if ( current ) {
-				current.scrollIntoView( { block: 'center' } );
+			const shown = p.grid.querySelector( '.is-current' );
+			if ( shown ) {
+				shown.scrollIntoView( { block: 'center' } );
 			}
 		} ).catch( function () {
 			p.status.textContent = t.error || '';
@@ -337,7 +384,7 @@
 
 	function svg( value, size ) {
 		return load().then( function ( d ) {
-			const icon = d.byName[ String( value ).slice( PREFIX.length ) ];
+			const icon = d.byValue[ String( value ) ];
 			return icon ? svgMarkup( icon.inner, size || 24 ) : '';
 		} );
 	}

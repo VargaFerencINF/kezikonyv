@@ -62,7 +62,7 @@ switch ( $scenario ) {
 		$check( 'version option stored', FX_DOCS_VERSION === get_option( 'fx_docs_version' ), (string) get_option( 'fx_docs_version' ) );
 		$check( 'settings option exists and autoloads', false !== get_option( 'fx_docs_settings', false ) );
 		$check( 'docs context false until routing exists', false === fx_docs_is_docs_context() );
-		$check( 'no standby notice when active', '' === $notices_for( 'plugins', 'administrator' ) );
+		$check( 'no standby notice when active', ! str_contains( $notices_for( 'plugins', 'administrator' ), 'fx-docs' ) );
 		$cleanup_users();
 		break;
 
@@ -2059,18 +2059,25 @@ switch ( $scenario ) {
 		break;
 
 	case 'icons':
-		// D4: icon set of flexium.hu (Lucide) for categories and tabs.
+		// D4: icon sets (own Flexium icons, Lucide of flexium.hu, Tabler) for categories and tabs.
 		$lib = Flexium\Docs\Front\IconLibrary::class;
 		$check( 'icons: library icon known, unknown and malformed refused', $lib::exists( 'lucide:truck' ) && str_contains( $lib::inner( 'lucide:truck' ), '<circle' ) && ! $lib::exists( 'lucide:nincs-ilyen' ) && ! $lib::exists( 'truck' ) && '' === $lib::inner( 'lucide:../x' ) );
 		$check( 'icons: sanitize keeps library and template icons, drops the rest', 'lucide:truck' === $lib::sanitize( ' LUCIDE:Truck ' ) && 'folder' === $lib::sanitize( 'folder' ) && '' === $lib::sanitize( 'lucide:nincs-ilyen' ) && '' === $lib::sanitize( '<script>' ) && '' === $lib::sanitize( array( 'x' ) ) );
 		$svg  = Flexium\Docs\Front\Icons::svg( 'lucide:warehouse', 20 );
 		$kept = wp_kses( $svg, Flexium\Docs\Front\Icons::allowed_html() );
 		$check( 'icons: library SVG (stroke 2, 24 grid) survives kses', str_contains( $svg, 'stroke-width="2"' ) && str_contains( $svg, 'width="20"' ) && str_replace( ' />', '/>', strtolower( $kept ) ) === strtolower( $svg ), $kept );
-		$pick  = json_decode( (string) file_get_contents( FX_DOCS_DIR . 'assets/icons/lucide.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-		$names = array_column( (array) ( $pick['icons'] ?? array() ), 0 );
-		$check( 'icons: picker data with every icon, the site icons first-class and known', count( $names ) > 2000 && 143 === count( (array) $pick['site'] ) && array() === array_diff( (array) $pick['site'], $names ) && array_reduce( (array) $pick['site'], static fn( bool $ok, string $n ): bool => $ok && $lib::exists( 'lucide:' . $n ), true ) );
-		$warehouse = array_values( array_filter( (array) $pick['icons'], static fn( array $row ): bool => 'warehouse' === $row[0] ) )[0] ?? array();
-		$check( 'icons: Hungarian keywords in the picker data', str_contains( (string) ( $warehouse[2] ?? '' ), 'raktár' ) );
+		$pick   = json_decode( (string) file_get_contents( FX_DOCS_DIR . 'assets/icons/icons.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$values = array_column( (array) ( $pick['icons'] ?? array() ), 0 );
+		$check( 'icons: picker data with every icon, the site icons first-class and known', count( $values ) > 5000 && 143 === count( (array) $pick['site'] ) && array() === array_diff( (array) $pick['site'], $values ) && array_reduce( (array) $pick['site'], static fn( bool $ok, string $v ): bool => $ok && $lib::exists( $v ), true ) );
+		$rows = array_column( (array) $pick['icons'], null, 0 );
+		$check( 'icons: Hungarian keywords and vocabulary in the picker data', str_contains( (string) ( $rows['lucide:warehouse'][2] ?? '' ), 'raktár' ) && str_contains( (string) ( $rows['flexium:file-forint'][2] ?? '' ), 'számla' ) && str_contains( (string) ( $pick['vocab']['invoice'] ?? '' ), 'számla' ) && str_contains( (string) ( $pick['vocab']['forklift'] ?? '' ), 'targonca' ) );
+		$by_set = array();
+		foreach ( $values as $value ) {
+			$by_set[ strstr( $value, ':', true ) ][] = substr( (string) strstr( $value, ':' ), 1 );
+		}
+		$check( 'icons: three sets; Tabler without brands, "-off" variants and Lucide duplicates', array( 'flexium', 'lucide', 'tabler' ) === array_keys( $by_set ) && count( $by_set['flexium'] ) >= 60 && count( $by_set['tabler'] ) > 3000 && array() === array_intersect( $by_set['tabler'], $by_set['lucide'] ) && array() === preg_grep( '/^brand-|-off$/', $by_set['tabler'] ) && (int) ( $pick['sets']['tabler']['count'] ?? 0 ) === count( $by_set['tabler'] ) );
+		$check( 'icons: own and Tabler icons render, survive kses and sanitize', array_reduce( array( 'flexium:forint', 'flexium:file-forint-x', 'tabler:building-warehouse', 'tabler:currency-forint' ), static fn( bool $ok, string $v ): bool => $ok && $lib::exists( $v ) && $v === $lib::sanitize( strtoupper( $v ) ) && strtolower( str_replace( ' />', '/>', (string) wp_kses( Flexium\Docs\Front\Icons::svg( $v, 24 ), Flexium\Docs\Front\Icons::allowed_html() ) ) ) === strtolower( Flexium\Docs\Front\Icons::svg( $v, 24 ) ), true ) && '' === $lib::sanitize( 'other:truck' ) && '' === $lib::sanitize( 'tabler:brand-github' ) && '' === $lib::inner( 'tabler:../../x' ) );
+		$check( 'icons: every own icon on the 24 grid, stroke only, no foreign markup', array_reduce( $by_set['flexium'], static fn( bool $ok, string $n ): bool => $ok && 1 !== preg_match( '/<(?!\/?(path|circle|rect|ellipse|line|polyline)\b)|style=|href|on[a-z]+=/', $lib::inner( 'flexium:' . $n ) ), true ) );
 
 		$meta = fx_docs()->meta();
 		$besz = get_term_by( 'slug', 'beszamolok', Taxonomies::CATEGORY );

@@ -44,6 +44,8 @@ final class IconPicker {
 					/* translators: %d: number of icons. */
 					'site'        => __( 'Used on the website (%d)', 'flexium-docs' ),
 					/* translators: %d: number of icons. */
+					'own'         => __( 'Flexium icons (%d)', 'flexium-docs' ),
+					/* translators: %d: number of icons. */
 					'all'         => __( 'All icons (%d)', 'flexium-docs' ),
 					'onSite'      => __( 'used on the website', 'flexium-docs' ),
 					'icons'       => __( 'Icons', 'flexium-docs' ),
@@ -53,7 +55,12 @@ final class IconPicker {
 					'none'        => __( 'No icon found. Try another word, in Hungarian or English.', 'flexium-docs' ),
 					'loading'     => __( 'Loading the icons…', 'flexium-docs' ),
 					'error'       => __( 'The icons could not be loaded. Reload the page and try again.', 'flexium-docs' ),
-					'note'        => __( 'Lucide icon set, the same as on the pages of the website. Marked: used on the website.', 'flexium-docs' ),
+					'note'        => __( 'Flexium: own icons for our topics. Lucide: the set of the website pages. Tabler: more icons in the same style. Marked: used on the website.', 'flexium-docs' ),
+					'setNames'    => array(
+						'flexium' => __( 'Flexium', 'flexium-docs' ),
+						'lucide'  => 'Lucide',
+						'tabler'  => 'Tabler',
+					),
 				),
 			)
 		);

@@ -1,0 +1,254 @@
+{
+	"approx-up": {
+		"hu": "kerekítés kerekítési különbözet felfelé kerekítés árak kerekítése",
+		"en": "rounding round up"
+	},
+	"balance-sheet": {
+		"hu": "mérleg eszközök források aktív passzív főkönyvi kivonat összesítő",
+		"en": "balance sheet assets liabilities"
+	},
+	"banknote-forint": {
+		"hu": "bankjegy forint ft pénz készpénz címlet fizetés",
+		"en": "banknote cash money bill"
+	},
+	"barcode-hash": {
+		"hu": "sorozatszám gyári szám egyedi azonosító vonalkód",
+		"en": "serial number barcode"
+	},
+	"book-lock": {
+		"hu": "évzárás zárás lezárt év könyvzárás eredményszámlák zárása",
+		"en": "year end closing lock"
+	},
+	"book-t": {
+		"hu": "főkönyv számlarend könyvelés főkönyvi szám könyvelési napló",
+		"en": "general ledger accounts"
+	},
+	"braces-arrows": {
+		"hu": "api integráció interfész adatkapcsolat összekapcsolás",
+		"en": "api integration interface"
+	},
+	"calendar-forint": {
+		"hu": "fizetési határidő fizetési feltétel esedékesség lejárat forint naptár",
+		"en": "due date payment terms"
+	},
+	"calendar-lock": {
+		"hu": "zárolás időszak zárás lezárt időszak könyvelési időszak",
+		"en": "period lock closed"
+	},
+	"cash-register": {
+		"hu": "pénztár pénztárgép kassza házipénztár pénztári tétel",
+		"en": "cash register till"
+	},
+	"cash-register-lock": {
+		"hu": "pénztár zárás napi zárás pénztárzárás pénztár jelentés",
+		"en": "cash close"
+	},
+	"chart-forecast": {
+		"hu": "előrejelzés értékesítési előrejelzés tervezés trend várható",
+		"en": "forecast trend plan"
+	},
+	"clipboard-package": {
+		"hu": "leltár leltározás készletfelvétel készletellenőrzés",
+		"en": "stock count inventory"
+	},
+	"coins-forint": {
+		"hu": "érme érmék forint pénz aprópénz címletek pénztár",
+		"en": "coins money cash change"
+	},
+	"database-in": {
+		"hu": "migráció import adatimport betöltés adatátvétel",
+		"en": "migration import"
+	},
+	"database-out": {
+		"hu": "migráció export adatexport kimentés adatátadás",
+		"en": "migration export"
+	},
+	"database-user": {
+		"hu": "adat-tulajdon adattulajdonos jogosultság adatkezelés saját adat",
+		"en": "data ownership"
+	},
+	"exchange-forint": {
+		"hu": "árfolyam valuta deviza euró átváltás pénznem árfolyamkülönbözet",
+		"en": "exchange rate currency euro convert"
+	},
+	"file-flask": {
+		"hu": "receptúra recept anyagjegyzék összetétel gyártás",
+		"en": "recipe bill of materials formula"
+	},
+	"file-forint": {
+		"hu": "számla kimenő számla bizonylat forint pénzügyi bizonylat",
+		"en": "invoice document money"
+	},
+	"file-forint-clock": {
+		"hu": "előleg előlegszámla előleg kezelés késedelem lejárt számla",
+		"en": "advance invoice due"
+	},
+	"file-forint-in": {
+		"hu": "bejövő számla szállítói számla beérkező bizonylat",
+		"en": "incoming invoice supplier"
+	},
+	"file-forint-out": {
+		"hu": "kimenő számla vevői számla kiállított bizonylat",
+		"en": "outgoing invoice customer"
+	},
+	"file-forint-pen": {
+		"hu": "helyesbítő számla módosító számla javítás korrekció",
+		"en": "credit note correction"
+	},
+	"file-forint-send": {
+		"hu": "online számla adatszolgáltatás nav beküldés számla küldés",
+		"en": "online invoice report send"
+	},
+	"file-forint-x": {
+		"hu": "stornó sztornó számla érvénytelenítés stornózás törlés",
+		"en": "cancel invoice void"
+	},
+	"file-hash": {
+		"hu": "iktatás iktatószám sorszám számkör azonosító bizonylatszám",
+		"en": "number registry sequence"
+	},
+	"file-plus-minus": {
+		"hu": "eredménykimutatás eredmény bevétel ráfordítás nyereség veszteség",
+		"en": "income statement profit loss"
+	},
+	"forint": {
+		"hu": "forint ft pénz összeg ár érme fizetés pénznem huf",
+		"en": "currency money huf coin"
+	},
+	"forint-sign": {
+		"hu": "forint ft jel pénznem pénz ár összeg huf",
+		"en": "currency sign money huf"
+	},
+	"hand-percent": {
+		"hu": "jutalék kedvezmény engedmény százalék provízió jutalék csoport",
+		"en": "commission discount percent"
+	},
+	"hand-truck": {
+		"hu": "komissió komissiózás árumozgatás anyagmozgatás kézikocsi raktári mozgás",
+		"en": "hand truck picking move"
+	},
+	"high-bay": {
+		"hu": "magasraktár raktárpolc polc állvány tárhely raktárhely",
+		"en": "high bay rack shelving"
+	},
+	"history-forint": {
+		"hu": "ártörténet korábbi árak árváltozás múlt előzmény forint",
+		"en": "price history past"
+	},
+	"id-card-check": {
+		"hu": "adószám ellenőrzés partner ellenőrzés cégadat azonosítás nav eu adószám",
+		"en": "tax number check verify company"
+	},
+	"landmark-forint": {
+		"hu": "bank forint pénzintézet banki számla saját bank",
+		"en": "bank money institution"
+	},
+	"message-forint": {
+		"hu": "árajánlat ajánlat ár egyeztetés kimenő ajánlat vevői ajánlat",
+		"en": "quote offer price"
+	},
+	"package-clock": {
+		"hu": "szavatosság lejárat minőségmegőrzés szavatossági idő garancia lejárat",
+		"en": "shelf life expiry"
+	},
+	"package-fast": {
+		"hu": "futár futárszolgálat expressz csomagküldés kézbesítés",
+		"en": "courier express delivery"
+	},
+	"package-forint": {
+		"hu": "készletérték készletértékelés raktárérték értékelés cikk érték",
+		"en": "stock value valuation"
+	},
+	"package-hash": {
+		"hu": "sarzs sarzsszám tételszám gyártási szám lot batch",
+		"en": "batch lot number"
+	},
+	"package-undo": {
+		"hu": "visszáru vevői visszáru visszaküldés reklamáció",
+		"en": "return goods"
+	},
+	"pallet": {
+		"hu": "raklap göngyöleg rakomány áru csomag rakodás",
+		"en": "pallet load goods"
+	},
+	"pda": {
+		"hu": "pda kézi terminál android vonalkódolvasó adatgyűjtő mobil raktár",
+		"en": "handheld terminal scanner"
+	},
+	"receipt-forint": {
+		"hu": "nyugta számla bizonylat forint pénztárbizonylat blokk",
+		"en": "receipt invoice bill"
+	},
+	"receipt-percent": {
+		"hu": "áfa adó adókulcs százalék áfa bizonylat áfatípus bevallás",
+		"en": "vat tax rate percent"
+	},
+	"recycle-box": {
+		"hu": "epr kiterjesztett gyártói felelősség termékdíj csomagolás újrahasznosítás",
+		"en": "epr recycling packaging"
+	},
+	"revaluation-forint": {
+		"hu": "árfolyam-átértékelés átértékelés újraértékelés devizás forint frissítés",
+		"en": "revaluation currency refresh"
+	},
+	"stairs-flag": {
+		"hu": "projekt fázis mérföldkő ütemezés előrehaladás bevezetés fázisai cél",
+		"en": "project phase milestone"
+	},
+	"stock-card": {
+		"hu": "készletkarton cikk karton készlet kimutatás cikkadatlap",
+		"en": "stock card item sheet"
+	},
+	"t-account": {
+		"hu": "főkönyvi karton t-számla tartozik követel könyvelés számla",
+		"en": "t account ledger debit credit"
+	},
+	"table-search": {
+		"hu": "lefúrás lefúrásos technológia részletek keresés táblázat beszámoló elemzés",
+		"en": "drill down table search"
+	},
+	"tag-barcode": {
+		"hu": "leltári címke tárgyi eszköz leltári szám eszköz címke azonosító",
+		"en": "asset tag inventory label"
+	},
+	"tag-forint": {
+		"hu": "ár árcímke forint árazás eladási ár cikk ár",
+		"en": "price tag money"
+	},
+	"tag-hash": {
+		"hu": "vtsz szj vámtarifaszám besorolás kód termékkód",
+		"en": "customs tariff code"
+	},
+	"truck-check": {
+		"hu": "ekáer áruforgalom ellenőrzés közúti szállítás bejelentés",
+		"en": "transport control check"
+	},
+	"truck-document": {
+		"hu": "szállítólevél fuvarlevél szállítás kiszállítás szállítási mód",
+		"en": "delivery note waybill"
+	},
+	"user-forint": {
+		"hu": "pénztáros fizető vevő partner folyószámla munkabér jutalék forint",
+		"en": "cashier payer customer account"
+	},
+	"user-key": {
+		"hu": "jogosultság felhasználói jogosultság hozzáférés szerepkör licenc",
+		"en": "user rights access"
+	},
+	"wallet-forint": {
+		"hu": "pénztárca forint fizetés egyenleg pénz kiadás",
+		"en": "wallet payment balance"
+	},
+	"warehouse-in": {
+		"hu": "anyagbevételezés bevételezés beérkezés bejövő szállítólevél raktárba",
+		"en": "goods receipt inbound"
+	},
+	"warehouse-out": {
+		"hu": "anyagkiadás kiadás kiszállítás kimenő szállítólevél raktárból",
+		"en": "goods issue outbound"
+	},
+	"warehouse-transfer": {
+		"hu": "raktárközi mozgás telephelyközi árumozgatás áthelyezés raktárak között",
+		"en": "stock transfer warehouses"
+	}
+}
