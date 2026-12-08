@@ -61,3 +61,5 @@ git archive --format=zip --prefix=flexium-docs/ -o flexium-docs.zip HEAD   # rel
 ```
 
 GitHub release: bump the version (plugin header + `FX_DOCS_VERSION`), write `docs/releases/v{version}.md` (Hungarian release text), push; the user starts Actions → Release → Run workflow (`.github/workflows/release.yml` creates the tag, the zip and the release). This session cannot push tags or create releases (GitHub 403).
+
+**Always** end every report of a new version with the direct link to start the release, and the branch to choose: https://github.com/VargaFerencINF/kezikonyv/actions/workflows/release.yml ("Run workflow" on the development branch).
