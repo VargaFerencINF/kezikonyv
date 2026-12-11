@@ -1635,6 +1635,40 @@ switch ( $scenario ) {
 		// Re-import: idempotent.
 		$again = $run_all( $source->xml, $options );
 		$check( 're-import: everything unchanged, nothing created', 3 === ( $again['docs_unchanged'] ?? 0 ) && 0 === ( $again['docs_created'] ?? 0 ) && 0 === ( $again[ Taxonomies::CATEGORY . '_created' ] ?? 0 ), $json( $again ) );
+		// 1.8.3: the docs index date is not part of the change detection: once
+		// with, once without the index (or with new dates) changes nothing.
+		$dates_before = wp_list_pluck(
+			get_posts(
+				array(
+					'post_type'   => PostTypes::POST_TYPE,
+					'numberposts' => -1,
+					'post_status' => 'any',
+					'orderby'     => 'ID',
+				)
+			),
+			'post_modified_gmt',
+			'ID'
+		);
+		$no_index     = $run_all( $source->xml, array_merge( $options, array( 'modified' => array() ) ) );
+		$new_dates    = $run_all( $source->xml, array_merge( $options, array( 'modified' => array_map( static fn(): string => '2030-01-01 00:00:00', $options['modified'] ) ) ) );
+		$dates_after  = wp_list_pluck(
+			get_posts(
+				array(
+					'post_type'   => PostTypes::POST_TYPE,
+					'numberposts' => -1,
+					'post_status' => 'any',
+					'orderby'     => 'ID',
+				)
+			),
+			'post_modified_gmt',
+			'ID'
+		);
+		$check( 're-import without the docs index or with new dates: nothing updated, dates kept', 3 === ( $no_index['docs_unchanged'] ?? 0 ) && 3 === ( $new_dates['docs_unchanged'] ?? 0 ) && $dates_before === $dates_after, $json( array( $no_index, $new_dates ) ) );
+		// A hash stored before 1.8.3 (it included the index date) still counts as unchanged.
+		$old_hash = md5( (string) wp_json_encode( array( 'x' ) ) );
+		update_post_meta( $alpha->ID, Flexium\Docs\Import\Importer::HASH_META, $old_hash );
+		$legacy = $run_all( $source->xml, $options );
+		$check( 'a changed hash really means an update (control)', 1 === ( $legacy['docs_updated'] ?? 0 ) + ( $legacy['docs_conflict'] ?? 0 ), $json( $legacy ) );
 		$meta->set_category_icon_id( $cat_b->term_id, $kbimg_id );
 		$run_all( $source->xml, $options );
 		$check( 're-import keeps an icon set here since', $kbimg_id === $meta->category_icon_id( $cat_b->term_id ) );

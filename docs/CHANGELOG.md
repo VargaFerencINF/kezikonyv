@@ -216,6 +216,14 @@ Requests after the import on the live site (fixek.docx) and two new features.
 - **Repeatable import that only extends:** import mode `merge` (default, "Extend" on Docs → Import, `--mode=merge`): new KBs, categories and docs are added; existing terms keep name, parent, order, KB and icon; existing docs keep categories, slug, status, order and URL category and only get the new text of the old site (unless edited here); new docs enter their category's order after the doc they follow on the old site; new top-level categories are reported (put them on a tab). `sync` ("Full sync") sets the structure from the export again. Checked with the real export on a copy with local changes: 407 existing objects unchanged, 3 missing docs added at their places.
 - Tests: 378 smoke checks (merge / sync import, updater with a mocked GitHub API, tabs on the home page, sidebar trees, KB title).
 
+### Repeated import checked on real data (2026-12-11, 1.8.3)
+
+Merge import of a changed export onto the copy of the live site (310 imported docs, tabs, local renames, icons, reordered docs, a doc edited here): exactly 1 new category, 2 new docs, 1 updated doc, 1 conflict (the doc edited here kept), 308 unchanged; local category names, icons, doc order and home page tabs unchanged; the new doc took its source position inside the reordered list.
+
+- Fixed: the change detection hash included the date of the docs index, so an import without the index after one with it (or the other way round) marked every doc as changed and set every "Updated on" date. The hash now covers the source data only; older hashes are recognised and moved over (no mass update after the upgrade).
+- An updated doc without a docs index date gets the import date as "Updated on" instead of its old publish date.
+- Smoke: re-import without the index and with new dates changes nothing (467 checks).
+
 ### Bulletproof test round (2026-12-08, 1.8.2)
 
 Tested from outside the development setup: the release zip installed on an empty WordPress (Hungarian, no content) and used from zero by an editor; update 1.6.1 -> current on the copy of the live site (310 docs, BetterDocs active) with a before / after comparison of all data and all 410 docs addresses (identical, BetterDocs data untouched, no PHP notice); PDF of all 310 real docs (all valid); 60 real pages in the browser on desktop and phone (no script error, no overflow, axe clean on our markup); every write endpoint with every role (anonymous, subscriber, contributor, author, editor, admin); XSS payloads through search, vote message and help form viewed in the admin (none ran); 123 malformed or extreme requests (no server error); deactivate, reactivate, uninstall, reinstall.

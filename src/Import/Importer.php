@@ -179,7 +179,7 @@ final class Importer {
 				continue;
 			}
 			$existing = $this->find_doc( $item, $post_map );
-			$state    = null === $existing ? 'create' : $this->doc_state( $existing, $this->hash( $item, $options ), (bool) $options['force'] );
+			$state    = null === $existing ? 'create' : $this->doc_state( $existing, $this->hash( $item ), (bool) $options['force'], $this->legacy_hashes( $item, $options, $existing ) );
 			++$report['docs'][ $state ];
 			$report['links']  += preg_match_all( '/\[link_from_postid\b/', $item['content'] );
 			$report['images'] += preg_match_all( '#<img[^>]+src=["\']https?://' . preg_quote( $host, '#' ) . '/wp-content/uploads/#i', $item['content'] );
@@ -216,7 +216,7 @@ final class Importer {
 			}
 		}
 		if ( array() === $options['modified'] ) {
-			$report['warnings'][] = __( 'The export has no modification dates: the "Updated on" date of the docs will be their publish date. Add a docs index CSV (id, modified) to keep the real dates.', 'flexium-docs' );
+			$report['warnings'][] = __( 'The export has no modification dates: the "Updated on" date of new docs will be their publish date, of updated docs the date of the import. Add a docs index CSV (id, modified) to keep the real dates.', 'flexium-docs' );
 		}
 		if ( $report['new_roots'] > 0 ) {
 			/* translators: %d: number of categories. */
@@ -581,12 +581,15 @@ final class Importer {
 
 		foreach ( $items as $item ) {
 			$existing = $this->find_doc( $item, $post_map );
-			$hash     = $this->hash( $item, $options );
+			$hash     = $this->hash( $item );
 			if ( null !== $existing && PostTypes::POST_TYPE !== $existing->post_type ) {
 				$existing = null; // Never touch anything but our own docs.
 			}
 			if ( null !== $existing ) {
-				$state = $this->doc_state( $existing, $hash, (bool) $options['force'] );
+				$state = $this->doc_state( $existing, $hash, (bool) $options['force'], $this->legacy_hashes( $item, $options, $existing ) );
+				if ( 'unchanged' === $state ) {
+					update_post_meta( $existing->ID, self::HASH_META, $hash ); // Moves an old hash to the current one.
+				}
 				if ( 'unchanged' === $state || 'conflict' === $state ) {
 					// Sync: the source sets the place of an unchanged doc again.
 					if ( 'unchanged' === $state && ! $merge ) {
@@ -649,9 +652,11 @@ final class Importer {
 				update_post_meta( $id, '_fx_docs_views', $views );
 			}
 
-			// Modification date: from the docs index, else the publish date.
+			// Modification date: from the docs index, else the publish date for
+			// a new doc; an updated doc without index date keeps "now" (it did
+			// change, the publish date would be too old).
 			$modified = (string) ( $options['modified'][ (int) $item['id'] ] ?? '' );
-			$modified = '' !== $modified ? $modified : (string) $item['date_gmt'];
+			$modified = '' !== $modified || null !== $existing ? $modified : (string) $item['date_gmt'];
 			if ( preg_match( '/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/', $modified ) && '0000-00-00 00:00:00' !== $modified ) {
 				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- wp_update_post() always sets "now".
 				$wpdb->update(
@@ -967,45 +972,79 @@ final class Importer {
 	/**
 	 * Hash of the source data of a doc (detects changes on re-import).
 	 *
-	 * @param array<string, mixed> $item    Source doc.
-	 * @param array<string, mixed> $options Options.
+	 * The modification date of the docs index is not part of it: a source that
+	 * only got re-saved, or an import once with and once without the index,
+	 * is not a change.
+	 *
+	 * @param array<string, mixed> $item            Source doc.
+	 * @param string|null          $legacy_modified Date for the pre-1.8.3 hash (null: current hash).
 	 */
-	private function hash( array $item, array $options ): string {
+	private function hash( array $item, ?string $legacy_modified = null ): string {
 		$meta = array_filter( (array) $item['meta'], static fn( $key ): bool => self::copied( (string) $key ), ARRAY_FILTER_USE_KEY );
 		ksort( $meta );
 		$terms = (array) $item['terms'];
 		ksort( $terms );
 		$eol = static fn( string $text ): string => str_replace( array( "\r\n", "\r" ), "\n", $text );
 
-		return md5(
-			(string) wp_json_encode(
-				array(
-					$item['title'],
-					$item['slug'],
-					$eol( (string) $item['content'] ),
-					$eol( (string) $item['excerpt'] ),
-					$item['status'],
-					$item['date_gmt'],
-					$item['menu_order'],
-					$item['password'],
-					$terms,
-					$meta,
-					$options['modified'][ (int) $item['id'] ] ?? '',
-				)
+		$data = array(
+			$item['title'],
+			$item['slug'],
+			$eol( (string) $item['content'] ),
+			$eol( (string) $item['excerpt'] ),
+			$item['status'],
+			$item['date_gmt'],
+			$item['menu_order'],
+			$item['password'],
+			$terms,
+			$meta,
+		);
+		if ( null !== $legacy_modified ) {
+			// Hashes stored before 1.8.3 also covered the date of the docs
+			// index, so importing once with and once without the index made
+			// every doc look changed.
+			$data[] = $legacy_modified;
+		}
+
+		return md5( (string) wp_json_encode( $data ) );
+	}
+
+	/**
+	 * Pre-1.8.3 hashes of a source doc (they included the docs index date):
+	 * with the date of this run, without any date, and with the date stored
+	 * at the last import.
+	 *
+	 * @param array<string, mixed> $item     Source doc.
+	 * @param array<string, mixed> $options  Options.
+	 * @param WP_Post              $existing Existing doc.
+	 * @return string[]
+	 */
+	private function legacy_hashes( array $item, array $options, WP_Post $existing ): array {
+		$dates = array_unique(
+			array(
+				(string) ( $options['modified'][ (int) $item['id'] ] ?? '' ),
+				'',
+				(string) get_post_meta( $existing->ID, self::MODIFIED_META, true ),
 			)
 		);
+
+		return array_map( fn( string $date ): string => $this->hash( $item, $date ), $dates );
 	}
 
 	/**
 	 * State of an existing doc: update, unchanged or conflict.
 	 *
-	 * @param WP_Post $doc   Existing doc.
-	 * @param string  $hash  Source hash.
-	 * @param bool    $force Overwrite local edits.
+	 * @param WP_Post  $doc   Existing doc.
+	 * @param string   $hash  Source hash.
+	 * @param bool     $force  Overwrite local edits.
+	 * @param string[] $legacy Pre-1.8.3 hashes of the same source data.
 	 */
-	private function doc_state( WP_Post $doc, string $hash, bool $force ): string {
-		if ( (string) get_post_meta( $doc->ID, self::HASH_META, true ) === $hash && ! $force ) {
+	private function doc_state( WP_Post $doc, string $hash, bool $force, array $legacy = array() ): string {
+		$stored = (string) get_post_meta( $doc->ID, self::HASH_META, true );
+		if ( ! $force && $stored === $hash ) {
 			return 'unchanged';
+		}
+		if ( ! $force && '' !== $stored && in_array( $stored, $legacy, true ) ) {
+			return 'unchanged'; // Same source data under the pre-1.8.3 hash.
 		}
 		$imported = (string) get_post_meta( $doc->ID, self::MODIFIED_META, true );
 		if ( ! $force && '' !== $imported && $imported !== $doc->post_modified_gmt ) {

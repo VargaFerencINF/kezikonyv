@@ -28,6 +28,7 @@ Phase plan from `docs/PROJECT-BRIEF.md`, with the changes decided since (reasons
 | 1.8.0 | More icons | done | Own icon set "Flexium" (63 icons for Forint, invoices, stock, cash desk, ledger) in the style of Lucide, Tabler Icons bundled next to Lucide, Hungarian search for all 5789 icons. |
 | 1.8.1 | Editor walkthrough | done | Whole plugin tried with the editor role; fixed "Preview changes" of published docs, new check for a category of another knowledge base, "doc" in the notices, order screen feedback at the list ends. |
 | 1.8.2 | Bulletproof test round | done | Fresh install from the zip, update on the live copy with full data comparison, all real PDFs, browser checks on real pages, roles, XSS and malformed requests, uninstall / reinstall. Fixed: uninstall kept content but dropped its structure, `&` in names, relative images (new check with fix), preflight false alarm. |
+| 1.8.3 | Repeated import on real data | done | Merge import of a changed export checked on the live copy (structure built here kept, news added, edited docs protected); fixed the change detection that marked every doc as changed when the docs index was used only once. |
 
 ## Open decisions
 
