@@ -71,7 +71,8 @@ The import can be repeated at any time with a newer export: changed docs are upd
 
 ## 6. After the switch
 
-- Search Console: submit the sitemap (`/wp-sitemap.xml` or Yoast's `/sitemap_index.xml`), watch coverage and 404s for a week.
+- W3 Total Cache: Performance → "Empty all caches" right after the switch (pages cached while BetterDocs answered on `/dokumentacio/` must not be served).
+- Sitemap: `/sitemap.xml` (Google XML Sitemaps) now lists `fx_doc-sitemap.xml`, `fx_doc_category-sitemap.xml`, `fx_knowledge_base-sitemap.xml` instead of the BetterDocs entries; nothing to tick or resubmit (same address). Search Console: watch coverage and 404s for a week.
 - A few searches, a "Hasznos volt?" vote and a help form message (the e-mail arrives).
 - Docs → Statistics: views and searches count from the switch.
 - After 30 days: delete the export and the docs index CSV.
