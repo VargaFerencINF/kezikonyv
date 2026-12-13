@@ -39,10 +39,13 @@ Status of the second list the user sent. KB / category as shown in the list;
 | 27 | Cikk-mértékegység törzs | Kézikönyv | Kód-definíciók | new (not in first list) |
 | 28 | Cikk helyettesítés | Kézikönyv | Kód-definíciók | new (not in first list) |
 | 29 | iktatás csatolható objektum | — | — | re-transferred |
+| 30 | Licenc szerződés | Kézikönyv | — | re-transferred (third list) |
+| 31 | Tárgyi eszköz csoport | Kézikönyv | — | re-transferred (third list) |
+| 32 | Terv szerinti értékcsökkenés számviteli törvény szerint | Kézikönyv | — | re-transferred (third list) |
+| 33 | Terven felüli értékcsökkenés számviteli törvény szerint | Kézikönyv | — | re-transferred (third list) |
 
-## In the first list, missing from the re-transferred list
+## Third list (2026-12-13)
 
-- Terven felüli értékcsökkenés számviteli törvény szerint
-- Terv szerinti értékcsökkenés számviteli törvény szerint
-- Tárgyi eszköz csoport
-- Licenc szerződés (not a real draft: published 2022, 441 views)
+All 28 titles of the first list are re-transferred. Rows 22, 23, 26, 27, 28
+(Polchelyek, Raktár-halmaz, Egyenlegközlő, Cikk-mértékegység törzs,
+Cikk helyettesítés) are not in the third list.
