@@ -14,6 +14,8 @@
 	<exclude-pattern>/tools/*</exclude-pattern>
 	<exclude-pattern>/docs/*</exclude-pattern>
 	<exclude-pattern>/lib/*</exclude-pattern>
+	<!-- Separate helper plugins with their own text domain (checked on their own). -->
+	<exclude-pattern>/extras/*</exclude-pattern>
 
 	<arg name="extensions" value="php"/>
 	<arg name="colors"/>

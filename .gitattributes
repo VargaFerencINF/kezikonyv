@@ -20,3 +20,4 @@
 /docs/screens        export-ignore
 /lib/composer.json   export-ignore
 /lib/composer.lock   export-ignore
+/extras             export-ignore
