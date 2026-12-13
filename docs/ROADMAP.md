@@ -31,6 +31,9 @@ Phase plan from `docs/PROJECT-BRIEF.md`, with the changes decided since (reasons
 | 1.8.3 | Repeated import on real data | done | Merge import of a changed export checked on the live copy (structure built here kept, news added, edited docs protected); fixed the change detection that marked every doc as changed when the docs index was used only once. |
 | 1.8.4 | Start over | done | Docs → Import "Start over" and `wp fx-docs reset-content`: removes all docs content of the plugin (BetterDocs untouched) for a clean final import. |
 | 1.8.5 | Google XML Sitemaps | done | The docs, categories and knowledge bases go into the global /sitemap.xml of flexium.hu (Google XML Sitemaps) after the switch, as BetterDocs now; nothing in test mode. |
+| go-live | Switch to /dokumentacio/ | done | 2026-12-13: final import, BetterDocs off, parallel mode off, menu items; W3TC purge. |
+| 1.8.6 | Link fixes after the go-live | done | Repeated import in parallel mode no longer breaks links to the test base; Docs → Check fixes all docs at once; fixed docs purged from the page cache. |
+| 1.8.7 | Image zoom with W3TC lazy load | done | Lightbox image created by JS so W3TC lazy load cannot hijack it on the first open. |
 
 ## Open decisions
 

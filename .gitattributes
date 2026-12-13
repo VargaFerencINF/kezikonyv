@@ -21,3 +21,5 @@
 /lib/composer.json   export-ignore
 /lib/composer.lock   export-ignore
 /extras             export-ignore
+/docs/PROJECT-MEMORY.md export-ignore
+/docs/NEXT-CHAT-PROMPT.md export-ignore
