@@ -2495,7 +2495,46 @@ switch ( $scenario ) {
 		wp_delete_post( $sentinel, true );
 		$wpdb->delete( $wpdb->term_taxonomy, array( 'term_id' => $bd_term ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		$wpdb->delete( $wpdb->terms, array( 'term_id' => $bd_term ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		// phpcs:enable
+		// phpcs:enable WordPress.DB.DirectDatabaseQuery
+		break;
+
+	case 'gxs':
+		// 1.8.5: Google XML Sitemaps integration (works on the filters alone).
+		$gxs                      = fx_docs()->service( 'compat_gxs' );
+		$settings                 = fx_docs()->settings();
+		$stored                   = array(
+			'sm_in_customtypes' => array( 'docs', PostTypes::POST_TYPE ),
+			'sm_in_tax'         => array( 'doc_category', Taxonomies::CATEGORY ),
+			'sm_b_exclude'      => array( 999999 ),
+		);
+		$doc_id                   = (int) get_posts(
+			array(
+				'post_type'   => PostTypes::POST_TYPE,
+				'numberposts' => 1,
+				'fields'      => 'ids',
+			)
+		)[0];
+		$stored['sm_b_exclude'][] = $doc_id;
+		$before                   = $settings->get( 'parallel_mode' );
+		$settings->update( array( 'parallel_mode' => false ) );
+		$live = $gxs->options( $stored );
+		$check( 'gxs: live mode adds the docs, KBs and indexable categories (not noindexed tags), keeps the rest', in_array( PostTypes::POST_TYPE, $live['sm_in_customtypes'], true ) && in_array( 'docs', $live['sm_in_customtypes'], true ) && in_array( Taxonomies::KB, $live['sm_in_tax'], true ) && in_array( Taxonomies::CATEGORY, $live['sm_in_tax'], true ) && ! in_array( Taxonomies::TAG, $live['sm_in_tax'], true ) && in_array( 'doc_category', $live['sm_in_tax'], true ), $json( $live ) );
+		$check( 'gxs: stored doc exclusions dropped (rebuilt from noindex on every build), others kept', array( 999999 ) === $live['sm_b_exclude'] );
+		update_post_meta( $doc_id, '_yoast_wpseo_meta-robots-noindex', '1' );
+		$check( 'gxs: Yoast noindex docs excluded, tags excluded as taxonomy', in_array( $doc_id, $gxs->exclude_post_ids( array( 5 ) ), true ) && in_array( 5, $gxs->exclude_post_ids( array( 5 ) ), true ) && in_array( Taxonomies::TAG, $gxs->exclude_taxonomies( array() ), true ) && array() === $gxs->exclude_post_types( array() ) );
+		delete_post_meta( $doc_id, '_yoast_wpseo_meta-robots-noindex' );
+		$check( 'gxs: doc back once its noindex is removed', ! in_array( $doc_id, $gxs->exclude_post_ids( array() ), true ) );
+		$settings->update( array( 'parallel_mode' => true ) );
+		$test = $gxs->options( $stored );
+		$check( 'gxs: parallel mode lists nothing of the docs, even when ticked', ! in_array( PostTypes::POST_TYPE, $test['sm_in_customtypes'], true ) && array( 'doc_category' ) === $test['sm_in_tax'] && array( PostTypes::POST_TYPE ) === $gxs->exclude_post_types( array() ) && array() === array_diff( array( Taxonomies::KB, Taxonomies::CATEGORY, Taxonomies::TAG ), $gxs->exclude_taxonomies( array() ) ) );
+		$settings->update( array( 'parallel_mode' => (bool) $before ) );
+		$cat = get_term_by( 'slug', 'penzugy', Taxonomies::CATEGORY );
+		$row = (object) array(
+			'term_id'  => $cat->term_id,
+			'taxonomy' => Taxonomies::CATEGORY,
+			'slug'     => $cat->slug,
+		);
+		$check( 'gxs: term links from raw rows are the docs URLs', get_term_link( $cat ) === apply_filters( 'term_link', home_url( '/?fx_doc_category=' . $cat->slug ), $row, Taxonomies::CATEGORY ) );
 		break;
 
 	default:

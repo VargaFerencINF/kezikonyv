@@ -216,6 +216,14 @@ Requests after the import on the live site (fixek.docx) and two new features.
 - **Repeatable import that only extends:** import mode `merge` (default, "Extend" on Docs → Import, `--mode=merge`): new KBs, categories and docs are added; existing terms keep name, parent, order, KB and icon; existing docs keep categories, slug, status, order and URL category and only get the new text of the old site (unless edited here); new docs enter their category's order after the doc they follow on the old site; new top-level categories are reported (put them on a tab). `sync` ("Full sync") sets the structure from the export again. Checked with the real export on a copy with local changes: 407 existing objects unchanged, 3 missing docs added at their places.
 - Tests: 378 smoke checks (merge / sync import, updater with a mocked GitHub API, tabs on the home page, sidebar trees, KB title).
 
+### Google XML Sitemaps (2026-12-13, 1.8.5)
+
+- The global `/sitemap.xml` of flexium.hu is made by Google XML Sitemaps 4.1.26 (not Yoast). New `Compat\GoogleXmlSitemaps` puts the docs there the way BetterDocs is listed now, with nothing to tick: live mode adds `fx_doc-sitemap.xml`, `fx_doc_category-sitemap.xml` and `fx_knowledge_base-sitemap.xml` (tags only when indexable), the docs root and the categories with docs only in sub-categories go into `sitemap-misc.xml`; parallel mode lists nothing of the docs even when ticked; Yoast noindex docs stay out (the doc ids Google XML Sitemaps saves into its own exclude list are dropped again, so removing a noindex brings a doc back); its sitemaps join the page cache purge.
+- Fixed: term links built from raw database rows (Google XML Sitemaps) were `?fx_doc_category=slug`; `Urls::filter_term_link()` now accepts them.
+- `wp fx-docs preflight` no longer fails on an active Google XML Sitemaps; CUTOVER.md says to keep it.
+- Checked on the copy of the live site with Google XML Sitemaps 4.1.26 set up like flexium.hu: parallel mode: index unchanged, no test page even when ticked; after the switch (BetterDocs off): the BetterDocs entries replaced by ours, 304 URLs (221 docs, 81 + 4 categories, 2 knowledge bases, docs root), all `/dokumentacio/...` and 200; 91 docs left out as noindexed in Yoast (90 BetterDocs docs are noindexed on the old site, its sitemap listed them anyway).
+- Smoke: scenario `gxs` (477 checks).
+
 ### Start over before the final import (2026-12-13, 1.8.4)
 
 - New: Docs → Import "Start over" (administrators; type the confirmation word) and `wp fx-docs reset-content [--dry-run] [--yes]` (`Import\ContentReset`): removes every doc of this plugin (all statuses, trash and revisions), every category, tag and knowledge base with their settings (home page tabs, icons, order), the statistics, the search log and index and the import state, so the next import starts from nothing. Kept: settings, synonym dictionary, media library, all BetterDocs data. Hook `fx_docs_content_reset`.

@@ -193,7 +193,15 @@ final class Urls implements Service {
 	 * @param string  $taxonomy Taxonomy.
 	 */
 	public function filter_term_link( $link, $term, $taxonomy ): string {
-		if ( ! $term instanceof WP_Term || ! $this->pretty() ) {
+		if ( ! $this->pretty() || ! in_array( $taxonomy, array( Taxonomies::KB, Taxonomies::CATEGORY, Taxonomies::TAG ), true ) ) {
+			return (string) $link;
+		}
+		if ( ! $term instanceof WP_Term && is_object( $term ) && isset( $term->term_id ) ) {
+			// Plain rows from plugins that query the terms table themselves
+			// (Google XML Sitemaps) reach get_term_link() too.
+			$term = get_term( (int) $term->term_id, (string) $taxonomy );
+		}
+		if ( ! $term instanceof WP_Term ) {
 			return (string) $link;
 		}
 

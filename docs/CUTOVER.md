@@ -25,7 +25,7 @@ Full backup of files and database (host panel or `wp db export`). Keep it until 
 2. Flexium Docs sees BetterDocs and switches to parallel mode by itself; the admin menu is called **Flexium Docs (teszt)**, a notice shows the test address. Check: `wp fx-docs status` (mode `active`, betterdocs detected) and `wp fx-docs preflight` (warns: parallel mode).
 3. Nothing changes for visitors: BetterDocs keeps `/dokumentacio/…`, its content and its sitemap entries.
 
-Do not add the Google XML Sitemaps plugin; Yoast SEO may stay (Flexium Docs feeds it and keeps the test pages out of its sitemaps).
+The global `/sitemap.xml` of flexium.hu is made by **Google XML Sitemaps**; keep it. Flexium Docs adds itself there (`Compat\GoogleXmlSitemaps`, nothing to tick in its settings): in parallel mode nothing of the docs is listed, after the switch the index gets `fx_doc-sitemap.xml`, `fx_doc_category-sitemap.xml` and `fx_knowledge_base-sitemap.xml` in place of the BetterDocs ones (`docs-`, `doc_category-`, `knowledge_base-sitemap.xml`, gone with BetterDocs), and the docs root plus the categories with docs only in sub-categories go into `sitemap-misc.xml`. Docs marked noindex in Yoast stay out (90 docs on the old site; the old sitemap listed them anyway). After the switch: open `/sitemap.xml` and check the three new entries. Yoast SEO may stay too (Flexium Docs feeds its sitemaps the same way).
 
 ## 3. Import
 

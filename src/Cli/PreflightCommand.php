@@ -62,7 +62,7 @@ final class PreflightCommand {
 	 * Checks whether the site is ready to go live (nothing is changed).
 	 *
 	 * Fails on: standby mode, demo content, no docs, plain permalinks,
-	 * missing rewrite rules, an active Google XML Sitemaps plugin. Warns on
+	 * missing rewrite rules. Warns on
 	 * what should be fixed or confirmed before the launch.
 	 *
 	 * ## OPTIONS
@@ -139,7 +139,7 @@ final class PreflightCommand {
 
 		// SEO.
 		$sitemap_plugin = self::plugin_active( 'google-sitemap-generator/sitemap.php' );
-		$this->add( 'sitemaps', $sitemap_plugin ? 'fail' : 'pass', $sitemap_plugin ? 'Google XML Sitemaps is active: it lists noindexed URLs, deactivate it' : ( defined( 'WPSEO_VERSION' ) ? 'Yoast SEO' : ( class_exists( 'RankMath' ) ? 'Rank Math' : 'core wp-sitemap.xml' ) ) );
+		$this->add( 'sitemaps', 'pass', $sitemap_plugin ? 'Google XML Sitemaps (the docs, categories and knowledge bases are added to it by Flexium Docs)' : ( defined( 'WPSEO_VERSION' ) ? 'Yoast SEO' : ( class_exists( 'RankMath' ) ? 'Rank Math' : 'core wp-sitemap.xml' ) ) );
 
 		// Content left from the old site.
 		$host = (string) wp_parse_url( is_array( $last ) ? (string) $last['source'] : '', PHP_URL_HOST );

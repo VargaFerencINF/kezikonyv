@@ -273,6 +273,7 @@ final class Plugin {
 		$this->search     = new Search\Engine( $index, $this->relations );
 		$this->search_log = new Search\Log();
 
+		$sitemaps = new Seo\Sitemaps( $this->settings );
 		$services = array(
 			'taxonomies'    => new Taxonomies(),
 			'post_types'    => new PostTypes( $this->settings ),
@@ -292,7 +293,8 @@ final class Plugin {
 			'compat_link'   => new Compat\LinkFromPostId( $this->settings ),
 			'compat_old_id' => new Compat\OldPostIds(),
 			'seo_head'      => new Seo\Head( $seo_context, $seo_schema, $this->settings ),
-			'seo_sitemaps'  => new Seo\Sitemaps( $this->settings ),
+			'seo_sitemaps'  => $sitemaps,
+			'compat_gxs'    => new Compat\GoogleXmlSitemaps( $this->settings, $sitemaps ),
 			'seo_plugins'   => new Seo\Integrations( $seo_context, $seo_schema ),
 			'views'         => new Analytics\ViewCounter( $this->relations, $this->settings ),
 			'rest_order'    => new Rest\OrderController( $this->meta, $this->tree, $this->kb_settings ),

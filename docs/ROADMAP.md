@@ -30,6 +30,7 @@ Phase plan from `docs/PROJECT-BRIEF.md`, with the changes decided since (reasons
 | 1.8.2 | Bulletproof test round | done | Fresh install from the zip, update on the live copy with full data comparison, all real PDFs, browser checks on real pages, roles, XSS and malformed requests, uninstall / reinstall. Fixed: uninstall kept content but dropped its structure, `&` in names, relative images (new check with fix), preflight false alarm. |
 | 1.8.3 | Repeated import on real data | done | Merge import of a changed export checked on the live copy (structure built here kept, news added, edited docs protected); fixed the change detection that marked every doc as changed when the docs index was used only once. |
 | 1.8.4 | Start over | done | Docs → Import "Start over" and `wp fx-docs reset-content`: removes all docs content of the plugin (BetterDocs untouched) for a clean final import. |
+| 1.8.5 | Google XML Sitemaps | done | The docs, categories and knowledge bases go into the global /sitemap.xml of flexium.hu (Google XML Sitemaps) after the switch, as BetterDocs now; nothing in test mode. |
 
 ## Open decisions
 
