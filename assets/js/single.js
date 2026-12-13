@@ -42,6 +42,9 @@ kids.forEach(function(k){if(k.tagName==='P'&&fieldLabel(k))run.push(k);else flus
 /* ---------- article: zoomable screenshots ---------- */
 var ZOOM='<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line><line x1="11" x2="11" y1="8" y2="14"></line><line x1="8" x2="14" y1="11" y2="11"></line></svg>',PLAY='<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12.5-7.5z"></path></svg>';
 function zoom(root,body){var dlg=root.querySelector('.fxa-lb');if(!dlg)return;var big=dlg.querySelector('img'),cls=dlg.querySelector('.fxc-close'),opener=null;
+/* The big image is made here, not in the HTML: page-cache lazy loaders (W3 Total Cache) turn an <img> of the page into a lazy one and overwrite the
+   src set on the first open with their placeholder. A lazy-marked one from an older theme override is replaced the same way. */
+if(!big||big.classList.contains('lazy')||big.hasAttribute('data-src')||big.hasAttribute('data-lazy-src')){var n=document.createElement('img');n.alt='';n.setAttribute('data-no-lazy','1');n.className='skip-lazy no-lazy';if(big)big.parentNode.replaceChild(n,big);else dlg.appendChild(n);big=n}
 function fit(){var nw=big.naturalWidth,nh=big.naturalHeight;if(!nw||!nh)return;var s=Math.min((window.innerWidth-48)/nw,(window.innerHeight-48)/nh,1.6);big.style.width=Math.round(nw*s)+'px'}
 big.addEventListener('load',fit);window.addEventListener('resize',function(){if(dlg.open)fit()});
 function open(src,alt,from){opener=from;big.style.width='';big.src=src;big.alt=alt||'';dlg.setAttribute('aria-label',alt||'');if(big.complete)fit();

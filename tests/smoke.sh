@@ -262,6 +262,8 @@ if [ -n "${FX_DOCS_SMOKE_URL:-}" ]; then
 	# Phase 10: SEO head, robots, JSON-LD, sitemaps.
 	doc_html="$(curl -s "$FX_DOCS_SMOKE_URL/dokumentacio/kezikonyv/beszamolok/altalanos-szuresi-feltetelek/")"
 	if grep -qF '<title>Általános szűrési feltételek | Kézikönyv |' <<<"$doc_html" && grep -qF '"@type":"TechArticle"' <<<"$doc_html" && grep -qF '"@type":"BreadcrumbList"' <<<"$doc_html" && grep -qF '<meta name="description"' <<<"$doc_html"; then record < <(echo "PASS doc: title {doc} | {KB} | {site}, description, TechArticle + BreadcrumbList"); else record < <(echo "FAIL doc SEO head"); fi
+	# The lightbox has no <img> in the HTML (page-cache lazy loaders would hijack it; single.js makes it).
+	if grep -q '<dialog class="fxa-lb"' <<<"$doc_html" && ! grep -qE '<dialog class="fxa-lb"[^>]*>.*<img' <<<"$doc_html"; then record < <(echo "PASS doc: image lightbox without a lazy-loadable <img>"); else record < <(echo "FAIL doc: lightbox markup"); fi
 	cat_html="$(curl -s "$FX_DOCS_SMOKE_URL/dokumentacio/kezikonyv/penzugy/")"
 	if grep -qF '<link rel="canonical" href="'"$FX_DOCS_SMOKE_URL"'/dokumentacio/kezikonyv/penzugy/"' <<<"$cat_html" && grep -qF '"@type":"CollectionPage"' <<<"$cat_html" && ! grep -q "noindex" <<<"${cat_html%%</head>*}"; then record < <(echo "PASS category: indexable, canonical, CollectionPage"); else record < <(echo "FAIL category SEO head"); fi
 	tag_head="$(curl -s "$FX_DOCS_SMOKE_URL/dokumentacio/cimke/nyomtatas/")"; tag_head="${tag_head%%</head>*}"

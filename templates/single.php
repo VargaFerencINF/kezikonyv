@@ -105,7 +105,7 @@ while ( have_posts() ) :
 			echo esc_html( sprintf( __( 'Source: %1$s · Printed: %2$s', 'flexium-docs' ), (string) get_permalink(), wp_date( (string) get_option( 'date_format' ) ) ) );
 			?>
 		</div>
-		<dialog class="fxa-lb" aria-label="<?php esc_attr_e( 'Image', 'flexium-docs' ); ?>"><button class="fxc-close" type="button" aria-label="<?php esc_attr_e( 'Close', 'flexium-docs' ); ?>"><?php fx_docs_icon( 'close', 20 ); ?></button><img src="data:," alt=""></dialog>
+		<dialog class="fxa-lb" aria-label="<?php esc_attr_e( 'Image', 'flexium-docs' ); ?>"><button class="fxc-close" type="button" aria-label="<?php esc_attr_e( 'Close', 'flexium-docs' ); ?>"><?php fx_docs_icon( 'close', 20 ); ?></button></dialog>
 	</div>
 	<?php
 endwhile;

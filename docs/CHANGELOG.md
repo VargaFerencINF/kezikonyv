@@ -216,6 +216,12 @@ Requests after the import on the live site (fixek.docx) and two new features.
 - **Repeatable import that only extends:** import mode `merge` (default, "Extend" on Docs → Import, `--mode=merge`): new KBs, categories and docs are added; existing terms keep name, parent, order, KB and icon; existing docs keep categories, slug, status, order and URL category and only get the new text of the old site (unless edited here); new docs enter their category's order after the doc they follow on the old site; new top-level categories are reported (put them on a tab). `sync` ("Full sync") sets the structure from the export again. Checked with the real export on a copy with local changes: 407 existing objects unchanged, 3 missing docs added at their places.
 - Tests: 378 smoke checks (merge / sync import, updater with a mocked GitHub API, tabs on the home page, sidebar trees, KB title).
 
+### Image zoom with W3 Total Cache lazy load (2026-12-14, 1.8.7)
+
+- Fixed: the first zoom of a doc image showed only the alt text on flexium.hu. W3 Total Cache lazy load turned the empty `<img>` of the lightbox dialog into a lazy image and, when the dialog opened, replaced the src set by `single.js` with its placeholder; afterwards it marked the image loaded, so the second open worked. The dialog no longer has an `<img>` in the HTML: `single.js` creates it (and replaces a lazy-marked one left by an older theme override of `single.php`).
+- Checked in Chromium with a lazy loader that overwrites visible lazy images like W3 Total Cache: before the fix the first open showed `data:,`, after it the image.
+- Smoke: lightbox markup check (480 checks).
+
 ### Link fixes after the go-live (2026-12-13, 1.8.6)
 
 - Fixed: a repeated import in parallel mode turned links already pointing to the test base (`/dokumentacio-teszt/{kb}/…`) into `/dokumentacio-teszt/-teszt/{kb}/…`, which became `/dokumentacio/-teszt/{kb}/…` at the switch: the old-address pattern of `Importer::rewrite_links()` also matched the `/dokumentacio` prefix of `/dokumentacio-teszt`. The base must now end there. The links still reached the right doc through a redirect; Docs → Check lists them as "Link to an old or test address".
