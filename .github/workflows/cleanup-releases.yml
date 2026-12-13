@@ -1,0 +1,45 @@
+# Deletes old GitHub releases, keeping the newest N. Started by hand:
+# Actions → Cleanup releases → Run workflow. Git tags stay unless asked.
+name: Cleanup releases
+
+on:
+  workflow_dispatch:
+    inputs:
+      keep:
+        description: "Hány legújabb kiadás maradjon (How many newest releases to keep)"
+        required: true
+        default: "5"
+      delete_tags:
+        description: "A törölt kiadások git tagjeit is törölje (Also delete their git tags)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Delete releases older than the newest N
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          KEEP: ${{ inputs.keep }}
+          DELETE_TAGS: ${{ inputs.delete_tags }}
+        run: |
+          set -euo pipefail
+          case "$KEEP" in ''|*[!0-9]*) echo "keep must be a number"; exit 1 ;; esac
+          if [ "$KEEP" -lt 1 ]; then echo "keep must be at least 1"; exit 1; fi
+          # Newest first (by creation date), drafts included.
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            -q 'sort_by(.created_at) | reverse | .[] | [.id, .tag_name] | @tsv' > releases.tsv
+          echo "Releases:"; cat releases.tsv
+          tail -n +"$((KEEP + 1))" releases.tsv | while IFS=$'\t' read -r id tag; do
+            echo "Deleting release $tag ($id)"
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id"
+            if [ "$DELETE_TAGS" = "true" ]; then
+              echo "Deleting tag $tag"
+              gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/tags/$tag" || echo "tag $tag not found"
+            fi
+          done
+          echo "Kept:"; head -n "$KEEP" releases.tsv
