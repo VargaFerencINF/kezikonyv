@@ -1,33 +1,48 @@
 # Old Kézikönyv drafts (BetterDocs, unpublished)
 
-Draft docs of the old manual on flexium.hu (BetterDocs admin list, ordered by
-date descending, recorded 2026-12-13). Titles only, spelled as on the site.
+Draft docs of the old manual on flexium.hu (BetterDocs admin list, recorded
+2026-12-13). Titles spelled as on the site.
 
-1. iktatás csatolható objektum
-2. Iktatási típus
-3. Iktatás-fájl típus
-4. Tárgyi eszköz
-5. Belső megrendelés
-6. Bejövő számla iktatási rekord
-7. Bejövő szállítólevél iktatási rekord
-8. Email iktatási rekord
-9. Bejövő számla iktatasok ellenörzése
-10. Iktatható bizonylat-típusok
-11. Iktatási státusz
-12. Főkönyvi egyeztetéshez analitika
-13. Tárgyi eszköz vállakozáson belüli életének folyamata
-14. Tárgyi eszköz értékének változása
-15. Tárgyi eszköz értékének változása adótörvény szerint
-16. Tárgyi eszköz – beszerzés összevezetés beszámoló
-17. Tárgyi eszköz analitika
-18. Tárgyi eszköz – főkönyvi kivonat
-19. Tárgyieszköz napló beszámoló
-20. Tárgyi eszköz kivezetés
-21. Tárgyi eszköz tulajdonságok
-22. Tárgyi eszköz aktiválása
-23. Eszköz adatlap
-24. Tárgyi eszköz nyitás
-25. Terven felüli értékcsökkenés számviteli törvény szerint
-26. Terv szerinti értékcsökkenés számviteli törvény szerint
-27. Tárgyi eszköz csoport
-28. Licenc szerződés
+## Re-transferred list (2026-12-13)
+
+Status of the second list the user sent. KB / category as shown in the list;
+"—" = none.
+
+| # | Title | KB | Category | Status |
+|---|-------|----|----------|--------|
+| 1 | Tárgyi eszköz nyitás | Kézikönyv | Tárgyi eszköz | re-transferred |
+| 2 | Eszköz adatlap | Kézikönyv | — | re-transferred |
+| 3 | Tárgyi eszköz aktiválása | Kézikönyv | Tárgyi eszköz | re-transferred |
+| 4 | Tárgyi eszköz tulajdonságok | Kézikönyv | Tárgyi eszköz | re-transferred |
+| 5 | Tárgyi eszköz kivezetés | Kézikönyv | Tárgyi eszköz | re-transferred |
+| 6 | Tárgyieszköz napló beszámoló | — | — | re-transferred |
+| 7 | Tárgyi eszköz – főkönyvi kivonat | Kézikönyv | Tárgyi eszköz | re-transferred |
+| 8 | Tárgyi eszköz analitika | Kézikönyv | Tárgyi eszköz | re-transferred |
+| 9 | Tárgyi eszköz – beszerzés összevezetés beszámoló | Kézikönyv | Tárgyi eszköz | re-transferred |
+| 10 | Tárgyi eszköz értékének változása adótörvény szerint | Kézikönyv | Tárgyi eszköz | re-transferred |
+| 11 | Tárgyi eszköz értékének változása | Kézikönyv | Tárgyi eszköz | re-transferred |
+| 12 | Tárgyi eszköz vállakozáson belüli életének folyamata | Kézikönyv | Tárgyi eszköz | re-transferred |
+| 13 | Főkönyvi egyeztetéshez analitika | Kézikönyv | — | re-transferred |
+| 14 | Iktatási státusz | Kézikönyv | — | re-transferred |
+| 15 | Iktatható bizonylat-típusok | Kézikönyv | — | re-transferred |
+| 16 | Bejövő számla iktatasok ellenörzése | Kézikönyv | — | re-transferred |
+| 17 | Email iktatási rekord | Kézikönyv | — | re-transferred |
+| 18 | Bejövő szállítólevél iktatási rekord | Kézikönyv | — | re-transferred |
+| 19 | Bejövő számla iktatási rekord | Kézikönyv | — | re-transferred |
+| 20 | Belső megrendelés | Kézikönyv | Készletgazdálkodás | re-transferred |
+| 21 | Tárgyi eszköz | Kézikönyv | Tárgyi eszköz | re-transferred |
+| 22 | Polchelyek | Kézikönyv | — | new (not in first list) |
+| 23 | Raktár-halmaz | Kézikönyv | — | new (not in first list) |
+| 24 | Iktatás-fájl típus | Kézikönyv | — | re-transferred |
+| 25 | Iktatási típus | Kézikönyv | — | re-transferred |
+| 26 | Egyenlegközlő | Kézikönyv | Beszámolók | new (not in first list) |
+| 27 | Cikk-mértékegység törzs | Kézikönyv | Kód-definíciók | new (not in first list) |
+| 28 | Cikk helyettesítés | Kézikönyv | Kód-definíciók | new (not in first list) |
+| 29 | iktatás csatolható objektum | — | — | re-transferred |
+
+## In the first list, missing from the re-transferred list
+
+- Terven felüli értékcsökkenés számviteli törvény szerint
+- Terv szerinti értékcsökkenés számviteli törvény szerint
+- Tárgyi eszköz csoport
+- Licenc szerződés (not a real draft: published 2022, 441 views)
