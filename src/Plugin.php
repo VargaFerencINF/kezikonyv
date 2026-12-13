@@ -238,6 +238,7 @@ final class Plugin {
 			$import_command = new Cli\ImportCommand( $this->importer() );
 			\WP_CLI::add_command( 'fx-docs import-betterdocs', array( $import_command, 'import' ) );
 			\WP_CLI::add_command( 'fx-docs import-redirects', array( $import_command, 'redirects' ) );
+			\WP_CLI::add_command( 'fx-docs reset-content', array( $import_command, 'reset' ) );
 			\WP_CLI::add_command( 'fx-docs preflight', new Cli\PreflightCommand( $this, $this->services['search_index'] ) );
 			\WP_CLI::add_command( 'fx-docs link-audit', new Cli\LinkAuditCommand( $this->router ) );
 			\WP_CLI::add_command( 'fx-docs health', new Cli\HealthCommand( $this->health_checker() ) );

@@ -2419,6 +2419,85 @@ switch ( $scenario ) {
 		wp_delete_post( $wrong_id, true );
 		break;
 
+	case 'content_reset':
+		// 1.8.4: fresh start before the final import.
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- BetterDocs-shaped sentinels and table counts in a test.
+		global $wpdb;
+		$sentinel = wp_insert_post(
+			array(
+				'post_type'   => 'docs',
+				'post_title'  => 'FX smoke BetterDocs sentinel',
+				'post_status' => 'publish',
+			)
+		);
+		$bd_term  = $wpdb->insert(
+			$wpdb->terms,
+			array(
+				'name' => 'FX smoke BD cat',
+				'slug' => 'fx-smoke-bd-cat',
+			)
+		) ? (int) $wpdb->insert_id : 0; // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- BetterDocs-shaped term without BetterDocs.
+		$wpdb->insert(
+			$wpdb->term_taxonomy,
+			array(
+				'term_id'  => $bd_term,
+				'taxonomy' => 'doc_category',
+			)
+		); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+		$trashed = (int) wp_insert_post(
+			array(
+				'post_type'   => PostTypes::POST_TYPE,
+				'post_title'  => 'FX smoke trashed doc',
+				'post_status' => 'trash',
+			)
+		);
+		$draft   = (int) wp_insert_post(
+			array(
+				'post_type'   => PostTypes::POST_TYPE,
+				'post_title'  => 'FX smoke draft doc',
+				'post_status' => 'draft',
+			)
+		);
+		$wpdb->insert(
+			$wpdb->prefix . 'fx_docs_views',
+			array(
+				'post_id' => $draft,
+				'day'     => gmdate( 'Y-m-d' ),
+				'kb_id'   => 0,
+				'views'   => 3,
+			)
+		); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+		$own_kb  = wp_insert_term( 'FX smoke reset KB', Taxonomies::KB );
+		$own_cat = wp_insert_term( 'FX smoke reset category', Taxonomies::CATEGORY );
+		wp_insert_term( 'FX smoke reset child', Taxonomies::CATEGORY, array( 'parent' => (int) $own_cat['term_id'] ) );
+		wp_insert_term( 'FX smoke reset tag', Taxonomies::TAG );
+		fx_docs()->meta()->set_category_kb( (int) $own_cat['term_id'], (int) $own_kb['term_id'] );
+		$settings_before = get_option( 'fx_docs_settings' );
+		$synonyms_before = get_option( 'fx_docs_synonyms' );
+		$counts          = Flexium\Docs\Import\ContentReset::counts();
+		$check( 'reset: counts every doc (drafts and trash too), category and KB', $counts['docs'] >= 2 && $counts['categories'] >= 2 && $counts['tags'] >= 1 && $counts['knowledge_bases'] >= 1, $json( $counts ) );
+		$removed = Flexium\Docs\Import\ContentReset::run();
+		$left    = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = %s", PostTypes::POST_TYPE ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$terms   = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->term_taxonomy} WHERE taxonomy IN ('fx_doc_category','fx_doc_tag','fx_knowledge_base')" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$views   = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}fx_docs_views" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$index   = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}fx_docs_search" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$check( 'reset: no doc, term, statistic or index row left', 0 === $left && 0 === $terms && 0 === $views && 0 === $index && $removed['docs'] === $counts['docs'] && null === get_post( $trashed ) && null === get_post( $draft ), $json( array( $left, $terms, $views, $index, $removed ) ) );
+		$check( 'reset: settings, synonyms and BetterDocs data kept', $settings_before === get_option( 'fx_docs_settings' ) && $synonyms_before === get_option( 'fx_docs_synonyms' ) && null !== get_post( $sentinel ) && 1 === (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->term_taxonomy} WHERE term_id = %d AND taxonomy = 'doc_category'", $bd_term ) ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$check(
+			'reset: import no longer blocked, nothing to count',
+			array(
+				'docs'            => 0,
+				'categories'      => 0,
+				'tags'            => 0,
+				'knowledge_bases' => 0,
+			) === Flexium\Docs\Import\ContentReset::counts() && false === get_option( 'fx_docs_import_last' )
+		);
+		wp_delete_post( $sentinel, true );
+		$wpdb->delete( $wpdb->term_taxonomy, array( 'term_id' => $bd_term ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$wpdb->delete( $wpdb->terms, array( 'term_id' => $bd_term ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		// phpcs:enable
+		break;
+
 	default:
 		WP_CLI::error( "Unknown scenario: $scenario" );
 }

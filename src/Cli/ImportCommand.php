@@ -1,6 +1,6 @@
 <?php
 /**
- * WP-CLI: wp fx-docs import-betterdocs, wp fx-docs import-redirects
+ * WP-CLI: wp fx-docs import-betterdocs, wp fx-docs import-redirects, wp fx-docs reset-content
  *
  * @package Flexium\Docs
  */
@@ -9,6 +9,7 @@ declare( strict_types = 1 );
 
 namespace Flexium\Docs\Cli;
 
+use Flexium\Docs\Import\ContentReset;
 use Flexium\Docs\Import\Importer;
 use Flexium\Docs\Import\Source;
 use Flexium\Docs\Import\WxrReader;
@@ -154,6 +155,43 @@ final class ImportCommand {
 			WP_CLI::log( sprintf( '  %-28s %d', $key, $count ) );
 		}
 		WP_CLI::success( sprintf( 'Import finished in %.1f s.', microtime( true ) - $start ) );
+	}
+
+	/**
+	 * Removes all docs content of this plugin for a fresh import.
+	 *
+	 * Deletes every doc (all statuses, trash and revisions), category, tag
+	 * and knowledge base of Flexium Docs with their settings (home page
+	 * tabs, icons, order), the statistics, the search log and index and the
+	 * import state. Kept: the plugin settings, the synonym dictionary, the
+	 * media library and all BetterDocs data.
+	 *
+	 * ## OPTIONS
+	 *
+	 * [--dry-run]
+	 * : Only count what would be removed.
+	 *
+	 * [--yes]
+	 * : Do not ask for confirmation.
+	 *
+	 * ## EXAMPLES
+	 *
+	 *     wp fx-docs reset-content --dry-run
+	 *     wp fx-docs reset-content --yes
+	 *
+	 * @param string[]              $args       Positional arguments.
+	 * @param array<string, string> $assoc_args Options.
+	 */
+	public function reset( array $args, array $assoc_args ): void { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundBeforeLastUsed -- WP-CLI signature.
+		$counts = ContentReset::counts();
+		WP_CLI::line( sprintf( 'Docs: %d, categories: %d, tags: %d, knowledge bases: %d.', $counts['docs'], $counts['categories'], $counts['tags'], $counts['knowledge_bases'] ) );
+		if ( isset( $assoc_args['dry-run'] ) ) {
+			WP_CLI::success( 'Dry run: nothing was removed.' );
+			return;
+		}
+		WP_CLI::confirm( 'Remove all of these for good (BetterDocs data is not touched)?', $assoc_args );
+		$removed = ContentReset::run();
+		WP_CLI::success( sprintf( 'Removed %d docs, %d categories, %d tags, %d knowledge bases, the statistics and the search index.', $removed['docs'], $removed['categories'], $removed['tags'], $removed['knowledge_bases'] ) );
 	}
 
 	/**

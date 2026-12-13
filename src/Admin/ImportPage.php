@@ -12,6 +12,7 @@ namespace Flexium\Docs\Admin;
 use Flexium\Docs\Content\PostTypes;
 use Flexium\Docs\Content\Taxonomies;
 use Flexium\Docs\Contracts\Service;
+use Flexium\Docs\Import\ContentReset;
 use Flexium\Docs\Import\Importer;
 use Flexium\Docs\Import\Job;
 use Flexium\Docs\Rest\FeedbackController;
@@ -59,6 +60,7 @@ final class ImportPage implements Service {
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue' ) );
 		add_action( 'admin_post_fx_docs_import_upload', array( $this, 'upload' ) );
 		add_action( 'admin_post_fx_docs_import_cancel', array( $this, 'cancel' ) );
+		add_action( 'admin_post_fx_docs_content_reset', array( $this, 'reset' ) );
 	}
 
 	/**
@@ -205,6 +207,70 @@ final class ImportPage implements Service {
 	}
 
 	/**
+	 * Removes all docs content (admin-post.php?action=fx_docs_content_reset).
+	 */
+	public function reset(): void {
+		if ( ! current_user_can( self::CAPABILITY ) ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to import docs.', 'flexium-docs' ), 403 );
+		}
+		check_admin_referer( 'fx_docs_content_reset' );
+
+		$typed = isset( $_POST['confirm'] ) ? trim( sanitize_text_field( wp_unslash( $_POST['confirm'] ) ) ) : '';
+		$key   = 'fx_docs_import_notice_' . get_current_user_id();
+		if ( mb_strtolower( $typed, 'UTF-8' ) !== mb_strtolower( self::confirm_word(), 'UTF-8' ) ) {
+			/* translators: %s: the word to type. */
+			set_transient( $key, sprintf( __( 'Nothing was removed: type %s into the box to confirm.', 'flexium-docs' ), self::confirm_word() ), MINUTE_IN_SECONDS * 5 );
+		} else {
+			$removed = ContentReset::run();
+			/* translators: 1: docs, 2: categories, 3: tags, 4: knowledge bases. */
+			set_transient( $key . '_ok', sprintf( __( 'Removed %1$d docs, %2$d categories, %3$d tags and %4$d knowledge bases, with the statistics and the search index. You can import a fresh export now.', 'flexium-docs' ), $removed['docs'], $removed['categories'], $removed['tags'], $removed['knowledge_bases'] ), MINUTE_IN_SECONDS * 5 );
+		}
+
+		wp_safe_redirect( self::url() );
+		exit;
+	}
+
+	/**
+	 * The word to type before the reset (translated: TÖRLÉS).
+	 */
+	private static function confirm_word(): string {
+		return _x( 'DELETE', 'confirmation word of Start over on Docs → Import', 'flexium-docs' );
+	}
+
+	/**
+	 * "Start over": removes all docs content before a fresh import.
+	 */
+	private function render_reset(): void {
+		$counts = ContentReset::counts();
+		if ( 0 === array_sum( $counts ) ) {
+			return;
+		}
+		?>
+		<div class="fx-docs-import-reset">
+			<h2><?php esc_html_e( 'Start over', 'flexium-docs' ); ?></h2>
+			<p>
+				<?php
+				/* translators: 1: docs, 2: categories, 3: tags, 4: knowledge bases. */
+				echo esc_html( sprintf( __( 'Removes all %1$d docs (drafts and trash included), %2$d categories, %3$d tags and %4$d knowledge bases of Flexium Docs, with the home page tabs, icons, order, statistics and search index, so the next import starts from nothing. Kept: the settings, the synonym dictionary, the media library and everything of BetterDocs. This cannot be undone: make a backup of the database first.', 'flexium-docs' ), $counts['docs'], $counts['categories'], $counts['tags'], $counts['knowledge_bases'] ) );
+				?>
+			</p>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<input type="hidden" name="action" value="fx_docs_content_reset">
+				<?php wp_nonce_field( 'fx_docs_content_reset' ); ?>
+				<label for="fx-docs-reset-confirm">
+					<?php
+					/* translators: %s: the word to type. */
+					echo esc_html( sprintf( __( 'Type %s to confirm:', 'flexium-docs' ), self::confirm_word() ) );
+					?>
+				</label>
+				<input type="text" id="fx-docs-reset-confirm" name="confirm" autocomplete="off" required class="regular-text">
+				<?php submit_button( __( 'Delete all docs content', 'flexium-docs' ), 'delete', 'submit', false ); ?>
+			</form>
+		</div>
+		<?php
+	}
+
+	/**
 	 * Address of the page.
 	 */
 	private static function url(): string {
@@ -228,6 +294,8 @@ final class ImportPage implements Service {
 		$notice_key = 'fx_docs_import_notice_' . get_current_user_id();
 		$notice     = (string) get_transient( $notice_key );
 		delete_transient( $notice_key );
+		$success = (string) get_transient( $notice_key . '_ok' );
+		delete_transient( $notice_key . '_ok' );
 
 		$plan = null;
 		$job  = null;
@@ -247,6 +315,9 @@ final class ImportPage implements Service {
 			<?php if ( '' !== $notice ) : ?>
 				<div class="notice notice-error"><p><?php echo esc_html( $notice ); ?></p></div>
 			<?php endif; ?>
+			<?php if ( '' !== $success ) : ?>
+				<div class="notice notice-success"><p><?php echo esc_html( $success ); ?></p></div>
+			<?php endif; ?>
 			<p class="fx-docs-import-intro"><?php esc_html_e( 'Imports the knowledge bases, categories, tags and docs of a BetterDocs export. It can be run again with a newer export: changed docs are updated, nothing is duplicated, and docs edited on this site since their import are kept unless you choose to overwrite them.', 'flexium-docs' ); ?></p>
 			<?php if ( is_array( $last ) && ! empty( $last['time'] ) ) : ?>
 				<p>
@@ -260,6 +331,7 @@ final class ImportPage implements Service {
 			<?php
 			if ( null === $plan ) {
 				$this->render_upload();
+				$this->render_reset();
 			} else {
 				$this->render_plan( (array) $job, $plan );
 			}

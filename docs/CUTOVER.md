@@ -54,7 +54,7 @@ The import can be repeated at any time with a newer export: changed docs are upd
 
 ## 5. Switch
 
-1. Last import with a fresh export (step 3), if docs were written in BetterDocs since.
+1. Last import with a fresh export (step 3), if docs were written in BetterDocs since. For a clean start instead (nothing kept from earlier imports, tabs and icons set again): Flexium Docs (teszt) → Import → "Start over" (or `wp fx-docs reset-content --yes`), then the import of the fresh export.
 2. Plugins: deactivate **BetterDocs Pro**, then **BetterDocs**, then delete them (their data may stay in the database; Flexium Docs never uses it).
 3. Flexium Docs (teszt) → Settings → URLs: untick **Parallel (test) mode** → Save. (While BetterDocs is active the box cannot be unticked.) Between steps 2 and 3 the docs addresses answer 404: do them one right after the other.
 4. What happens: the docs move to `/dokumentacio/`, the rewrite rules are rebuilt, the links in the docs follow the new base, the pages become indexable and enter the sitemaps, the old BetterDocs addresses (full category chains, `non-knowledgebase`, renamed docs, `/docs/…`, `?p={old id}`, pagination) answer with 301 to the new ones, and `/dokumentacio-teszt/…` redirects too.

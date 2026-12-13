@@ -909,3 +909,15 @@ Written only by Flexium Docs; BetterDocs keys are read as fallback, never writte
 | `_fx_docs_import_hash` | docs | md5 of the source data at the last import (change detection) | none |
 | `_fx_docs_import_modified` | docs | `post_modified_gmt` right after the import (local edit detection) | none |
 | `_fx_docs_demo` | fx_doc, attachment, fx_doc_category, fx_knowledge_base | marker of demo objects | none |
+
+### `fx_docs_content_reset` (action, 1.8.4)
+
+Fires after Docs → Import "Start over" / `wp fx-docs reset-content` removed the docs content.
+
+- `$removed` (array): counts of removed `docs`, `categories`, `tags`, `knowledge_bases`.
+
+```php
+add_action( 'fx_docs_content_reset', static function ( array $removed ): void {
+	error_log( sprintf( 'Docs content reset: %d docs removed.', $removed['docs'] ) );
+} );
+```

@@ -106,6 +106,9 @@
 .fx-docs-import-intro{max-width:760px}
 .fx-docs-import-plan,.fx-docs-import-result{max-width:760px}
 .fx-docs-import-plan .num,.fx-docs-import-result .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fx-docs-import-reset{max-width:760px;margin-top:40px;padding:4px 20px 20px;border:1px solid #d63638;border-left-width:4px;border-radius:4px;background:#fff}
+.fx-docs-import-reset h2{color:#b32d2e}
+.fx-docs-import-reset form{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .fx-docs-import-facts{margin:12px 0;list-style:disc;padding-left:20px}
 .fx-docs-import .notice.inline{max-width:740px;margin:8px 0}
 .fx-docs-import-progress{display:block;width:100%;max-width:760px;height:16px}

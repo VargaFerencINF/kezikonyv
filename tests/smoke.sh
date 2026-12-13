@@ -136,6 +136,10 @@ fi
 echo "== FX_DOCS_FORCE_STANDBY"
 record < <(w --exec="define('FX_DOCS_FORCE_STANDBY', true);" eval-file "$HERE/smoke-assertions.php" standby_forced 2>&1)
 
+# --- content reset (Docs → Import "Start over") -----------------------------
+scenario content_reset
+w fx-docs demo seed >/dev/null 2>&1
+
 # --- uninstall ------------------------------------------------------------
 echo "== uninstall (files are kept: --skip-delete)"
 w eval-file "$HERE/smoke-assertions.php" uninstall_seed >/dev/null 2>&1

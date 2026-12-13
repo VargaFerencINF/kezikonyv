@@ -216,6 +216,12 @@ Requests after the import on the live site (fixek.docx) and two new features.
 - **Repeatable import that only extends:** import mode `merge` (default, "Extend" on Docs → Import, `--mode=merge`): new KBs, categories and docs are added; existing terms keep name, parent, order, KB and icon; existing docs keep categories, slug, status, order and URL category and only get the new text of the old site (unless edited here); new docs enter their category's order after the doc they follow on the old site; new top-level categories are reported (put them on a tab). `sync` ("Full sync") sets the structure from the export again. Checked with the real export on a copy with local changes: 407 existing objects unchanged, 3 missing docs added at their places.
 - Tests: 378 smoke checks (merge / sync import, updater with a mocked GitHub API, tabs on the home page, sidebar trees, KB title).
 
+### Start over before the final import (2026-12-13, 1.8.4)
+
+- New: Docs → Import "Start over" (administrators; type the confirmation word) and `wp fx-docs reset-content [--dry-run] [--yes]` (`Import\ContentReset`): removes every doc of this plugin (all statuses, trash and revisions), every category, tag and knowledge base with their settings (home page tabs, icons, order), the statistics, the search log and index and the import state, so the next import starts from nothing. Kept: settings, synonym dictionary, media library, all BetterDocs data. Hook `fx_docs_content_reset`.
+- Checked on the copy of the live site: 312 docs, 99 categories and 2 knowledge bases removed in 17 s; BetterDocs posts, terms, meta and options identical; no orphan meta; settings and synonyms unchanged; a fresh import of the real export then created 310 docs, 97 categories and 2 knowledge bases as a first import.
+- Smoke: scenario `content_reset` (471 checks).
+
 ### Repeated import checked on real data (2026-12-11, 1.8.3)
 
 Merge import of a changed export onto the copy of the live site (310 imported docs, tabs, local renames, icons, reordered docs, a doc edited here): exactly 1 new category, 2 new docs, 1 updated doc, 1 conflict (the doc edited here kept), 308 unchanged; local category names, icons, doc order and home page tabs unchanged; the new doc took its source position inside the reordered list.

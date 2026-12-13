@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Flexium Docs 1.8.3\n"
+"Project-Id-Version: Flexium Docs 1.8.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/flexium-docs\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-11T06:33:29+00:00\n"
+"POT-Creation-Date: 2026-12-13T12:23:39+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: flexium-docs\n"
@@ -191,7 +191,7 @@ msgid "Findings"
 msgstr ""
 
 #: src/Admin/HealthPage.php:329
-#: src/Admin/ImportPage.php:353
+#: src/Admin/ImportPage.php:425
 #: src/Admin/OrderPage.php:190
 #: src/Content/Taxonomies.php:82
 #: src/Front/Shortcodes.php:209
@@ -310,230 +310,268 @@ msgstr ""
 msgid "Flexium"
 msgstr ""
 
-#: src/Admin/ImportPage.php:70
-#: src/Admin/ImportPage.php:246
+#: src/Admin/ImportPage.php:72
+#: src/Admin/ImportPage.php:314
 msgid "Import from BetterDocs"
 msgstr ""
 
-#: src/Admin/ImportPage.php:71
+#: src/Admin/ImportPage.php:73
 msgid "Import"
 msgstr ""
 
-#: src/Admin/ImportPage.php:107
+#: src/Admin/ImportPage.php:109
 msgid "Importing knowledge bases, categories and tags…"
 msgstr ""
 
 #. translators: 1: docs done, 2: all docs.
-#: src/Admin/ImportPage.php:109
+#: src/Admin/ImportPage.php:111
 #, php-format
 msgid "Importing docs: %1$d of %2$d…"
 msgstr ""
 
-#: src/Admin/ImportPage.php:110
+#: src/Admin/ImportPage.php:112
 msgid "Finishing: doc order, addresses, links, search index…"
 msgstr ""
 
-#: src/Admin/ImportPage.php:111
+#: src/Admin/ImportPage.php:113
 msgid "Import finished. The uploaded files were removed."
 msgstr ""
 
-#: src/Admin/ImportPage.php:112
+#: src/Admin/ImportPage.php:114
 msgid "The import stopped:"
 msgstr ""
 
-#: src/Admin/ImportPage.php:113
+#: src/Admin/ImportPage.php:115
 msgid "Continue"
 msgstr ""
 
-#: src/Admin/ImportPage.php:114
+#: src/Admin/ImportPage.php:116
 msgid "The import is running. Leaving the page stops it (it can be continued)."
 msgstr ""
 
-#: src/Admin/ImportPage.php:129
+#: src/Admin/ImportPage.php:131
 msgid "Knowledge bases created"
 msgstr ""
 
-#: src/Admin/ImportPage.php:130
+#: src/Admin/ImportPage.php:132
 msgid "Knowledge bases updated"
 msgstr ""
 
-#: src/Admin/ImportPage.php:131
+#: src/Admin/ImportPage.php:133
 msgid "Categories created"
 msgstr ""
 
-#: src/Admin/ImportPage.php:132
+#: src/Admin/ImportPage.php:134
 msgid "Categories updated"
 msgstr ""
 
-#: src/Admin/ImportPage.php:133
+#: src/Admin/ImportPage.php:135
 msgid "Tags created"
 msgstr ""
 
-#: src/Admin/ImportPage.php:134
+#: src/Admin/ImportPage.php:136
 msgid "Tags updated"
 msgstr ""
 
-#: src/Admin/ImportPage.php:135
+#: src/Admin/ImportPage.php:137
 msgid "Knowledge bases kept as they are"
 msgstr ""
 
-#: src/Admin/ImportPage.php:136
+#: src/Admin/ImportPage.php:138
 msgid "Categories kept as they are"
 msgstr ""
 
-#: src/Admin/ImportPage.php:137
+#: src/Admin/ImportPage.php:139
 msgid "Tags kept as they are"
 msgstr ""
 
-#: src/Admin/ImportPage.php:138
+#: src/Admin/ImportPage.php:140
 msgid "New top-level categories (put them on a tab: Docs → Landing page)"
 msgstr ""
 
-#: src/Admin/ImportPage.php:139
+#: src/Admin/ImportPage.php:141
 msgid "Terms that failed"
 msgstr ""
 
-#: src/Admin/ImportPage.php:140
+#: src/Admin/ImportPage.php:142
 msgid "Categories without their parent in the export"
 msgstr ""
 
-#: src/Admin/ImportPage.php:141
+#: src/Admin/ImportPage.php:143
 msgid "Docs created"
 msgstr ""
 
-#: src/Admin/ImportPage.php:142
+#: src/Admin/ImportPage.php:144
 msgid "Docs updated"
 msgstr ""
 
-#: src/Admin/ImportPage.php:143
+#: src/Admin/ImportPage.php:145
 msgid "Docs unchanged"
 msgstr ""
 
-#: src/Admin/ImportPage.php:144
+#: src/Admin/ImportPage.php:146
 msgid "Docs skipped (edited here)"
 msgstr ""
 
-#: src/Admin/ImportPage.php:145
+#: src/Admin/ImportPage.php:147
 msgid "Docs that failed"
 msgstr ""
 
-#: src/Admin/ImportPage.php:146
+#: src/Admin/ImportPage.php:148
 msgid "Categories with doc order"
 msgstr ""
 
-#: src/Admin/ImportPage.php:147
+#: src/Admin/ImportPage.php:149
 msgid "Docs with URL category"
 msgstr ""
 
-#: src/Admin/ImportPage.php:148
+#: src/Admin/ImportPage.php:150
 msgid "Links rewritten"
 msgstr ""
 
-#: src/Admin/ImportPage.php:149
+#: src/Admin/ImportPage.php:151
 msgid "Links to docs not in the export"
 msgstr ""
 
-#: src/Admin/ImportPage.php:150
+#: src/Admin/ImportPage.php:152
 msgid "Category icons taken over"
 msgstr ""
 
-#: src/Admin/ImportPage.php:151
+#: src/Admin/ImportPage.php:153
 msgid "Knowledge base header images taken over"
 msgstr ""
 
-#: src/Admin/ImportPage.php:152
+#: src/Admin/ImportPage.php:154
 msgid "Image addresses pointed to this site"
 msgstr ""
 
-#: src/Admin/ImportPage.php:153
+#: src/Admin/ImportPage.php:155
 msgid "Image addresses without a local file"
 msgstr ""
 
-#: src/Admin/ImportPage.php:162
-#: src/Admin/ImportPage.php:198
-#: src/Admin/ImportPage.php:225
+#: src/Admin/ImportPage.php:164
+#: src/Admin/ImportPage.php:200
+#: src/Admin/ImportPage.php:214
+#: src/Admin/ImportPage.php:291
 msgid "Sorry, you are not allowed to import docs."
 msgstr ""
 
+#. translators: %s: the word to type.
+#: src/Admin/ImportPage.php:222
+#, php-format
+msgid "Nothing was removed: type %s into the box to confirm."
+msgstr ""
+
+#. translators: 1: docs, 2: categories, 3: tags, 4: knowledge bases.
+#: src/Admin/ImportPage.php:226
+#, php-format
+msgid "Removed %1$d docs, %2$d categories, %3$d tags and %4$d knowledge bases, with the statistics and the search index. You can import a fresh export now."
+msgstr ""
+
+#: src/Admin/ImportPage.php:237
+msgctxt "confirmation word of Start over on Docs → Import"
+msgid "DELETE"
+msgstr ""
+
 #: src/Admin/ImportPage.php:250
+msgid "Start over"
+msgstr ""
+
+#. translators: 1: docs, 2: categories, 3: tags, 4: knowledge bases.
+#: src/Admin/ImportPage.php:254
+#, php-format
+msgid "Removes all %1$d docs (drafts and trash included), %2$d categories, %3$d tags and %4$d knowledge bases of Flexium Docs, with the home page tabs, icons, order, statistics and search index, so the next import starts from nothing. Kept: the settings, the synonym dictionary, the media library and everything of BetterDocs. This cannot be undone: make a backup of the database first."
+msgstr ""
+
+#. translators: %s: the word to type.
+#: src/Admin/ImportPage.php:263
+#, php-format
+msgid "Type %s to confirm:"
+msgstr ""
+
+#: src/Admin/ImportPage.php:267
+msgid "Delete all docs content"
+msgstr ""
+
+#: src/Admin/ImportPage.php:321
 msgid "Imports the knowledge bases, categories, tags and docs of a BetterDocs export. It can be run again with a newer export: changed docs are updated, nothing is duplicated, and docs edited on this site since their import are kept unless you choose to overwrite them."
 msgstr ""
 
 #. translators: 1: source site, 2: date and time.
-#: src/Admin/ImportPage.php:255
+#: src/Admin/ImportPage.php:326
 #, php-format
 msgid "Last import: %1$s, %2$s"
 msgstr ""
 
-#: src/Admin/ImportPage.php:276
+#: src/Admin/ImportPage.php:348
 msgid "1. Upload the export"
 msgstr ""
 
-#: src/Admin/ImportPage.php:282
+#: src/Admin/ImportPage.php:354
 msgid "Export file"
 msgstr ""
 
 #. translators: %s: maximum upload size.
-#: src/Admin/ImportPage.php:288
+#: src/Admin/ImportPage.php:360
 #, php-format
 msgid "The BetterDocs export (.xml), or a .zip with the .xml and the docs index. Maximum size: %s."
 msgstr ""
 
-#: src/Admin/ImportPage.php:294
+#: src/Admin/ImportPage.php:366
 msgid "Docs index (optional)"
 msgstr ""
 
-#: src/Admin/ImportPage.php:297
+#: src/Admin/ImportPage.php:369
 msgid "CSV with id, modified and link columns. BetterDocs exports have no modification dates; without this file the \"Updated on\" date of every doc becomes its publish date."
 msgstr ""
 
-#: src/Admin/ImportPage.php:301
-#: src/Admin/ImportPage.php:304
+#: src/Admin/ImportPage.php:373
+#: src/Admin/ImportPage.php:376
 msgid "Existing content"
 msgstr ""
 
-#: src/Admin/ImportPage.php:305
+#: src/Admin/ImportPage.php:377
 msgid "Extend (recommended)"
 msgstr ""
 
-#: src/Admin/ImportPage.php:306
+#: src/Admin/ImportPage.php:378
 msgid "New knowledge bases, categories and docs are added. What is already here keeps its structure: categories, tabs, order and the places of the docs do not change; the text of a doc is updated when it changed on the old site and was not edited here."
 msgstr ""
 
-#: src/Admin/ImportPage.php:307
+#: src/Admin/ImportPage.php:379
 msgid "Full sync"
 msgstr ""
 
-#: src/Admin/ImportPage.php:308
+#: src/Admin/ImportPage.php:380
 msgid "The old site wins for the structure too: names, parents and order of the categories and the categories of the docs are set again from the export."
 msgstr ""
 
-#: src/Admin/ImportPage.php:313
-#: src/Admin/ImportPage.php:316
+#: src/Admin/ImportPage.php:385
+#: src/Admin/ImportPage.php:388
 msgid "Images"
 msgstr ""
 
-#: src/Admin/ImportPage.php:317
+#: src/Admin/ImportPage.php:389
 msgid "Keep the image addresses of the old site"
 msgstr ""
 
-#: src/Admin/ImportPage.php:318
+#: src/Admin/ImportPage.php:390
 msgid "Point them to this site (the uploads folder of the old site was copied here)"
 msgstr ""
 
-#: src/Admin/ImportPage.php:323
+#: src/Admin/ImportPage.php:395
 msgid "Author of unknown users"
 msgstr ""
 
-#: src/Admin/ImportPage.php:335
+#: src/Admin/ImportPage.php:407
 msgid "Docs keep their author when a user with the same login exists here."
 msgstr ""
 
-#: src/Admin/ImportPage.php:339
+#: src/Admin/ImportPage.php:411
 msgid "Upload and check"
 msgstr ""
 
-#: src/Admin/ImportPage.php:352
+#: src/Admin/ImportPage.php:424
 #: src/Admin/LandingEditor.php:300
 #: src/Admin/OrderPage.php:154
 #: src/Admin/OrderPage.php:155
@@ -542,110 +580,110 @@ msgstr ""
 msgid "Knowledge bases"
 msgstr ""
 
-#: src/Admin/ImportPage.php:354
+#: src/Admin/ImportPage.php:426
 #: src/Content/Taxonomies.php:106
 msgid "Tags"
 msgstr ""
 
-#: src/Admin/ImportPage.php:358
+#: src/Admin/ImportPage.php:430
 msgid "2. Check"
 msgstr ""
 
 #. translators: 1: file name, 2: source site.
-#: src/Admin/ImportPage.php:362
+#: src/Admin/ImportPage.php:434
 #, php-format
 msgid "File: %1$s, exported from %2$s."
 msgstr ""
 
-#: src/Admin/ImportPage.php:365
+#: src/Admin/ImportPage.php:437
 msgid "Mode: full sync (the export also sets the structure again)."
 msgstr ""
 
-#: src/Admin/ImportPage.php:365
+#: src/Admin/ImportPage.php:437
 msgid "Mode: extend (new content is added, the structure built here stays)."
 msgstr ""
 
-#: src/Admin/ImportPage.php:367
+#: src/Admin/ImportPage.php:439
 msgid "What the import does"
 msgstr ""
 
-#: src/Admin/ImportPage.php:370
+#: src/Admin/ImportPage.php:442
 msgid "Content"
 msgstr ""
 
-#: src/Admin/ImportPage.php:371
+#: src/Admin/ImportPage.php:443
 #: src/Admin/SearchPage.php:530
 msgid "New"
 msgstr ""
 
-#: src/Admin/ImportPage.php:372
+#: src/Admin/ImportPage.php:444
 msgid "Updated"
 msgstr ""
 
-#: src/Admin/ImportPage.php:373
+#: src/Admin/ImportPage.php:445
 msgid "Unchanged"
 msgstr ""
 
-#: src/Admin/ImportPage.php:374
+#: src/Admin/ImportPage.php:446
 msgid "Edited here"
 msgstr ""
 
-#: src/Admin/ImportPage.php:394
+#: src/Admin/ImportPage.php:466
 #: templates/kb-bento.php:188
 msgid "Docs"
 msgstr ""
 
 #. translators: 1: number, 2: content type.
-#: src/Admin/ImportPage.php:405
+#: src/Admin/ImportPage.php:477
 #, php-format
 msgid "Not imported: %1$d × %2$s"
 msgstr ""
 
 #. translators: %d: number of links.
-#: src/Admin/ImportPage.php:408
+#: src/Admin/ImportPage.php:480
 #, php-format
 msgid "Links between docs to rewrite: %d"
 msgstr ""
 
 #. translators: %d: number of images.
-#: src/Admin/ImportPage.php:410
+#: src/Admin/ImportPage.php:482
 #, php-format
 msgid "Images in the docs: %d"
 msgstr ""
 
 #. translators: %d: number of images.
-#: src/Admin/ImportPage.php:412
+#: src/Admin/ImportPage.php:484
 #, php-format
 msgid "Category icons and header images found on this site: %d"
 msgstr ""
 
 #. translators: %d: number of image addresses.
-#: src/Admin/ImportPage.php:415
+#: src/Admin/ImportPage.php:487
 #, php-format
 msgid "Image addresses found in this site's uploads: %d"
 msgstr ""
 
-#: src/Admin/ImportPage.php:422
+#: src/Admin/ImportPage.php:494
 msgid "3. Import"
 msgstr ""
 
-#: src/Admin/ImportPage.php:425
+#: src/Admin/ImportPage.php:497
 msgid "Also overwrite the docs edited on this site"
 msgstr ""
 
-#: src/Admin/ImportPage.php:428
+#: src/Admin/ImportPage.php:500
 msgid "Start import"
 msgstr ""
 
-#: src/Admin/ImportPage.php:430
+#: src/Admin/ImportPage.php:502
 msgid "Import progress"
 msgstr ""
 
-#: src/Admin/ImportPage.php:433
+#: src/Admin/ImportPage.php:505
 msgid "Import result"
 msgstr ""
 
-#: src/Admin/ImportPage.php:440
+#: src/Admin/ImportPage.php:512
 msgid "Cancel and remove the uploaded file"
 msgstr ""
 
