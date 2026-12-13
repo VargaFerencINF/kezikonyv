@@ -810,8 +810,12 @@ final class Importer {
 		}
 
 		// Absolute links to old docs addresses (/dokumentacio/…, /docs/…).
+		// The base must end there: `/dokumentacio-teszt/…` (a link already
+		// rewritten by an earlier import in parallel mode) is not an old
+		// address, and matching its `/dokumentacio` prefix produced
+		// `/dokumentacio/-teszt/…` links on a repeated import.
 		return (string) preg_replace_callback(
-			'#https?://' . preg_quote( $host, '#' ) . '/(?:dokumentacio|docs)(/[^"\'\s<>?\#]*)?#i',
+			'#https?://' . preg_quote( $host, '#' ) . '/(?:dokumentacio|docs)(?=[/"\'\s<>?\#]|$)(/[^"\'\s<>?\#]*)?#i',
 			static function ( array $m ) use ( $slug_map, &$stats ): string {
 				$segments = array_values( array_filter( explode( '/', (string) ( $m[1] ?? '' ) ), 'strlen' ) );
 				if ( array() === $segments ) {

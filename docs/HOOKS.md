@@ -422,6 +422,17 @@ add_action( 'fx_docs_base_changed', function ( $old, $new ) {
 }, 10, 2 );
 ```
 
+### `fx_docs_doc_fixed`
+Action after Docs → Check (or `wp fx-docs health --fix`) rewrote the redirecting links and relative image addresses of a doc. The content is updated without a save (the modification date stays), so `Compat\PageCache` purges the doc's page on it.
+- `int $doc_id` doc id
+- `int $count` links and image addresses rewritten
+
+```php
+add_action( 'fx_docs_doc_fixed', function ( $doc_id, $count ) {
+	error_log( "Doc $doc_id: $count links fixed" );
+}, 10, 2 );
+```
+
 ### `fx_docs_legacy_bases`
 Old docs bases whose addresses redirect (301) to the same address under the current base (Phase 12). A published page at the old address keeps it. Flush the rewrite rules after changing it.
 - `string[] $bases` default `array( 'docs', {parallel_base} )`: the old `/docs/` base and, once parallel mode is off, the test base. Empty in parallel mode (the old addresses belong to BetterDocs).

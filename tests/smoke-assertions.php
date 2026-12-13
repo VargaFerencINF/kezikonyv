@@ -1745,7 +1745,11 @@ switch ( $scenario ) {
 		wp_mkdir_p( $uploads['basedir'] . '/2026/01' );
 		file_put_contents( $uploads['basedir'] . '/2026/01/fx-fixture-pic.png', 'x' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 		$media = array();
-		$html  = Flexium\Docs\Import\Importer::rewrite_uploads( '<img src="https://bd-fixture.example/wp-content/uploads/2026/01/fx-fixture-pic.png"><img src="https://bd-fixture.example/wp-content/uploads/2026/01/missing.png">', $host, $media );
+		// A link already rewritten to the test base must stay as it is on a
+		// repeated import (it used to become /dokumentacio/-teszt/…).
+		$again = $importer->rewrite_links( '<a href="https://bd-fixture.example/dokumentacio-teszt/kezikonyv/x/y/">a</a> <a href="https://bd-fixture.example/dokumentacio">b</a>', array(), array(), array(), 'bd-fixture.example' );
+		$check( 'import: links to the test base are not rewritten again, the bare base still is', str_contains( $again, 'https://bd-fixture.example/dokumentacio-teszt/kezikonyv/x/y/' ) && ! str_contains( $again, '/-teszt/' ) && ! str_contains( $again, 'href="https://bd-fixture.example/dokumentacio"' ), $again );
+		$html = Flexium\Docs\Import\Importer::rewrite_uploads( '<img src="https://bd-fixture.example/wp-content/uploads/2026/01/fx-fixture-pic.png"><img src="https://bd-fixture.example/wp-content/uploads/2026/01/missing.png">', $host, $media );
 		$check( 'media=local rewrites existing files, keeps missing ones', 1 === ( $media['media_local'] ?? 0 ) && 1 === ( $media['media_missing'] ?? 0 ) && false !== strpos( $html, $uploads['baseurl'] . '/2026/01/fx-fixture-pic.png' ) && false !== strpos( $html, 'bd-fixture.example/wp-content/uploads/2026/01/missing.png' ) );
 		wp_delete_file( $uploads['basedir'] . '/2026/01/fx-fixture-pic.png' );
 
@@ -2011,6 +2015,7 @@ switch ( $scenario ) {
 		$fixed    = $checker->fix( get_post( $doc_id ) );
 		$after    = (string) get_post_field( 'post_content', $doc_id );
 		$check( 'health: fix rewrites the redirecting link (fragment kept), date unchanged', 1 === $fixed && str_contains( $after, (string) get_permalink( $target ) . '#reszlet' ) && ! str_contains( $after, '/dokumentacio/beszamolok-nyomtatasa/' ) && $modified === get_post_field( 'post_modified_gmt', $doc_id ), $after );
+		$check( 'health: fix fires fx_docs_doc_fixed (page cache purge of the doc)', 1 === did_action( 'fx_docs_doc_fixed' ) && false !== has_action( 'fx_docs_doc_fixed' ) );
 		$findings = (array) get_post_meta( $doc_id, Flexium\Docs\Health\Checker::META, true );
 		$broken   = array_values( array_filter( $findings, static fn( $f ) => 'link_broken' === $f['code'] ) );
 		update_post_meta( $doc_id, Flexium\Docs\Health\Checker::IGNORED, array( Flexium\Docs\Health\Checker::key( $broken[0] ) ) );

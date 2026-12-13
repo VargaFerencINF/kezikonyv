@@ -61,6 +61,7 @@ final class PageCache implements Service {
 		add_action( 'updated_term_meta', array( $this, 'on_term_meta' ), 10, 3 );
 		add_action( 'added_term_meta', array( $this, 'on_term_meta' ), 10, 3 );
 		add_action( 'fx_docs_base_changed', array( $this, 'flush_all' ) );
+		add_action( 'fx_docs_doc_fixed', array( $this, 'purge_doc' ) );
 		add_action( self::CRON_HOOK, array( $this, 'purge' ) );
 		add_action( 'shutdown', array( $this, 'maybe_purge' ) );
 	}
@@ -126,6 +127,29 @@ final class PageCache implements Service {
 		 * @param string[] $urls Docs root, KB homes, categories, tags, docs.
 		 */
 		$urls = array_values( array_unique( array_filter( (array) apply_filters( 'fx_docs_purge_urls', self::urls() ), 'is_string' ) ) );
+
+		return $this->purge_urls( $urls );
+	}
+
+	/**
+	 * One doc changed without a save (links fixed by the check): purge its page.
+	 *
+	 * @param int $doc_id Doc id.
+	 */
+	public function purge_doc( $doc_id ): void {
+		$url = get_permalink( (int) $doc_id );
+		if ( is_string( $url ) && '' !== $url && self::available() ) {
+			$this->purge_urls( array( $url ) );
+		}
+	}
+
+	/**
+	 * Purges the given URLs from the page caches.
+	 *
+	 * @param string[] $urls URLs.
+	 * @return int URLs purged.
+	 */
+	private function purge_urls( array $urls ): int {
 		if ( array() === $urls ) {
 			return 0;
 		}

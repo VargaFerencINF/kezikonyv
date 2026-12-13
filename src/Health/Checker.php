@@ -404,6 +404,15 @@ final class Checker {
 			if ( $fresh instanceof WP_Post ) {
 				$this->run( $fresh );
 			}
+
+			/**
+			 * Fires after the links of a doc were rewritten by the check
+			 * (the page cache of the doc is purged on it).
+			 *
+			 * @param int $doc_id Doc id.
+			 * @param int $count  Links and image addresses rewritten.
+			 */
+			do_action( 'fx_docs_doc_fixed', $doc->ID, $count );
 		}
 
 		return $count;

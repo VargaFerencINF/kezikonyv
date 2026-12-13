@@ -53,7 +53,7 @@ final class HealthPage implements Service {
 		add_action( 'wp_dashboard_setup', array( $this, 'widget' ) );
 		add_filter( 'manage_' . PostTypes::POST_TYPE . '_posts_columns', array( $this, 'column' ), 20 );
 		add_action( 'manage_' . PostTypes::POST_TYPE . '_posts_custom_column', array( $this, 'column_value' ), 10, 2 );
-		foreach ( array( 'run', 'fix', 'ignore', 'unignore' ) as $action ) {
+		foreach ( array( 'run', 'fix', 'fixall', 'ignore', 'unignore' ) as $action ) {
 			add_action( 'admin_post_fx_docs_health_' . $action, array( $this, 'action_' . $action ) );
 		}
 	}
@@ -177,9 +177,13 @@ final class HealthPage implements Service {
 		$counts = self::counts( $rows );
 		$last   = (array) get_option( Checker::LAST, array() );
 		$codes  = array();
+		$fixall = 0;
 		foreach ( $rows as $row ) {
 			foreach ( $row['findings'] as $finding ) {
 				$codes[ $finding['code'] ] = ( $codes[ $finding['code'] ] ?? 0 ) + 1;
+			}
+			if ( array() !== array_filter( $row['findings'], static fn( array $f ): bool => ! empty( $f['fix'] ) ) ) {
+				++$fixall;
 			}
 		}
 		?>
@@ -190,6 +194,14 @@ final class HealthPage implements Service {
 				<input type="hidden" name="action" value="fx_docs_health_run">
 				<button type="submit" class="page-title-action"><?php esc_html_e( 'Check now', 'flexium-docs' ); ?></button>
 			</form>
+			<?php if ( $fixall > 0 ) : ?>
+				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="fx-docs-inline">
+					<?php wp_nonce_field( 'fx_docs_health_fixall' ); ?>
+					<input type="hidden" name="action" value="fx_docs_health_fixall">
+					<?php /* translators: %d: number of docs. */ ?>
+					<button type="submit" class="page-title-action"><?php echo esc_html( sprintf( _n( 'Fix links and image addresses in %d doc', 'Fix links and image addresses in %d docs', $fixall, 'flexium-docs' ), $fixall ) ); ?></button>
+				</form>
+			<?php endif; ?>
 			<hr class="wp-header-end">
 			<?php
 			$messages = array(
@@ -197,6 +209,8 @@ final class HealthPage implements Service {
 				'run'      => sprintf( __( '%d docs checked.', 'flexium-docs' ), $num ),
 				/* translators: %d: number of links. */
 				'fixed'    => sprintf( __( '%d links and image addresses fixed.', 'flexium-docs' ), $num ),
+				/* translators: %d: number of links. */
+				'fixedall' => sprintf( __( '%d links and image addresses fixed in every doc. The changed pages were also removed from the page cache.', 'flexium-docs' ), $num ),
 				'ignored'  => __( 'The finding is ignored for this doc.', 'flexium-docs' ),
 				'restored' => __( 'The ignored findings of the doc are shown again.', 'flexium-docs' ),
 			);
@@ -454,6 +468,35 @@ final class HealthPage implements Service {
 			self::url(
 				array(
 					'done' => 'fixed',
+					'n'    => $count,
+				)
+			)
+		);
+		exit;
+	}
+
+	/**
+	 * Fixes the redirecting links and relative images of every doc the user
+	 * may edit.
+	 */
+	public function action_fixall(): void {
+		$this->guard();
+		check_admin_referer( 'fx_docs_health_fixall' );
+		if ( function_exists( 'set_time_limit' ) ) {
+			set_time_limit( 300 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- long admin task.
+		}
+		$count = 0;
+		foreach ( $this->checker->doc_ids() as $id ) {
+			$fixable = array() !== array_filter( Checker::stored( $id ), static fn( array $f ): bool => ! empty( $f['fix'] ) );
+			$doc     = $fixable ? get_post( $id ) : null;
+			if ( $doc instanceof WP_Post && current_user_can( 'edit_post', $doc->ID ) ) {
+				$count += $this->checker->fix( $doc );
+			}
+		}
+		wp_safe_redirect(
+			self::url(
+				array(
+					'done' => 'fixedall',
 					'n'    => $count,
 				)
 			)

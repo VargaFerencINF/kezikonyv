@@ -216,6 +216,13 @@ Requests after the import on the live site (fixek.docx) and two new features.
 - **Repeatable import that only extends:** import mode `merge` (default, "Extend" on Docs → Import, `--mode=merge`): new KBs, categories and docs are added; existing terms keep name, parent, order, KB and icon; existing docs keep categories, slug, status, order and URL category and only get the new text of the old site (unless edited here); new docs enter their category's order after the doc they follow on the old site; new top-level categories are reported (put them on a tab). `sync` ("Full sync") sets the structure from the export again. Checked with the real export on a copy with local changes: 407 existing objects unchanged, 3 missing docs added at their places.
 - Tests: 378 smoke checks (merge / sync import, updater with a mocked GitHub API, tabs on the home page, sidebar trees, KB title).
 
+### Link fixes after the go-live (2026-12-13, 1.8.6)
+
+- Fixed: a repeated import in parallel mode turned links already pointing to the test base (`/dokumentacio-teszt/{kb}/…`) into `/dokumentacio-teszt/-teszt/{kb}/…`, which became `/dokumentacio/-teszt/{kb}/…` at the switch: the old-address pattern of `Importer::rewrite_links()` also matched the `/dokumentacio` prefix of `/dokumentacio-teszt`. The base must now end there. The links still reached the right doc through a redirect; Docs → Check lists them as "Link to an old or test address".
+- New: Docs → Check "Fix links and image addresses in N docs" fixes every listed doc at once (only docs the user may edit; dates kept), like `wp fx-docs health --fix`.
+- Fixing the links of a doc (one or all) now purges that doc from the page cache (W3 Total Cache and the others of `Compat\PageCache`): new action `fx_docs_doc_fixed`.
+- Smoke: import (links to the test base are left alone) and health (purge action) checks.
+
 ### Google XML Sitemaps (2026-12-13, 1.8.5)
 
 - The global `/sitemap.xml` of flexium.hu is made by Google XML Sitemaps 4.1.26 (not Yoast). New `Compat\GoogleXmlSitemaps` puts the docs there the way BetterDocs is listed now, with nothing to tick: live mode adds `fx_doc-sitemap.xml`, `fx_doc_category-sitemap.xml` and `fx_knowledge_base-sitemap.xml` (tags only when indexable), the docs root and the categories with docs only in sub-categories go into `sitemap-misc.xml`; parallel mode lists nothing of the docs even when ticked; Yoast noindex docs stay out (the doc ids Google XML Sitemaps saves into its own exclude list are dropped again, so removing a noindex brings a doc back); its sitemaps join the page cache purge.
