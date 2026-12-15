@@ -433,6 +433,17 @@ add_action( 'fx_docs_doc_fixed', function ( $doc_id, $count ) {
 }, 10, 2 );
 ```
 
+### `fx_docs_index_changed`
+Action after docs were kept out of search engines or let in again from the docs list (row action or bulk action of `Admin\IndexStatus`). `Compat\PageCache` purges the docs pages and sitemaps on it.
+- `int[] $ids` changed docs
+- `bool $exclude` true: kept out (Yoast noindex "1"); false: let in (Yoast "2")
+
+```php
+add_action( 'fx_docs_index_changed', function ( $ids, $exclude ) {
+	error_log( count( $ids ) . ( $exclude ? ' docs kept out' : ' docs let in' ) );
+}, 10, 2 );
+```
+
 ### `fx_docs_legacy_bases`
 Old docs bases whose addresses redirect (301) to the same address under the current base (Phase 12). A published page at the old address keeps it. Flush the rewrite rules after changing it.
 - `string[] $bases` default `array( 'docs', {parallel_base} )`: the old `/docs/` base and, once parallel mode is off, the test base. Empty in parallel mode (the old addresses belong to BetterDocs).

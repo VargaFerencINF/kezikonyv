@@ -34,6 +34,7 @@ Phase plan from `docs/PROJECT-BRIEF.md`, with the changes decided since (reasons
 | go-live | Switch to /dokumentacio/ | done | 2026-12-13: final import, BetterDocs off, parallel mode off, menu items; W3TC purge. |
 | 1.8.6 | Link fixes after the go-live | done | Repeated import in parallel mode no longer breaks links to the test base; Docs → Check fixes all docs at once; fixed docs purged from the page cache. |
 | 1.8.7 | Image zoom with W3TC lazy load | done | Lightbox image created by JS so W3TC lazy load cannot hijack it on the first open. |
+| 1.8.8 | Docs kept out of search engines | done | Docs list view, column, row and bulk actions to keep docs out of search engines or let them in (Yoast noindex setting), cache purge after. |
 
 ## Open decisions
 

@@ -2542,6 +2542,65 @@ switch ( $scenario ) {
 		$check( 'gxs: term links from raw rows are the docs URLs', get_term_link( $cat ) === apply_filters( 'term_link', home_url( '/?fx_doc_category=' . $cat->slug ), $row, Taxonomies::CATEGORY ) );
 		break;
 
+	case 'index_status':
+		// 1.8.8: docs kept out of search engines (Yoast noindex) listed and switched from the docs list.
+		wp_set_current_user( 1 );
+		$status = new Flexium\Docs\Admin\IndexStatus();
+		$doc_id = (int) get_posts(
+			array(
+				'post_type'   => PostTypes::POST_TYPE,
+				'post_status' => 'publish',
+				'numberposts' => 1,
+				'fields'      => 'ids',
+			)
+		)[0];
+		$before = get_post_meta( $doc_id, Flexium\Docs\Admin\IndexStatus::META_KEY, true );
+		delete_post_meta( $doc_id, Flexium\Docs\Admin\IndexStatus::META_KEY );
+		$in_sitemap = static function () use ( $doc_id ): bool {
+			$args = apply_filters(
+				'wp_sitemaps_posts_query_args',
+				array(
+					'post_type'      => PostTypes::POST_TYPE,
+					'posts_per_page' => -1,
+					'fields'         => 'ids',
+				),
+				PostTypes::POST_TYPE
+			);
+			return in_array( $doc_id, ( new WP_Query( $args ) )->posts, true );
+		};
+		$check( 'index: a doc without the setting is indexable and in the sitemap', ! Flexium\Docs\Admin\IndexStatus::excluded( $doc_id ) && $in_sitemap() );
+		$count0 = Flexium\Docs\Admin\IndexStatus::count_excluded();
+		$fired  = did_action( 'fx_docs_index_changed' );
+		$check( 'index: keep out sets the Yoast noindex, fires the purge action, leaves the sitemap', 1 === Flexium\Docs\Admin\IndexStatus::set( array( $doc_id ), true ) && '1' === get_post_meta( $doc_id, Flexium\Docs\Admin\IndexStatus::META_KEY, true ) && $fired + 1 === did_action( 'fx_docs_index_changed' ) && ! $in_sitemap() && false !== has_action( 'fx_docs_index_changed' ) );
+		$check( 'index: the view counts it, a second keep out changes nothing', $count0 + 1 === Flexium\Docs\Admin\IndexStatus::count_excluded() && 0 === Flexium\Docs\Admin\IndexStatus::set( array( $doc_id ), true ) );
+		$views = $status->views( array( 'all' => 'All' ) );
+		ob_start();
+		$status->column_value( 'fx_docs_index', $doc_id );
+		$cell = (string) ob_get_clean();
+		$row  = $status->row_actions( array(), get_post( $doc_id ) );
+		$check( 'index: view link, column badge and "let in" row action', str_contains( $views['fx_docs_noindex'] ?? '', 'fx_docs_index=excluded' ) && str_contains( $cell, 'fx-docs-index-off' ) && str_contains( $row['fx_docs_index'] ?? '', 'set=in' ), $json( array( $views, $cell, $row ) ) );
+		$redirect = $status->handle_bulk( admin_url( 'edit.php?post_type=fx_doc' ), 'fx_docs_index_in', array( $doc_id ) );
+		$check( 'index: bulk "let in" stores index (2), back in the sitemap, count in the redirect', '2' === get_post_meta( $doc_id, Flexium\Docs\Admin\IndexStatus::META_KEY, true ) && $in_sitemap() && str_contains( $redirect, 'fx_docs_index_n=1' ) && str_contains( $redirect, 'fx_docs_index_done=in' ), $redirect );
+		$check( 'index: other bulk actions pass through untouched', 'x' === $status->handle_bulk( 'x', 'trash', array( $doc_id ) ) );
+		$sub = wp_insert_user(
+			array(
+				'user_login' => 'fx_smoke_index_sub',
+				'user_pass'  => wp_generate_password(),
+				'role'       => 'subscriber',
+			)
+		);
+		wp_set_current_user( (int) $sub );
+		$check( 'index: users who may not edit the doc change nothing', 0 === Flexium\Docs\Admin\IndexStatus::set( array( $doc_id ), true ) && '2' === get_post_meta( $doc_id, Flexium\Docs\Admin\IndexStatus::META_KEY, true ) );
+		wp_set_current_user( 1 );
+		require_once ABSPATH . 'wp-admin/includes/user.php';
+		wp_delete_user( (int) $sub );
+		if ( '' === $before ) {
+			delete_post_meta( $doc_id, Flexium\Docs\Admin\IndexStatus::META_KEY );
+		} else {
+			update_post_meta( $doc_id, Flexium\Docs\Admin\IndexStatus::META_KEY, $before );
+		}
+		break;
+
 	default:
 		WP_CLI::error( "Unknown scenario: $scenario" );
 }

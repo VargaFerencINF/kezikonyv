@@ -310,6 +310,7 @@ final class Plugin {
 		if ( is_admin() ) {
 			$services['admin_term_fields']  = new TermFields( $this->meta, $this->relations );
 			$services['admin_docs_list']    = new DocsList();
+			$services['admin_index_status'] = new \Flexium\Docs\Admin\IndexStatus();
 			$services['admin_kb_landing']   = new \Flexium\Docs\Admin\KbLanding( $this->kb_settings, $this->tree );
 			$services['admin_stats']        = new \Flexium\Docs\Admin\StatsPage( $this->relations );
 			$services['admin_search']       = new \Flexium\Docs\Admin\SearchPage( $this->relations );

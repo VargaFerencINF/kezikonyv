@@ -176,6 +176,7 @@ scenario security
 scenario classic
 scenario editor_qa
 scenario gxs
+scenario index_status
 # HTTP checks need a running site: FX_DOCS_SMOKE_URL=http://localhost:8890
 if [ -n "${FX_DOCS_SMOKE_URL:-}" ]; then
 	echo "== HTTP (${FX_DOCS_SMOKE_URL})"

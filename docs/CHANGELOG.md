@@ -216,6 +216,11 @@ Requests after the import on the live site (fixek.docx) and two new features.
 - **Repeatable import that only extends:** import mode `merge` (default, "Extend" on Docs → Import, `--mode=merge`): new KBs, categories and docs are added; existing terms keep name, parent, order, KB and icon; existing docs keep categories, slug, status, order and URL category and only get the new text of the old site (unless edited here); new docs enter their category's order after the doc they follow on the old site; new top-level categories are reported (put them on a tab). `sync` ("Full sync") sets the structure from the export again. Checked with the real export on a copy with local changes: 407 existing objects unchanged, 3 missing docs added at their places.
 - Tests: 378 smoke checks (merge / sync import, updater with a mocked GitHub API, tabs on the home page, sidebar trees, KB title).
 
+### Docs kept out of search engines (2026-12-15, 1.8.8)
+
+- New: Docs → All docs shows the docs kept out of search engines: view "Kept out of search engines (N)" next to All / Published / Draft, column "Search engines" (badge "Kept out"), row action and bulk actions "Keep out of search engines" / "Let search engines index" (`Admin\IndexStatus`). The switch is the per-post Yoast SEO setting `_yoast_wpseo_meta-robots-noindex` ("1" keep out, "2" index), the same one the Yoast box sets in the editor and the head, the core sitemap and the Google XML Sitemaps integration already read; it works without Yoast too. Only docs the user may edit are changed. Afterwards the docs pages and sitemaps are purged from the page cache (new action `fx_docs_index_changed`).
+- Smoke: scenario `index_status` (487 checks).
+
 ### Image zoom with W3 Total Cache lazy load (2026-12-14, 1.8.7)
 
 - Fixed: the first zoom of a doc image showed only the alt text on flexium.hu. W3 Total Cache lazy load turned the empty `<img>` of the lightbox dialog into a lazy image and, when the dialog opened, replaced the src set by `single.js` with its placeholder; afterwards it marked the image loaded, so the second open worked. The dialog no longer has an `<img>` in the HTML: `single.js` creates it (and replaces a lazy-marked one left by an older theme override of `single.php`).

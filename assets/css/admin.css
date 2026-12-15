@@ -190,6 +190,10 @@
 .fx-docs-health-pill.fx-docs-health-warning{background:#dba617;color:#1d2327}
 .fx-docs-health-pill.fx-docs-health-notice{background:#72aee6;color:#1d2327}
 .fx-docs-health-ok{color:#008a20;font-weight:700}
+/* Docs list: search engines column (Admin\IndexStatus) */
+.column-fx_docs_index{width:120px}
+.fx-docs-index-on{color:#008a20;font-weight:700}
+.fx-docs-index-off{display:inline-block;padding:1px 8px;border-radius:999px;background:#fbeaea;color:#8a1f1f;font-size:12px;font-weight:600}
 .fx-docs-health-widget{display:flex;gap:18px;margin:0}
 .fx-docs-health-widget strong{font-size:20px}
 .column-fx_docs_health{width:110px}

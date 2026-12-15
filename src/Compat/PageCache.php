@@ -62,6 +62,7 @@ final class PageCache implements Service {
 		add_action( 'added_term_meta', array( $this, 'on_term_meta' ), 10, 3 );
 		add_action( 'fx_docs_base_changed', array( $this, 'flush_all' ) );
 		add_action( 'fx_docs_doc_fixed', array( $this, 'purge_doc' ) );
+		add_action( 'fx_docs_index_changed', array( $this, 'mark' ) );
 		add_action( self::CRON_HOOK, array( $this, 'purge' ) );
 		add_action( 'shutdown', array( $this, 'maybe_purge' ) );
 	}
