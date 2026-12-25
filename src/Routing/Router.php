@@ -407,7 +407,7 @@ final class Router implements Service {
 		}
 
 		$canonical = $this->urls->category_path( $category );
-		if ( $canonical === $this->urls->kb_path( $kb ) . $slug . '/' ) {
+		if ( self::same_path( $canonical, $this->urls->kb_path( $kb ) . $slug . '/' ) ) {
 			return new Resolution( Resolution::CATEGORY, array( Taxonomies::CATEGORY => $category->slug ), '', $category, 'category archive' );
 		}
 
@@ -426,7 +426,7 @@ final class Router implements Service {
 		}
 
 		$canonical = $this->urls->doc_path( $doc );
-		if ( $canonical === $this->urls->root_path() . implode( '/', $segments ) . '/' ) {
+		if ( self::same_path( $canonical, $this->urls->root_path() . implode( '/', $segments ) . '/' ) ) {
 			return new Resolution(
 				Resolution::DOC,
 				array(
@@ -603,6 +603,20 @@ final class Router implements Service {
 		);
 
 		return $posts[0] ?? null;
+	}
+
+	/**
+	 * Compares two paths in one encoding. Request segments arrive decoded
+	 * (raw UTF-8) while stored slugs keep percent-encoded characters
+	 * (sanitize_title() leaves e.g. CJK letters or symbols encoded), so a
+	 * plain compare never matched such slugs and redirected to the same
+	 * address forever.
+	 *
+	 * @param string $a Path.
+	 * @param string $b Path.
+	 */
+	private static function same_path( string $a, string $b ): bool {
+		return strtolower( rawurldecode( $a ) ) === strtolower( rawurldecode( $b ) );
 	}
 
 	/**

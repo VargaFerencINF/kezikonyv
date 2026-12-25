@@ -382,13 +382,18 @@ final class Checker {
 
 		$content = (string) $doc->post_content;
 		$count   = 0;
-		foreach ( $this->check( $doc ) as $finding ) {
+		// Findings the user chose to ignore stay as they are.
+		foreach ( self::visible( $this->check( $doc ), (int) $doc->ID ) as $finding ) {
 			if ( empty( $finding['fix'] ) ) {
 				continue;
 			}
-			$from    = preg_quote( (string) $finding['fix']['from'], '#' );
+			// The attribute value is compared decoded (attributes()): match the
+			// raw form too (&amp; and other entities in the HTML).
+			$raw     = (string) $finding['fix']['from'];
+			$forms   = array_unique( array( $raw, esc_attr( $raw ), str_replace( '&', '&amp;', $raw ), str_replace( '&', '&#038;', $raw ) ) );
+			$from    = implode( '|', array_map( static fn( string $f ): string => preg_quote( $f, '#' ), $forms ) );
 			$content = (string) preg_replace_callback(
-				'#((?:href|src)\s*=\s*["\'])' . $from . '(["\'])#i',
+				'#((?:href|src)\s*=\s*["\'])(?:' . $from . ')(["\'])#i',
 				static function ( array $m ) use ( $finding, &$count ): string {
 					++$count;
 					return $m[1] . esc_url( (string) $finding['fix']['to'] ) . $m[2];
@@ -631,13 +636,18 @@ final class Checker {
 	}
 
 	/**
-	 * Redirect target with the #fragment of the original link kept.
+	 * Redirect target with the ?query and #fragment of the original link kept.
 	 *
 	 * @param string $url    Original link.
 	 * @param string $target Canonical address.
 	 */
 	private static function keep_fragment( string $url, string $target ): string {
+		$query    = (string) wp_parse_url( $url, PHP_URL_QUERY );
 		$fragment = (string) wp_parse_url( $url, PHP_URL_FRAGMENT );
+		if ( '' !== $query && ! str_contains( $target, '?' ) ) {
+			$hash   = strpos( $target, '#' );
+			$target = false === $hash ? $target . '?' . $query : substr( $target, 0, $hash ) . '?' . $query . substr( $target, $hash );
+		}
 
 		return '' !== $fragment && ! str_contains( $target, '#' ) ? $target . '#' . $fragment : $target;
 	}

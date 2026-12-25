@@ -102,6 +102,9 @@ final class ImportCommand {
 	 */
 	public function import( array $args, array $assoc_args ): void {
 		$dir = trailingslashit( get_temp_dir() ) . 'fx-docs-import-' . wp_generate_password( 8, false );
+		// The extracted export is personal data: remove it when the command
+		// ends, also after WP_CLI::error() (which exits, so no finally).
+		register_shutdown_function( array( self::class, 'remove_dir' ), $dir );
 		try {
 			$source = Source::open( (string) $args[0], $dir, (string) ( $assoc_args['docs-index'] ?? '' ) );
 			$reader = new WxrReader( $source->xml );
@@ -314,5 +317,25 @@ final class ImportCommand {
 		);
 
 		return array() !== $admins ? (int) $admins[0] : 0;
+	}
+
+	/**
+	 * Removes the temporary folder of an extracted .zip export.
+	 *
+	 * @param string $dir Folder (inside the temp folder, fx-docs-import-*).
+	 */
+	public static function remove_dir( string $dir ): void {
+		if ( ! str_starts_with( basename( $dir ), 'fx-docs-import-' ) || ! is_dir( $dir ) ) {
+			return;
+		}
+		$items = new \RecursiveIteratorIterator( new \RecursiveDirectoryIterator( $dir, \FilesystemIterator::SKIP_DOTS ), \RecursiveIteratorIterator::CHILD_FIRST );
+		foreach ( $items as $item ) {
+			if ( $item->isDir() ) {
+				rmdir( $item->getPathname() ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- our own temp folder.
+			} else {
+				wp_delete_file( $item->getPathname() );
+			}
+		}
+		rmdir( $dir ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- our own temp folder.
 	}
 }

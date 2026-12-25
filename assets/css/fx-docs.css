@@ -137,6 +137,12 @@
 /* =====================================================================
    FLEXIUM DOCS PLUGIN ADDITIONS (not in the mockups)
    ===================================================================== */
+/* live search inside a cover header: the header clips its cover image (overflow:hidden), so open the clip while the result list is shown */
+.fx-docs .fxc-head--cover:has(.fx-docs-ac:not([hidden])){overflow:visible;z-index:45}
+/* drawers above fixed / sticky theme headers (Bootstrap .fixed-top / .sticky-top use z-index 1030) */
+.fx-docs.fx-docs-doc.fxc-js .fxc-side,.fx-docs.fx-docs-cat.fxc-js .fxc-side{z-index:1045}
+.fx-docs.fx-docs-doc.fxc-js .fxc-scrim,.fx-docs.fx-docs-cat.fxc-js .fxc-scrim{z-index:1044}
+.fx-docs.fx-docs-doc.fxc-js .fxc-fab,.fx-docs.fx-docs-cat.fxc-js .fxc-fab{z-index:1040}
 /* screen-reader text (themes usually ship it; kept here so the templates never depend on it) */
 .fx-docs .fx-docs-sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 /* search: the mockup's trigger bar is a real form here (input instead of the BetterDocs modal trigger) */

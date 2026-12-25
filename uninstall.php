@@ -40,7 +40,8 @@ function fx_docs_uninstall_site() {
 	$fx_docs_uploads = wp_get_upload_dir();
 	$fx_docs_dir     = trailingslashit( $fx_docs_uploads['basedir'] ) . 'fx-docs-import';
 	if ( is_dir( $fx_docs_dir ) ) {
-		$fx_docs_files = array_merge( (array) glob( $fx_docs_dir . '/*/*' ), (array) glob( $fx_docs_dir . '/{,.}[!.]*', GLOB_BRACE ) );
+		// No GLOB_BRACE: it is missing on some PHP builds (musl / Alpine).
+		$fx_docs_files = array_merge( (array) glob( $fx_docs_dir . '/*/*' ), (array) glob( $fx_docs_dir . '/*/.[!.]*' ), (array) glob( $fx_docs_dir . '/[!.]*' ), (array) glob( $fx_docs_dir . '/.[!.]*' ) );
 		foreach ( $fx_docs_files as $fx_docs_file ) {
 			if ( is_file( $fx_docs_file ) ) {
 				wp_delete_file( $fx_docs_file );

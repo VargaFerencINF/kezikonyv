@@ -145,17 +145,23 @@ final class PostTypes implements Service {
 	 * @return array<string, array<string, string>>
 	 */
 	public function bulk_messages( array $messages, array $counts ): array {
+		// Counts first: the string extractor (wp i18n make-pot) skips _n()
+		// calls with a cast expression as the number.
+		$n = array();
+		foreach ( array( 'updated', 'locked', 'deleted', 'trashed', 'untrashed' ) as $what ) {
+			$n[ $what ] = isset( $counts[ $what ] ) ? (int) $counts[ $what ] : 0;
+		}
 		$messages[ self::POST_TYPE ] = array(
 			/* translators: %s: number of docs. */
-			'updated'   => _n( '%s doc updated.', '%s docs updated.', (int) ( $counts['updated'] ?? 0 ), 'flexium-docs' ),
+			'updated'   => _n( '%s doc updated.', '%s docs updated.', $n['updated'], 'flexium-docs' ),
 			/* translators: %s: number of docs. */
-			'locked'    => _n( '%s doc not updated, somebody is editing it.', '%s docs not updated, somebody is editing them.', (int) ( $counts['locked'] ?? 0 ), 'flexium-docs' ),
+			'locked'    => _n( '%s doc not updated, somebody is editing it.', '%s docs not updated, somebody is editing them.', $n['locked'], 'flexium-docs' ),
 			/* translators: %s: number of docs. */
-			'deleted'   => _n( '%s doc permanently deleted.', '%s docs permanently deleted.', (int) ( $counts['deleted'] ?? 0 ), 'flexium-docs' ),
+			'deleted'   => _n( '%s doc permanently deleted.', '%s docs permanently deleted.', $n['deleted'], 'flexium-docs' ),
 			/* translators: %s: number of docs. */
-			'trashed'   => _n( '%s doc moved to the Trash.', '%s docs moved to the Trash.', (int) ( $counts['trashed'] ?? 0 ), 'flexium-docs' ),
+			'trashed'   => _n( '%s doc moved to the Trash.', '%s docs moved to the Trash.', $n['trashed'], 'flexium-docs' ),
 			/* translators: %s: number of docs. */
-			'untrashed' => _n( '%s doc restored from the Trash.', '%s docs restored from the Trash.', (int) ( $counts['untrashed'] ?? 0 ), 'flexium-docs' ),
+			'untrashed' => _n( '%s doc restored from the Trash.', '%s docs restored from the Trash.', $n['untrashed'], 'flexium-docs' ),
 		);
 
 		return $messages;

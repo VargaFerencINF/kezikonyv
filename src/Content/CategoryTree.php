@@ -59,6 +59,13 @@ final class CategoryTree implements Service {
 	private Meta $meta;
 
 	/**
+	 * True while term counts change because of a doc that is not published.
+	 *
+	 * @var bool
+	 */
+	private bool $suppress = false;
+
+	/**
 	 * Constructor.
 	 *
 	 * @param Meta $meta Meta accessor.
@@ -71,9 +78,12 @@ final class CategoryTree implements Service {
 	 * Invalidation hooks.
 	 */
 	public function register(): void {
-		add_action( 'save_post_' . PostTypes::POST_TYPE, array( $this, 'flush' ) );
+		add_action( 'save_post_' . PostTypes::POST_TYPE, array( $this, 'on_save_post' ), 10, 2 );
+		add_action( 'transition_post_status', array( $this, 'on_transition' ), 10, 3 );
 		add_action( 'clean_post_cache', array( $this, 'on_clean_post_cache' ), 10, 2 );
 		add_action( 'set_object_terms', array( $this, 'on_set_object_terms' ), 10, 4 );
+		add_action( 'add_term_relationship', array( $this, 'on_relationship' ), 10, 3 );
+		add_action( 'delete_term_relationships', array( $this, 'on_relationship' ), 10, 3 );
 		add_action( 'clean_term_cache', array( $this, 'on_clean_term_cache' ), 10, 2 );
 		add_action( 'edited_term_taxonomy', array( $this, 'on_edited_term_taxonomy' ), 10, 2 );
 		foreach ( array( 'added_term_meta', 'updated_term_meta', 'deleted_term_meta' ) as $hook ) {
@@ -95,13 +105,58 @@ final class CategoryTree implements Service {
 	}
 
 	/**
-	 * Flush when a doc's cache is cleaned (save, delete, status change).
+	 * The tree (and the public pages) hold published docs only: saving a
+	 * draft, an auto-draft ("Add new") or an autosave changes nothing there,
+	 * so it must not flush the tree and purge the page cache.
+	 *
+	 * @param \WP_Post $post Post.
+	 */
+	private static function public_change( $post ): bool {
+		if ( ! $post instanceof \WP_Post || PostTypes::POST_TYPE !== $post->post_type ) {
+			return false;
+		}
+		if ( wp_is_post_revision( $post ) || wp_is_post_autosave( $post ) || ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) ) {
+			return false;
+		}
+
+		return 'publish' === $post->post_status;
+	}
+
+	/**
+	 * Flush when a published doc is saved.
+	 *
+	 * @param int      $post_id Post id.
+	 * @param \WP_Post $post    Post.
+	 */
+	public function on_save_post( $post_id, $post ): void {
+		if ( self::public_change( $post ) ) {
+			$this->flush();
+		}
+	}
+
+	/**
+	 * Flush when a doc enters or leaves the published state (publish,
+	 * unpublish, trash, untrash, schedule fired).
+	 *
+	 * @param string   $new_status New status.
+	 * @param string   $old_status Old status.
+	 * @param \WP_Post $post       Post.
+	 */
+	public function on_transition( $new_status, $old_status, $post ): void {
+		if ( $post instanceof \WP_Post && PostTypes::POST_TYPE === $post->post_type && $new_status !== $old_status && ( 'publish' === $new_status || 'publish' === $old_status ) ) {
+			$this->flush();
+		}
+	}
+
+	/**
+	 * Flush when the cache of a published doc is cleaned (save, delete,
+	 * direct content updates).
 	 *
 	 * @param int      $post_id Post id.
 	 * @param \WP_Post $post    Post.
 	 */
 	public function on_clean_post_cache( $post_id, $post ): void {
-		if ( $post instanceof \WP_Post && PostTypes::POST_TYPE === $post->post_type ) {
+		if ( self::public_change( $post ) ) {
 			$this->flush();
 		}
 	}
@@ -115,8 +170,26 @@ final class CategoryTree implements Service {
 	 * @param string $taxonomy  Taxonomy.
 	 */
 	public function on_set_object_terms( $object_id, $terms, $tt_ids, $taxonomy ): void {
-		if ( in_array( $taxonomy, array( Taxonomies::CATEGORY, Taxonomies::KB ), true ) ) {
+		$suppressed     = $this->suppress;
+		$this->suppress = false;
+		if ( ! $suppressed && in_array( $taxonomy, array( Taxonomies::CATEGORY, Taxonomies::KB ), true ) && 'publish' === get_post_status( (int) $object_id ) ) {
 			$this->flush();
+		}
+	}
+
+	/**
+	 * Term relationships of a doc that is not published change (draft,
+	 * auto-draft): the term count updates that follow (edited_term_taxonomy,
+	 * clean_term_cache) change nothing public, so they are skipped until
+	 * set_object_terms.
+	 *
+	 * @param int       $object_id Object id.
+	 * @param int|int[] $tt_ids    Term taxonomy id(s).
+	 * @param string    $taxonomy  Taxonomy.
+	 */
+	public function on_relationship( $object_id, $tt_ids, $taxonomy ): void {
+		if ( in_array( $taxonomy, array( Taxonomies::CATEGORY, Taxonomies::KB ), true ) && 'publish' !== get_post_status( (int) $object_id ) ) {
+			$this->suppress = true;
 		}
 	}
 
@@ -127,7 +200,7 @@ final class CategoryTree implements Service {
 	 * @param string $taxonomy Taxonomy.
 	 */
 	public function on_clean_term_cache( $ids, $taxonomy ): void {
-		if ( in_array( $taxonomy, array( Taxonomies::CATEGORY, Taxonomies::KB ), true ) ) {
+		if ( ! $this->suppress && in_array( $taxonomy, array( Taxonomies::CATEGORY, Taxonomies::KB ), true ) ) {
 			$this->flush();
 		}
 	}

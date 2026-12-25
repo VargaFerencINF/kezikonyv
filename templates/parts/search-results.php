@@ -15,7 +15,14 @@ $fx_docs_kb     = $fx_docs_result['kb'] ?? null;
 $fx_docs_items  = (array) ( $fx_docs_result['results'] ?? array() );
 $fx_docs_norm   = (string) ( $fx_docs_result['normalized'] ?? '' );
 
-if ( mb_strlen( $fx_docs_norm ) < Flexium\Docs\Search\Engine::MIN_LENGTH ) : ?>
+if ( ! empty( $fx_docs_result['limited'] ) ) : ?>
+	<p class="fx-docs-empty"><?php esc_html_e( 'Too many searches from your network in a short time. Please try again in a few minutes.', 'flexium-docs' ); ?></p>
+	<?php
+	return;
+endif;
+
+if ( mb_strlen( $fx_docs_norm ) < Flexium\Docs\Search\Engine::MIN_LENGTH ) :
+	?>
 	<p class="fx-docs-empty"><?php esc_html_e( 'Type at least 2 characters to search.', 'flexium-docs' ); ?></p>
 	<?php
 	return;

@@ -36,6 +36,11 @@ final class Index implements Service {
 	public const REBUILD_FLAG = 'fx_docs_search_needs_reindex';
 
 	/**
+	 * Option holding the start time of a running rebuild.
+	 */
+	public const LOCK_OPTION = 'fx_docs_search_rebuilding';
+
+	/**
 	 * Changes on every index write; part of the search cache keys.
 	 */
 	public const VERSION_OPTION = 'fx_docs_search_version';
@@ -148,6 +153,14 @@ final class Index implements Service {
 	public function rebuild(): int {
 		global $wpdb;
 
+		// One rebuild at a time: parallel admin requests, cron and the empty
+		// index fallback of Engine would otherwise each run a full rebuild.
+		$lock = (int) get_option( self::LOCK_OPTION, 0 );
+		if ( $lock > time() - 5 * MINUTE_IN_SECONDS ) {
+			return 0;
+		}
+		update_option( self::LOCK_OPTION, time(), false );
+
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- own table.
 		$wpdb->query( $wpdb->prepare( 'DELETE FROM %i', Schema::table( 'search' ) ) );
 
@@ -175,6 +188,9 @@ final class Index implements Service {
 		} while ( 100 === $batch );
 
 		delete_option( self::REBUILD_FLAG );
+		delete_option( self::LOCK_OPTION );
+		// Searches cached while the table was being refilled are stale too.
+		$this->bumped = false;
 		$this->bump_version();
 
 		/**
@@ -398,6 +414,12 @@ final class Index implements Service {
 	public function on_term_change( $term_id, $tt_id, $taxonomy ): void {
 		if ( in_array( $taxonomy, array( Taxonomies::CATEGORY, Taxonomies::KB ), true ) ) {
 			$this->sync_pending = true;
+		} elseif ( Taxonomies::TAG === $taxonomy && 'edited_term' === current_action() ) {
+			// Tag names are indexed with the doc: re-index its docs after a rename.
+			$ids = get_objects_in_term( (int) $term_id, Taxonomies::TAG );
+			foreach ( is_array( $ids ) ? $ids : array() as $id ) {
+				$this->index_post( (int) $id );
+			}
 		}
 	}
 

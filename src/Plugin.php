@@ -204,6 +204,9 @@ final class Plugin {
 
 		$this->guard->evaluate();
 		Compat\ParallelMode::persist( $this->settings );
+		if ( is_admin() ) {
+			Compat\ParallelMode::mark_live( $this->settings );
+		}
 
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {
 			\WP_CLI::add_command( 'fx-docs status', new Cli\StatusCommand( $this ) );

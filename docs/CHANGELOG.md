@@ -216,6 +216,24 @@ Requests after the import on the live site (fixek.docx) and two new features.
 - **Repeatable import that only extends:** import mode `merge` (default, "Extend" on Docs → Import, `--mode=merge`): new KBs, categories and docs are added; existing terms keep name, parent, order, KB and icon; existing docs keep categories, slug, status, order and URL category and only get the new text of the old site (unless edited here); new docs enter their category's order after the doc they follow on the old site; new top-level categories are reported (put them on a tab). `sync` ("Full sync") sets the structure from the export again. Checked with the real export on a copy with local changes: 407 existing objects unchanged, 3 missing docs added at their places.
 - Tests: 378 smoke checks (merge / sync import, updater with a mocked GitHub API, tabs on the home page, sidebar trees, KB title).
 
+### Review fixes (2026-12-25, 1.8.9)
+
+Five parallel code reviews (routing / SEO, import / admin, front end, public endpoints / security, lifecycle / cache); the verified findings fixed:
+
+- **Page cache load:** saving a draft, an autosave or opening "Add new" no longer flushes the category tree and purges every docs page (`CategoryTree`: only published docs, `transition_post_status` for publish / unpublish / trash). An upgrade drops the cached tree and purges the docs pages once (`PageCache::PENDING_OPTION`). Tag edits and deletions purge too.
+- **Rate limits:** fixed 10-minute windows (the window number is part of the key; `set_transient()` renewed the expiry on every request, so a busy office network never got its quota back). IPv6 counted per /64.
+- **Results page** (`?fx_docs_s=`): rate limited like the live search (`Search\Frontend::page_search()`), logged only for people within the log limits.
+- **Redirect loop** for slugs with percent-encoded characters (CJK letters, some symbols): paths compared in one encoding (`Router::same_path()`).
+- **Search index:** one rebuild at a time (`Index::LOCK_OPTION`), cached results invalidated after the rebuild, tag renames re-index their docs.
+- **Front end:** the live search list is no longer clipped by a cover header; the print button and `beforeprint` load lazy (W3TC) images first and the print logo is excluded from lazy load; drawers sit above Bootstrap fixed headers (z-index 1045); a11y: lightbox keeps its name with empty alt, Hungarian name of the video play button, stale `aria-activedescendant` / `aria-busy` cleared, focus after a sent help form.
+- **Docs → Order:** saving keeps the place of unpublished docs (`OrderController::keep_unlisted()`).
+- **Docs → Check:** the fix leaves ignored findings alone, keeps the `?query` of a link and also matches `&amp;` in the HTML.
+- **Import:** the view counter of the old site is not a change (`VOLATILE_META`; older hashes still accepted); merge mode keeps the same text without an update (no new "Updated on" date) and never overwrites the per-doc noindex set here; a doc written here that only shares a slug is a conflict; the CLI removes the extracted export from the temp folder.
+- **PDF:** visitors who are not logged in may start 10 builds per 10 minutes; built under a temporary name and moved into place; more memory and time; mPDF's own tags that load files are dropped.
+- **Parallel mode:** after the go-live (`fx_docs_live_since`, set in wp-admin when parallel mode is off and BetterDocs is gone) a re-activated BetterDocs no longer moves the docs back to the test base.
+- Smaller: `[link_from_postid]` falls back only to our own docs, deactivation clears the re-index event, uninstall without `GLOB_BRACE`, breadcrumbs never cast a `WP_Error`, the five bulk notices of the docs list are translated.
+- Tests: 499 smoke checks (scenario `fixes_189`).
+
 ### Docs kept out of search engines (2026-12-15, 1.8.8)
 
 - New: Docs → All docs shows the docs kept out of search engines: view "Kept out of search engines (N)" next to All / Published / Draft, column "Search engines" (badge "Kept out"), row action and bulk actions "Keep out of search engines" / "Let search engines index" (`Admin\IndexStatus`). The switch is the per-post Yoast SEO setting `_yoast_wpseo_meta-robots-noindex` ("1" keep out, "2" index), the same one the Yoast box sets in the editor and the head, the core sitemap and the Google XML Sitemaps integration already read; it works without Yoast too. Only docs the user may edit are changed. Afterwards the docs pages and sitemaps are purged from the page cache (new action `fx_docs_index_changed`).

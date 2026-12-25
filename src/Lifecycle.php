@@ -47,6 +47,7 @@ final class Lifecycle {
 		delete_option( 'rewrite_rules' );
 		wp_clear_scheduled_hook( \Flexium\Docs\Health\Monitor::CRON_HOOK );
 		wp_clear_scheduled_hook( \Flexium\Docs\Compat\PageCache::CRON_HOOK );
+		wp_clear_scheduled_hook( \Flexium\Docs\Search\Index::CRON_HOOK );
 
 		/**
 		 * Fires when Flexium Docs is deactivated.
@@ -78,6 +79,12 @@ final class Lifecycle {
 
 		// The index format may have changed: rebuild it (Search\Index::maybe_rebuild()).
 		update_option( Search\Index::REBUILD_FLAG, 1, false );
+
+		// Templates, scripts or the tree node shape may have changed: drop the
+		// cached tree and purge the docs pages from the page cache once the
+		// services are up (Compat\PageCache picks the flag up).
+		delete_transient( Content\CategoryTree::CACHE_KEY );
+		update_option( Compat\PageCache::PENDING_OPTION, 1, false );
 
 		update_option( self::VERSION_OPTION, FX_DOCS_VERSION, true );
 

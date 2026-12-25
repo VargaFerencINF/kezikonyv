@@ -66,4 +66,34 @@ final class Frontend implements Service {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		return trim( mb_substr( sanitize_text_field( wp_unslash( $_GET[ self::QUERY_VAR ] ) ), 0, 100, 'UTF-8' ) );
 	}
+
+	/**
+	 * Search of the results page with the same protection as the REST
+	 * route: per-visitor rate limit for the search, and the log only for
+	 * people (no bots) within the per-visitor and site-wide log limits. The
+	 * page is not cached by the page cache (query string), so every hit
+	 * reaches the database.
+	 *
+	 * @param string        $query Query.
+	 * @param \WP_Term|null $kb    Knowledge base (null: all).
+	 * @return array<string, mixed> fx_docs_search() result, plus `limited` (bool).
+	 */
+	public static function page_search( string $query, ?\WP_Term $kb ): array {
+		if ( '' !== trim( $query ) && null !== \Flexium\Docs\Support\Visitor::rate_limited( 'search', 300 ) ) {
+			$result            = fx_docs_search( '', $kb, 50 );
+			$result['limited'] = true;
+			return $result;
+		}
+
+		$result            = fx_docs_search( $query, $kb, 50 );
+		$result['limited'] = false;
+
+		$agent = isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '';
+		if ( '' !== (string) $result['normalized'] && ! \Flexium\Docs\Analytics\ViewCounter::is_bot( $agent )
+			&& null === ( \Flexium\Docs\Support\Visitor::rate_limited( 'search_log', 60 ) ?? \Flexium\Docs\Support\Visitor::global_limited( 'search_log', 3000 ) ) ) {
+			fx_docs_log_search( $result );
+		}
+
+		return $result;
+	}
 }

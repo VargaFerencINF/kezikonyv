@@ -171,6 +171,7 @@ final class OrderController implements Service {
 			$in_category = get_objects_in_term( (int) $category_id, Taxonomies::CATEGORY );
 			$in_category = is_array( $in_category ) ? array_map( 'intval', $in_category ) : array();
 			$ids         = array_values( array_intersect( array_map( 'intval', (array) $ids ), $in_category ) );
+			$ids         = self::keep_unlisted( $this->meta->category_docs_order( (int) $category_id ), $ids, $in_category );
 			$this->meta->set_category_docs_order( (int) $category_id, $ids );
 			$saved['docs'] += count( $ids );
 		}
@@ -207,5 +208,36 @@ final class OrderController implements Service {
 		do_action( 'fx_docs_order_saved', $saved );
 
 		return new WP_REST_Response( array( 'saved' => $saved ), 200 );
+	}
+
+	/**
+	 * The Order screen lists published docs only: docs of the stored order
+	 * that are not in the posted list (drafts, scheduled, private) keep
+	 * their place relative to the doc they followed, instead of dropping out
+	 * of the order and jumping to the top when they are published.
+	 *
+	 * @param int[] $stored      Stored order.
+	 * @param int[] $posted      Posted order (published docs).
+	 * @param int[] $in_category Docs of the category.
+	 * @return int[]
+	 */
+	public static function keep_unlisted( array $stored, array $posted, array $in_category ): array {
+		$stored = array_map( 'intval', $stored );
+		$result = $posted;
+		$prev   = 0;
+		foreach ( $stored as $id ) {
+			if ( in_array( $id, $posted, true ) ) {
+				$prev = $id;
+				continue;
+			}
+			if ( ! in_array( $id, $in_category, true ) || in_array( $id, $result, true ) ) {
+				continue;
+			}
+			$at = 0 === $prev ? 0 : (int) array_search( $prev, $result, true ) + 1;
+			array_splice( $result, $at, 0, array( $id ) );
+			$prev = $id;
+		}
+
+		return array_values( $result );
 	}
 }

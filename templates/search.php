@@ -11,14 +11,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$fx_docs_view   = fx_docs_view();
-$fx_docs_kb     = $fx_docs_view->current_kb();
-$fx_docs_query  = (string) Flexium\Docs\Search\Frontend::query();
-$fx_docs_result = fx_docs_search( $fx_docs_query, $fx_docs_kb, 50 );
-
-if ( '' !== $fx_docs_result['normalized'] ) {
-	fx_docs_log_search( $fx_docs_result );
-}
+$fx_docs_view  = fx_docs_view();
+$fx_docs_kb    = $fx_docs_view->current_kb();
+$fx_docs_query = (string) Flexium\Docs\Search\Frontend::query();
+// Search with the rate limit of the live search; logs people only.
+$fx_docs_result = Flexium\Docs\Search\Frontend::page_search( $fx_docs_query, $fx_docs_kb );
 
 fx_docs_header();
 

@@ -117,7 +117,10 @@ final class Exporter implements Service {
 		header( 'X-Content-Type-Options: nosniff' );
 		header( 'X-Robots-Tag: noindex, nofollow' );
 		header( 'Content-Disposition: attachment; filename="' . sanitize_file_name( $doc->post_name ?: 'dokumentum' ) . '.pdf"' ); // phpcs:ignore Universal.Operators.DisallowShortTernary.Found -- file name fallback.
-		header( 'Content-Length: ' . (string) filesize( $file ) );
+		$size = filesize( $file );
+		if ( false !== $size ) {
+			header( 'Content-Length: ' . (string) $size );
+		}
 		readfile( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_readfile -- stream the generated file.
 		if ( 'publish' !== $doc->post_status ) {
 			wp_delete_file( $file );
@@ -142,10 +145,33 @@ final class Exporter implements Service {
 			return $file;
 		}
 
+		// Building costs the weak server a lot: visitors who are not logged in
+		// may start a few builds per 10 minutes (cached PDFs are not counted).
+		if ( ! is_user_logged_in() && null !== \Flexium\Docs\Support\Visitor::rate_limited( 'pdf', 10 ) ) {
+			return null;
+		}
+
 		$this->purge( $doc->ID );
+		// Built under a temporary name and moved into place: a second request
+		// for the same doc never streams a half-written file.
+		$tmp = $file . '.part-' . wp_generate_password( 6, false );
+		wp_raise_memory_limit( 'image' );
+		if ( function_exists( 'set_time_limit' ) ) {
+			@set_time_limit( 120 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- may be disabled on the host.
+		}
 		try {
-			$this->build( $doc, $file );
+			$this->build( $doc, $tmp );
+			if ( ! is_readable( $tmp ) || ! rename( $tmp, $file ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename -- own folder, atomic move.
+				do_action( 'fx_docs_pdf_failed', new \RuntimeException( 'The PDF file could not be stored.' ), $doc );
+				if ( is_file( $tmp ) ) {
+					wp_delete_file( $tmp );
+				}
+				return null;
+			}
 		} catch ( \Throwable $e ) {
+			if ( is_file( $tmp ) ) {
+				wp_delete_file( $tmp );
+			}
 			/**
 			 * Fires when a PDF could not be built.
 			 *
@@ -399,6 +425,12 @@ final class Exporter implements Service {
 		// After the video cards: anything else that would make the PDF engine
 		// load an outside resource (frames, objects, media, external SVG,
 		// stylesheet links) goes; only our own checked image files remain.
+		// mPDF's own tags are dropped too: some of them load files themselves
+		// (watermarkimage, page headers / footers with images).
+		$mpdf_tags = array( 'watermarkimage', 'watermarktext', 'annotation', 'htmlpageheader', 'htmlpagefooter', 'sethtmlpageheader', 'sethtmlpagefooter', 'pageheader', 'pagefooter', 'setpageheader', 'setpagefooter', 'columns', 'columnbreak', 'tocpagebreak', 'tocentry', 'indexentry', 'indexinsert', 'dottab', 'meter', 'progress', 'textcircle', 'pagebreak', 'formfeed', 'newpage', 'bookmark' );
+		foreach ( iterator_to_array( $xpath->query( './/' . implode( '|.//', $mpdf_tags ), $root ) ) as $node ) {
+			$node->parentNode?->removeChild( $node );
+		}
 		foreach ( iterator_to_array( $xpath->query( './/iframe|.//frame|.//object|.//embed|.//link|.//meta|.//base|.//svg|.//video|.//audio|.//source|.//track', $root ) ) as $node ) {
 			$node->parentNode?->removeChild( $node );
 		}

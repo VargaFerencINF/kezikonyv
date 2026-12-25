@@ -9,6 +9,7 @@ declare( strict_types = 1 );
 
 namespace Flexium\Docs\Compat;
 
+use Flexium\Docs\Content\PostTypes;
 use Flexium\Docs\Contracts\Service;
 use Flexium\Docs\Import\Importer;
 use Flexium\Docs\Settings\Settings;
@@ -118,7 +119,7 @@ final class LinkFromPostId implements Service {
 		}
 
 		$post_id = Importer::post_for_old_id( $old_id );
-		if ( 0 === $post_id && '' === (string) get_post_meta( $old_id, Importer::ID_META, true ) && 'publish' === get_post_status( $old_id ) ) {
+		if ( 0 === $post_id && '' === (string) get_post_meta( $old_id, Importer::ID_META, true ) && 'publish' === get_post_status( $old_id ) && PostTypes::POST_TYPE === get_post_type( $old_id ) ) {
 			$post_id = $old_id;
 		}
 

@@ -134,6 +134,7 @@
 			list.textContent = '';
 			items = [];
 			active = -1;
+			input.removeAttribute('aria-activedescendant');
 			total = data.total || 0;
 			moreUrl = data.more_url || '';
 
@@ -222,7 +223,7 @@
 					form.removeAttribute('aria-busy');
 					if (input.value.trim() === q) { render(data, q); }
 				}, function (err) {
-					if (err && err.name === 'AbortError') { return; }
+					if (err && err.name === 'AbortError') { form.removeAttribute('aria-busy'); return; }
 					form.removeAttribute('aria-busy');
 					list.textContent = '';
 					items = [];

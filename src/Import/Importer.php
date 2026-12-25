@@ -71,6 +71,19 @@ final class Importer {
 	private const TAXONOMIES = array( Taxonomies::KB, Taxonomies::CATEGORY, Taxonomies::TAG );
 
 	/**
+	 * Copied meta that changes without an edit (view counter of the old site):
+	 * not part of the change hash, so a fresh export does not make every doc
+	 * look changed.
+	 */
+	private const VOLATILE_META = array( '_betterdocs_meta_views' );
+
+	/**
+	 * Copied meta that a merge import never overwrites when the doc already
+	 * has it here (per-doc noindex switch of Docs → All docs).
+	 */
+	private const MERGE_KEEP_META = array( '_yoast_wpseo_meta-robots-noindex' );
+
+	/**
 	 * Post meta copied from the export (exact keys or patterns).
 	 */
 	private const META_COPY = array( '/^_betterdocs_/', '/^_yoast_wpseo_/', '/^flexium_/', '_wp_old_slug', '_wp_old_date', 'footnotes' );
@@ -616,7 +629,10 @@ final class Importer {
 				'post_password'  => (string) $item['password'],
 				'post_author'    => $this->author( (string) $item['author'], (int) $options['author'] ),
 			);
-			if ( null !== $existing && $merge ) {
+			if ( null !== $existing && $merge && $existing->post_title === $post['post_title'] && $existing->post_content === $post['post_content'] && $existing->post_excerpt === $post['post_excerpt'] ) {
+				// Merge with the same text: no update, so the "Updated on" date stays.
+				$result = $existing->ID;
+			} elseif ( null !== $existing && $merge ) {
 				// Merge: new text from the source; place, slug, status, order and author stay.
 				$post   = array(
 					'ID'           => $existing->ID,
@@ -644,7 +660,7 @@ final class Importer {
 			}
 
 			// Meta.
-			$this->copy_meta( $id, (array) $item['meta'], $term_map );
+			$this->copy_meta( $id, (array) $item['meta'], $term_map, null !== $existing && $merge );
 			update_post_meta( $id, self::ID_META, self::key( $source, (int) $item['id'] ) );
 			update_post_meta( $id, self::HASH_META, $hash );
 			$views = (int) max( array_map( 'intval', (array) ( $item['meta']['_betterdocs_meta_views'] ?? array( 0 ) ) ) );
@@ -917,10 +933,14 @@ final class Importer {
 	 * @param int                     $post_id  New doc id.
 	 * @param array<string, string[]> $meta     Source meta.
 	 * @param array<int, int>         $term_map Old term id => new id.
+	 * @param bool                    $keep     Merge into an existing doc: keep the MERGE_KEEP_META set here.
 	 */
-	private function copy_meta( int $post_id, array $meta, array $term_map ): void {
+	private function copy_meta( int $post_id, array $meta, array $term_map, bool $keep = false ): void {
 		foreach ( $meta as $key => $values ) {
 			if ( ! self::copied( (string) $key ) ) {
+				continue;
+			}
+			if ( $keep && in_array( (string) $key, self::MERGE_KEEP_META, true ) && '' !== (string) get_post_meta( $post_id, (string) $key, true ) ) {
 				continue;
 			}
 			delete_post_meta( $post_id, (string) $key );
@@ -982,9 +1002,10 @@ final class Importer {
 	 *
 	 * @param array<string, mixed> $item            Source doc.
 	 * @param string|null          $legacy_modified Date for the pre-1.8.3 hash (null: current hash).
+	 * @param bool                 $volatile        Include the view counter (hashes stored before 1.8.9).
 	 */
-	private function hash( array $item, ?string $legacy_modified = null ): string {
-		$meta = array_filter( (array) $item['meta'], static fn( $key ): bool => self::copied( (string) $key ), ARRAY_FILTER_USE_KEY );
+	private function hash( array $item, ?string $legacy_modified = null, bool $volatile = false ): string {
+		$meta = array_filter( (array) $item['meta'], static fn( $key ): bool => self::copied( (string) $key ) && ( $volatile || ! in_array( (string) $key, self::VOLATILE_META, true ) ), ARRAY_FILTER_USE_KEY );
 		ksort( $meta );
 		$terms = (array) $item['terms'];
 		ksort( $terms );
@@ -1031,7 +1052,10 @@ final class Importer {
 			)
 		);
 
-		return array_map( fn( string $date ): string => $this->hash( $item, $date ), $dates );
+		$hashes   = array_map( fn( string $date ): string => $this->hash( $item, $date, true ), $dates );
+		$hashes[] = $this->hash( $item, null, true ); // 1.8.3 – 1.8.8: with the view counter.
+
+		return $hashes;
 	}
 
 	/**
@@ -1052,6 +1076,11 @@ final class Importer {
 		}
 		$imported = (string) get_post_meta( $doc->ID, self::MODIFIED_META, true );
 		if ( ! $force && '' !== $imported && $imported !== $doc->post_modified_gmt ) {
+			return 'conflict';
+		}
+		// A doc written here that only shares its slug with a source doc is
+		// never overwritten silently: the plan lists it as a conflict.
+		if ( ! $force && '' === $stored && '' === (string) get_post_meta( $doc->ID, self::ID_META, true ) ) {
 			return 'conflict';
 		}
 

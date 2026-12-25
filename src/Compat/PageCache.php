@@ -40,6 +40,12 @@ defined( 'ABSPATH' ) || exit;
  */
 final class PageCache implements Service {
 
+	/**
+	 * Option set by an upgrade: purge the docs pages on the next request.
+	 */
+	public const PENDING_OPTION = 'fx_docs_purge_pending';
+
+
 	public const CRON_HOOK = 'fx_docs_purge_cache_later';
 	private const LAST     = 'fx_docs_cache_purged';
 
@@ -54,6 +60,11 @@ final class PageCache implements Service {
 	 * {@inheritDoc}
 	 */
 	public function register(): void {
+		// A version upgrade asked for a purge (Lifecycle::maybe_upgrade()).
+		if ( get_option( self::PENDING_OPTION ) ) {
+			delete_option( self::PENDING_OPTION );
+			$this->mark();
+		}
 		add_action( 'fx_docs_tree_flushed', array( $this, 'mark' ) );
 		add_action( 'fx_docs_landing_saved', array( $this, 'mark' ) );
 		add_action( 'fx_docs_order_saved', array( $this, 'mark' ) );
@@ -63,6 +74,10 @@ final class PageCache implements Service {
 		add_action( 'fx_docs_base_changed', array( $this, 'flush_all' ) );
 		add_action( 'fx_docs_doc_fixed', array( $this, 'purge_doc' ) );
 		add_action( 'fx_docs_index_changed', array( $this, 'mark' ) );
+		// Tags are not part of the category tree: a renamed or deleted tag
+		// changes its archive and the tag chips of its docs.
+		add_action( 'edited_term', array( $this, 'on_tag' ), 10, 3 );
+		add_action( 'delete_term', array( $this, 'on_tag' ), 10, 3 );
 		add_action( self::CRON_HOOK, array( $this, 'purge' ) );
 		add_action( 'shutdown', array( $this, 'maybe_purge' ) );
 	}
@@ -72,6 +87,19 @@ final class PageCache implements Service {
 	 */
 	public static function available(): bool {
 		return function_exists( 'w3tc_flush_url' ) || function_exists( 'wpsc_delete_url_cache' ) || function_exists( 'rocket_clean_files' ) || defined( 'LSCWP_V' ) || has_action( 'fx_docs_purge_cache' );
+	}
+
+	/**
+	 * Purge after a tag was edited or deleted.
+	 *
+	 * @param int    $term_id  Term id.
+	 * @param int    $tt_id    Term taxonomy id.
+	 * @param string $taxonomy Taxonomy.
+	 */
+	public function on_tag( $term_id, $tt_id, $taxonomy ): void {
+		if ( Taxonomies::TAG === $taxonomy ) {
+			$this->mark();
+		}
 	}
 
 	/**

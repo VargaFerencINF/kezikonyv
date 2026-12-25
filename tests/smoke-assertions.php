@@ -2601,6 +2601,126 @@ switch ( $scenario ) {
 		}
 		break;
 
+	case 'fixes_189':
+		// 1.8.9: fixes of the five-agent review.
+		wp_set_current_user( 1 );
+		$cat = (int) get_terms(
+			array(
+				'taxonomy'   => Taxonomies::CATEGORY,
+				'hide_empty' => true,
+				'number'     => 1,
+				'fields'     => 'ids',
+			)
+		)[0];
+
+		// Drafts and auto-drafts do not flush the tree / purge the page cache.
+		$flushes = did_action( 'fx_docs_tree_flushed' );
+		$draft   = wp_insert_post(
+			array(
+				'post_type'   => PostTypes::POST_TYPE,
+				'post_status' => 'draft',
+				'post_title'  => 'Smoke draft 189',
+			)
+		);
+		wp_set_object_terms( $draft, array( $cat ), Taxonomies::CATEGORY );
+		wp_update_post(
+			array(
+				'ID'           => $draft,
+				'post_content' => 'Changed draft',
+			)
+		);
+		$auto = wp_insert_post(
+			array(
+				'post_type'   => PostTypes::POST_TYPE,
+				'post_status' => 'auto-draft',
+				'post_title'  => 'Auto Draft',
+			)
+		);
+		$check( 'cache: saving a draft or an auto-draft does not flush the tree', $flushes === did_action( 'fx_docs_tree_flushed' ), (string) ( did_action( 'fx_docs_tree_flushed' ) - $flushes ) );
+		wp_publish_post( $draft );
+		$check( 'cache: publishing a doc flushes the tree', did_action( 'fx_docs_tree_flushed' ) > $flushes );
+		$flushes = did_action( 'fx_docs_tree_flushed' );
+		wp_update_post(
+			array(
+				'ID'          => $draft,
+				'post_status' => 'draft',
+			)
+		);
+		$check( 'cache: unpublishing a doc flushes the tree', did_action( 'fx_docs_tree_flushed' ) > $flushes );
+
+		// Order: unlisted (unpublished) docs keep their place.
+		$check( 'order: an unpublished doc keeps its place after a save', array( 3, 1, 9, 2 ) === Flexium\Docs\Rest\OrderController::keep_unlisted( array( 1, 9, 2, 3 ), array( 3, 1, 2 ), array( 1, 2, 3, 9 ) ) && array( 9, 2, 1 ) === Flexium\Docs\Rest\OrderController::keep_unlisted( array( 9, 1, 2 ), array( 2, 1 ), array( 1, 2, 9 ) ) && array( 2, 1 ) === Flexium\Docs\Rest\OrderController::keep_unlisted( array( 7, 1, 2 ), array( 2, 1 ), array( 1, 2 ) ) );
+
+		// Encoded slugs resolve without a redirect loop.
+		wp_update_post(
+			array(
+				'ID'          => $draft,
+				'post_status' => 'publish',
+				'post_name'   => 'teszt-日本',
+			)
+		);
+		clean_post_cache( $draft );
+		$path = (string) wp_parse_url( (string) get_permalink( $draft ), PHP_URL_PATH );
+		$rel  = substr( $path, strlen( fx_docs()->urls()->root_path() ) );
+		$res  = fx_docs()->router()->resolve( rawurldecode( $rel ) );
+		$check( 'routing: a slug with encoded characters resolves to the doc (no redirect loop)', Flexium\Docs\Routing\Resolution::DOC === $res->type, $res->type . ' ' . $path );
+
+		// Rate limits: fixed windows (the window number is part of the key).
+		add_filter( 'fx_docs_rate_limit', static fn( $limit, $action ) => 'smoke189' === $action ? 2 : $limit, 10, 2 );
+		$visitor = 'smoke-' . wp_generate_password( 6, false );
+		$results = array( Flexium\Docs\Support\Visitor::rate_limited( 'smoke189', 99, $visitor ), Flexium\Docs\Support\Visitor::rate_limited( 'smoke189', 99, $visitor ), Flexium\Docs\Support\Visitor::rate_limited( 'smoke189', 99, $visitor ) );
+		$window  = (int) floor( time() / 600 );
+		$check( 'rate limit: counted per fixed 10-minute window', null === $results[0] && null === $results[1] && is_wp_error( $results[2] ) && 2 === (int) get_transient( 'fx_docs_rl_smoke189_' . $window . '_' . substr( $visitor, 0, 24 ) ) );
+
+		// Results page: rate limited like the live search, no log over the limit.
+		add_filter( 'fx_docs_rate_limit', static fn( $limit, $action ) => 'search' === $action ? 0 : $limit, 20, 2 );
+		$open = Flexium\Docs\Search\Frontend::page_search( 'nyomtatas', null );
+		remove_all_filters( 'fx_docs_rate_limit' );
+		add_filter( 'fx_docs_rate_limit', static fn( $limit, $action ) => 'search' === $action ? 1 : $limit, 10, 2 );
+		Flexium\Docs\Support\Visitor::rate_limited( 'search', 1 );
+		$closed = Flexium\Docs\Search\Frontend::page_search( 'nyomtatas', null );
+		remove_all_filters( 'fx_docs_rate_limit' );
+		$check( 'search page: results within the limit, an empty "limited" page over it', empty( $open['limited'] ) && $open['total'] > 0 && ! empty( $closed['limited'] ) && 0 === (int) $closed['total'] );
+
+		// Upgrade: purge of the page cache and the cached tree.
+		set_transient( Flexium\Docs\Content\CategoryTree::CACHE_KEY, array( 'stale' ), DAY_IN_SECONDS );
+		update_option( Flexium\Docs\Lifecycle::VERSION_OPTION, '1.8.8' );
+		delete_option( Flexium\Docs\Compat\PageCache::PENDING_OPTION );
+		Flexium\Docs\Lifecycle::maybe_upgrade();
+		$check( 'upgrade: drops the cached tree and asks for a page cache purge', false === get_transient( Flexium\Docs\Content\CategoryTree::CACHE_KEY ) && (bool) get_option( Flexium\Docs\Compat\PageCache::PENDING_OPTION ) );
+		delete_option( Flexium\Docs\Compat\PageCache::PENDING_OPTION );
+		fx_docs()->service( 'search_index' )->rebuild();
+
+		// Search index: one rebuild at a time.
+		update_option( Flexium\Docs\Search\Index::LOCK_OPTION, time(), false );
+		$locked = fx_docs()->service( 'search_index' )->rebuild();
+		delete_option( Flexium\Docs\Search\Index::LOCK_OPTION );
+		$check( 'search: a second rebuild while one runs does nothing', 0 === $locked && fx_docs()->service( 'search_index' )->rebuild() > 0 && ! get_option( Flexium\Docs\Search\Index::LOCK_OPTION ) );
+
+		// Health fix: query string kept, ignored findings untouched.
+		$keep = new ReflectionMethod( Flexium\Docs\Health\Checker::class, 'keep_fragment' );
+		$keep->setAccessible( true );
+		$check( 'health: the fix keeps ?query and #fragment of a link', 'https://x.test/dokumentacio/kb/?fx_docs_s=a#b' === $keep->invoke( null, 'https://x.test/dokumentacio-teszt/kb/?fx_docs_s=a#b', 'https://x.test/dokumentacio/kb/' ) );
+
+		// Translations of the bulk notices.
+		$pot = (string) file_get_contents( FX_DOCS_DIR . 'languages/flexium-docs.pot' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local file.
+		$check( 'i18n: bulk notices of the docs list are in the template', str_contains( $pot, '%s doc moved to the Trash.' ) );
+
+		// LinkFromPostId: no fallback to posts of other types.
+		$page = wp_insert_post(
+			array(
+				'post_type'   => 'page',
+				'post_status' => 'publish',
+				'post_title'  => 'Smoke page 189',
+			)
+		);
+		$check( 'link_from_postid: an old id of another post type gives #', '#' === ( new Flexium\Docs\Compat\LinkFromPostId( fx_docs()->settings() ) )->url( (int) $page ) );
+
+		wp_delete_post( (int) $page, true );
+		wp_delete_post( (int) $draft, true );
+		wp_delete_post( (int) $auto, true );
+		break;
+
 	default:
 		WP_CLI::error( "Unknown scenario: $scenario" );
 }

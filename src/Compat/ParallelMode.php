@@ -32,6 +32,11 @@ defined( 'ABSPATH' ) || exit;
 final class ParallelMode {
 
 	/**
+	 * Option set when the docs went live (parallel mode off, BetterDocs gone).
+	 */
+	public const LIVE_OPTION = 'fx_docs_live_since';
+
+	/**
 	 * Cached BetterDocs detection of this request.
 	 *
 	 * @var bool|null
@@ -43,7 +48,11 @@ final class ParallelMode {
 	 */
 	public static function forced(): bool {
 		if ( null === self::$forced ) {
-			self::$forced = array() !== BetterDocsGuard::detect_betterdocs();
+			// After the go-live (parallel mode turned off with BetterDocs gone)
+			// a BetterDocs that is switched on again, even briefly, no longer
+			// moves the live docs back to the test base (the admin notice of
+			// the guard still warns about it).
+			self::$forced = ! get_option( self::LIVE_OPTION ) && array() !== BetterDocsGuard::detect_betterdocs();
 		}
 
 		return self::$forced;
@@ -93,6 +102,19 @@ final class ParallelMode {
 	public static function persist( Settings $settings ): void {
 		if ( self::forced() && ! $settings->get( 'parallel_mode', false ) ) {
 			$settings->update( array( 'parallel_mode' => true ) );
+		}
+	}
+
+	/**
+	 * Remembers the go-live: parallel mode is off and BetterDocs is not
+	 * active. Called after the switch is turned off on Docs → Settings and
+	 * once by the 1.8.9 upgrade (sites that went live before).
+	 *
+	 * @param Settings $settings Settings.
+	 */
+	public static function mark_live( Settings $settings ): void {
+		if ( ! get_option( self::LIVE_OPTION ) && ! (bool) $settings->get( 'parallel_mode', false ) && array() === BetterDocsGuard::detect_betterdocs() ) {
+			update_option( self::LIVE_OPTION, time(), false );
 		}
 	}
 }

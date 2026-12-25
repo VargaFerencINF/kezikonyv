@@ -63,11 +63,43 @@
 	}
 
 	/* ---------- print ---------- */
+	/* Page-cache lazy loaders (W3 Total Cache) leave images that were never
+	   scrolled into view as placeholders (data-src): load them all before the
+	   page is printed or saved as PDF, else the printout shows empty frames. */
+	function loadLazyImages() {
+		var pending = [];
+		[].forEach.call(document.querySelectorAll('.fx-docs img[data-src], .fx-docs img[data-lazy-src], .fx-docs img[data-srcset], .fx-docs-print-brand img'), function (img) {
+			var src = img.getAttribute('data-src') || img.getAttribute('data-lazy-src');
+			var set = img.getAttribute('data-srcset') || img.getAttribute('data-lazy-srcset');
+			if (set) { img.setAttribute('srcset', set); img.removeAttribute('data-srcset'); img.removeAttribute('data-lazy-srcset'); }
+			if (src && img.getAttribute('src') !== src) {
+				img.setAttribute('src', src);
+				img.removeAttribute('data-src');
+				img.removeAttribute('data-lazy-src');
+			}
+			img.removeAttribute('loading');
+			img.classList.remove('lazy');
+			if (!img.complete) {
+				pending.push(new Promise(function (done) {
+					img.addEventListener('load', done, { once: true });
+					img.addEventListener('error', done, { once: true });
+				}));
+			}
+		});
+		return pending;
+	}
+
 	function printButtons() {
+		window.addEventListener('beforeprint', loadLazyImages);
 		[].forEach.call(document.querySelectorAll('[data-fx-docs-print]'), function (btn) {
 			if (typeof window.print !== 'function') { return; }
 			btn.hidden = false;
-			btn.addEventListener('click', function () { window.print(); });
+			btn.addEventListener('click', function () {
+				var pending = loadLazyImages();
+				if (!pending.length || !window.Promise) { window.print(); return; }
+				// Wait for the images, but never longer than 4 s.
+				Promise.race([Promise.all(pending), new Promise(function (done) { setTimeout(done, 4000); })]).then(function () { window.print(); });
+			});
 		});
 	}
 

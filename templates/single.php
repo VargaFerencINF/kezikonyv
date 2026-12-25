@@ -21,7 +21,7 @@ while ( have_posts() ) :
 	$fx_docs_kb       = $fx_docs_view->current_kb();
 	$fx_docs_category = fx_docs_get_doc_url_category( $fx_docs_doc );
 	?>
-	<div class="fx-docs fx-docs-doc fx-docs--bleed" id="fx-docs-doc">
+	<div class="fx-docs fx-docs-doc fx-docs--bleed" id="fx-docs-doc" data-fx-docs-video-label="<?php /* translators: %s: video title. */ echo esc_attr__( 'Play video: %s', 'flexium-docs' ); ?>" data-fx-docs-video-default="<?php esc_attr_e( 'Play video', 'flexium-docs' ); ?>">
 		<?php
 		// Print only (assets/css/fx-docs-print.css): site logo / name and the KB above the title.
 		$fx_docs_logo = (int) get_theme_mod( 'custom_logo' );
@@ -29,7 +29,7 @@ while ( have_posts() ) :
 		?>
 		<div class="fx-docs-print-brand" aria-hidden="true">
 			<?php if ( '' !== $fx_docs_logo ) : ?>
-				<img class="fx-docs-print-logo" src="<?php echo esc_url( $fx_docs_logo ); ?>" alt="">
+				<img class="fx-docs-print-logo no-lazy skip-lazy" data-no-lazy="1" src="<?php echo esc_url( $fx_docs_logo ); ?>" alt="">
 			<?php else : ?>
 				<span class="fx-docs-print-site"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></span>
 			<?php endif; ?>

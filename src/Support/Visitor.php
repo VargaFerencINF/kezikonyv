@@ -40,7 +40,14 @@ final class Visitor {
 	 * Salted hash of the IP address alone (rate limits).
 	 */
 	public static function ip_hash(): string {
-		return hash_hmac( 'sha256', 'ip|' . self::ip(), wp_salt( 'nonce' ) );
+		$ip = self::ip();
+		// IPv6: one subscriber usually holds a whole /64, count it as one visitor.
+		if ( false !== filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 ) ) {
+			$packed = (string) inet_pton( $ip );
+			$ip     = (string) inet_ntop( substr( $packed, 0, 8 ) . str_repeat( "\0", 8 ) ) . '/64';
+		}
+
+		return hash_hmac( 'sha256', 'ip|' . $ip, wp_salt( 'nonce' ) );
 	}
 
 	/**
@@ -80,13 +87,18 @@ final class Visitor {
 		}
 
 		$visitor = '' !== $visitor ? $visitor : self::ip_hash();
-		$key     = 'fx_docs_rl_' . $action . '_' . substr( $visitor, 0, 32 );
-		$count   = (int) get_transient( $key );
+		// Fixed 10-minute windows: the window number is part of the key, so
+		// the count starts again in every window (set_transient() renews the
+		// expiry on each write, a sliding key would never run out while
+		// requests keep coming).
+		$window = (int) floor( time() / ( 10 * MINUTE_IN_SECONDS ) );
+		$key    = 'fx_docs_rl_' . $action . '_' . $window . '_' . substr( $visitor, 0, 24 );
+		$count  = (int) get_transient( $key );
 		if ( $count >= $limit ) {
 			return new WP_Error( 'fx_docs_rate_limited', __( 'Too many requests. Please try again a little later.', 'flexium-docs' ), array( 'status' => 429 ) );
 		}
 
-		set_transient( $key, $count + 1, 10 * MINUTE_IN_SECONDS );
+		set_transient( $key, $count + 1, 11 * MINUTE_IN_SECONDS );
 
 		return null;
 	}

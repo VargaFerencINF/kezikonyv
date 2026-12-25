@@ -41,13 +41,13 @@ kids.forEach(function(k){if(k.tagName==='P'&&fieldLabel(k))run.push(k);else flus
 
 /* ---------- article: zoomable screenshots ---------- */
 var ZOOM='<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line><line x1="11" x2="11" y1="8" y2="14"></line><line x1="8" x2="14" y1="11" y2="11"></line></svg>',PLAY='<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12.5-7.5z"></path></svg>';
-function zoom(root,body){var dlg=root.querySelector('.fxa-lb');if(!dlg)return;var big=dlg.querySelector('img'),cls=dlg.querySelector('.fxc-close'),opener=null;
+function zoom(root,body){var dlg=root.querySelector('.fxa-lb');if(!dlg)return;var big=dlg.querySelector('img'),cls=dlg.querySelector('.fxc-close'),opener=null;if(!dlg.dataset.label)dlg.dataset.label=dlg.getAttribute('aria-label')||'';
 /* The big image is made here, not in the HTML: page-cache lazy loaders (W3 Total Cache) turn an <img> of the page into a lazy one and overwrite the
    src set on the first open with their placeholder. A lazy-marked one from an older theme override is replaced the same way. */
 if(!big||big.classList.contains('lazy')||big.hasAttribute('data-src')||big.hasAttribute('data-lazy-src')){var n=document.createElement('img');n.alt='';n.setAttribute('data-no-lazy','1');n.className='skip-lazy no-lazy';if(big)big.parentNode.replaceChild(n,big);else dlg.appendChild(n);big=n}
 function fit(){var nw=big.naturalWidth,nh=big.naturalHeight;if(!nw||!nh)return;var s=Math.min((window.innerWidth-48)/nw,(window.innerHeight-48)/nh,1.6);big.style.width=Math.round(nw*s)+'px'}
 big.addEventListener('load',fit);window.addEventListener('resize',function(){if(dlg.open)fit()});
-function open(src,alt,from){opener=from;big.style.width='';big.src=src;big.alt=alt||'';dlg.setAttribute('aria-label',alt||'');if(big.complete)fit();
+function open(src,alt,from){opener=from;big.style.width='';big.src=src;big.alt=alt||'';if(alt)dlg.setAttribute('aria-label',alt);else if(dlg.dataset.label)dlg.setAttribute('aria-label',dlg.dataset.label);if(big.complete)fit();
 if(typeof dlg.showModal==='function'){dlg.showModal()}else{dlg.setAttribute('open','')}document.documentElement.style.overflow='hidden';cls.focus()}
 function shut(){if(dlg.open){if(typeof dlg.close==='function')dlg.close();else dlg.removeAttribute('open')}}
 dlg.addEventListener('close',function(){document.documentElement.style.overflow='';if(opener&&opener.focus)opener.focus()});
@@ -62,6 +62,8 @@ var b=document.createElement('button');b.type='button';b.className='fxa-zoom';im
 b.addEventListener('click',function(){open(img.currentSrc||img.src,img.alt,b)})})}
 
 /* ---------- article: YouTube shows a play button first, the player loads on click (also fixes a bare URL left by a failed embed) ---------- */
+/* Hungarian name of the play button; pasted embed titles are English ("YouTube video player") or a bare URL. */
+function ytLabel(title){var r=document.getElementById('fx-docs-doc'),pat=r&&r.getAttribute('data-fx-docs-video-label'),def=(r&&r.getAttribute('data-fx-docs-video-default'))||'Play video';title=String(title||'').trim();if(!title||/^youtube video player$/i.test(title)||/^https?:\/\//i.test(title))return def;return pat?pat.replace('%s',title):def+': '+title}
 function ytId(s){var m=String(s||'').match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:embed\/|watch\?(?:.*&)?v=|shorts\/))([\w-]{11})/);return m?m[1]:null}
 function videos(body){
 [].forEach.call(body.querySelectorAll('iframe[src*="youtube"]'),function(f){if(f.closest('.wp-block-embed__wrapper,.fxa-video'))return;var w=document.createElement('div');w.className='fxa-video';f.parentNode.insertBefore(w,f);w.appendChild(f)});
@@ -69,7 +71,7 @@ function videos(body){
 if(f){id=ytId(f.getAttribute('src'));title=f.getAttribute('title')||'';src=f.getAttribute('src')}
 else{var txt=w.textContent.trim();id=ytId(txt);title=txt;if(!id)return;src='https://www.youtube.com/embed/'+id+'?feature=oembed'}
 if(!id)return;
-var btn=document.createElement('button');btn.type='button';btn.className='fxa-yt';btn.setAttribute('aria-label',title);
+var btn=document.createElement('button');btn.type='button';btn.className='fxa-yt';btn.setAttribute('aria-label',ytLabel(title));
 btn.style.backgroundImage='url("https://i.ytimg.com/vi/'+id+'/hqdefault.jpg")';btn.innerHTML='<span class="fxa-yt-btn" aria-hidden="true">'+PLAY+'</span>';
 var keep=f;if(f)f.parentNode.removeChild(f);else w.textContent='';w.appendChild(btn);
 btn.addEventListener('click',function(){var fr=keep||document.createElement('iframe');if(!keep){fr.setAttribute('title',title);fr.setAttribute('allow','accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');fr.setAttribute('allowfullscreen','');fr.setAttribute('referrerpolicy','strict-origin-when-cross-origin')}
@@ -141,7 +143,7 @@ if(x&&!x.getAttribute('aria-label'))x.setAttribute('aria-label','Bezárás');
 [].forEach.call(modal.querySelectorAll('input[type="submit"][aria-label]'),function(b){if((b.value||'').toLowerCase().indexOf(b.getAttribute('aria-label').toLowerCase())<0)b.removeAttribute('aria-label')});
 function items(){return [].slice.call(modal.querySelectorAll('a[href],button,input:not([type="hidden"]):not([tabindex="-1"]),textarea,select')).filter(function(el){return el.offsetParent!==null})}
 function open(e){if(e){e.preventDefault();e.stopPropagation()}last=document.activeElement;modal.hidden=false;modal.classList.add('is-open');document.documentElement.style.overflow='hidden';
-var f=modal.querySelector('input[type="text"]:not([tabindex="-1"]),textarea');if(f)f.focus()}
+var f=modal.querySelector('input[type="text"]:not([tabindex="-1"]),textarea');if(f&&f.offsetParent===null)f=modal.querySelector('.response a,.response button,[class*="close"]');if(f)f.focus()}
 function shut(e){if(e){e.preventDefault();e.stopPropagation()}if(!modal.classList.contains('is-open'))return;modal.classList.remove('is-open');modal.hidden=true;document.documentElement.style.overflow='';if(last&&last.focus)last.focus()}
 link.addEventListener('click',open);if(x){x.addEventListener('click',shut);x.addEventListener('keydown',function(e){if(e.key===' '){shut(e)}})}
 modal.addEventListener('click',function(e){if(e.target===modal)shut()});

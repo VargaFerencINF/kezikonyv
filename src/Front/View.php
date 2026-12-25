@@ -163,7 +163,7 @@ final class View {
 		$kb     = $this->current_kb();
 
 		if ( null !== $kb ) {
-			$items[] = $this->crumb( $kb->name, (string) get_term_link( $kb ) );
+			$items[] = $this->crumb( $kb->name, self::term_url( $kb ) );
 		}
 
 		$chain = array();
@@ -174,11 +174,11 @@ final class View {
 			$chain    = null !== $category ? $this->relations->category_chain( $category ) : array();
 		}
 		foreach ( $chain as $term ) {
-			$items[] = $this->crumb( $term->name, (string) get_term_link( $term ) );
+			$items[] = $this->crumb( $term->name, self::term_url( $term ) );
 		}
 
 		if ( $object instanceof WP_Term && Taxonomies::TAG === $object->taxonomy ) {
-			$items[] = $this->crumb( $object->name, (string) get_term_link( $object ) );
+			$items[] = $this->crumb( $object->name, self::term_url( $object ) );
 		}
 		if ( $object instanceof WP_Post ) {
 			$items[] = $this->crumb( get_the_title( $object ), '' );
@@ -674,5 +674,16 @@ final class View {
 		$ids = array_map( 'intval', (array) apply_filters( 'fx_docs_popular_doc_ids', $ids, $kb, $limit ) );
 
 		return $this->docs( array_slice( $ids, 0, $limit ) );
+	}
+
+	/**
+	 * Term link, '' on error (a WP_Error cannot be cast to a string).
+	 *
+	 * @param WP_Term $term Term.
+	 */
+	private static function term_url( WP_Term $term ): string {
+		$url = get_term_link( $term );
+
+		return is_string( $url ) ? $url : '';
 	}
 }

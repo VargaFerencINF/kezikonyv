@@ -2,11 +2,11 @@
 
 Long-term memory of the Flexium Docs project for the next sessions: where the project stands, what the live site looks like, what was decided and why, how to work, and what is open. `CLAUDE.md` holds the binding rules and conventions; this file holds the context behind them. Update it at the end of every larger piece of work (newest facts win; keep it true rather than long).
 
-Last update: 2026-12-15, version 1.8.8.
+Last update: 2026-12-25, version 1.8.9.
 
 ## 1. Status in one paragraph
 
-Flexium Docs replaced BetterDocs on flexium.hu. The plugin ran first in parallel (test) mode under `/dokumentacio-teszt/`; the final BetterDocs export was imported (after "Start over"), the two knowledge bases (Kézikönyv, Tudásbázis) were arranged on Docs → Landing page, BetterDocs was switched off and parallel mode unticked, so the docs now live under **`/dokumentacio/{kb}/{category}/{doc}/`** and are in the main menu (TUDÁSBÁZIS, KÉZIKÖNYV). Released up to **1.8.8** (release notes `docs/releases/`). After the go-live the work moved to clean-up: link fixes (1.8.6), image zoom with W3TC lazy load (1.8.7), and helping the user phase out **Elementor** from the rest of the site (contact page, Elementor audit plugin in `extras/`).
+Flexium Docs replaced BetterDocs on flexium.hu. The plugin ran first in parallel (test) mode under `/dokumentacio-teszt/`; the final BetterDocs export was imported (after "Start over"), the two knowledge bases (Kézikönyv, Tudásbázis) were arranged on Docs → Landing page, BetterDocs was switched off and parallel mode unticked, so the docs now live under **`/dokumentacio/{kb}/{category}/{doc}/`** and are in the main menu (TUDÁSBÁZIS, KÉZIKÖNYV). Released up to **1.8.9** (release notes `docs/releases/`). After the go-live the work moved to clean-up: link fixes (1.8.6), image zoom with W3TC lazy load (1.8.7), and helping the user phase out **Elementor** from the rest of the site (contact page, Elementor audit plugin in `extras/`).
 
 ## 2. Repository and release workflow
 
@@ -55,6 +55,7 @@ Flexium Docs replaced BetterDocs on flexium.hu. The plugin ran first in parallel
 - **1.8.6**: root cause of many "Link to an old or test address" findings: `Importer::rewrite_links()` matched the `/dokumentacio` prefix of `/dokumentacio-teszt`, so a **repeated import in parallel mode** turned already rewritten links into `/dokumentacio-teszt/-teszt/…`, which the base switch made `/dokumentacio/-teszt/…` (still redirected to the right doc). Fixed (base must end), plus Docs → Check "Fix links and image addresses in N docs" and page cache purge of fixed docs (`fx_docs_doc_fixed`). The user still has to press the fix-all button once on the live site (if not done).
 - **1.8.7**: first image zoom showed only the alt text: W3TC lazy load hijacked the empty `<img src="data:,">` of the lightbox dialog. The dialog has no `<img>` in the HTML now; `single.js` creates it.
 - **1.8.8**: Docs → All docs lists the docs kept out of search engines (view, column, row / bulk actions); the switch is the Yoast per-post noindex meta (`Admin\IndexStatus`), so the editor's Yoast box, the docs list, the head and both sitemaps agree. Use case: short or unfinished docs are kept out until a colleague finishes them, then let in from the list.
+- **1.8.9**: fixes of a five-agent code review (routing/SEO, import/admin, front end, security, lifecycle/cache). Key points to remember: tree flush and page cache purge only for **published** doc changes (drafts / autosaves / auto-drafts skip it); upgrades purge once (`fx_docs_purge_pending`); rate limits use **fixed 10-minute windows** (window number in the transient key); the results page goes through `Search\Frontend::page_search()`; paths are compared decoded (`Router::same_path()`); print loads W3TC lazy images first; `fx_docs_live_since` stops a re-activated BetterDocs from forcing parallel mode. Not fixed (low impact, ask before doing): tombstones for deleted docs on re-import, KB-scoped synonyms after Start over, Yoast indexable permalinks after the base switch (user to check one canonical), `fx_docs_path` set from the query string, case / accent URL variants answered with 200, `url_to_postid()` / oEmbed for docs, old term slugs / bases after renames, Hungarian compound spelling variants in search.
 - Settings answered on 2026-12-15: "Index category pages" off = noindex + out of every sitemap incl. Google XML Sitemaps (cache purge on save, fallback cron ~90 s).
 - Elementor audit plugin (below) and contact page rebuild (below).
 
@@ -80,14 +81,14 @@ Flexium Docs replaced BetterDocs on flexium.hu. The plugin ran first in parallel
 
 - `composer install` (dev tools), `vendor/bin/phpcs` must be clean (the `extras/` plugin is checked separately with its own text domain).
 - Local WordPress for the smoke test: WordPress + the SQLite Database Integration drop-in (`wp-content/db.php`) works without MySQL; serve it with `php -S 127.0.0.1:8890 -t site router.php` where `router.php` serves real files and sends the rest to `index.php`; site URL `http://localhost:8890`; symlink the repo into `wp-content/plugins/flexium-docs`; `wp fx-docs demo seed`.
-- `FX_DOCS_SMOKE_URL=http://localhost:8890 WP_PATH=/path/to/site tests/smoke.sh` → **487 checks** at 1.8.8, all must pass.
+- `FX_DOCS_SMOKE_URL=http://localhost:8890 WP_PATH=/path/to/site tests/smoke.sh` → **499 checks** at 1.8.9, all must pass.
 - Browser checks: Playwright + Chromium are preinstalled (`require('playwright')`); for W3TC-like behaviour inject a fake lazy loader via `page.route`.
 - A copy of the live site (with the real BetterDocs export) was used for import / cutover rehearsals; the export is personal data: never commit it.
 
 ## 10. Open items / next steps
 
 1. User: run Cleanup releases with keep = 4 (delete releases before 1.8.4) if not done.
-2. User: release 1.8.7 and 1.8.8 if not done; on the live site: update, Docs → Check → "Fix links … in N docs", W3TC Purge All, check image zoom.
+2. User: release 1.8.9 (contains 1.8.7 and 1.8.8); on the live site: update (purges the docs pages by itself), Docs → Check → "Fix links … in N docs", check image zoom and printing; check one doc canonical for `-teszt`.
 3. Elementor phase-out: get the Elementor audit report from the live site, then replace page by page (contact page first: new CF7 form + HTML block; then the pages using flexium core widgets), finally deactivate Elementor, Elementor Pro and flexium core.
 4. Contact form: Mail (2) body text, recipient, test send on HU and EN pages; Asset CleanUp exception for the page.
 5. Blog: manual excerpt for post 37903 (bold leak).
